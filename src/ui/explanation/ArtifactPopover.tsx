@@ -2,6 +2,7 @@ import { faBookOpen, faChevronDown, faSliders, faXmark, type IconDefinition } fr
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { ArtifactDefinition } from '@/core/model';
+import { navigate } from '@/ui/navigation/route';
 import { useUiStore, type PopoverTab } from '@/ui/uiStore';
 import { ArtifactExplanation } from './ArtifactExplanation';
 
@@ -164,6 +165,16 @@ export function ArtifactPopover({
                 className="mt-4 text-sm font-medium text-accent hover:underline"
               >
                 Abrir la ficha completa
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  navigate({ page: 'learn-diagram', diagramType: artifact.diagramType, artifactType: artifact.type });
+                  onClose();
+                }}
+                className="mt-4 ml-4 text-sm font-medium text-accent hover:underline"
+              >
+                Ver en Aprender
               </button>
             </div>
           )}

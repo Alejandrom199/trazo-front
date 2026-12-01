@@ -26,10 +26,12 @@ interface DiagramGuidePageProps {
   module: DiagramModule;
   /** Contenedor con scroll de la página: el índice lo observa para marcar la sección visible. */
   scrollRoot: RefObject<HTMLElement | null>;
+  /** Artefacto cuya ficha se abre al llegar (p. ej. desde el popup del lienzo). */
+  focusArtifact?: string;
 }
 
 /** Guía interactiva de un tipo de diagrama, con índice lateral como una documentación. */
-export function DiagramGuidePage({ module, scrollRoot }: DiagramGuidePageProps) {
+export function DiagramGuidePage({ module, scrollRoot, focusArtifact }: DiagramGuidePageProps) {
   const actions = useGuideActions();
   const [expandedType, setExpandedType] = useState<string | null>(null);
   const activeSection = useActiveSection(scrollRoot);
@@ -41,6 +43,11 @@ export function DiagramGuidePage({ module, scrollRoot }: DiagramGuidePageProps) 
       document.getElementById(artifactAnchor(type))?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
     );
   }
+
+  // Llegando con un artefacto en la dirección, su ficha se abre sola.
+  useEffect(() => {
+    if (focusArtifact && module.artifacts.some((artifact) => artifact.type === focusArtifact)) showArtifact(focusArtifact);
+  }, [focusArtifact, module]);
 
   const { guide } = module;
 

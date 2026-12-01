@@ -22,7 +22,7 @@ export function LearnPage({ route }: { route: Exclude<Route, { page: 'editor' }>
 
   return (
     <div ref={scrollRef} className="absolute inset-0 z-30 overflow-y-auto bg-canvas">
-      {route.page === 'learn-flow' ? <FlowUmlPage /> : route.page === 'learn-spec' ? <SpecificationPage section={route.section} /> : module ? <DiagramGuidePage module={module} scrollRoot={scrollRef} /> : <LearnHome />}
+      {route.page === 'learn-flow' ? <FlowUmlPage /> : route.page === 'learn-spec' ? <SpecificationPage section={route.section} /> : module ? <DiagramGuidePage module={module} scrollRoot={scrollRef} focusArtifact={route.page === 'learn-diagram' ? route.artifactType : undefined} /> : <LearnHome />}
     </div>
   );
 }
