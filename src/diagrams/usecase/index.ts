@@ -8,7 +8,7 @@ import { useCaseRules } from './rules';
 import { useCaseTemplates } from './templates';
 
 export const useCaseModule: DiagramModule = {
-  diagramType: 'usecase', displayName: 'Diagrama de casos de uso', artifacts: useCaseArtifacts,
+  diagramType: 'usecase', autoLayout: 'LR', displayName: 'Diagrama de casos de uso', artifacts: useCaseArtifacts,
   nodeKinds: useCaseNodeKinds, edgeKinds: useCaseEdgeKinds, resolveConnection: resolveUseCaseConnection,
   initialEdge: (_diagram, edgeType) => initialUseCaseEdge(edgeType), rules: useCaseRules,
   narrate: narrateUseCase, templates: useCaseTemplates, guide: useCaseGuide,

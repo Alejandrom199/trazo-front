@@ -10,6 +10,7 @@ import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
 import { useUiStore } from '@/ui/uiStore';
+import { autoLayoutWithModule, canAutoLayout } from '@/diagrams/shared/autoLayoutModule';
 import { filterCommands, type CommandItem } from './commandSearch';
 
 interface Runnable extends CommandItem {
@@ -86,6 +87,15 @@ export function CommandPalette() {
           const diagram = usePersistenceStore.getState().repository?.load(summary.id);
           if (diagram) useDiagramStore.getState().openDiagram(diagram);
         }),
+      });
+    }
+    if (module && canAutoLayout(module)) {
+      items.push({
+        id: 'auto-layout',
+        group: 'Acciones',
+        label: 'Ordenar el diagrama automáticamente',
+        keywords: 'ordenar acomodar organizar layout auto capas',
+        run: go(() => useDiagramStore.getState().applyChange((diagram) => autoLayoutWithModule(diagram, module))),
       });
     }
     items.push(

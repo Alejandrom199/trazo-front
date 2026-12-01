@@ -11,6 +11,7 @@ import { TooltipLayer } from '@/ui/tooltip/TooltipLayer';
 import { CommandPalette } from '@/ui/commands/CommandPalette';
 import { ArtifactsToggle, CanvasSelectionToolbar, ZoomControls } from '@/ui/toolbar/CanvasSelectionToolbar';
 import { CanvasViewControl } from '@/ui/toolbar/CanvasViewControl';
+import { AutoLayoutControl } from '@/ui/toolbar/AutoLayoutControl';
 import { GridControl } from '@/ui/toolbar/GridControl';
 import { LayersControl } from '@/ui/layers/LayersControl';
 import { SubprocessBreadcrumb } from '@/ui/projects/SubprocessBreadcrumb';
@@ -94,6 +95,7 @@ export function AppShell() {
                   {/* Sin overflow: recortaría los menús «Vista» y «Cuadrícula», que se abren hacia arriba. */}
                   <CanvasSelectionToolbar embedded />
                   <ZoomControls />
+                  <AutoLayoutControl />
                   <CanvasViewControl />
                   <GridControl />
                 </div>

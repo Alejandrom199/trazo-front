@@ -82,7 +82,7 @@ const templates: SimpleTemplateSpec[] = [
 ];
 
 export const timingModule = createSimpleModule({
-  diagramType: 'timing', displayName: 'Diagrama de tiempos', defaultEdge: T.event, semantics: timingSemantics,
+  diagramType: 'timing', autoLayout: false, displayName: 'Diagrama de tiempos', defaultEdge: T.event, semantics: timingSemantics,
   nodes: [
     { type: T.lifeline, name: 'Línea de tiempo', umlName: 'Lifeline', category: 'participante', visual: 'timeLane', defaultLabel: 'Participante', size: { width: 680, height: 110 }, notation: 'Carril horizontal con el tiempo de izquierda a derecha.', whatIs: 'La evolución temporal de un participante.', whatFor: 'Ubicar cambios de estado sobre un eje temporal.', example: 'Préstamo', container: true, labelCaption: 'Participante', properties: [timeUnit] },
     { type: T.state, name: 'Invariante de estado', umlName: 'StateInvariant', category: 'estado', visual: 'stateBar', defaultLabel: 'Estado', size: { width: 180, height: 46 }, notation: 'Tramo horizontal rotulado con el estado.', whatIs: 'Un estado que se mantiene durante un intervalo.', whatFor: 'Mostrar cuánto dura cada condición.', example: 'Activo [día 0–15]', labelCaption: 'Estado', properties: [duration] },

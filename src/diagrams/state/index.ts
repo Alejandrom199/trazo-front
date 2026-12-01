@@ -11,6 +11,7 @@ import { stateWalkthrough } from './walkthrough';
 /** Módulo del Diagrama de Máquina de Estados (UML 2.5, cláusula 14). */
 export const stateModule: DiagramModule = {
   diagramType: 'state',
+  autoLayout: 'LR',
   displayName: 'Diagrama de máquina de estados',
   artifacts: stateArtifacts,
   nodeKinds: stateNodeKinds,

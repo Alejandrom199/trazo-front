@@ -10,6 +10,7 @@ import { erTemplates } from './templates';
 /** Módulo del diagrama entidad-relación (MER, notación de Chen). No es UML: va en «Modelado de datos». */
 export const erModule: DiagramModule = {
   diagramType: 'er',
+  autoLayout: 'LR',
   displayName: 'Diagrama entidad-relación (MER)',
   artifacts: erArtifacts,
   nodeKinds: erNodeKinds,

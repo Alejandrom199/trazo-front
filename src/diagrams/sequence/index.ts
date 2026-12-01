@@ -10,6 +10,7 @@ import { sequenceTemplates } from './templates';
 /** Módulo del Diagrama de Secuencia (UML 2.5, Interacciones). */
 export const sequenceModule: DiagramModule = {
   diagramType: 'sequence',
+  autoLayout: false,
   displayName: 'Diagrama de secuencia',
   artifacts: sequenceArtifacts,
   nodeKinds: sequenceNodeKinds,
