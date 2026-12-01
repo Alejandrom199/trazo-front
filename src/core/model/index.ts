@@ -12,6 +12,7 @@ export * from './viewMetadata';
 export * from './edgeLabel';
 export * from './arrange';
 export * from './autoLayout';
+export * from './diagramDiff';
 export * from './clipboard';
 export * from './layers';
 export * from './umlTaxonomy';

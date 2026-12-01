@@ -71,6 +71,7 @@ export function createDiagramRepository(storage: KeyValueStorage) {
 
     remove(id: string): void {
       storage.removeItem(diagramKey(id));
+      storage.removeItem(`${KEY_PREFIX}versions.${id}`); // sus versiones se van con él
       writeIndex(readIndex().filter((entry) => entry.id !== id));
       if (storage.getItem(LAST_OPENED_KEY) === id) storage.removeItem(LAST_OPENED_KEY);
     },

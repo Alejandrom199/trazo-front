@@ -28,6 +28,7 @@ export function isDocumentKey(key: string): boolean {
     key === 'trazo.diagrams' ||
     key === 'trazo.lastOpened' ||
     key.startsWith('trazo.diagram.') ||
+    key.startsWith('trazo.versions.') ||
     key === 'trazo.projects' ||
     key === 'trazo.activeProjectId' ||
     key === 'trazo.activeProject'

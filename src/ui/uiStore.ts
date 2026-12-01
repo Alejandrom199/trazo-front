@@ -71,6 +71,9 @@ interface UiState {
   /** Documento ERS del proyecto (vista previa y salidas). */
   ersOpen: boolean;
   setErsOpen: (open: boolean) => void;
+  /** Versiones del diagrama abierto (guardar, comparar, restaurar). */
+  versionsOpen: boolean;
+  setVersionsOpen: (open: boolean) => void;
   /** Caso de uso cuya ficha está abierta (en el diagrama abierto). */
   useCaseSheetNodeId: string | null;
   setUseCaseSheetNodeId: (nodeId: string | null) => void;
@@ -229,6 +232,8 @@ export const useUiStore = create<UiState>()((set) => ({
   setRequirementsOpen: (open, requirementId = null) => set({ requirementsOpen: open, requirementsFocusId: requirementId }),
   ersOpen: false,
   setErsOpen: (open) => set({ ersOpen: open }),
+  versionsOpen: false,
+  setVersionsOpen: (open) => set({ versionsOpen: open }),
   useCaseSheetNodeId: null,
   setUseCaseSheetNodeId: (nodeId) => set({ useCaseSheetNodeId: nodeId }),
   linkPickerNodeId: null,

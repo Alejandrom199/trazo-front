@@ -1,4 +1,4 @@
-import { faChevronDown, faFileArrowDown, faFileCode, faFileImport, faFileImage, faFile, faFolderOpen } from '@fortawesome/free-solid-svg-icons';
+import { faChevronDown, faClockRotateLeft, faFileArrowDown, faFileCode, faFileImport, faFileImage, faFile, faFolderOpen } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useRef, useState, type ChangeEvent } from 'react';
 import { useDiagramImageExport, type ImageExportOptions } from '@/canvas/exportImage';
@@ -89,6 +89,7 @@ export function FileMenu() {
             <MenuSection title="Diagrama">
               <MenuItem icon={faFolderOpen} label="Nuevo o abrir…" hint="En blanco, tus diagramas o un ejemplo" onClick={() => { close(); useUiStore.getState().setGalleryOpen(true); }} />
               <MenuItem icon={faFileImport} label="Importar archivo…" hint="Un diagrama (.json) o un proyecto (.trazo-project) de Trazo" onClick={() => { close(); fileInputRef.current?.click(); }} />
+              <MenuItem icon={faClockRotateLeft} label="Versiones…" hint="Guarda una foto, compárala con lo actual o vuelve a ella" disabled={!current()} onClick={() => { close(); useUiStore.getState().setVersionsOpen(true); }} />
             </MenuSection>
             <MenuSection title="Exportar">
               <MenuItem icon={faFileImage} label="Imagen…" hint="PNG o SVG, con fondo claro, oscuro o transparente" disabled={!current()} onClick={() => { close(); setExporting(true); }} />

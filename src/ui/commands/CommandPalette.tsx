@@ -89,6 +89,7 @@ export function CommandPalette() {
         }),
       });
     }
+    items.push({ id: 'versions', group: 'Acciones', label: 'Versiones del diagrama', keywords: 'historial foto restaurar comparar volver entrega', run: go(() => useUiStore.getState().setVersionsOpen(true)) });
     if (module && canAutoLayout(module)) {
       items.push({
         id: 'auto-layout',

@@ -30,6 +30,7 @@ const LearnPage = lazy(() => import('@/ui/learn/LearnPage').then((m) => ({ defau
 const ProjectMap = lazy(() => import('@/ui/projects/ProjectMap').then((m) => ({ default: m.ProjectMap })));
 const RequirementsScreen = lazy(() => import('@/ui/requirements/RequirementsScreen').then((m) => ({ default: m.RequirementsScreen })));
 const UseCaseSheetDialog = lazy(() => import('@/ui/usecase/UseCaseSheetDialog').then((m) => ({ default: m.UseCaseSheetDialog })));
+const VersionsDialog = lazy(() => import('@/ui/versions/VersionsDialog').then((m) => ({ default: m.VersionsDialog })));
 const ErsDialog = lazy(() => import('@/ui/documents/ErsDialog').then((m) => ({ default: m.ErsDialog })));
 
 /** Monta su contenido (y descarga su código) solo cuando `when` es verdadero. */
@@ -58,6 +59,7 @@ export function AppShell() {
   const requirementsOpen = useUiStore((state) => state.requirementsOpen);
   const useCaseSheetOpen = useUiStore((state) => state.useCaseSheetNodeId !== null);
   const ersOpen = useUiStore((state) => state.ersOpen);
+  const versionsOpen = useUiStore((state) => state.versionsOpen);
   const inEditor = route.page === 'editor';
 
   return (
@@ -133,6 +135,7 @@ export function AppShell() {
         <OnDemand when={requirementsOpen}><RequirementsScreen /></OnDemand>
         <OnDemand when={useCaseSheetOpen}><UseCaseSheetDialog /></OnDemand>
         <OnDemand when={ersOpen}><ErsDialog /></OnDemand>
+        <OnDemand when={versionsOpen}><VersionsDialog /></OnDemand>
         <TooltipLayer />
       </div>
     </ReactFlowProvider>
