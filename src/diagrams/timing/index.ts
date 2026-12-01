@@ -1,6 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
-import { timingSemantics } from '@/diagrams/shared/simpleSemantics';
+import { timingSemantics } from './semantics';
 
 const T = { lifeline: 'timingLifeline', state: 'stateInvariant', event: 'timeEvent', duration: 'durationConstraint' } as const;
 

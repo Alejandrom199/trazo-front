@@ -1,6 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
-import { objectSemantics } from '@/diagrams/shared/simpleSemantics';
+import { objectSemantics } from './semantics';
 
 const O = { object: 'objectInstance', value: 'valueSpecification', link: 'objectLink' } as const;
 

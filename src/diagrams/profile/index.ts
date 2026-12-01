@@ -1,6 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
-import { profileSemantics } from '@/diagrams/shared/simpleSemantics';
+import { profileSemantics } from './semantics';
 
 const P = { profile: 'profile', stereotype: 'stereotype', metaclass: 'metaclass', extension: 'extension', reference: 'profileReference' } as const;
 

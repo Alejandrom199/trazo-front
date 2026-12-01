@@ -1,6 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
-import { communicationSemantics } from '@/diagrams/shared/simpleSemantics';
+import { communicationSemantics } from './semantics';
 
 const C = { participant: 'communicationParticipant', actor: 'communicationActor', link: 'communicationLink', message: 'numberedMessage' } as const;
 
