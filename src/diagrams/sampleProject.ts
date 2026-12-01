@@ -107,6 +107,14 @@ const SAMPLE_DOCUMENT: ProjectDocument = {
   ...emptyProjectDocument(),
   client: 'Biblioteca Municipal Central',
   version: '1.0',
+  authors: 'Equipo de análisis de Biblioteca Digital',
+  revisions: [
+    { version: '0.9', date: '2026-11-03', author: 'Analista de requerimientos', description: 'Borrador para revisar con la dirección.' },
+    { version: '1.0', date: '2026-11-10', author: 'Analista de requerimientos', description: 'Requerimientos aprobados por la dirección; RF-04 queda propuesto.' },
+  ],
+  references: '- Reglamento de préstamos de la Biblioteca Municipal Central, 2026.\n- Acta de la reunión de levantamiento con la dirección, 03/11/2026.',
+  userCharacteristics: '- Socios: de 12 a 80 años; la mayoría usa el teléfono a diario, pocos tienen experiencia con portales de trámites.\n- Bibliotecarios: usan la computadora del mostrador todos los días y conocen el reglamento de préstamos.',
+  assumptions: '- La biblioteca tiene conexión a internet estable en el mostrador.\n- El inventario de ejemplares se termina antes de abrir el portal.\n- Los avisos por correo (RF-04) dependen de contratar un servicio de envío.',
   problem: 'La biblioteca presta sus libros solo en el mostrador: el socio debe acercarse para saber si hay ejemplares y el bibliotecario registra cada préstamo a mano en fichas de papel.\nAfecta a: socios, bibliotecarios y la dirección de la biblioteca.\nCuyo impacto es:\n- Filas en el mostrador en las horas de más demanda.\n- Préstamos sin registrar o con la fecha de devolución equivocada.\n- No se sabe qué libros están prestados ni a quién sin revisar las fichas.',
   objective: 'Para la Biblioteca Municipal Central, que necesita prestar sus libros sin filas y con un registro confiable, el producto Biblioteca Digital es un portal web que permite a los socios buscar, pedir y reservar libros, y a los bibliotecarios registrar entregas y devoluciones.',
   scope: 'La solución permitirá:\n- Módulo de catálogo: buscar libros y ver cuántos ejemplares están libres.\n- Módulo de préstamos: pedir un libro, registrar la entrega y la devolución, con fecha de devolución a 15 días.\n- Módulo de reservas: reservar un libro sin ejemplares libres y avisar cuando se libere.',
@@ -278,6 +286,7 @@ export function buildSampleProject(createId: () => string, now: Date = new Date(
   require({
     code: 'RF-01', title: 'Pedir un libro prestado', kind: 'funcional', category: 'Préstamos', priority: 'alta', status: 'aprobado',
     description: 'El sistema permitirá a un socio pedir un libro prestado desde el portal, sin ir al mostrador.',
+    source: 'Dirección de la biblioteca (reunión del 03/11/2026)', rationale: 'Reduce las filas del mostrador en las horas de más demanda.', verificationMethod: 'prueba',
     details: [
       'El sistema deberá mostrar solo los libros con al menos un ejemplar libre como prestables.',
       'El sistema deberá registrar la fecha del préstamo y la fecha de devolución (15 días después).',
@@ -287,16 +296,19 @@ export function buildSampleProject(createId: () => string, now: Date = new Date(
   require({
     code: 'RF-02', title: 'Validar la disponibilidad antes de prestar', kind: 'funcional', category: 'Préstamos', priority: 'alta', status: 'aprobado',
     description: 'El sistema deberá comprobar que haya un ejemplar libre antes de registrar un préstamo.',
+    source: 'Bibliotecarios', rationale: 'Evita prestar un libro que ya no está en el estante.', verificationMethod: 'prueba',
     details: ['El sistema deberá apartar el ejemplar mientras se completa el préstamo.', 'Si no hay ejemplares libres, el sistema deberá ofrecer la reserva.'],
   }, endpoint(loan, 'Validar disponibilidad'), availability);
   require({
     code: 'RF-03', title: 'Reservar un libro sin ejemplares', kind: 'funcional', category: 'Préstamos', priority: 'media', status: 'aprobado',
     description: 'El sistema permitirá a un socio reservar un libro cuando no haya ejemplares libres.',
+    source: 'Socios (encuesta de satisfacción)', rationale: 'Hoy el socio tiene que volver a preguntar hasta que se libere un ejemplar.', verificationMethod: 'demostración',
     details: ['El sistema deberá avisar al socio cuando un ejemplar reservado quede libre.', 'Una reserva sin retirar caduca a los 3 días.'],
   }, endpoint(loan, 'Reservar el libro'));
   require({
     code: 'RN-01', title: 'Disponibilidad por ejemplar', kind: 'regla de negocio', priority: 'alta', status: 'aprobado',
     description: 'Un libro solo puede prestarse si al menos uno de sus ejemplares está libre.',
+    rationale: 'Es lo que dice el reglamento y lo que el bibliotecario ya aplica en el mostrador.', verificationMethod: 'inspección',
     details: ['La disponibilidad se decide por ejemplar, no por título.'],
     rule: {
       type: 'restricción', source: 'Reglamento de préstamos de la biblioteca, art. 4', validFrom: '2026-01-01', validTo: '',
@@ -310,6 +322,7 @@ export function buildSampleProject(createId: () => string, now: Date = new Date(
   require({
     code: 'RNF-01', title: 'Resguardo de los datos de préstamos', kind: 'no funcional', category: 'Fiabilidad', priority: 'media', status: 'aprobado',
     description: 'El sistema deberá guardar los préstamos en una base de datos gestionada con respaldo cada 24 horas.',
+    source: 'Dirección de la biblioteca', rationale: 'Perder el registro de préstamos es perder libros.', verificationMethod: 'análisis',
     details: ['La base no deberá aceptar conexiones desde internet: solo desde la API.', 'Un respaldo deberá poder restaurarse en menos de 1 hora.'],
   }, database, deployment);
   require({
