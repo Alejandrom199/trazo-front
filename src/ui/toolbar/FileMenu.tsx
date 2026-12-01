@@ -1,8 +1,9 @@
-import { faChevronDown, faFileArrowDown, faFileImport, faFileImage, faFile, faFolderOpen } from '@fortawesome/free-solid-svg-icons';
+import { faChevronDown, faFileArrowDown, faFileCode, faFileImport, faFileImage, faFile, faFolderOpen } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useRef, useState, type ChangeEvent } from 'react';
 import { useDiagramImageExport, type ImageExportOptions } from '@/canvas/exportImage';
 import { useDiagramStore } from '@/core/store/diagramStore';
+import { diagramToText, hasNativeText, TEXT_FORMATS, type TextFormat } from '@/diagrams/shared/textExport';
 import { ExportDialog } from '@/ui/files/ExportDialog';
 import { diagramToJson, downloadText, downloadUrl, toFileName } from '@/ui/files/fileTransfer';
 import { importTrazoFile, TRAZO_FILE_ACCEPT } from '@/ui/files/importTrazoFile';
@@ -27,6 +28,22 @@ export function FileMenu() {
     if (!diagram) return;
     downloadText(diagramToJson(diagram), `${toFileName(diagram.name)}.json`, 'application/json');
     useUiStore.getState().noteExport();
+  }
+
+  function exportText(format: TextFormat) {
+    const diagram = current();
+    if (!diagram) return;
+    const { extension, label } = TEXT_FORMATS.find((option) => option.value === format)!;
+    downloadText(diagramToText(diagram, format), `${toFileName(diagram.name)}.${extension}`, 'text/plain');
+    if (!hasNativeText(diagram, format)) showNotice(`${label} no tiene notación propia para este tipo de diagrama: se exportó como cajas y flechas.`);
+    useUiStore.getState().noteExport();
+  }
+
+  /** Pista del menú: si el diagrama abierto tiene notación propia en ese formato o sale como grafo genérico. */
+  function textHint(format: TextFormat): string {
+    const diagram = current();
+    const target = format === 'plantuml' ? 'PlantUML' : 'Mermaid';
+    return diagram && !hasNativeText(diagram, format) ? `Como cajas y flechas, para pegar en ${target}` : `Texto para pegar en ${target}, un README o un informe`;
   }
 
   async function exportAs(options: ImageExportOptions) {
@@ -76,6 +93,16 @@ export function FileMenu() {
             <MenuSection title="Exportar">
               <MenuItem icon={faFileImage} label="Imagen…" hint="PNG o SVG, con fondo claro, oscuro o transparente" disabled={!current()} onClick={() => { close(); setExporting(true); }} />
               <MenuItem icon={faFileArrowDown} label="Diagrama (.json)" hint="Para respaldarlo o abrirlo en otro equipo" disabled={!current()} onClick={() => { close(); exportJson(); }} />
+              {TEXT_FORMATS.map((format) => (
+                <MenuItem
+                  key={format.value}
+                  icon={faFileCode}
+                  label={`${format.label} (.${format.extension})`}
+                  hint={textHint(format.value)}
+                  disabled={!current()}
+                  onClick={() => { close(); exportText(format.value); }}
+                />
+              ))}
             </MenuSection>
           </>
         )}
