@@ -88,11 +88,25 @@ export function createDiagramRepository(storage: KeyValueStorage) {
 export type DiagramRepository = ReturnType<typeof createDiagramRepository>;
 
 /**
- * localStorage si el navegador lo permite. En modo privado o con el almacenamiento
+ * El almacenamiento de documentos. Tras `prepareBrowserStorage` (en main.tsx) es
+ * IndexedDB; si no se preparó, localStorage si el navegador lo permite. En modo privado o con el almacenamiento
  * bloqueado, el solo hecho de acceder puede lanzar: entonces se devuelve null y la
  * app funciona igual, sin guardar.
  */
 export function browserStorage(): KeyValueStorage | null {
+  if (preparedStorage !== undefined) return preparedStorage;
+  return localBrowserStorage();
+}
+
+/** Lo que dejó listo el arranque (IndexedDB, o localStorage si no se pudo). */
+let preparedStorage: KeyValueStorage | null | undefined;
+
+export function setPreparedBrowserStorage(storage: KeyValueStorage | null): void {
+  preparedStorage = storage;
+}
+
+/** localStorage directo, como siempre; también es la reserva de IndexedDB. */
+export function localBrowserStorage(): Storage | null {
   try {
     const storage = window.localStorage;
     const probe = `${KEY_PREFIX}probe`;
