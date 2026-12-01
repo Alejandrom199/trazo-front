@@ -15,6 +15,7 @@ import { useProjectStore } from '@/core/store/projectStore';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
 import { addCurrentToProject, saveCurrentNow } from '@/ui/projects/projectActions';
 import { useUiStore } from '@/ui/uiStore';
+import { GalleryProjects } from './GalleryProjects';
 import { SavedDiagrams } from './SavedDiagrams';
 import { TemplatePreview } from './TemplatePreview';
 
@@ -71,7 +72,7 @@ export function TemplateGallery() {
   const { title, subtitle } = {
     start: forProject
       ? { title: 'Agregar diagrama al proyecto', subtitle: `Lo que crees o abras aquí se agrega a «${projectName}».` }
-      : { title: 'Nuevo diagrama', subtitle: 'Empieza en blanco, retoma un trabajo o explora un ejemplo cuando lo necesites.' },
+      : { title: 'Nuevo o abrir', subtitle: 'Retoma un proyecto o un diagrama, empieza en blanco o explora un ejemplo.' },
     saved: { title: 'Tus diagramas', subtitle: 'Todo lo que guardaste en este navegador, del más reciente al más antiguo.' },
     examples: { title: 'Ejemplos', subtitle: 'Elige un tipo y abre una copia editable para practicar.' },
   }[view.step];
@@ -160,6 +161,7 @@ export function TemplateGallery() {
               onBeforeSavedOpen={beforeOpening}
               onSavedOpened={afterOpening}
               onShowAllSaved={() => setView({ step: 'saved' })}
+              projects={forProject ? null : <GalleryProjects onDone={close} />}
             />
           )}
 
@@ -285,7 +287,9 @@ function StartView({
   onBeforeSavedOpen,
   onSavedOpened,
   onShowAllSaved,
+  projects,
 }: {
+  projects: ReactNode;
   modules: DiagramModule[];
   onOpenBlank: (module: DiagramModule) => void;
   onShowExamples: () => void;
@@ -295,6 +299,7 @@ function StartView({
 }) {
   return (
     <>
+      {projects}
       <SavedDiagrams onBeforeOpen={onBeforeSavedOpen} onOpened={onSavedOpened} limit={RECENT_LIMIT} onShowAll={onShowAllSaved} />
 
       <section aria-labelledby="blank-diagrams-title">
