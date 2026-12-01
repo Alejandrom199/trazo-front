@@ -97,4 +97,8 @@ export interface WalkthroughEngine {
   resumeCall?: (diagram: Diagram, state: WalkState, how: 'skipped' | 'returned', result?: WalkReturn) => WalkState;
   /** Resultados con los que puede terminar un diagrama (p. ej. los nombres de sus finales). */
   outcomes?: (diagram: Diagram) => string[];
+  /** Cómo simula este diagrama; se muestra al pie del recorrido. Sin él, el texto de los tokens de actividad. */
+  note?: string;
+  /** Qué cuenta como camino en la pestaña Escenarios. Sin él, el texto de actividad. */
+  pathsNote?: string;
 }

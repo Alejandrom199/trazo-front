@@ -6,6 +6,7 @@ import { narrateStates } from './narrator';
 import { stateEdgeKinds, stateNodeKinds } from './nodeKinds';
 import { stateRules } from './rules';
 import { stateTemplates } from './templates';
+import { stateWalkthrough } from './walkthrough';
 
 /** Módulo del Diagrama de Máquina de Estados (UML 2.5, cláusula 14). */
 export const stateModule: DiagramModule = {
@@ -19,4 +20,5 @@ export const stateModule: DiagramModule = {
   narrate: narrateStates,
   templates: stateTemplates,
   guide: stateGuide,
+  walkthrough: stateWalkthrough,
 };
