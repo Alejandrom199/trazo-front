@@ -4,7 +4,8 @@ import { useRef, useState, type ChangeEvent } from 'react';
 import { useDiagramImageExport, type ImageExportOptions } from '@/canvas/exportImage';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { ExportDialog } from '@/ui/files/ExportDialog';
-import { diagramFromJson, diagramToJson, downloadText, downloadUrl, toFileName } from '@/ui/files/fileTransfer';
+import { diagramToJson, downloadText, downloadUrl, toFileName } from '@/ui/files/fileTransfer';
+import { importTrazoFile, TRAZO_FILE_ACCEPT } from '@/ui/files/importTrazoFile';
 import { useUiStore } from '@/ui/uiStore';
 import { DropdownMenu, MenuItem, MenuSection } from './menu';
 
@@ -48,10 +49,7 @@ export function FileMenu() {
     const file = event.target.files?.[0];
     event.target.value = ''; // permite volver a elegir el mismo archivo
     if (!file) return;
-    const result = diagramFromJson(await file.text());
-    if (!result.ok) return showNotice(`No se pudo importar «${file.name}»: ${result.error}`);
-    useDiagramStore.getState().openDiagram(result.diagram);
-    showNotice(`Se importó «${result.diagram.name}» como un diagrama nuevo.`);
+    showNotice(importTrazoFile(await file.text(), file.name));
   }
 
   return (
@@ -73,7 +71,7 @@ export function FileMenu() {
           <>
             <MenuSection title="Diagrama">
               <MenuItem icon={faFolderOpen} label="Nuevo o abrir…" hint="En blanco, tus diagramas o un ejemplo" onClick={() => { close(); useUiStore.getState().setGalleryOpen(true); }} />
-              <MenuItem icon={faFileImport} label="Importar diagrama…" hint="Un archivo .json exportado de Trazo" onClick={() => { close(); fileInputRef.current?.click(); }} />
+              <MenuItem icon={faFileImport} label="Importar archivo…" hint="Un diagrama (.json) o un proyecto (.trazo-project) de Trazo" onClick={() => { close(); fileInputRef.current?.click(); }} />
             </MenuSection>
             <MenuSection title="Exportar">
               <MenuItem icon={faFileImage} label="Imagen…" hint="PNG o SVG, con fondo claro, oscuro o transparente" disabled={!current()} onClick={() => { close(); setExporting(true); }} />
@@ -83,7 +81,7 @@ export function FileMenu() {
         )}
       </DropdownMenu>
       {exporting && <ExportDialog title={current()?.name ?? ''} onCancel={() => setExporting(false)} onExport={(options) => void exportAs(options)} />}
-      <input ref={fileInputRef} type="file" accept="application/json,.json" className="hidden" onChange={importJson} />
+      <input ref={fileInputRef} type="file" accept={TRAZO_FILE_ACCEPT} className="hidden" onChange={importJson} />
     </>
   );
 }

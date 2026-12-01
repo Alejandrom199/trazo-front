@@ -18,7 +18,8 @@ import { useProjectStore } from '@/core/store/projectStore';
 import { DropdownMenu, MenuItem, MenuSection } from '@/ui/toolbar/menu';
 import { useUiStore } from '@/ui/uiStore';
 import { openSampleProject } from './projectActions';
-import { exportActiveProject, importProjectText } from './projectTransfer';
+import { importTrazoFile, TRAZO_FILE_ACCEPT } from '@/ui/files/importTrazoFile';
+import { exportActiveProject } from './projectTransfer';
 import { useProjectDiagrams } from './useProjectDiagrams';
 
 const ui = () => useUiStore.getState();
@@ -40,8 +41,7 @@ export function ProjectMenu() {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
-    ui().showNotice(importProjectText(await file.text(), file.name));
-    ui().setProjectSidebarOpen(true);
+    ui().showNotice(importTrazoFile(await file.text(), file.name));
   }
   function exportFile() {
     const problem = exportActiveProject();
@@ -109,7 +109,7 @@ export function ProjectMenu() {
             <MenuSection title="Proyecto">
               <MenuItem icon={faFolderPlus} label="Nuevo proyecto…" hint="Agrupa varios diagramas de un mismo sistema" onClick={() => { close(); ui().setProjectOpen(true); }} />
               <MenuItem icon={faFolderOpen} label="Abrir un proyecto…" hint={saved > 0 ? `${saved} guardados en este navegador` : 'Todavía no tienes proyectos guardados'} disabled={saved === 0} onClick={() => { close(); ui().setProjectOpen(true); }} />
-              <MenuItem icon={faFileImport} label="Importar proyecto…" hint="Un archivo .trazo-project" onClick={() => { close(); inputRef.current?.click(); }} />
+              <MenuItem icon={faFileImport} label="Importar proyecto…" hint="Un .trazo-project (también acepta un diagrama .json)" onClick={() => { close(); inputRef.current?.click(); }} />
             </MenuSection>
             <MenuSection title="Aprender">
               <MenuItem icon={faBookOpen} label="Proyecto de ejemplo" hint="«Biblioteca Digital», completo, para explorar" onClick={() => { close(); openSampleProject(); }} />
@@ -117,7 +117,7 @@ export function ProjectMenu() {
           </>
         ))}
       </DropdownMenu>
-      <input ref={inputRef} type="file" accept="application/json,.trazo-project" className="hidden" onChange={importFile} />
+      <input ref={inputRef} type="file" accept={TRAZO_FILE_ACCEPT} className="hidden" onChange={importFile} />
     </>
   );
 }
