@@ -1,6 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
-import { interactionOverviewSemantics } from '@/diagrams/shared/simpleSemantics';
+import { interactionOverviewSemantics } from './semantics';
 
 const I = { frame: 'interactionOverviewFrame', interaction: 'interactionUse', decision: 'interactionDecision', start: 'interactionStart', end: 'interactionEnd', flow: 'interactionFlow' } as const;
 

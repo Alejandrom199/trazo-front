@@ -1,8 +1,8 @@
 import { ReactFlowProvider } from '@xyflow/react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { DiagramCanvas } from '@/canvas/DiagramCanvas';
 import { CanvasContextMenu } from '@/ui/canvasMenu/CanvasContextMenu';
 import { InspectorDock, InspectorToggle } from '@/ui/inspector/InspectorDock';
-import { LearnPage } from '@/ui/learn/LearnPage';
 import { useRoute } from '@/ui/navigation/route';
 import { PalettePanel } from '@/ui/palette/PalettePanel';
 import { ProjectSidebar, ProjectSidebarToggle } from '@/ui/projects/ProjectSidebar';
@@ -11,18 +11,40 @@ import { TooltipLayer } from '@/ui/tooltip/TooltipLayer';
 import { CommandPalette } from '@/ui/commands/CommandPalette';
 import { ArtifactsToggle, CanvasSelectionToolbar, ZoomControls } from '@/ui/toolbar/CanvasSelectionToolbar';
 import { CanvasViewControl } from '@/ui/toolbar/CanvasViewControl';
+import { AutoLayoutControl } from '@/ui/toolbar/AutoLayoutControl';
 import { GridControl } from '@/ui/toolbar/GridControl';
 import { LayersControl } from '@/ui/layers/LayersControl';
 import { SubprocessBreadcrumb } from '@/ui/projects/SubprocessBreadcrumb';
 import { DiagramLinkPicker } from '@/ui/projects/DiagramLinkPicker';
-import { ProjectMap } from '@/ui/projects/ProjectMap';
-import { RequirementsScreen } from '@/ui/requirements/RequirementsScreen';
-import { UseCaseSheetDialog } from '@/ui/usecase/UseCaseSheetDialog';
-import { ErsDialog } from '@/ui/documents/ErsDialog';
 import { EditorTutorial } from '@/ui/tutorial/EditorTutorial';
 import { useUiStore } from '@/ui/uiStore';
 import { ProjectPanel } from '@/ui/projects/ProjectPanel';
 import { AppHeader } from './AppHeader';
+
+/*
+ * Pantallas grandes que no hacen falta al abrir la app: se descargan la primera
+ * vez que se abren (cada una en su propio archivo), así el editor arranca antes.
+ * Siguen montándose igual que antes; solo cambia cuándo se carga su código.
+ */
+const LearnPage = lazy(() => import('@/ui/learn/LearnPage').then((m) => ({ default: m.LearnPage })));
+const ProjectMap = lazy(() => import('@/ui/projects/ProjectMap').then((m) => ({ default: m.ProjectMap })));
+const RequirementsScreen = lazy(() => import('@/ui/requirements/RequirementsScreen').then((m) => ({ default: m.RequirementsScreen })));
+const UseCaseSheetDialog = lazy(() => import('@/ui/usecase/UseCaseSheetDialog').then((m) => ({ default: m.UseCaseSheetDialog })));
+const VersionsDialog = lazy(() => import('@/ui/versions/VersionsDialog').then((m) => ({ default: m.VersionsDialog })));
+const ErsDialog = lazy(() => import('@/ui/documents/ErsDialog').then((m) => ({ default: m.ErsDialog })));
+
+/** Monta su contenido (y descarga su código) solo cuando `when` es verdadero. */
+function OnDemand({ when, children }: { when: boolean; children: ReactNode }) {
+  return when ? <Suspense fallback={null}>{children}</Suspense> : null;
+}
+
+function LoadingLearn() {
+  return (
+    <div role="status" className="absolute inset-0 z-30 flex items-center justify-center bg-canvas text-sm text-ink-400">
+      Cargando…
+    </div>
+  );
+}
 
 /**
  * Mesa de trabajo: navegador del proyecto, lienzo e inspector estable. Los dos
@@ -33,6 +55,11 @@ export function AppShell() {
   const notice = useUiStore((state) => state.notice);
   const artifactToolsVisible = useUiStore((state) => state.artifactToolsVisible);
   const route = useRoute();
+  const mapOpen = useUiStore((state) => state.projectMapOpen);
+  const requirementsOpen = useUiStore((state) => state.requirementsOpen);
+  const useCaseSheetOpen = useUiStore((state) => state.useCaseSheetNodeId !== null);
+  const ersOpen = useUiStore((state) => state.ersOpen);
+  const versionsOpen = useUiStore((state) => state.versionsOpen);
   const inEditor = route.page === 'editor';
 
   return (
@@ -70,6 +97,7 @@ export function AppShell() {
                   {/* Sin overflow: recortaría los menús «Vista» y «Cuadrícula», que se abren hacia arriba. */}
                   <CanvasSelectionToolbar embedded />
                   <ZoomControls />
+                  <AutoLayoutControl />
                   <CanvasViewControl />
                   <GridControl />
                 </div>
@@ -85,7 +113,11 @@ export function AppShell() {
                 </div>
               )}
             </main>
-            {!inEditor && <LearnPage route={route} />}
+            {route.page !== 'editor' && (
+              <Suspense fallback={<LoadingLearn />}>
+                <LearnPage route={route} />
+              </Suspense>
+            )}
           </div>
           {inEditor && <InspectorDock />}
         </div>
@@ -99,10 +131,11 @@ export function AppShell() {
         )}
         <CommandPalette />
         <DiagramLinkPicker />
-        <ProjectMap />
-        <RequirementsScreen />
-        <UseCaseSheetDialog />
-        <ErsDialog />
+        <OnDemand when={mapOpen}><ProjectMap /></OnDemand>
+        <OnDemand when={requirementsOpen}><RequirementsScreen /></OnDemand>
+        <OnDemand when={useCaseSheetOpen}><UseCaseSheetDialog /></OnDemand>
+        <OnDemand when={ersOpen}><ErsDialog /></OnDemand>
+        <OnDemand when={versionsOpen}><VersionsDialog /></OnDemand>
         <TooltipLayer />
       </div>
     </ReactFlowProvider>

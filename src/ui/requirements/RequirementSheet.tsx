@@ -9,6 +9,7 @@ import {
   REQUIREMENT_STATUSES,
   reviewRequirement,
   RULE_TYPES,
+  VERIFICATION_METHODS,
   type Requirement,
   type RequirementKind,
   type RuleExample,
@@ -86,6 +87,21 @@ export function RequirementSheetForm({ requirement }: { requirement: Requirement
           </Row>
         </>
       )}
+
+      {!isRule && (
+        <Row label="Origen" hint="Quién lo pidió o de dónde sale (ISO 29148)">
+          <input aria-label="Origen" defaultValue={requirement.source} onBlur={(event) => update({ source: event.target.value.trim() })} placeholder="Entrevista con la coordinadora, 12/03" className={inputClass} />
+        </Row>
+      )}
+      <Row label="Justificación" hint="Por qué hace falta: qué se pierde si no está">
+        <textarea aria-label="Justificación" defaultValue={requirement.rationale} onBlur={(event) => update({ rationale: event.target.value.trim() })} rows={2} placeholder="Hoy los préstamos se anotan a mano y se pierden datos." className={`${inputClass} resize-y`} />
+      </Row>
+      <Row label="Método de verificación" hint="Cómo se comprobará que se cumple">
+        <select aria-label="Método de verificación" value={requirement.verificationMethod} onChange={(event) => update({ verificationMethod: event.target.value as Requirement['verificationMethod'] })} className={inputClass}>
+          <option value="">Sin decidir</option>
+          {VERIFICATION_METHODS.map((method) => <option key={method.id} value={method.id}>{method.name} · {method.hint.toLowerCase()}</option>)}
+        </select>
+      </Row>
 
       <Row label="Fecha de revisión y versión">
         <div className="grid grid-cols-2 gap-2">
@@ -236,6 +252,9 @@ export function sheetRows(requirement: Requirement, fulfilledBy: string[]): [str
     if (requirement.rule.exceptions.length > 0) rows.push(['Excepciones', requirement.rule.exceptions]);
     rows.push(['Ejemplos', requirement.rule.examples.length > 0 ? requirement.rule.examples.map((example) => `Dado ${example.given}, entonces ${example.then}.`) : '—']);
   }
+  if (!isRule) rows.push(['Origen', requirement.source || '—']);
+  rows.push(['Justificación', requirement.rationale || '—']);
+  rows.push(['Método de verificación', VERIFICATION_METHODS.find((method) => method.id === requirement.verificationMethod)?.name ?? 'Sin decidir']);
   rows.push(['Fecha de revisión y versión', reviewed]);
   rows.push(['Prioridad', capitalize(requirement.priority)]);
   rows.push(['Estado', capitalize(requirement.status)]);

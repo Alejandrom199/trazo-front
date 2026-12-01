@@ -1,21 +1,10 @@
-import { anchorNoteFix, type Diagram, type ValidationIssue, type ValidationRule } from '@/core/model';
+import { anchorNoteFix, type ValidationRule } from '@/core/model';
 import { ComponentArtifact as C } from './artifactTypes';
-import { buildComponentModel, componentsInCycles, nameOf, type ComponentModel } from './componentModel';
+import { buildComponentModel, componentsInCycles, nameOf } from './componentModel';
+import { createRuleFactory } from '@/diagrams/shared/defineRule';
 
-type RuleMeta = Omit<ValidationRule, 'diagramType' | 'check'>;
-type Found = Omit<ValidationIssue, 'ruleId' | 'severity' | 'nodeIds' | 'edgeIds'> & { nodeIds?: string[]; edgeIds?: string[] };
-
-/** Crea una regla: describe lo que encontró; id, gravedad y el modelo los pone este envoltorio. */
-function rule(meta: RuleMeta, find: (model: ComponentModel, diagram: Diagram) => Found[]): ValidationRule {
-  return {
-    ...meta,
-    diagramType: 'component',
-    check: (diagram) => {
-      if (diagram.nodes.length === 0) return [];
-      return find(buildComponentModel(diagram), diagram).map((found) => ({ ruleId: meta.id, severity: meta.severity, nodeIds: [], edgeIds: [], ...found }));
-    },
-  };
-}
+/** Crea una regla: describe lo que encontró; id, gravedad y el modelo los pone el envoltorio común. */
+const rule = createRuleFactory('component', buildComponentModel, (_model, diagram) => diagram.nodes.length === 0);
 
 /** Regla: componentes e interfaces tienen nombre. */
 const unnamed = rule(

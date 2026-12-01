@@ -4,6 +4,7 @@ import {
   REQUIREMENT_KIND_SUMMARY,
   REQUIREMENT_KINDS,
   requirementCoverage,
+  VERIFICATION_METHODS,
   type Diagram,
   type DiagramProject,
   type DiagramType,
@@ -21,7 +22,11 @@ import { DOC_TABLE, requirementSheetHtml, useCaseSheetHtml } from './sheetHtml';
 /**
  * Documento ERS (Especificación de Requerimientos de Software) con la
  * estructura de la plantilla IEEE 830: doce capítulos y un anexo con los casos
- * de prueba. Todo lo que el modelo sabe sale del proyecto (requisitos, casos de
+ * de prueba, completada con lo que pide ISO/IEC/IEEE 29148:2018 (la norma que
+ * la reemplaza): historial de revisiones, referencias, funciones del producto,
+ * características de los usuarios, supuestos y dependencias, atributos de cada
+ * requisito (origen, justificación, método de verificación) y los no
+ * funcionales ordenados por las características de calidad de ISO/IEC 25010. Todo lo que el modelo sabe sale del proyecto (requisitos, casos de
  * uso, actores, diagramas, matrices, pruebas); lo que no, de los datos del
  * documento (problema, audiencia, glosario…). Lo que falta se marca «Por
  * completar». Un mismo HTML sirve para verlo, copiarlo, bajarlo como Word e
@@ -45,6 +50,38 @@ const ARCHITECTURE_TYPES: ReadonlySet<DiagramType> = new Set(['component', 'depl
 /** Categorías de no funcionales que son «del ambiente» (las demás, «del producto»). */
 const ENVIRONMENT_CATEGORIES = ['ético', 'etico', 'ética', 'legal', 'legales', 'ambiente', 'normativo', 'normativa'];
 const STATUS_LABEL = { pendiente: 'Pendiente', pasa: 'Pasa', falla: 'Falla' } as const;
+
+/** Normas en las que se apoya el documento; se citan siempre en Referencias. */
+const STANDARD_REFERENCES = [
+  'ISO/IEC/IEEE 29148:2018. Systems and software engineering — Life cycle processes — Requirements engineering.',
+  'IEEE Std 830-1998. IEEE Recommended Practice for Software Requirements Specifications.',
+  'ISO/IEC 25010:2023. Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model.',
+];
+
+/**
+ * Características de calidad de ISO/IEC 25010 en las que se ordenan los no
+ * funcionales del producto, con las palabras de categoría que caen en cada una.
+ * Lo que no encaje va en «Otros», con su categoría tal como se escribió.
+ */
+export const QUALITY_CHARACTERISTICS: { name: string; keywords: string[] }[] = [
+  { name: 'Adecuación funcional', keywords: ['adecuacion', 'completitud', 'correccion', 'exactitud', 'precision'] },
+  { name: 'Eficiencia de desempeño', keywords: ['rendimiento', 'desempeno', 'eficiencia', 'tiempo', 'respuesta', 'capacidad', 'carga', 'recursos'] },
+  { name: 'Compatibilidad', keywords: ['compatibilidad', 'interoperabilidad', 'integracion', 'coexistencia'] },
+  { name: 'Usabilidad (capacidad de interacción)', keywords: ['usabilidad', 'accesibilidad', 'interaccion', 'interfaz', 'experiencia', 'aprendizaje', 'facilidad de uso'] },
+  { name: 'Fiabilidad', keywords: ['fiabilidad', 'confiabilidad', 'disponibilidad', 'tolerancia', 'recuperacion', 'respaldo', 'madurez'] },
+  { name: 'Seguridad', keywords: ['seguridad', 'privacidad', 'autenticacion', 'autorizacion', 'confidencialidad', 'integridad', 'auditoria', 'cifrado'] },
+  { name: 'Mantenibilidad', keywords: ['mantenibilidad', 'mantenimiento', 'modularidad', 'reusabilidad', 'analizabilidad', 'modificabilidad', 'pruebas', 'testeabilidad'] },
+  { name: 'Portabilidad (flexibilidad)', keywords: ['portabilidad', 'flexibilidad', 'escalabilidad', 'adaptabilidad', 'instalacion', 'instalabilidad', 'despliegue', 'plataforma'] },
+];
+const OTHER_QUALITY = 'Otros';
+const plain = (text: string) => text.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
+/** Característica de ISO/IEC 25010 que corresponde a una categoría escrita libremente. */
+export function qualityCharacteristicOf(category: string): string {
+  const value = plain(category);
+  if (!value) return OTHER_QUALITY;
+  return QUALITY_CHARACTERISTICS.find((characteristic) => characteristic.keywords.some((keyword) => value.includes(keyword)))?.name ?? OTHER_QUALITY;
+}
 
 const STYLE = `
   body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1a1a1a; line-height: 1.45; max-width: 820px; margin: 32px auto; padding: 0 24px; }
@@ -115,6 +152,19 @@ export function buildErsHtml({ project, diagrams, images, date }: ErsInput): str
   const fichas = (list: readonly Requirement[], empty: string) => (list.length === 0
     ? `<p class="muted">${empty}</p>`
     : list.map((requirement) => `<h4>${escapeHtml(requirement.code)} ${escapeHtml(requirement.title)}</h4>${requirementSheetHtml(sheetRows(requirement, fulfilledBy(requirement)))}`).join(''));
+  /** No funcionales en el orden de ISO/IEC 25010, con un subtítulo por característica. */
+  const byQuality = (list: readonly Requirement[], empty: string) => {
+    if (list.length === 0) return `<p class="muted">${empty}</p>`;
+    const order = [...QUALITY_CHARACTERISTICS.map((item) => item.name), OTHER_QUALITY];
+    return order
+      .map((name) => [name, list.filter((requirement) => qualityCharacteristicOf(requirement.category) === name)] as const)
+      .filter(([, items]) => items.length > 0)
+      .map(([name, items]) => `<p><strong>${escapeHtml(name)}</strong></p>${fichas(items, '')}`)
+      .join('');
+  };
+  const methodName = (requirement: Requirement) => VERIFICATION_METHODS.find((method) => method.id === requirement.verificationMethod)?.name ?? 'Sin decidir';
+  const revisions = doc.revisions.filter((revision) => revision.version.trim() || revision.description.trim());
+  const functional = requirements.filter((item) => item.kind === 'funcional');
 
   // Casos de uso y actores (salen de los diagramas de casos de uso).
   const useCases = diagrams
@@ -191,8 +241,15 @@ export function buildErsHtml({ project, diagrams, images, date }: ErsInput): str
       <p class="kind">Documento de especificación de requerimientos de software</p>
       <h1>${escapeHtml(project.name)}</h1>
       ${doc.client.trim() ? `<p>Cliente: ${escapeHtml(doc.client.trim())}</p>` : ''}
+      ${doc.authors.trim() ? `<p>Elaborado por: ${escapeHtml(doc.authors.trim())}</p>` : ''}
       <p>Versión ${escapeHtml(doc.version.trim() || '1.0')} · ${formatDate(date)}</p>
+      <p class="muted">Conforme a ISO/IEC/IEEE 29148:2018 · Plantilla basada en IEEE Std 830</p>
     </div>
+
+    <h3>Historial de revisiones</h3>
+    ${table(['Versión', 'Fecha', 'Autor', 'Descripción del cambio'], revisions.length > 0
+      ? revisions.map((revision) => [revision.version || '—', revision.date || '—', revision.author || '—', revision.description || '—'])
+      : [[doc.version.trim() || '1.0', date.toISOString().slice(0, 10), doc.authors.trim() || '—', 'Versión inicial del documento.']])}
 
     <h3>Tabla de contenido</h3>
     <ol>${chapters.map((title) => `<li>${title}</li>`).join('')}</ol>
@@ -207,6 +264,9 @@ export function buildErsHtml({ project, diagrams, images, date }: ErsInput): str
     ${doc.audience.some((item) => item.name.trim()) ? table(['Stakeholder', 'Rol', 'Responsabilidad', 'Intereses', 'Información de contacto'], doc.audience.filter((item) => item.name.trim()).map((item) => [item.name, item.role || '—', item.responsibility || '—', item.interests || '—', item.contact || '—'])) : PENDING}
     <h3>1.4 Alcance</h3>
     <p>El alcance de esta ERS comprende la definición de los requerimientos funcionales y no funcionales, el objetivo del producto, lo que el sistema no contempla, las reglas de negocio, el modelo de casos de uso, el modelo de análisis, los requerimientos de interfaz, las restricciones de diseño, la trazabilidad y los casos de prueba que verifican los requerimientos.</p>
+    <h3>1.5 Referencias</h3>
+    <ul>${STANDARD_REFERENCES.map((reference) => `<li>${escapeHtml(reference)}</li>`).join('')}</ul>
+    ${doc.references.trim() ? prose(doc.references) : ''}
 
     <h2>2. Presentación del producto</h2>
     <h3>2.1 Propósito del sistema</h3>
@@ -224,11 +284,18 @@ export function buildErsHtml({ project, diagrams, images, date }: ErsInput): str
     ${fichas(ofKind('regla de negocio'), 'No hay reglas de negocio registradas.')}
     <p><strong>Procesos del negocio (diagramas de actividades):</strong></p>
     ${figures(PROCESS_TYPES, 'No hay diagramas de actividades.')}
+    <h3>3.4 Funciones del producto</h3>
+    <p class="muted">Resumen de lo que hará el sistema; el detalle de cada función está en el capítulo 4.</p>
+    ${table(['Req. id', 'Función', 'Categoría', 'Prioridad'], functional.map((item) => [item.code, item.title, item.category || '—', item.priority]), 'No hay requerimientos funcionales.')}
+    <h3>3.5 Características de los usuarios</h3>${prose(doc.userCharacteristics)}
+    <h3>3.6 Suposiciones y dependencias</h3>${prose(doc.assumptions)}
 
     <h2>4. Descripción detallada de requerimientos</h2>
     <h3>4.1 Requerimientos funcionales</h3>${fichas(ofKind('funcional'), 'No hay requerimientos funcionales.')}
     <h3>4.2 Requerimientos no funcionales</h3>
-    <h4>4.2.1 Del producto</h4>${fichas(nonFunctional.filter((item) => !isEnvironment(item)), 'No hay requerimientos de este tipo.')}
+    <h4>4.2.1 Del producto</h4>
+    <p class="muted">Ordenados por las características de calidad de ISO/IEC 25010.</p>
+    ${byQuality(nonFunctional.filter((item) => !isEnvironment(item)), 'No hay requerimientos de este tipo.')}
     <h4>4.2.2 Del ambiente</h4>${fichas(nonFunctional.filter(isEnvironment), 'No hay requerimientos del ambiente (éticos o legales).')}
 
     <h2>5. Modelo de casos de uso</h2>
@@ -278,9 +345,10 @@ export function buildErsHtml({ project, diagrams, images, date }: ErsInput): str
     ${crossMatrix('Req. id', requirements.map((item) => ({ id: item.id, label: item.code })), useCases.map((item, index) => ({ id: `${item.diagram.id}:${item.node.id}`, label: useCaseCode(item, index) })),
       (requirementId, key) => project.requirementLinks.some((link) => link.requirementId === requirementId && `${link.diagramId}:${link.elementId}` === key))}
     <h3>8.3 Verificación</h3>
-    ${table(['Req. id', 'Requerimiento', 'Lo cumple', 'Lo verifica'], requirements.map((requirement) => [
+    ${table(['Req. id', 'Requerimiento', 'Método', 'Lo cumple', 'Lo verifica'], requirements.map((requirement) => [
       requirement.code,
       requirement.title,
+      methodName(requirement),
       fulfilledBy(requirement).join('\n') || 'Sin cubrir',
       project.testCases.filter((item) => item.requirementIds.includes(requirement.id)).map((item) => `${item.code} (${STATUS_LABEL[item.status]})`).join('\n') || 'Sin probar',
     ]))}

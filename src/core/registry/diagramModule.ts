@@ -308,6 +308,12 @@ export interface DiagramModule {
   narrate: (diagram: Diagram) => Narration;
   /** Recorrido paso a paso (simulación de tokens), si el tipo de diagrama lo admite. */
   walkthrough?: WalkthroughEngine;
+  /**
+   * Orden automático del lienzo: en qué sentido van las capas ('TB' de arriba
+   * abajo, 'LR' de izquierda a derecha). false si el diagrama tiene ejes fijos
+   * (secuencia, tiempos) y no se puede reordenar. Por defecto, 'TB'.
+   */
+  autoLayout?: 'TB' | 'LR' | false;
   templates: Template[];
   /** Guía para la página Aprender. */
   guide: DiagramGuide;

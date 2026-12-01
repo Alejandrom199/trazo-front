@@ -3,8 +3,10 @@ import {
   isElseGuard,
   isLinkAlive,
   nodeName,
+  qualityLevel,
   readLinkedDiagramId,
   requirementCoverage,
+  reviewRequirement,
   type Diagram,
   type DiagramEdge,
   type DiagramNode,
@@ -366,6 +368,62 @@ export const requirementUncovered: ProjectRule = {
   },
 };
 
+/**
+ * Requisito que aún no se puede verificar según ISO/IEC/IEEE 29148 (5.2.5–5.2.7):
+ * sin texto de obligación, con palabras ambiguas, sin medida o sin fuente. Lo
+ * mismo que muestra el panel de calidad de su ficha, reunido aquí para verlos
+ * todos. Si ya está aprobado o implementado, es una advertencia.
+ */
+export const requirementNotVerifiable: ProjectRule = {
+  id: 'project.requirement-not-verifiable',
+  severity: 'warning',
+  title: 'Requisito no verificable',
+  explanation: 'ISO/IEC/IEEE 29148 pide que cada requisito sea inequívoco y verificable: si no se puede comprobar, no se puede aceptar ni probar el sistema contra él.',
+  check(snapshot) {
+    return (snapshot.requirements ?? [])
+      .filter((requirement) => requirement.status !== 'descartado')
+      .flatMap((requirement) => {
+        const hints = reviewRequirement(requirement);
+        if (qualityLevel(hints) !== 'incompleto') return [];
+        const first = hints.find((hint) => hint.level === 'warning')!;
+        return [{
+          ruleId: requirementNotVerifiable.id,
+          severity: requirement.status === 'propuesto' ? 'info' : 'warning',
+          message: `${requirement.code} «${requirement.title}» todavía no es verificable.`,
+          suggestion: `${first.text} (Abre Requisitos para ver su revisión de calidad.)`,
+          elements: [],
+        } satisfies ProjectIssue];
+      });
+  },
+};
+
+/**
+ * Códigos de requisito repetidos: ISO/IEC/IEEE 29148 pide un identificador
+ * único por requisito, porque es lo que citan la trazabilidad y las pruebas.
+ */
+export const duplicateRequirementCode: ProjectRule = {
+  id: 'project.duplicate-requirement-code',
+  severity: 'error',
+  title: 'Código de requisito repetido',
+  explanation: 'Dos requisitos con el mismo código no se pueden distinguir en la matriz de trazabilidad, en los casos de prueba ni en el ERS.',
+  check(snapshot) {
+    const byCode = new Map<string, string[]>();
+    for (const requirement of snapshot.requirements ?? []) {
+      const code = requirement.code.trim().toUpperCase();
+      if (code) byCode.set(code, [...(byCode.get(code) ?? []), requirement.title]);
+    }
+    return [...byCode.entries()]
+      .filter(([, titles]) => titles.length > 1)
+      .map(([code, titles]) => ({
+        ruleId: duplicateRequirementCode.id,
+        severity: 'error',
+        message: `${titles.length} requisitos usan el código ${code}: ${titles.map((title) => `«${title}»`).join(', ')}.`,
+        suggestion: 'Cambia el número de uno de ellos en su ficha (Requisitos).',
+        elements: [],
+      } satisfies ProjectIssue));
+  },
+};
+
 /** Vínculo de requisito roto: apunta a un elemento o diagrama que ya no está. */
 export const brokenRequirementLink: ProjectRule = {
   id: 'project.broken-requirement-link',
@@ -390,5 +448,5 @@ export const brokenRequirementLink: ProjectRule = {
 
 /** Reglas de proyecto, en el orden en que se muestran dentro de cada gravedad. */
 export const projectRules: readonly ProjectRule[] = [
-  brokenTraceLink, brokenDiagramLink, brokenRequirementLink, messageWithoutOperation, inconsistentName, requirementUncovered, lifelineWithoutType, subprocessUnlinked, subprocessOutcomeUnmatched, useCaseNotDetailed,
+  brokenTraceLink, brokenDiagramLink, brokenRequirementLink, duplicateRequirementCode, messageWithoutOperation, inconsistentName, requirementUncovered, requirementNotVerifiable, lifelineWithoutType, subprocessUnlinked, subprocessOutcomeUnmatched, useCaseNotDetailed,
 ];

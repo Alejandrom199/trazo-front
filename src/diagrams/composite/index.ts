@@ -1,6 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
-import { compositeSemantics } from '@/diagrams/shared/simpleSemantics';
+import { compositeSemantics } from './semantics';
 
 const C = { classifier: 'structuredClassifier', part: 'part', port: 'port', connector: 'connector', delegation: 'delegationConnector' } as const;
 

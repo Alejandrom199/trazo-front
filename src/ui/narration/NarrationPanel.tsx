@@ -238,7 +238,7 @@ export function NarrationPanel() {
 
       <footer className="border-t border-line px-4 py-2.5 text-[11px] leading-relaxed text-ink-400">
         {walking
-          ? 'Simulación de tokens según UML: un fork o una acción con varias salidas abre caminos en paralelo; un join o una acción con varias entradas espera a todos.'
+          ? walkthrough?.note ?? 'Simulación de tokens según UML: un fork o una acción con varias salidas abre caminos en paralelo; un join o una acción con varias entradas espera a todos.'
           : 'Narración automática y determinista: se genera recorriendo el diagrama, sin IA. Haz clic en una línea para verla en el lienzo.'}
       </footer>
     </>

@@ -78,8 +78,28 @@ export interface Requirement {
   version: string;
   reviewedAt: string;
   rule: BusinessRule;
+  /** Atributos de ISO/IEC/IEEE 29148 (5.2.8): de quién o de dónde salió y por qué hace falta. */
+  source: string;
+  rationale: string;
+  /** Cómo se verificará; vacío si aún no se decidió. */
+  verificationMethod: VerificationMethod;
   createdAt: string;
 }
+
+/**
+ * Cómo se comprobará que el requisito se cumple (ISO/IEC/IEEE 29148, 6.5):
+ * inspección (revisar el producto o su documentación), análisis (cálculo o
+ * modelo), demostración (usarlo y ver el resultado) o prueba (ejecutarlo con
+ * datos y medir). Vacío: aún no se decidió.
+ */
+export const VERIFICATION_METHODS = [
+  { id: 'inspección', name: 'Inspección', hint: 'Revisar el producto o su documentación' },
+  { id: 'análisis', name: 'Análisis', hint: 'Cálculo, modelo o simulación' },
+  { id: 'demostración', name: 'Demostración', hint: 'Usarlo y observar el resultado' },
+  { id: 'prueba', name: 'Prueba', hint: 'Ejecutarlo con datos y medir' },
+] as const;
+export type VerificationMethod = (typeof VERIFICATION_METHODS)[number]['id'] | '';
+export const isVerificationMethod = (value: unknown): value is VerificationMethod => value === '' || VERIFICATION_METHODS.some((method) => method.id === value);
 
 export const isRuleType = (value: unknown): value is RuleType => RULE_TYPES.some((type) => type.id === value);
 
@@ -94,6 +114,9 @@ export function requirementDefaults(): Omit<Requirement, 'id' | 'code' | 'title'
     version: '1.0',
     reviewedAt: '',
     rule: { type: 'restricción', source: '', validFrom: '', validTo: '', exceptions: [], examples: [] },
+    source: '',
+    rationale: '',
+    verificationMethod: '',
   };
 }
 

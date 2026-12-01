@@ -1,6 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
-import { communicationSemantics } from '@/diagrams/shared/simpleSemantics';
+import { communicationSemantics } from './semantics';
 
 const C = { participant: 'communicationParticipant', actor: 'communicationActor', link: 'communicationLink', message: 'numberedMessage' } as const;
 
@@ -110,7 +110,7 @@ const templates: SimpleTemplateSpec[] = [
 ];
 
 export const communicationModule = createSimpleModule({
-  diagramType: 'communication', displayName: 'Diagrama de comunicación', defaultEdge: C.message, semantics: communicationSemantics,
+  diagramType: 'communication', autoLayout: 'LR', displayName: 'Diagrama de comunicación', defaultEdge: C.message, semantics: communicationSemantics,
   nodes: [
     { type: C.participant, name: 'Participante', umlName: 'Lifeline', category: 'participante', visual: 'object', defaultLabel: 'objeto: Tipo', size: { width: 180, height: 70 }, notation: 'Rectángulo de objeto subrayado.', whatIs: 'Un participante que intercambia mensajes.', whatFor: 'Mostrar la red de colaboración alrededor de un escenario.', example: 'portal: PortalBiblioteca', labelCaption: 'Participante', properties: [role] },
     { type: C.actor, name: 'Actor', umlName: 'Actor', category: 'participante', visual: 'box', defaultLabel: 'Actor', size: { width: 130, height: 70 }, notation: 'Participante externo identificado por su rol.', whatIs: 'Una persona o sistema externo que inicia la comunicación.', whatFor: 'Dar contexto al escenario.', example: 'Estudiante', labelCaption: 'Actor', properties: [actorKind] },

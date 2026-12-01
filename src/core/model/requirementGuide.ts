@@ -95,8 +95,16 @@ export interface QualityHint {
   text: string;
 }
 
-/** Palabras que suenan bien pero no se pueden verificar. */
+/**
+ * Palabras que suenan bien pero no se pueden verificar. Incluye las clases de
+ * términos que ISO/IEC/IEEE 29148 (5.2.7) pide evitar: superlativos, lenguaje
+ * subjetivo, adverbios y adjetivos vagos, frases abiertas («etc.», «y/o») y
+ * escapatorias («si es posible», «según corresponda»).
+ */
 const VAGUE_WORDS = [
+  'sencillo', 'sencilla', 'aproximadamente', 'apropiado', 'apropiada', 'significativo', 'significativa', 'oportunamente', 'ágil',
+  'si es posible', 'en lo posible', 'cuando sea posible', 'según corresponda', 'cuando sea necesario', 'máximo posible', 'mínimo posible',
+  'y/o', 'etcétera', 'entre otras',
   'rápido', 'rápida', 'rápidamente', 'fácil', 'fácilmente', 'amigable', 'intuitivo', 'intuitiva', 'eficiente', 'eficientemente',
   'adecuado', 'adecuada', 'suficiente', 'flexible', 'robusto', 'robusta', 'moderno', 'moderna', 'mejor', 'óptimo', 'óptima',
   'user-friendly', 'aceptable', 'razonable', 'etc', 'entre otros', 'lo antes posible', 'normalmente', 'generalmente',
@@ -141,6 +149,9 @@ export function reviewRequirement(requirement: Requirement): QualityHint[] {
     if (!requirement.rule.source.trim()) warn('Anota la fuente de la regla: quién la dicta y a quién preguntar si cambia.');
     if (requirement.rule.examples.length === 0) warn('Agrega al menos un ejemplo Dado / Entonces: prueba que la regla se entendió.');
     else if (requirement.rule.examples.some((example) => !example.given.trim() || !example.then.trim())) tip('Completa cada ejemplo: la situación (Dado) y el resultado (Entonces).');
+  }
+  if (requirement.status !== 'propuesto' && !requirement.verificationMethod) {
+    tip('Elige cómo se verificará (inspección, análisis, demostración o prueba): ISO/IEC/IEEE 29148 lo pide para todo requisito aprobado.');
   }
   if (requirement.kind === 'funcional' && requirement.title && !/^\p{L}+(ar|er|ir)(se)?\b/iu.test(requirement.title.trim().normalize('NFD').replace(/\p{M}/gu, ''))) {
     tip('El título de un funcional suele ser una acción en infinitivo: «Registrar…», «Consultar…».');

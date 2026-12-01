@@ -23,6 +23,12 @@ export function startAutosave(): () => void {
     try {
       repository.save(pending);
       repository.setLastOpened(pending.id);
+      // Versión automática de vez en cuando (si hubo cambios); un fallo aquí no frena el guardado.
+      try {
+        usePersistenceStore.getState().versions?.autoSave(pending);
+      } catch {
+        // sin lugar para la versión: el diagrama ya quedó guardado
+      }
       setStatus('saved');
       refresh();
     } catch {

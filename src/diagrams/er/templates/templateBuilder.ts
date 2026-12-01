@@ -1,9 +1,10 @@
-import { addEdge, addNode, createEmptyDiagram, DEFAULT_EDGE_SHAPE, type Diagram, type Position, type Template } from '@/core/model';
+import { DEFAULT_EDGE_SHAPE, type Position } from '@/core/model';
+import { createTemplateDraft } from '@/diagrams/shared/templateDraft';
 import { ErArtifact as E } from '../artifactTypes';
 import { initialErEdge, resolveErConnection } from '../connections';
 import { erEdgeKinds, erNodeKinds } from '../nodeKinds';
 
-export type TemplateInfo = Omit<Template, 'diagram' | 'diagramType'>;
+export type { TemplateInfo } from '@/diagrams/shared/templateDraft';
 
 /** Tipo de atributo en la lista abreviada: «key» clave, «multi» multivaluado, «derived» derivado. */
 type AttributeSpec = string | [string, 'key' | 'multi' | 'derived'];
@@ -20,26 +21,20 @@ const ATTRIBUTE_DISTANCE = 44;
  * rechazaría. Los atributos se reparten solos arriba o abajo de su dueño.
  */
 export function createErTemplateBuilder() {
-  let diagram: Diagram = createEmptyDiagram({ diagramType: 'er', name: '' }, new Date(0));
-  let sequence = 0;
-  const nextId = () => `er${++sequence}`;
+  const draft = createTemplateDraft('er', erNodeKinds, 'er');
+  const nextId = draft.nextId;
 
   function add(artifactType: string, label: string, position: Position): string {
-    const kind = erNodeKinds[artifactType];
-    if (!kind) throw new Error(`Artefacto desconocido en plantilla: "${artifactType}".`);
-    const id = nextId();
-    diagram = addNode(diagram, { id, artifactType, label, position, size: { ...kind.defaultSize }, parentId: null, props: { ...kind.defaultProps }, notes: '', locked: false });
-    return id;
+    return draft.node(artifactType, label, position);
   }
 
   function connect(sourceId: string, targetId: string, label?: string, waypoints: Position[] = []): void {
-    const result = resolveErConnection(diagram, sourceId, targetId);
-    if (!result.allowed) throw new Error(`Plantilla inválida (${sourceId} → ${targetId}): ${result.reason}`);
+    const result = { edgeType: draft.resolve(resolveErConnection, sourceId, targetId) };
     const initial = initialErEdge(result.edgeType);
-    diagram = addEdge(diagram, { id: nextId(), artifactType: result.edgeType, sourceId, targetId, guard: null, ...DEFAULT_EDGE_SHAPE, routing: erEdgeKinds[result.edgeType]?.defaultRouting ?? DEFAULT_EDGE_SHAPE.routing, waypoints, ...initial, label: label ?? initial.label });
+    draft.edge({ id: nextId(), artifactType: result.edgeType, sourceId, targetId, guard: null, ...DEFAULT_EDGE_SHAPE, routing: erEdgeKinds[result.edgeType]?.defaultRouting ?? DEFAULT_EDGE_SHAPE.routing, waypoints, ...initial, label: label ?? initial.label });
   }
 
-  const nodeOf = (id: string) => diagram.nodes.find((node) => node.id === id)!;
+  const nodeOf = (id: string) => draft.diagram.nodes.find((node) => node.id === id)!;
 
   return {
     entity: (label: string, position: Position) => add(E.entity, label, position),
@@ -69,8 +64,6 @@ export function createErTemplateBuilder() {
     own: (attributeId: string, ownerId: string) => connect(attributeId, ownerId),
     anchor: (noteId: string, targetId: string) => connect(noteId, targetId),
 
-    build(info: TemplateInfo): Template {
-      return { ...info, diagramType: 'er', diagram: { ...diagram, id: info.id, name: info.name, description: info.description, templateId: info.id } };
-    },
+    build: draft.build,
   };
 }

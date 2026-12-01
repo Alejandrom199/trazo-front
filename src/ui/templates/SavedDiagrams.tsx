@@ -1,3 +1,4 @@
+import { activeStorageKind } from '@/core/persistence/indexedDbStorage';
 import { faArrowRight, faMagnifyingGlass, faTrashCan } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useMemo, useState } from 'react';
@@ -21,6 +22,11 @@ interface SavedDiagramsProps {
   limit?: number;
   onShowAll?: () => void;
 }
+
+const STORAGE_NOTE: Record<string, string> = {
+  indexedDB: 'Se guardan en IndexedDB de este navegador, sin el límite de ~5 MB de localStorage. Para llevarlos a otro equipo, expórtalos desde Archivo.',
+  localStorage: 'Se guardan en localStorage de este navegador (límite de unos 5 MB). Para llevarlos a otro equipo, expórtalos desde Archivo.',
+};
 
 /** "Tus diagramas": los guardados en este navegador (los más recientes primero), para reabrirlos o borrarlos. */
 export function SavedDiagrams({ onBeforeOpen, onOpened, limit, onShowAll }: SavedDiagramsProps) {
@@ -63,6 +69,11 @@ export function SavedDiagrams({ onBeforeOpen, onOpened, limit, onShowAll }: Save
         <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-400">
           Tus diagramas <span className="font-normal normal-case tracking-normal">({summaries.length})</span>
         </h3>
+        {STORAGE_NOTE[activeStorageKind() ?? 'localStorage'] && (
+          <span className="text-[11px] text-ink-400" title={STORAGE_NOTE[activeStorageKind() ?? 'localStorage']}>
+            {activeStorageKind() === 'indexedDB' ? 'En este navegador · IndexedDB' : 'En este navegador · localStorage'}
+          </span>
+        )}
         {!showsAll && summaries.length > limit && onShowAll && (
           <button type="button" onClick={onShowAll} className="ml-auto flex items-center gap-1.5 text-xs font-medium text-accent hover:underline">
             Ver todos

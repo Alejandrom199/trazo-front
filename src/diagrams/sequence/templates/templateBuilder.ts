@@ -1,10 +1,11 @@
-import { addEdge, addNode, createEmptyDiagram, DEFAULT_EDGE_SHAPE, EDGE_OFFSET_KEY, type Diagram, type Template } from '@/core/model';
+import { DEFAULT_EDGE_SHAPE, EDGE_OFFSET_KEY } from '@/core/model';
+import { createTemplateDraft } from '@/diagrams/shared/templateDraft';
 import { SequenceArtifact as S } from '../artifactTypes';
 import { resolveSequenceConnection } from '../connections';
 import { fragmentDivider } from '../nodes/SequenceShapes';
 import { sequenceNodeKinds } from '../nodeKinds';
 
-export type TemplateInfo = Omit<Template, 'diagram' | 'diagramType'>;
+export type { TemplateInfo } from '@/diagrams/shared/templateDraft';
 
 /** Ancho de cada participante en las plantillas: su línea central queda en x + 60. */
 const PARTICIPANT_WIDTH = 120;
@@ -17,20 +18,10 @@ const PARTICIPANT_WIDTH = 120;
  * algo incorrecto.
  */
 export function createSequenceTemplateBuilder() {
-  let diagram: Diagram = createEmptyDiagram({ diagramType: 'sequence', name: '' }, new Date(0));
-  let sequence = 0;
-
-  function nextId(): string {
-    sequence += 1;
-    return `s${sequence}`;
-  }
+  const draft = createTemplateDraft('sequence', sequenceNodeKinds, 's');
 
   function add(artifactType: string, label: string, position: { x: number; y: number }, size: { width: number; height: number }, parentId: string | null = null, props: Record<string, unknown> = {}): string {
-    const kind = sequenceNodeKinds[artifactType];
-    if (!kind) throw new Error(`Artefacto desconocido en plantilla: "${artifactType}".`);
-    const id = nextId();
-    diagram = addNode(diagram, { id, artifactType, label, position, size, parentId, props: { ...kind.defaultProps, ...props }, notes: '', locked: false });
-    return id;
+    return draft.node(artifactType, label, position, { size, parentId, props });
   }
 
   /** Centra un elemento de ancho `width` sobre la línea de vida. */
@@ -56,9 +47,8 @@ export function createSequenceTemplateBuilder() {
 
     /** Mensaje del tipo dado a la altura `y`. */
     message(artifactType: string, sourceId: string, targetId: string, label: string, y: number, props: Record<string, unknown> = {}): void {
-      const result = resolveSequenceConnection(diagram, sourceId, targetId);
-      if (!result.allowed) throw new Error(`Plantilla inválida (${sourceId} → ${targetId}): ${result.reason}`);
-      diagram = addEdge(diagram, {
+      draft.resolve(resolveSequenceConnection, sourceId, targetId);
+      draft.edge({
         id: `${sourceId}-${targetId}-${y}`,
         artifactType,
         sourceId,
@@ -80,11 +70,10 @@ export function createSequenceTemplateBuilder() {
     /** Nota anclada a un elemento. */
     note(label: string, area: { x: number; y: number; width: number; height: number }, anchoredTo: string): void {
       const noteId = add(S.note, label, { x: area.x, y: area.y }, { width: area.width, height: area.height });
-      const result = resolveSequenceConnection(diagram, noteId, anchoredTo);
-      if (!result.allowed) throw new Error(`Plantilla inválida (nota → ${anchoredTo}): ${result.reason}`);
-      diagram = addEdge(diagram, {
+      const edgeType = draft.resolve(resolveSequenceConnection, noteId, anchoredTo);
+      draft.edge({
         id: `${noteId}-${anchoredTo}`,
-        artifactType: result.edgeType,
+        artifactType: edgeType,
         sourceId: noteId,
         targetId: anchoredTo,
         guard: null,
@@ -96,12 +85,6 @@ export function createSequenceTemplateBuilder() {
       });
     },
 
-    build(info: TemplateInfo): Template {
-      return {
-        ...info,
-        diagramType: 'sequence',
-        diagram: { ...diagram, id: info.id, name: info.name, description: info.description, templateId: info.id },
-      };
-    },
+    build: draft.build,
   };
 }

@@ -3,6 +3,7 @@ import {
   isRequirementPriority,
   isRequirementStatus,
   isRuleType,
+  isVerificationMethod,
   isTestStatus,
   isTraceRelation,
   requirementDefaults,
@@ -94,6 +95,9 @@ export function parseRequirements(
             .filter((example): example is { given: string; then: string } => isRecord(example) && typeof example.given === 'string' && typeof example.then === 'string')
             .map(({ given, then }) => ({ given, then })),
         },
+        source: typeof item.source === 'string' ? item.source : '',
+        rationale: typeof item.rationale === 'string' ? item.rationale : '',
+        verificationMethod: isVerificationMethod(item.verificationMethod) ? item.verificationMethod : '',
         createdAt: typeof item.createdAt === 'string' ? item.createdAt : new Date(0).toISOString(),
       };
     });

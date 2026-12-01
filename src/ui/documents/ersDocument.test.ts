@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { diagramRegistry } from '@/core/registry';
 import { registerDiagramModules } from '@/diagrams';
 import { buildSampleProject } from '@/diagrams/sampleProject';
-import { buildErsHtml, toWordDocument } from './ersDocument';
+import { buildErsHtml, qualityCharacteristicOf, toWordDocument } from './ersDocument';
 
 if (!diagramRegistry.has('activity')) registerDiagramModules(diagramRegistry);
 
@@ -19,7 +19,7 @@ describe('documento ERS', () => {
       expect(html).toContain(expected);
     }
     // RF-04 está propuesto y sin cubrir ni probar.
-    expect(html).toMatch(/RF-04<\/td><td>Avisar la fecha de devolución<\/td><td>Sin cubrir<\/td><td>Sin probar/);
+    expect(html).toMatch(/RF-04<\/td><td>Avisar la fecha de devolución<\/td><td>Sin decidir<\/td><td>Sin cubrir<\/td><td>Sin probar/);
     expect(html).toContain('<img src="data:image/png;base64,QUJD"');
   });
 
@@ -36,5 +36,17 @@ describe('documento ERS', () => {
     expect(doc).toContain('src="file:///C:/ers/imagen1.png"');
     expect(doc).toContain('Content-Location: file:///C:/ers/imagen1.png\r\n\r\nQUJD');
     expect(doc).not.toContain('data:image/png');
+  });
+
+  it('Dado el ejemplo, Entonces suma lo que pide ISO/IEC/IEEE 29148', () => {
+    for (const expected of ['Conforme a ISO/IEC/IEEE 29148:2018', 'Historial de revisiones', 'Requerimientos aprobados por la dirección', '1.5 Referencias', 'IEEE Std 830-1998', '3.4 Funciones del producto', '3.5 Características de los usuarios', '3.6 Suposiciones y dependencias', 'ISO/IEC 25010', '<strong>Fiabilidad</strong>', 'Método de verificación', 'Justificación']) {
+      expect(html).toContain(expected);
+    }
+  });
+});
+
+describe('características de calidad de ISO/IEC 25010', () => {
+  it.each([['Rendimiento', 'Eficiencia de desempeño'], ['Seguridad', 'Seguridad'], ['Disponibilidad', 'Fiabilidad'], ['Escalabilidad', 'Portabilidad (flexibilidad)'], ['Usabilidad', 'Usabilidad (capacidad de interacción)'], ['Cosa rara', 'Otros'], ['', 'Otros']])('«%s» va en «%s»', (category, expected) => {
+    expect(qualityCharacteristicOf(category)).toBe(expected);
   });
 });

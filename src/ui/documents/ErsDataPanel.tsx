@@ -1,16 +1,23 @@
 import { faPlus, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { emptyProjectDocument, type GlossaryEntry, type ProjectDocument, type ProjectDocumentText, type Stakeholder } from '@/core/model';
+import { emptyProjectDocument, type DocumentRevision, type GlossaryEntry, type ProjectDocument, type ProjectDocumentText, type Stakeholder } from '@/core/model';
 import { useProjectStore } from '@/core/store/projectStore';
 import { inputClass } from '@/ui/explanation/formFields';
 
-/** Los textos del documento por capítulo, con una pista de qué escribir (plantilla IEEE 830). */
+/** Los textos del documento por capítulo, con una pista de qué escribir (plantilla IEEE 830 y lo que suma ISO/IEC/IEEE 29148). */
 const TEXT_GROUPS: { title: string; fields: { key: ProjectDocumentText; label: string; placeholder: string; rows?: number }[] }[] = [
   {
     title: 'Portada',
     fields: [
       { key: 'client', label: 'Cliente', placeholder: 'La empresa o persona para quien es el sistema', rows: 1 },
       { key: 'version', label: 'Versión', placeholder: '1.0', rows: 1 },
+      { key: 'authors', label: 'Elaborado por', placeholder: 'Nombres del equipo o de los autores', rows: 1 },
+    ],
+  },
+  {
+    title: '1. Introducción',
+    fields: [
+      { key: 'references', label: '1.5 Referencias', placeholder: '- Reglamento interno de la biblioteca, 2024.\n- Acta de reunión con el cliente, 12/03/2025.\n(Las normas ISO/IEC/IEEE 29148 e IEEE 830 se citan solas.)' },
     ],
   },
   {
@@ -28,6 +35,8 @@ const TEXT_GROUPS: { title: string; fields: { key: ProjectDocumentText; label: s
     fields: [
       { key: 'context', label: '3.1 Contexto del producto', placeholder: 'Dónde está el negocio, a qué se dedica, cuántas personas trabajan y cómo se organizan.' },
       { key: 'future', label: '3.2 Perspectivas futuras', placeholder: 'Lo que puede llegar en versiones futuras.' },
+      { key: 'userCharacteristics', label: '3.5 Características de los usuarios', placeholder: 'Quiénes lo usarán: nivel de estudios, experiencia con computadoras, conocimientos del negocio, frecuencia de uso.' },
+      { key: 'assumptions', label: '3.6 Suposiciones y dependencias', placeholder: '- Se cuenta con conexión a internet en la sede.\n- El sistema de pagos externo seguirá disponible.' },
     ],
   },
   {
@@ -72,6 +81,18 @@ export function ErsDataPanel({ document: stored }: { document: ProjectDocument |
       </p>
 
       {TEXT_GROUPS.slice(0, 1).map((group) => <TextGroup key={group.title} group={group} doc={doc} onChange={update} />)}
+
+      <section className="space-y-2">
+        <h3 className="text-xs font-semibold text-ink-900">Historial de revisiones</h3>
+        <p className="text-[11px] text-ink-400">Cada versión del documento: qué cambió, quién y cuándo (ISO/IEC/IEEE 29148).</p>
+        <RowsEditor<DocumentRevision>
+          rows={doc.revisions}
+          columns={[['version', 'Versión'], ['date', 'Fecha (AAAA-MM-DD)'], ['author', 'Autor'], ['description', 'Descripción del cambio']]}
+          empty={{ version: doc.version || '1.0', date: new Date().toISOString().slice(0, 10), author: doc.authors, description: '' }}
+          addLabel="Agregar una revisión"
+          onChange={(revisions) => update({ revisions })}
+        />
+      </section>
 
       <section className="space-y-2">
         <h3 className="text-xs font-semibold text-ink-900">1.2 Definiciones y abreviaturas</h3>

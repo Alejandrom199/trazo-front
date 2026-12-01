@@ -101,6 +101,8 @@ interface SimpleModuleSpec {
   scenarios?: SimpleScenario[];
   /** Semántica propia cuando el tipo exige más que el comportamiento declarativo común. */
   semantics?: SimpleModuleSemantics;
+  /** Sentido del orden automático (ver DiagramModule.autoLayout). */
+  autoLayout?: 'TB' | 'LR' | false;
 }
 
 interface SimpleScenario {
@@ -125,6 +127,7 @@ export function createSimpleModule(spec: SimpleModuleSpec): DiagramModule {
 
   return {
     diagramType: spec.diagramType,
+    autoLayout: spec.autoLayout,
     displayName: spec.displayName,
     artifacts,
     nodeKinds,
