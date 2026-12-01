@@ -1,18 +1,9 @@
-import { anchorNoteFix, isInsideOf, type Diagram, type DiagramNode, type ValidationIssue, type ValidationRule } from '@/core/model';
+import { anchorNoteFix, isInsideOf, type Diagram, type DiagramNode, type ValidationRule } from '@/core/model';
 import { DeploymentArtifact as D, HOST_TYPES, MACHINE_TYPES } from './artifactTypes';
+import { createDiagramRuleFactory } from '@/diagrams/shared/defineRule';
 
-type RuleMeta = Omit<ValidationRule, 'diagramType' | 'check'>;
-type Found = Omit<ValidationIssue, 'ruleId' | 'severity' | 'nodeIds' | 'edgeIds'> & { nodeIds?: string[]; edgeIds?: string[] };
-
-/** Crea una regla: describe lo que encontró; id y gravedad los pone este envoltorio. */
-function rule(meta: RuleMeta, find: (diagram: Diagram) => Found[]): ValidationRule {
-  return {
-    ...meta,
-    diagramType: 'deployment',
-    check: (diagram) =>
-      diagram.nodes.length === 0 ? [] : find(diagram).map((found) => ({ ruleId: meta.id, severity: meta.severity, nodeIds: [], edgeIds: [], ...found })),
-  };
-}
+/** Crea una regla: describe lo que encontró; id y gravedad los pone el envoltorio común. */
+const rule = createDiagramRuleFactory('deployment');
 
 const parentOf = (diagram: Diagram, node: DiagramNode) => diagram.nodes.find((candidate) => candidate.id === node.parentId);
 const name = (node: DiagramNode | undefined) => `«${node?.label.trim() || 'sin nombre'}»`;

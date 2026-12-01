@@ -1,6 +1,7 @@
-import { nodeName, type Diagram, type DiagramNode, type ValidationIssue, type ValidationRule } from '@/core/model';
+import { nodeName, type Diagram, type DiagramNode, type ValidationRule } from '@/core/model';
 import { normalizeName } from '@/diagrams/crossDiagram/names';
 import { ATTRIBUTE_OWNER_TYPES, ATTRIBUTE_TYPES, ENTITY_TYPES, ErArtifact as E, RELATIONSHIP_TYPES } from './artifactTypes';
+import { createRuleFactory } from '@/diagrams/shared/defineRule';
 
 /**
  * Reglas del MER. Cada una describe un problema de modelo de datos (no de
@@ -16,16 +17,8 @@ const neighbors = (diagram: Diagram, nodeId: string, edgeType: string): DiagramN
 const ofTypes = (diagram: Diagram, types: ReadonlySet<string>) => diagram.nodes.filter((node) => types.has(node.artifactType));
 const quoted = (node: DiagramNode) => `«${nodeName(node)}»`;
 
-/** Lo que cada regla aporta de un problema; id, gravedad y flechas vacías los completa `rule`. */
-type IssueDetails = Pick<ValidationIssue, 'message' | 'suggestion' | 'nodeIds'> & { edgeIds?: string[] };
-
-function rule(meta: Omit<ValidationRule, 'check' | 'diagramType'>, find: (diagram: Diagram) => IssueDetails[]): ValidationRule {
-  return {
-    ...meta,
-    diagramType: 'er',
-    check: (diagram) => find(diagram).map((issue) => ({ ruleId: meta.id, severity: meta.severity, edgeIds: [], ...issue })),
-  };
-}
+/** Crea una regla del MER: id, gravedad y flechas vacías los completa el envoltorio común. */
+const rule = createRuleFactory('er', (diagram) => diagram, () => false);
 
 /** Entidad fuerte sin clave: sus filas no se podrían distinguir unas de otras. */
 export const entityWithoutKey = rule(

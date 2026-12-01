@@ -1,19 +1,10 @@
-import { addNodeBeside, anchorNoteFix, connectNodes, nearestNode, relabelEdges, type Diagram, type DiagramNode, type ValidationIssue, type ValidationRule } from '@/core/model';
+import { addNodeBeside, anchorNoteFix, connectNodes, nearestNode, relabelEdges, type Diagram, type DiagramNode, type ValidationRule } from '@/core/model';
 import { StateArtifact as S, STATE_TYPES } from './artifactTypes';
 import { stateNodeKinds } from './nodeKinds';
+import { createDiagramRuleFactory } from '@/diagrams/shared/defineRule';
 
-type RuleMeta = Omit<ValidationRule, 'diagramType' | 'check'>;
-type Found = Omit<ValidationIssue, 'ruleId' | 'severity' | 'nodeIds' | 'edgeIds'> & { nodeIds?: string[]; edgeIds?: string[] };
-
-/** Crea una regla: describe lo que encontró; id y gravedad los pone este envoltorio. */
-function rule(meta: RuleMeta, find: (diagram: Diagram) => Found[]): ValidationRule {
-  return {
-    ...meta,
-    diagramType: 'state',
-    check: (diagram) =>
-      diagram.nodes.length === 0 ? [] : find(diagram).map((found) => ({ ruleId: meta.id, severity: meta.severity, nodeIds: [], edgeIds: [], ...found })),
-  };
-}
+/** Crea una regla: describe lo que encontró; id y gravedad los pone el envoltorio común. */
+const rule = createDiagramRuleFactory('state');
 
 const name = (node: DiagramNode | undefined) => `«${node?.label.trim() || 'sin nombre'}»`;
 const transitions = (diagram: Diagram) => diagram.edges.filter((edge) => edge.artifactType === S.transition);

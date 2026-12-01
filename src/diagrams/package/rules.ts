@@ -1,18 +1,9 @@
-import { anchorNoteFix, type Diagram, type DiagramEdge, type DiagramNode, type ValidationIssue, type ValidationRule } from '@/core/model';
+import { anchorNoteFix, type Diagram, type DiagramEdge, type DiagramNode, type ValidationRule } from '@/core/model';
 import { DEPENDENCY_TYPES, PackageArtifact as P } from './artifactTypes';
+import { createDiagramRuleFactory } from '@/diagrams/shared/defineRule';
 
-type RuleMeta = Omit<ValidationRule, 'diagramType' | 'check'>;
-type Found = Omit<ValidationIssue, 'ruleId' | 'severity' | 'nodeIds' | 'edgeIds'> & { nodeIds?: string[]; edgeIds?: string[] };
-
-/** Crea una regla: describe lo que encontró; id y gravedad los pone este envoltorio. */
-function rule(meta: RuleMeta, find: (diagram: Diagram) => Found[]): ValidationRule {
-  return {
-    ...meta,
-    diagramType: 'package',
-    check: (diagram) =>
-      diagram.nodes.length === 0 ? [] : find(diagram).map((found) => ({ ruleId: meta.id, severity: meta.severity, nodeIds: [], edgeIds: [], ...found })),
-  };
-}
+/** Crea una regla: describe lo que encontró; id y gravedad los pone el envoltorio común. */
+const rule = createDiagramRuleFactory('package');
 
 const name = (node: DiagramNode | undefined) => `«${node?.label.trim() || 'sin nombre'}»`;
 const isDependency = (edge: DiagramEdge) => DEPENDENCY_TYPES.includes(edge.artifactType);

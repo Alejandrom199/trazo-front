@@ -1,9 +1,10 @@
-import { addEdge, addNode, createEmptyDiagram, DEFAULT_EDGE_SHAPE, type Diagram, type Position, type Size, type Template } from '@/core/model';
+import { DEFAULT_EDGE_SHAPE, type Position, type Size } from '@/core/model';
+import { createTemplateDraft } from '@/diagrams/shared/templateDraft';
 import { PackageArtifact as P } from '../artifactTypes';
 import { initialPackageEdge, resolvePackageConnection } from '../connections';
 import { packageNodeKinds } from '../nodeKinds';
 
-export type TemplateInfo = Omit<Template, 'diagram' | 'diagramType'>;
+export type { TemplateInfo } from '@/diagrams/shared/templateDraft';
 
 interface ConnectOptions {
   /** «import» o «access» en lugar de una dependencia simple. */
@@ -18,16 +19,11 @@ interface ConnectOptions {
  * por la misma regla que usa el editor.
  */
 export function createPackageTemplateBuilder() {
-  let diagram: Diagram = createEmptyDiagram({ diagramType: 'package', name: '' }, new Date(0));
-  let sequence = 0;
-  const nextId = () => `p${++sequence}`;
+  const draft = createTemplateDraft('package', packageNodeKinds, 'p');
+  const nextId = draft.nextId;
 
   function add(artifactType: string, label: string, position: Position, size?: Size, parentId: string | null = null): string {
-    const kind = packageNodeKinds[artifactType];
-    if (!kind) throw new Error(`Artefacto desconocido en plantilla: "${artifactType}".`);
-    const id = nextId();
-    diagram = addNode(diagram, { id, artifactType, label, position, size: size ?? { ...kind.defaultSize }, parentId, props: { ...kind.defaultProps }, notes: '', locked: false });
-    return id;
+    return draft.node(artifactType, label, position, { size, parentId });
   }
 
   return {
@@ -36,11 +32,10 @@ export function createPackageTemplateBuilder() {
     note: (label: string, position: Position, size?: Size) => add(P.note, label, position, size),
 
     connect(sourceId: string, targetId: string, options: ConnectOptions = {}): void {
-      const result = resolvePackageConnection(diagram, sourceId, targetId);
-      if (!result.allowed) throw new Error(`Plantilla inválida (${sourceId} → ${targetId}): ${result.reason}`);
+      const result = { edgeType: draft.resolve(resolvePackageConnection, sourceId, targetId) };
       const edgeType = result.edgeType === P.dependency && options.as ? options.as : result.edgeType;
       const initial = initialPackageEdge(edgeType);
-      diagram = addEdge(diagram, {
+      draft.edge({
         id: nextId(),
         artifactType: edgeType,
         sourceId,
@@ -53,8 +48,6 @@ export function createPackageTemplateBuilder() {
       });
     },
 
-    build(info: TemplateInfo): Template {
-      return { ...info, diagramType: 'package', diagram: { ...diagram, id: info.id, name: info.name, description: info.description, templateId: info.id } };
-    },
+    build: draft.build,
   };
 }
