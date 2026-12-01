@@ -13,6 +13,7 @@ export * from './edgeLabel';
 export * from './arrange';
 export * from './autoLayout';
 export * from './diagramDiff';
+export * from './projectSearch';
 export * from './clipboard';
 export * from './layers';
 export * from './umlTaxonomy';

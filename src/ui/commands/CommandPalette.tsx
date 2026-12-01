@@ -1,3 +1,4 @@
+import { useReactFlow } from '@xyflow/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAddArtifactAtCenter } from '@/canvas/placeArtifact';
 import { useActiveModule } from '@/canvas/useActiveModule';
@@ -5,6 +6,7 @@ import { diagramToJson, downloadText, toFileName } from '@/ui/files/fileTransfer
 import { navigate, useRoute } from '@/ui/navigation/route';
 import { openSampleProject } from '@/ui/projects/projectActions';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
+import { searchProject, type Diagram, type SearchHit } from '@/core/model';
 import { diagramRegistry } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
@@ -44,6 +46,53 @@ export function CommandPalette() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [setOpen]);
+
+  // Búsqueda en el contenido: todos los diagramas guardados (el abierto, con sus
+  // últimos cambios) y los requisitos y casos de prueba del proyecto abierto.
+  const openDiagram = useDiagramStore((state) => state.diagram);
+  const { fitView } = useReactFlow();
+  const savedDiagrams = useMemo(() => {
+    if (!open) return [];
+    const repository = usePersistenceStore.getState().repository;
+    return summaries.map((summary) => repository?.load(summary.id)).filter((diagram): diagram is Diagram => Boolean(diagram));
+  }, [open, summaries]);
+  const contentItems = useMemo((): Runnable[] => {
+    if (!open || query.trim().length < 2) return [];
+    const diagrams = [...(openDiagram ? [openDiagram] : []), ...savedDiagrams.filter((diagram) => diagram.id !== openDiagram?.id)];
+    const hits = searchProject(
+      {
+        diagrams,
+        requirements: project?.requirements,
+        testCases: project?.testCases,
+        artifactName: (diagram, type) => (diagramRegistry.has(diagram.diagramType) ? diagramRegistry.get(diagram.diagramType).artifacts.find((artifact) => artifact.type === type)?.name ?? '' : ''),
+      },
+      query,
+    );
+    const reveal = (hit: SearchHit) => {
+      const target = diagrams.find((diagram) => diagram.id === hit.diagramId);
+      if (target && target.id !== useDiagramStore.getState().diagram?.id) useDiagramStore.getState().openDiagram(target);
+      if (hit.kind === 'node' || hit.kind === 'edge') {
+        const edge = hit.kind === 'edge' ? target?.edges.find((item) => item.id === hit.elementId) : undefined;
+        const nodeIds = hit.kind === 'node' ? [hit.elementId as string] : edge ? [edge.sourceId, edge.targetId] : [];
+        useDiagramStore.getState().setSelection({ nodeIds: hit.kind === 'node' ? nodeIds : [], edgeIds: edge ? [edge.id] : [] });
+        // Después de que el lienzo encuadre el diagrama recién abierto, se acerca a lo encontrado.
+        window.setTimeout(() => void fitView({ nodes: nodeIds.map((id) => ({ id })), padding: 0.6, maxZoom: 1.2, duration: 300 }), 150);
+      }
+      if (hit.kind === 'testCase') useUiStore.getState().setInspectorTab('narration');
+    };
+    const KIND: Record<SearchHit['kind'], string> = { diagram: 'Diagrama', node: 'Elemento', edge: 'Conexión', requirement: 'Requisito', testCase: 'Caso de prueba' };
+    return hits.map((hit, index) => ({
+      id: `content:${index}:${hit.kind}:${hit.elementId ?? hit.diagramId}`,
+      group: `En el contenido · ${KIND[hit.kind]}`,
+      label: hit.title,
+      hint: [hit.diagramName && hit.kind !== 'diagram' ? `«${hit.diagramName}»` : '', `${hit.field}: ${hit.snippet}`].filter(Boolean).join(' · '),
+      run: () => {
+        setOpen(false);
+        if (hit.kind === 'requirement') useUiStore.getState().setRequirementsOpen(true, hit.elementId ?? null);
+        else reveal(hit);
+      },
+    }));
+  }, [open, query, openDiagram, savedDiagrams, project, fitView, setOpen]);
 
   const commands = useMemo(() => {
     const items: Runnable[] = [];
@@ -153,7 +202,7 @@ export function CommandPalette() {
     return items;
   }, [addAtCenter, module, project, route.page, setOpen, summaries]);
 
-  const visible = filterCommands(commands, query);
+  const visible = [...filterCommands(commands, query), ...contentItems];
   const selected = visible[Math.min(cursor, Math.max(visible.length - 1, 0))];
 
   if (!open) return null;
@@ -179,7 +228,7 @@ export function CommandPalette() {
               selected.run();
             }
           }}
-          placeholder="Buscar artefactos, diagramas, acciones…"
+          placeholder="Buscar artefactos, diagramas, acciones o dentro de todo tu trabajo…"
           aria-label="Buscar"
           className="border-b border-line bg-transparent px-4 py-3 text-sm text-ink-900 outline-none placeholder:text-ink-400"
         />
