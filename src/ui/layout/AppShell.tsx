@@ -20,6 +20,7 @@ import { DiagramLinkPicker } from '@/ui/projects/DiagramLinkPicker';
 import { EditorTutorial } from '@/ui/tutorial/EditorTutorial';
 import { useUiStore } from '@/ui/uiStore';
 import { ProjectPanel } from '@/ui/projects/ProjectPanel';
+import { BackupReminder } from '@/ui/projects/BackupReminder';
 import { AppHeader } from './AppHeader';
 
 /*
@@ -101,6 +102,7 @@ export function AppShell() {
                 </div>
               </div>
               <EditorTutorial />
+              <BackupReminder />
 
               {notice && (
                 <div
