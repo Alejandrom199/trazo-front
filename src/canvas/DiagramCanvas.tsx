@@ -162,7 +162,7 @@ export function DiagramCanvas() {
       });
       // Deja solo la flecha nueva seleccionada para poder cambiar su tipo al instante.
       store().setSelection({ nodeIds: [], edgeIds: [id] });
-      useUiStore.getState().setInspectorTab('properties');
+      useUiStore.getState().showElement('properties');
     },
     [module, showNotice],
   );
@@ -316,13 +316,13 @@ function openContextMenu(
 function publishNodeClick(event: ReactMouseEvent, nodeId: string): void {
   if (event.shiftKey) return;
   store().setSelection({ nodeIds: [nodeId], edgeIds: [] });
-  useUiStore.getState().setInspectorTab('properties');
+  useUiStore.getState().setInspectorTab('element');
 }
 
 function publishEdgeClick(event: ReactMouseEvent, edgeId: string): void {
   if (event.shiftKey) return;
   store().setSelection({ nodeIds: [], edgeIds: [edgeId] });
-  useUiStore.getState().setInspectorTab('properties');
+  useUiStore.getState().setInspectorTab('element');
 }
 
 /** Distancia en pantalla a la que una guía atrae al nodo: igual a cualquier zoom. */

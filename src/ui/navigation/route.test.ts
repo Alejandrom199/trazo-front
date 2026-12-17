@@ -6,6 +6,13 @@ describe('rutas por hash', () => {
     ['', { page: 'editor' }],
     ['#/', { page: 'editor' }],
     ['#/otra-cosa', { page: 'editor' }],
+    ['#/mapa', { page: 'editor', screen: { kind: 'map' } }],
+    ['#/requisitos', { page: 'editor', screen: { kind: 'requirements', requirementId: null } }],
+    ['#/requisitos/r-1', { page: 'editor', screen: { kind: 'requirements', requirementId: 'r-1' } }],
+    ['#/ers', { page: 'editor', screen: { kind: 'ers' } }],
+    ['#/versiones', { page: 'editor', screen: { kind: 'versions' } }],
+    ['#/caso-de-uso/n%201', { page: 'editor', screen: { kind: 'useCase', nodeId: 'n 1' } }],
+    ['#/caso-de-uso', { page: 'editor' }],
     ['#/aprender', { page: 'learn' }],
     ['#/aprender/', { page: 'learn' }],
     ['#/aprender/flow-uml', { page: 'learn-flow' }],
@@ -18,7 +25,7 @@ describe('rutas por hash', () => {
     expect(parseRoute(hash)).toEqual(route);
   });
 
-  it.each<Route>([{ page: 'editor' }, { page: 'learn' }, { page: 'learn-flow' }, { page: 'learn-spec', section: null }, { page: 'learn-spec', section: 'funcional' }, { page: 'learn-diagram', diagramType: 'activity' }, { page: 'learn-diagram', diagramType: 'class', artifactType: 'association' }])(
+  it.each<Route>([{ page: 'editor' }, { page: 'editor', screen: { kind: 'requirements', requirementId: 'r 1' } }, { page: 'editor', screen: { kind: 'useCase', nodeId: 'n/2' } }, { page: 'editor', screen: { kind: 'map' } }, { page: 'learn' }, { page: 'learn-flow' }, { page: 'learn-spec', section: null }, { page: 'learn-spec', section: 'funcional' }, { page: 'learn-diagram', diagramType: 'activity' }, { page: 'learn-diagram', diagramType: 'class', artifactType: 'association' }])(
     'Ida y vuelta: %j',
     (route) => {
       expect(parseRoute(routeToHash(route))).toEqual(route);

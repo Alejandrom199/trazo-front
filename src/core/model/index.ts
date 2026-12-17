@@ -31,3 +31,4 @@ export * from './projectDocument';
 export * from './projectMap';
 export * from './requirements';
 export * from './requirementGuide';
+export * from './backupReminder';

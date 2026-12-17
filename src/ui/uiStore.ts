@@ -9,7 +9,12 @@ const TUTORIAL_KEY = 'trazo.tutorial';
 const MAX_RECENT_ARTIFACTS = 4;
 
 export type Theme = 'light' | 'dark';
-export type InspectorTab = 'properties' | 'explanation' | 'problems' | 'narration' | 'traceability';
+/**
+ * Pestañas del inspector, por alcance: «element» es lo seleccionado; las demás,
+ * el diagrama entero (sus problemas, probarlo recorriéndolo y sus vínculos).
+ */
+export type InspectorTab = 'element' | 'problems' | 'test' | 'traceability';
+export type ElementView = 'properties' | 'explanation';
 
 /**
  * Preferencias de la interfaz (no forman parte del diagrama ni del historial).
@@ -32,51 +37,41 @@ interface UiState {
   /** Navegador lateral del proyecto activo. */
   projectSidebarOpen: boolean;
   setProjectSidebarOpen: (open: boolean) => void;
-  /** Inspector estable del editor: una sola superficie para selección, teoría, validación y narración. */
+  /** Inspector estable del editor: una sola superficie para la selección y para el diagrama entero. */
   inspectorOpen: boolean;
   setInspectorOpen: (open: boolean) => void;
   inspectorTab: InspectorTab;
+  /** Cambia de pestaña (y abre el inspector). En «Elemento» conserva la vista que se estaba usando. */
   setInspectorTab: (tab: InspectorTab) => void;
+  /** Qué muestra la pestaña «Elemento»: sus propiedades para editarlas o qué es ese artefacto. */
+  elementView: ElementView;
+  /** Abre la pestaña «Elemento» en la vista pedida. */
+  showElement: (view: ElementView) => void;
   /** Tira de herramientas de artefactos sobre el lienzo: visible hasta que el usuario la oculte (botón o tecla A). */
   artifactToolsVisible: boolean;
   setArtifactToolsVisible: (visible: boolean) => void;
   /** Últimos artefactos agregados (más reciente primero); el menú del lienzo los ofrece primero. */
   recentArtifacts: string[];
   rememberArtifact: (artifactType: string) => void;
-  /** Pestaña del popup del lienzo; se recuerda para el siguiente elemento que se clique. */
-  popoverTab: PopoverTab;
-  setPopoverTab: (tab: PopoverTab) => void;
   /** Aviso breve para el usuario (p. ej. un archivo que no se pudo importar). */
   notice: string | null;
   showNotice: (message: string) => void;
   /** Artefacto abierto desde la vista rápida, cuando el lienzo no tiene selección. */
   pinnedExplanation: string | null;
   setPinnedExplanation: (artifactType: string | null) => void;
+  /** Hoja de atajos de teclado (tecla ?). */
+  shortcutsOpen: boolean;
+  setShortcutsOpen: (open: boolean) => void;
   commandPaletteOpen: boolean;
   setCommandPaletteOpen: (open: boolean) => void;
   /** Nodo recién colocado que espera elegir el diagrama que enlaza (p. ej. un subproceso). */
-  /** Mapa del proyecto: vista de sus diagramas y cómo se relacionan. */
-  projectMapOpen: boolean;
-  setProjectMapOpen: (open: boolean) => void;
   /**
-   * Lo que el mapa debe destacar al abrirse (p. ej. el impacto de un requisito):
-   * los demás diagramas se atenúan. null: el mapa normal.
+   * Lo que el mapa del proyecto (#/mapa) debe destacar al abrirse (p. ej. el
+   * impacto de un requisito): los demás diagramas se atenúan. null: el mapa normal.
+   * Las pantallas del proyecto en sí viven en la URL (ver navigation/route).
    */
   mapFocus: { label: string; diagramIds: string[] } | null;
   setMapFocus: (focus: { label: string; diagramIds: string[] } | null) => void;
-  /** Pantalla de requisitos (lista y matriz); `requirementId` lo deja elegido al abrir. */
-  requirementsOpen: boolean;
-  requirementsFocusId: string | null;
-  setRequirementsOpen: (open: boolean, requirementId?: string | null) => void;
-  /** Documento ERS del proyecto (vista previa y salidas). */
-  ersOpen: boolean;
-  setErsOpen: (open: boolean) => void;
-  /** Versiones del diagrama abierto (guardar, comparar, restaurar). */
-  versionsOpen: boolean;
-  setVersionsOpen: (open: boolean) => void;
-  /** Caso de uso cuya ficha está abierta (en el diagrama abierto). */
-  useCaseSheetNodeId: string | null;
-  setUseCaseSheetNodeId: (nodeId: string | null) => void;
   linkPickerNodeId: string | null;
   setLinkPickerNodeId: (nodeId: string | null) => void;
   tutorialStatus: TutorialStatus;
@@ -92,8 +87,6 @@ interface UiState {
 }
 
 export type TutorialStatus = 'offer' | 'active' | 'dismissed' | 'done';
-
-export type PopoverTab = 'properties' | 'explanation';
 
 const NOTICE_DURATION_MS = 4000;
 let noticeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -189,8 +182,10 @@ export const useUiStore = create<UiState>()((set) => ({
   },
   inspectorOpen: typeof window !== 'undefined' && window.matchMedia?.('(min-width: 1024px)').matches,
   setInspectorOpen: (open) => set({ inspectorOpen: open }),
-  inspectorTab: 'properties',
+  inspectorTab: 'element',
   setInspectorTab: (tab) => set({ inspectorTab: tab, inspectorOpen: true }),
+  elementView: 'properties',
+  showElement: (view) => set({ inspectorTab: 'element', elementView: view, inspectorOpen: true }),
   artifactToolsVisible: readArtifactToolsVisible(),
   setArtifactToolsVisible: (visible) => {
     try {
@@ -211,8 +206,6 @@ export const useUiStore = create<UiState>()((set) => ({
       }
       return { recentArtifacts };
     }),
-  popoverTab: 'properties',
-  setPopoverTab: (tab) => set({ popoverTab: tab }),
   notice: null,
   showNotice: (message) => {
     clearTimeout(noticeTimer);
@@ -223,19 +216,10 @@ export const useUiStore = create<UiState>()((set) => ({
   setPinnedExplanation: (artifactType) => set({ pinnedExplanation: artifactType }),
   commandPaletteOpen: false,
   setCommandPaletteOpen: (open) => set({ commandPaletteOpen: open }),
-  projectMapOpen: false,
-  setProjectMapOpen: (open) => set({ projectMapOpen: open }),
+  shortcutsOpen: false,
+  setShortcutsOpen: (open) => set({ shortcutsOpen: open }),
   mapFocus: null,
   setMapFocus: (focus) => set({ mapFocus: focus }),
-  requirementsOpen: false,
-  requirementsFocusId: null,
-  setRequirementsOpen: (open, requirementId = null) => set({ requirementsOpen: open, requirementsFocusId: requirementId }),
-  ersOpen: false,
-  setErsOpen: (open) => set({ ersOpen: open }),
-  versionsOpen: false,
-  setVersionsOpen: (open) => set({ versionsOpen: open }),
-  useCaseSheetNodeId: null,
-  setUseCaseSheetNodeId: (nodeId) => set({ useCaseSheetNodeId: nodeId }),
   linkPickerNodeId: null,
   setLinkPickerNodeId: (nodeId) => set({ linkPickerNodeId: nodeId }),
   tutorialStatus: readTutorial(),

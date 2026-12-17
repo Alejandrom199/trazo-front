@@ -1,4 +1,4 @@
-import { readLinkedDiagramId, withLinkedDiagram } from '@/core/model';
+import { exportedRecord, readLinkedDiagramId, withLinkedDiagram } from '@/core/model';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { projectFromJson, projectToJson } from '@/core/persistence/projectFormat';
 import { diagramRegistry } from '@/core/registry';
@@ -6,6 +6,7 @@ import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
 import { createId } from '@/core/utils/id';
 import { downloadText, toFileName } from '@/ui/files/fileTransfer';
+import { writeBackupRecord } from './backupRecords';
 
 /**
  * Exportar e importar un proyecto completo (.trazo-project). Cada función
@@ -25,6 +26,7 @@ export function exportActiveProject(): string | null {
     .filter((diagram) => diagram !== null && diagram !== undefined);
   if (diagrams.length === 0) return 'El proyecto todavía no tiene diagramas guardados.';
   downloadText(projectToJson(active, diagrams), `${toFileName(active.name)}.trazo-project`, 'application/json');
+  writeBackupRecord(active.id, exportedRecord(new Date()));
   return null;
 }
 

@@ -371,7 +371,7 @@ function buildActions(menu: MenuState, module: DiagramModule, diagram: Diagram):
     icon: faBookOpen,
     run: () => {
       store.setSelection(targetKind === 'node' ? { nodeIds: [id], edgeIds: [] } : { nodeIds: [], edgeIds: [id] });
-      useUiStore.getState().setInspectorTab('explanation');
+      useUiStore.getState().showElement('explanation');
     },
   };
 

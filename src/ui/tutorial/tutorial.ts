@@ -14,7 +14,7 @@ export const TUTORIAL_STEPS = [
   { title: 'Cámbiale el nombre', body: 'Haz doble clic en una figura con texto y escribe un nombre que diga qué representa. Un nodo inicial no lleva nombre: usa una acción, una clase o un caso de uso.' },
   { title: 'Conecta dos elementos', body: 'Arrastra desde el borde de una figura hasta otra.' },
   { title: 'Corrige un problema', body: 'Abre Problemas en el inspector. Si hay avisos, corrige uno; si no hay, ya puedes seguir.' },
-  { title: 'Abre la narración', body: 'En el inspector, elige Narración para oír el diagrama paso a paso.' },
+  { title: 'Prueba el diagrama', body: 'En el inspector, elige Probar para recorrerlo paso a paso o leerlo narrado.' },
   { title: 'Exporta el resultado', body: 'En Archivo, exporta el diagrama como JSON o como imagen.' },
 ] as const;
 
@@ -51,7 +51,7 @@ export function tutorialStepDone(step: number, start: TutorialSnapshot, now: Tut
     case 3:
       return start.issueCount > 0 ? now.issueCount < start.issueCount : now.inspectorTab === 'problems';
     case 4:
-      return now.inspectorTab === 'narration';
+      return now.inspectorTab === 'test';
     case 5:
       return now.exportOnStep === 5;
     default:

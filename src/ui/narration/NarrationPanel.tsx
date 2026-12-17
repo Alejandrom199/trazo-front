@@ -23,17 +23,20 @@ import { useActiveModule } from '@/canvas/useActiveModule';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { ScenariosView } from '@/ui/scenarios/ScenariosView';
 import { WalkthroughView } from './WalkthroughView';
-import { useWalkthroughStore } from './walkthroughStore';
 
 const NARRATION_PREFIX = 'narration:';
 type NarrationView = 'visual' | 'text';
-/** Qué muestra el panel: la narración completa, el recorrido paso a paso o los escenarios (caminos y casos de prueba). */
+/**
+ * Qué muestra la pestaña «Probar»: recorrer el diagrama paso a paso (en uno de
+ * estados, simularlo), sus escenarios (caminos y casos de prueba) o la narración
+ * completa en texto. Sin recorrido en el módulo, solo la narración.
+ */
 type NarrationMode = 'narration' | 'walkthrough' | 'scenarios';
 
 const MODES: { id: NarrationMode; label: string; icon: IconDefinition; title: string }[] = [
-  { id: 'narration', label: 'Narración', icon: faListUl, title: 'El proceso contado en texto' },
   { id: 'walkthrough', label: 'Recorrido', icon: faRoute, title: 'Recorrido paso a paso, eligiendo en cada decisión' },
   { id: 'scenarios', label: 'Escenarios', icon: faListCheck, title: 'Caminos posibles y casos de prueba' },
+  { id: 'narration', label: 'Narración', icon: faListUl, title: 'El proceso contado en texto' },
 ];
 
 const KIND_PRESENTATION: Record<NarrationKind, { label: string; icon: IconDefinition; marker: string }> = {
@@ -53,8 +56,8 @@ function isNumbered(line: NarrationLine): boolean {
 }
 
 /**
- * "Explicar diagrama": la narración del módulo activo, recalculada en vivo.
- * Clic en una línea = resalta (y el lienzo encuadra) los elementos que describe.
+ * Pestaña «Probar» del inspector. La narración del módulo activo se recalcula
+ * en vivo; clic en una línea = resalta (y el lienzo encuadra) los elementos que describe.
  */
 export function NarrationPanel() {
   const module = useActiveModule();
@@ -63,8 +66,8 @@ export function NarrationPanel() {
   const setHighlight = useHighlightStore((state) => state.setHighlight);
   const [copied, setCopied] = useState(false);
   const [view, setView] = useState<NarrationView>('visual');
-  // Con un recorrido en curso (p. ej. tras entrar a un subproceso), el panel se abre en él.
-  const [mode, setMode] = useState<NarrationMode>(() => (useWalkthroughStore.getState().frames.length > 0 ? 'walkthrough' : 'narration'));
+  // Probar empieza por recorrer; sin recorrido en el módulo, el valor no importa: solo hay narración.
+  const [mode, setMode] = useState<NarrationMode>('walkthrough');
 
   const lines = useMemo(() => (diagram && module ? module.narrate(diagram) : []), [diagram, module]);
   const stepNumbers = useMemo(() => {
@@ -100,7 +103,7 @@ export function NarrationPanel() {
       {/* Cabecera: solo el modo. Las opciones de cada vista van dentro de ella. */}
       <header className="shrink-0 border-b border-line px-3 py-2">
         {walkthrough ? (
-          <div role="tablist" aria-label="Modo de la narración" className="grid grid-cols-3 gap-1 rounded-lg bg-canvas p-1">
+          <div role="tablist" aria-label="Cómo probar el diagrama" className="grid grid-cols-3 gap-1 rounded-lg bg-canvas p-1">
             {MODES.map((option) => (
               <button
                 key={option.id}

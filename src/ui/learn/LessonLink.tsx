@@ -6,7 +6,8 @@ import { navigate } from '@/ui/navigation/route';
 /**
  * Enlace del editor a la parte de la lección que explica lo que se está
  * llenando. La teoría vive en Aprender; aquí solo un recordatorio de una línea.
- * `onLeave` cierra lo que tape la página (p. ej. un diálogo a pantalla completa).
+ * `onLeave` cierra lo que tape la página y no viva en la URL (las pantallas del
+ * proyecto, como Requisitos, ya se ocultan solas al salir del editor).
  */
 export function LessonLink({ lesson, label, reminder, onLeave }: { lesson: SpecLessonId; label: string; reminder?: string; onLeave?: () => void }) {
   return (

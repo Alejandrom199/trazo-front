@@ -9,12 +9,14 @@ import { diagramToJson, downloadText, downloadUrl, toFileName } from '@/ui/files
 import { importTrazoFile, TRAZO_FILE_ACCEPT } from '@/ui/files/importTrazoFile';
 import { useUiStore } from '@/ui/uiStore';
 import { DropdownMenu, MenuItem, MenuSection } from './menu';
+import { openScreen } from '@/ui/navigation/route';
 
 const current = () => useDiagramStore.getState().diagram;
 
 /**
- * Menú «Archivo»: lo del diagrama abierto. Crear o abrir otro, importarlo y
- * exportarlo (imagen o .json). Lo del proyecto vive en su propio menú.
+ * Menú «Archivo»: lo del diagrama abierto. Crear o abrir otro, exportarlo
+ * (imagen o .json) y el único «Importar…» de la app, que reconoce solo si el
+ * archivo es un diagrama o un proyecto. Lo demás del proyecto vive en su menú.
  */
 export function FileMenu() {
   const [busy, setBusy] = useState(false);
@@ -88,8 +90,8 @@ export function FileMenu() {
           <>
             <MenuSection title="Diagrama">
               <MenuItem icon={faFolderOpen} label="Nuevo o abrir…" hint="En blanco, tus diagramas o un ejemplo" onClick={() => { close(); useUiStore.getState().setGalleryOpen(true); }} />
-              <MenuItem icon={faFileImport} label="Importar archivo…" hint="Un diagrama (.json) o un proyecto (.trazo-project) de Trazo" onClick={() => { close(); fileInputRef.current?.click(); }} />
-              <MenuItem icon={faClockRotateLeft} label="Versiones…" hint="Guarda una foto, compárala con lo actual o vuelve a ella" disabled={!current()} onClick={() => { close(); useUiStore.getState().setVersionsOpen(true); }} />
+              <MenuItem icon={faFileImport} label="Importar…" hint="Un diagrama (.json) o un proyecto completo (.trazo-project); se reconoce solo" onClick={() => { close(); fileInputRef.current?.click(); }} />
+              <MenuItem icon={faClockRotateLeft} label="Versiones…" hint="Guarda una foto, compárala con lo actual o vuelve a ella" disabled={!current()} onClick={() => { close(); openScreen({ kind: 'versions' }); }} />
             </MenuSection>
             <MenuSection title="Exportar">
               <MenuItem icon={faFileImage} label="Imagen…" hint="PNG o SVG, con fondo claro, oscuro o transparente" disabled={!current()} onClick={() => { close(); setExporting(true); }} />

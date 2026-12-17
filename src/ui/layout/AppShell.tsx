@@ -9,6 +9,7 @@ import { ProjectSidebar, ProjectSidebarToggle } from '@/ui/projects/ProjectSideb
 import { TemplateGallery } from '@/ui/templates/TemplateGallery';
 import { TooltipLayer } from '@/ui/tooltip/TooltipLayer';
 import { CommandPalette } from '@/ui/commands/CommandPalette';
+import { ShortcutsDialog } from '@/ui/shortcuts/ShortcutsDialog';
 import { ArtifactsToggle, CanvasSelectionToolbar, ZoomControls } from '@/ui/toolbar/CanvasSelectionToolbar';
 import { CanvasViewControl } from '@/ui/toolbar/CanvasViewControl';
 import { AutoLayoutControl } from '@/ui/toolbar/AutoLayoutControl';
@@ -19,6 +20,7 @@ import { DiagramLinkPicker } from '@/ui/projects/DiagramLinkPicker';
 import { EditorTutorial } from '@/ui/tutorial/EditorTutorial';
 import { useUiStore } from '@/ui/uiStore';
 import { ProjectPanel } from '@/ui/projects/ProjectPanel';
+import { BackupReminder } from '@/ui/projects/BackupReminder';
 import { AppHeader } from './AppHeader';
 
 /*
@@ -55,12 +57,9 @@ export function AppShell() {
   const notice = useUiStore((state) => state.notice);
   const artifactToolsVisible = useUiStore((state) => state.artifactToolsVisible);
   const route = useRoute();
-  const mapOpen = useUiStore((state) => state.projectMapOpen);
-  const requirementsOpen = useUiStore((state) => state.requirementsOpen);
-  const useCaseSheetOpen = useUiStore((state) => state.useCaseSheetNodeId !== null);
-  const ersOpen = useUiStore((state) => state.ersOpen);
-  const versionsOpen = useUiStore((state) => state.versionsOpen);
   const inEditor = route.page === 'editor';
+  // Las pantallas del proyecto viven en la URL (#/mapa, #/requisitos…): Atrás las cierra.
+  const screen = route.page === 'editor' ? route.screen?.kind : undefined;
 
   return (
     <ReactFlowProvider>
@@ -103,6 +102,7 @@ export function AppShell() {
                 </div>
               </div>
               <EditorTutorial />
+              <BackupReminder />
 
               {notice && (
                 <div
@@ -130,12 +130,13 @@ export function AppShell() {
           </>
         )}
         <CommandPalette />
+        <ShortcutsDialog />
         <DiagramLinkPicker />
-        <OnDemand when={mapOpen}><ProjectMap /></OnDemand>
-        <OnDemand when={requirementsOpen}><RequirementsScreen /></OnDemand>
-        <OnDemand when={useCaseSheetOpen}><UseCaseSheetDialog /></OnDemand>
-        <OnDemand when={ersOpen}><ErsDialog /></OnDemand>
-        <OnDemand when={versionsOpen}><VersionsDialog /></OnDemand>
+        <OnDemand when={screen === 'map'}><ProjectMap /></OnDemand>
+        <OnDemand when={screen === 'requirements'}><RequirementsScreen /></OnDemand>
+        <OnDemand when={screen === 'useCase'}><UseCaseSheetDialog /></OnDemand>
+        <OnDemand when={screen === 'ers'}><ErsDialog /></OnDemand>
+        <OnDemand when={screen === 'versions'}><VersionsDialog /></OnDemand>
         <TooltipLayer />
       </div>
     </ReactFlowProvider>

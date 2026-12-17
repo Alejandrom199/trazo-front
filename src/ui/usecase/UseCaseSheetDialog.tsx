@@ -1,6 +1,6 @@
 import { faCheck, faCircleCheck, faCopy, faFileLines, faLightbulb, faPlus, faTriangleExclamation, faUser, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { nodeName, type Diagram, type DiagramNode } from '@/core/model';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
@@ -29,23 +29,22 @@ import { copyTable, escapeHtml } from '@/ui/clipboard';
 import { useCaseSheetHtml } from '@/ui/documents/sheetHtml';
 import { USE_CASE_SHEET_TIPS } from '@/diagrams/usecase/specGuide';
 import { LessonLink } from '@/ui/learn/LessonLink';
-import { useUiStore } from '@/ui/uiStore';
+import { closeScreen, openScreen, useScreen } from '@/ui/navigation/route';
 
-const ui = () => useUiStore.getState();
 /**
  * Ficha de los casos de uso del diagrama abierto: a la izquierda el listado
  * del módulo (código, nombre, actor); a la derecha la ficha del elegido,
  * editable o como tabla de documento, con su revisión.
  */
 export function UseCaseSheetDialog() {
-  const nodeId = useUiStore((state) => state.useCaseSheetNodeId);
+  const nodeId = useScreen('useCase')?.nodeId ?? null;
   const diagram = useDiagramStore((state) => state.diagram);
   if (!nodeId || !diagram) return null;
   return <SheetDialog diagram={diagram} initialId={nodeId} />;
 }
 
 function SheetDialog({ diagram, initialId }: { diagram: Diagram; initialId: string }) {
-  const close = useCallback(() => ui().setUseCaseSheetNodeId(null), []);
+  const close = closeScreen;
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogBehavior(true, dialogRef, close);
   const projectDiagrams = useProjectDiagrams();
@@ -175,7 +174,6 @@ function SheetEditor({ diagram, node, spec }: { diagram: Diagram; node: DiagramN
             lesson="caso-de-uso"
             label="Cómo se escribe una ficha de caso de uso"
             reminder={USE_CASE_SHEET_TIPS[0]}
-            onLeave={() => ui().setUseCaseSheetNodeId(null)}
           />
         </aside>
       </div>
@@ -311,7 +309,7 @@ function ReferencesEditor({ diagramId, nodeId, linked }: { diagramId: string; no
     <div className="space-y-1.5">
       {linked.map((item) => (
         <div key={item.linkId} className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-1.5">
-          <button type="button" onClick={() => ui().setRequirementsOpen(true, project.requirements.find((requirement) => requirement.code === item.code)?.id)} className="flex min-w-0 flex-1 items-center gap-2 text-left">
+          <button type="button" onClick={() => openScreen({ kind: 'requirements', requirementId: project.requirements.find((requirement) => requirement.code === item.code)?.id ?? null })} className="flex min-w-0 flex-1 items-center gap-2 text-left">
             <span className="shrink-0 rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-accent">{item.code}</span>
             <span className="truncate text-sm text-ink-900 hover:text-accent">{item.title}</span>
           </button>

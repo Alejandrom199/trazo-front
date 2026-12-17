@@ -16,3 +16,20 @@ prepareIndexedDbStorage(localBrowserStorage())
     setActiveStorageKind(local ? 'localStorage' : 'none');
   })
   .then(() => import('./start'));
+
+// Instalable y sin conexión: solo en producción (en desarrollo la caché taparía los cambios).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/sw.js')
+      .then(() => navigator.serviceWorker.ready)
+      .then((registration) => {
+        // Lo que ya se cargó antes de que el worker existiera (la primera visita) también se guarda.
+        const urls = performance.getEntriesByType('resource').map((entry) => entry.name);
+        registration.active?.postMessage({ type: 'cache', urls });
+      })
+      .catch(() => {
+        // Sin service worker la app funciona igual; solo no abre sin conexión.
+      });
+  });
+}

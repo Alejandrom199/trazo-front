@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useMemo, useState } from 'react';
 import type { DiagramProject } from '@/core/model';
 import { useProjectStore } from '@/core/store/projectStore';
-import { useUiStore } from '@/ui/uiStore';
+import { openScreen } from '@/ui/navigation/route';
 
 const selectClass = 'min-w-0 flex-1 rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink-900 outline-none focus:border-accent';
 
@@ -21,7 +21,7 @@ export function RequirementLinks({ project, diagramId, elementId, title }: { pro
   const linkedIds = new Set(links.map((link) => link.requirementId));
   const available = project.requirements.filter((requirement) => !linkedIds.has(requirement.id) && requirement.status !== 'descartado');
   const store = () => useProjectStore.getState();
-  const openRequirement = (id: string) => useUiStore.getState().setRequirementsOpen(true, id);
+  const openRequirement = (id: string) => openScreen({ kind: 'requirements', requirementId: id ?? null });
 
   function link() {
     if (chosen === 'new') {

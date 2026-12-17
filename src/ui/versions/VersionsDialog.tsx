@@ -1,6 +1,6 @@
 import { faClockRotateLeft, faClone, faCodeCompare, faFloppyDisk, faTrashCan, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { diffDiagrams, diffSize, nodeName as labelOf, type Diagram, type DiagramDiff, type DiagramEdge, type DiagramNode } from '@/core/model';
 import { diagramRegistry } from '@/core/registry';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
@@ -8,6 +8,7 @@ import type { DiagramVersion } from '@/core/persistence/versionRepository';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
 import { useUiStore } from '@/ui/uiStore';
+import { closeScreen } from '@/ui/navigation/route';
 
 const dateFormat = new Intl.DateTimeFormat('es', { dateStyle: 'medium', timeStyle: 'short' });
 const when = (iso: string) => dateFormat.format(new Date(iso));
@@ -27,7 +28,7 @@ export function saveNamedVersion(name: string): DiagramVersion | null {
  * deshacer, y antes se guarda lo actual) o se abre como un diagrama aparte.
  */
 export function VersionsDialog() {
-  const close = useCallback(() => useUiStore.getState().setVersionsOpen(false), []);
+  const close = closeScreen;
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogBehavior(true, dialogRef, close);
   const diagram = useDiagramStore((state) => state.diagram);

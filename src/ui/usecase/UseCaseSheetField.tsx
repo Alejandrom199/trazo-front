@@ -2,7 +2,7 @@ import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { DiagramNode } from '@/core/model';
 import { readSpec } from '@/diagrams/usecase/spec';
-import { useUiStore } from '@/ui/uiStore';
+import { openScreen } from '@/ui/navigation/route';
 
 /** Acceso a la ficha del caso de uso desde sus propiedades. */
 export function UseCaseSheetField({ node }: { node: DiagramNode }) {
@@ -11,7 +11,7 @@ export function UseCaseSheetField({ node }: { node: DiagramNode }) {
   return (
     <button
       type="button"
-      onClick={() => useUiStore.getState().setUseCaseSheetNodeId(node.id)}
+      onClick={() => openScreen({ kind: 'useCase', nodeId: node.id })}
       className="flex w-full items-center gap-3 rounded-xl border border-line px-3 py-2.5 text-left hover:border-accent/50 hover:bg-accent-soft/40"
     >
       <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"><FontAwesomeIcon icon={faFileLines} className="text-sm" /></span>

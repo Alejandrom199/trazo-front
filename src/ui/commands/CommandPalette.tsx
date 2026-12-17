@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAddArtifactAtCenter } from '@/canvas/placeArtifact';
 import { useActiveModule } from '@/canvas/useActiveModule';
 import { diagramToJson, downloadText, toFileName } from '@/ui/files/fileTransfer';
-import { navigate, useRoute } from '@/ui/navigation/route';
+import { navigate, openScreen, useRoute } from '@/ui/navigation/route';
 import { openSampleProject } from '@/ui/projects/projectActions';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { searchProject, type Diagram, type SearchHit } from '@/core/model';
@@ -78,7 +78,7 @@ export function CommandPalette() {
         // Después de que el lienzo encuadre el diagrama recién abierto, se acerca a lo encontrado.
         window.setTimeout(() => void fitView({ nodes: nodeIds.map((id) => ({ id })), padding: 0.6, maxZoom: 1.2, duration: 300 }), 150);
       }
-      if (hit.kind === 'testCase') useUiStore.getState().setInspectorTab('narration');
+      if (hit.kind === 'testCase') useUiStore.getState().setInspectorTab('test');
     };
     const KIND: Record<SearchHit['kind'], string> = { diagram: 'Diagrama', node: 'Elemento', edge: 'Conexión', requirement: 'Requisito', testCase: 'Caso de prueba' };
     return hits.map((hit, index) => ({
@@ -88,7 +88,7 @@ export function CommandPalette() {
       hint: [hit.diagramName && hit.kind !== 'diagram' ? `«${hit.diagramName}»` : '', `${hit.field}: ${hit.snippet}`].filter(Boolean).join(' · '),
       run: () => {
         setOpen(false);
-        if (hit.kind === 'requirement') useUiStore.getState().setRequirementsOpen(true, hit.elementId ?? null);
+        if (hit.kind === 'requirement') openScreen({ kind: 'requirements', requirementId: hit.elementId ?? null });
         else reveal(hit);
       },
     }));
@@ -138,7 +138,7 @@ export function CommandPalette() {
         }),
       });
     }
-    items.push({ id: 'versions', group: 'Acciones', label: 'Versiones del diagrama', keywords: 'historial foto restaurar comparar volver entrega', run: go(() => useUiStore.getState().setVersionsOpen(true)) });
+    items.push({ id: 'versions', group: 'Acciones', label: 'Versiones del diagrama', keywords: 'historial foto restaurar comparar volver entrega', run: go(() => openScreen({ kind: 'versions' })) });
     if (module && canAutoLayout(module)) {
       items.push({
         id: 'auto-layout',
@@ -151,7 +151,7 @@ export function CommandPalette() {
     items.push(
       { id: 'new', group: 'Acciones', label: 'Nuevo diagrama', keywords: 'archivo galeria', run: go(() => useUiStore.getState().setGalleryOpen(true)) },
       { id: 'validate', group: 'Acciones', label: 'Validar', keywords: 'problemas', run: go(() => useUiStore.getState().setInspectorTab('problems')) },
-      { id: 'narrate', group: 'Acciones', label: 'Abrir narración', keywords: 'explicar', run: go(() => useUiStore.getState().setInspectorTab('narration')) },
+      { id: 'narrate', group: 'Acciones', label: 'Probar el diagrama', keywords: 'narración narrar explicar recorrido simular escenarios casos de prueba', run: go(() => useUiStore.getState().setInspectorTab('test')) },
       {
         id: 'export',
         group: 'Acciones',
@@ -188,6 +188,7 @@ export function CommandPalette() {
       },
     );
     if (route.page === 'editor') {
+      items.push({ id: 'shortcuts', group: 'Acciones', label: 'Atajos de teclado', keywords: 'teclas teclado atajos ayuda ?', run: go(() => useUiStore.getState().setShortcutsOpen(true)) });
       items.push({ id: 'tutorial', group: 'Acciones', label: 'Tutorial de 5 minutos', keywords: 'tutorial ayuda empezar', run: go(() => useUiStore.getState().restartTutorial()) });
     }
     for (const entry of diagramRegistry.list()) {

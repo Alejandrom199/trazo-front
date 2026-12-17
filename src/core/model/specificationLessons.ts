@@ -88,7 +88,7 @@ export const TEST_CASE_GUIDE = {
     then: 'No se registra el préstamo: el sistema informa que no hay ejemplares y el socio puede reservar el libro.',
     verifies: 'RF-03, RN-01',
   },
-  coverage: 'Cada decisión de un diagrama de actividades abre caminos. Si todas sus salidas tienen al menos un caso de prueba, las ramas están cubiertas. En el editor, Narración → Escenarios lista los caminos, los guarda como casos y te muestra las ramas que faltan.',
+  coverage: 'Cada decisión de un diagrama de actividades abre caminos. Si todas sus salidas tienen al menos un caso de prueba, las ramas están cubiertas. En el editor, Probar → Escenarios lista los caminos, los guarda como casos y te muestra las ramas que faltan.',
   tips: [
     'Un caso, un camino. Si el Entonces dice «y además…», probablemente son dos casos.',
     'Prueba también los caminos alternos: casi todos los errores están ahí.',

@@ -12,7 +12,7 @@ import {
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   coverageSummary,
   impactOf,
@@ -36,6 +36,7 @@ import { LessonLink } from '@/ui/learn/LessonLink';
 import { QualityPanel, RequirementSheetForm, RequirementSheetTable } from './RequirementSheet';
 import { elementOptions, openTarget, targetLabel } from '@/ui/traceability/elementLabels';
 import { useUiStore } from '@/ui/uiStore';
+import { closeScreen, openScreen, useScreen } from '@/ui/navigation/route';
 
 const projects = () => useProjectStore.getState();
 const ui = () => useUiStore.getState();
@@ -57,7 +58,7 @@ type Filter = 'all' | 'uncovered' | RequirementKind;
  * impacto en el mapa del proyecto.
  */
 export function RequirementsScreen() {
-  const open = useUiStore((state) => state.requirementsOpen);
+  const open = useScreen('requirements') !== null;
   const project = useProjectStore((state) => state.project);
   if (!open || !project) return null;
   return <Screen project={project} />;
@@ -65,8 +66,8 @@ export function RequirementsScreen() {
 
 function Screen({ project }: { project: DiagramProject }) {
   const diagrams = useProjectDiagrams();
-  const focusId = useUiStore((state) => state.requirementsFocusId);
-  const close = useCallback(() => ui().setRequirementsOpen(false), []);
+  const focusId = useScreen('requirements')?.requirementId ?? null;
+  const close = closeScreen;
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogBehavior(true, dialogRef, close);
   const [view, setView] = useState<View>('list');
@@ -98,8 +99,7 @@ function Screen({ project }: { project: DiagramProject }) {
       { requirementId: item.requirement.id },
     );
     ui().setMapFocus({ label: `Impacto de ${item.requirement.code}`, diagramIds: [...impact.diagramIds] });
-    close();
-    ui().setProjectMapOpen(true);
+    openScreen({ kind: 'map' });
   }
 
   return (
@@ -262,7 +262,6 @@ function Editor({ item, diagrams, onImpact, onOpen }: { item: RequirementCoverag
             lesson={LESSON_OF_KIND[requirement.kind]}
             label={`Cómo se escribe: ${SPEC_LESSONS.find((lesson) => lesson.id === LESSON_OF_KIND[requirement.kind])!.title.toLowerCase()}`}
             reminder={REQUIREMENT_GUIDES[requirement.kind].pattern}
-            onLeave={() => useUiStore.getState().setRequirementsOpen(false)}
           />
         </aside>
       </div>

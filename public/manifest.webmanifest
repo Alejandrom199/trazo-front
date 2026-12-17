@@ -1,0 +1,14 @@
+{
+  "name": "Trazo Diagram",
+  "short_name": "Trazo",
+  "description": "Diagramas UML, requisitos y su trazabilidad, guardados en tu navegador.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#16131a",
+  "theme_color": "#8b2fc9",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
