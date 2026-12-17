@@ -3,7 +3,6 @@ import {
   faBullseye,
   faChevronDown,
   faFileArrowDown,
-  faFileImport,
   faFolderOpen,
   faFolderPlus,
   faFileLines,
@@ -12,13 +11,11 @@ import {
   faSliders,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useRef, type ChangeEvent } from 'react';
 import { coverageSummary, requirementCoverage } from '@/core/model';
 import { useProjectStore } from '@/core/store/projectStore';
 import { DropdownMenu, MenuItem, MenuSection } from '@/ui/toolbar/menu';
 import { useUiStore } from '@/ui/uiStore';
 import { openSampleProject } from './projectActions';
-import { importTrazoFile, TRAZO_FILE_ACCEPT } from '@/ui/files/importTrazoFile';
 import { exportActiveProject } from './projectTransfer';
 import { useProjectDiagrams } from './useProjectDiagrams';
 
@@ -34,15 +31,8 @@ export function ProjectMenu() {
   const project = useProjectStore((state) => state.project);
   const saved = useProjectStore((state) => state.projects.length);
   const diagrams = useProjectDiagrams();
-  const inputRef = useRef<HTMLInputElement>(null);
   const coverage = project ? coverageSummary(requirementCoverage(project.requirements, project.requirementLinks, diagrams)) : null;
 
-  async function importFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) return;
-    ui().showNotice(importTrazoFile(await file.text(), file.name));
-  }
   function exportFile() {
     const problem = exportActiveProject();
     if (problem) ui().showNotice(problem);
@@ -98,7 +88,6 @@ export function ProjectMenu() {
             </MenuSection>
             <MenuSection title="Archivo del proyecto">
               <MenuItem icon={faFileArrowDown} label="Exportar proyecto (.trazo-project)" hint="Todo: diagramas, carpetas, vínculos y requisitos" onClick={() => { close(); exportFile(); }} />
-              <MenuItem icon={faFileImport} label="Importar proyecto…" hint="Se abre como un proyecto nuevo" onClick={() => { close(); inputRef.current?.click(); }} />
             </MenuSection>
             <MenuSection title="Gestionar">
               <MenuItem icon={faSliders} label="Proyectos…" hint="Cambiar, crear, renombrar o eliminar" aside={saved > 1 ? `${saved}` : undefined} onClick={() => { close(); ui().setProjectOpen(true); }} />
@@ -109,7 +98,6 @@ export function ProjectMenu() {
             <MenuSection title="Proyecto">
               <MenuItem icon={faFolderPlus} label="Nuevo proyecto…" hint="Agrupa varios diagramas de un mismo sistema" onClick={() => { close(); ui().setProjectOpen(true); }} />
               <MenuItem icon={faFolderOpen} label="Abrir un proyecto…" hint={saved > 0 ? `${saved} guardados en este navegador` : 'Todavía no tienes proyectos guardados'} disabled={saved === 0} onClick={() => { close(); ui().setProjectOpen(true); }} />
-              <MenuItem icon={faFileImport} label="Importar proyecto…" hint="Un .trazo-project (también acepta un diagrama .json)" onClick={() => { close(); inputRef.current?.click(); }} />
             </MenuSection>
             <MenuSection title="Aprender">
               <MenuItem icon={faBookOpen} label="Proyecto de ejemplo" hint="«Biblioteca Digital», completo, para explorar" onClick={() => { close(); openSampleProject(); }} />
@@ -117,7 +105,6 @@ export function ProjectMenu() {
           </>
         ))}
       </DropdownMenu>
-      <input ref={inputRef} type="file" accept={TRAZO_FILE_ACCEPT} className="hidden" onChange={importFile} />
     </>
   );
 }
