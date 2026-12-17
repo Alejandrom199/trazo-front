@@ -25,6 +25,7 @@ import { SAMPLE_PROJECT_NAME } from '@/diagrams/sampleProject';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
 import { useUiStore } from '@/ui/uiStore';
 import { openSampleProject, openSavedDiagram, openStoredProject, saveCurrentNow } from './projectActions';
+import { openScreen } from '@/ui/navigation/route';
 
 const dateFormat = new Intl.DateTimeFormat('es', { dateStyle: 'medium' });
 
@@ -232,7 +233,7 @@ function ProjectDetail({ project, isOpen, summaries, onDone }: { project: Diagra
   function openMap() {
     if (!isOpen) openStoredProject(project.id);
     onDone();
-    ui().setProjectMapOpen(true);
+    openScreen({ kind: 'map' });
   }
 
   return (

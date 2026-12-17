@@ -46,6 +46,7 @@ import {
 } from './mapLayout';
 import { openSavedDiagram } from './projectActions';
 import { useProjectDiagrams } from './useProjectDiagrams';
+import { closeScreen, openScreen, useScreen } from '@/ui/navigation/route';
 
 const KINDS: MapEdgeKind[] = ['subprocess', 'relation', 'trace'];
 const EDGE_STYLE: Record<MapEdgeKind, { name: string; color: string; dash?: string }> = {
@@ -63,7 +64,7 @@ const ZOOM_STEP = 1.2;
  * relaciones en el panel; doble clic (o «Abrir») abre el diagrama.
  */
 export function ProjectMap() {
-  const open = useUiStore((state) => state.projectMapOpen);
+  const open = useScreen('map') !== null;
   const project = useProjectStore((state) => state.project);
   if (!open || !project) return null;
   return <MapDialog project={project} />;
@@ -71,11 +72,9 @@ export function ProjectMap() {
 
 function MapDialog({ project }: { project: DiagramProject }) {
   const allDiagrams = useProjectDiagrams();
-  // Al cerrar, el foco (p. ej. el impacto de un requisito) se olvida.
-  const close = useCallback(() => {
-    useUiStore.getState().setMapFocus(null);
-    useUiStore.getState().setProjectMapOpen(false);
-  }, []);
+  // Al cerrar (con la ✕, Escape o Atrás), el foco (p. ej. el impacto de un requisito) se olvida.
+  useEffect(() => () => useUiStore.getState().setMapFocus(null), []);
+  const close = closeScreen;
   const mapFocus = useUiStore((state) => state.mapFocus);
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogBehavior(true, dialogRef, close);
@@ -506,7 +505,7 @@ function DetailPanel({ diagram, diagrams, edges, problems, folder, onSelect, onO
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-400">Cumple · {requirements.length}</p>
             <div className="mt-1.5 flex flex-wrap gap-1">
               {requirements.map((requirement) => (
-                <button key={requirement.id} type="button" title={requirement.title} onClick={() => { useUiStore.getState().setProjectMapOpen(false); useUiStore.getState().setRequirementsOpen(true, requirement.id); }} className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-accent hover:bg-accent hover:text-white">
+                <button key={requirement.id} type="button" title={requirement.title} onClick={() => openScreen({ kind: 'requirements', requirementId: requirement.id })} className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-accent hover:bg-accent hover:text-white">
                   {requirement.code}
                 </button>
               ))}

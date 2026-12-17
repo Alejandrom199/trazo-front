@@ -55,12 +55,9 @@ export function AppShell() {
   const notice = useUiStore((state) => state.notice);
   const artifactToolsVisible = useUiStore((state) => state.artifactToolsVisible);
   const route = useRoute();
-  const mapOpen = useUiStore((state) => state.projectMapOpen);
-  const requirementsOpen = useUiStore((state) => state.requirementsOpen);
-  const useCaseSheetOpen = useUiStore((state) => state.useCaseSheetNodeId !== null);
-  const ersOpen = useUiStore((state) => state.ersOpen);
-  const versionsOpen = useUiStore((state) => state.versionsOpen);
   const inEditor = route.page === 'editor';
+  // Las pantallas del proyecto viven en la URL (#/mapa, #/requisitos…): Atrás las cierra.
+  const screen = route.page === 'editor' ? route.screen?.kind : undefined;
 
   return (
     <ReactFlowProvider>
@@ -131,11 +128,11 @@ export function AppShell() {
         )}
         <CommandPalette />
         <DiagramLinkPicker />
-        <OnDemand when={mapOpen}><ProjectMap /></OnDemand>
-        <OnDemand when={requirementsOpen}><RequirementsScreen /></OnDemand>
-        <OnDemand when={useCaseSheetOpen}><UseCaseSheetDialog /></OnDemand>
-        <OnDemand when={ersOpen}><ErsDialog /></OnDemand>
-        <OnDemand when={versionsOpen}><VersionsDialog /></OnDemand>
+        <OnDemand when={screen === 'map'}><ProjectMap /></OnDemand>
+        <OnDemand when={screen === 'requirements'}><RequirementsScreen /></OnDemand>
+        <OnDemand when={screen === 'useCase'}><UseCaseSheetDialog /></OnDemand>
+        <OnDemand when={screen === 'ers'}><ErsDialog /></OnDemand>
+        <OnDemand when={screen === 'versions'}><VersionsDialog /></OnDemand>
         <TooltipLayer />
       </div>
     </ReactFlowProvider>

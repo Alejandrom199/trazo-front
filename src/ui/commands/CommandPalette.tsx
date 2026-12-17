@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAddArtifactAtCenter } from '@/canvas/placeArtifact';
 import { useActiveModule } from '@/canvas/useActiveModule';
 import { diagramToJson, downloadText, toFileName } from '@/ui/files/fileTransfer';
-import { navigate, useRoute } from '@/ui/navigation/route';
+import { navigate, openScreen, useRoute } from '@/ui/navigation/route';
 import { openSampleProject } from '@/ui/projects/projectActions';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { searchProject, type Diagram, type SearchHit } from '@/core/model';
@@ -88,7 +88,7 @@ export function CommandPalette() {
       hint: [hit.diagramName && hit.kind !== 'diagram' ? `«${hit.diagramName}»` : '', `${hit.field}: ${hit.snippet}`].filter(Boolean).join(' · '),
       run: () => {
         setOpen(false);
-        if (hit.kind === 'requirement') useUiStore.getState().setRequirementsOpen(true, hit.elementId ?? null);
+        if (hit.kind === 'requirement') openScreen({ kind: 'requirements', requirementId: hit.elementId ?? null });
         else reveal(hit);
       },
     }));
@@ -138,7 +138,7 @@ export function CommandPalette() {
         }),
       });
     }
-    items.push({ id: 'versions', group: 'Acciones', label: 'Versiones del diagrama', keywords: 'historial foto restaurar comparar volver entrega', run: go(() => useUiStore.getState().setVersionsOpen(true)) });
+    items.push({ id: 'versions', group: 'Acciones', label: 'Versiones del diagrama', keywords: 'historial foto restaurar comparar volver entrega', run: go(() => openScreen({ kind: 'versions' })) });
     if (module && canAutoLayout(module)) {
       items.push({
         id: 'auto-layout',

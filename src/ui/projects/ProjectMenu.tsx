@@ -14,6 +14,7 @@ import { DropdownMenu, MenuItem, MenuSection } from '@/ui/toolbar/menu';
 import { useUiStore } from '@/ui/uiStore';
 import { exportActiveProject } from './projectTransfer';
 import { useProjectDiagrams } from './useProjectDiagrams';
+import { openScreen } from '@/ui/navigation/route';
 
 const ui = () => useUiStore.getState();
 
@@ -75,15 +76,15 @@ function ActiveProjectMenu({ project }: { project: DiagramProject }) {
             </p>
           </div>
           <MenuSection title="Ver">
-            <MenuItem icon={faMap} label="Mapa del proyecto" hint="Los diagramas por fase y cómo se relacionan" onClick={() => { close(); ui().setProjectMapOpen(true); }} />
+            <MenuItem icon={faMap} label="Mapa del proyecto" hint="Los diagramas por fase y cómo se relacionan" onClick={() => { close(); openScreen({ kind: 'map' }); }} />
             <MenuItem
               icon={faBullseye}
               label="Requisitos"
               hint="Qué se pidió, qué lo cumple y la matriz"
               aside={coverage.total > 0 ? `${coverage.covered}/${coverage.total}` : undefined}
-              onClick={() => { close(); ui().setRequirementsOpen(true); }}
+              onClick={() => { close(); openScreen({ kind: 'requirements', requirementId: null }); }}
             />
-            <MenuItem icon={faFileLines} label="Documento ERS" hint="Requisitos, casos de uso, modelos y pruebas en un documento" onClick={() => { close(); ui().setErsOpen(true); }} />
+            <MenuItem icon={faFileLines} label="Documento ERS" hint="Requisitos, casos de uso, modelos y pruebas en un documento" onClick={() => { close(); openScreen({ kind: 'ers' }); }} />
           </MenuSection>
           <MenuSection title="Archivo del proyecto">
             <MenuItem icon={faFileArrowDown} label="Exportar proyecto (.trazo-project)" hint="Todo: diagramas, carpetas, vínculos y requisitos" onClick={() => { close(); exportFile(); }} />

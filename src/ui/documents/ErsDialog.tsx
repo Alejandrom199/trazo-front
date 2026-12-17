@@ -1,7 +1,7 @@
 import { faCheck, faCopy, faFileWord, faImages, faPenToSquare, faPrint, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useReactFlow } from '@xyflow/react';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { emptyProjectDocument, type DiagramProject } from '@/core/model';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
@@ -10,9 +10,9 @@ import { copyTable } from '@/ui/clipboard';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
 import { openSavedDiagram } from '@/ui/projects/projectActions';
 import { useProjectDiagrams } from '@/ui/projects/useProjectDiagrams';
-import { useUiStore } from '@/ui/uiStore';
 import { ErsDataPanel, pendingFields } from './ErsDataPanel';
 import { buildErsHtml, toWordDocument } from './ersDocument';
+import { closeScreen, useScreen } from '@/ui/navigation/route';
 
 /** Fotogramas que se esperan, como mucho, a que el lienzo dibuje un diagrama recién abierto. */
 const MAX_WAIT_FRAMES = 90;
@@ -20,14 +20,14 @@ const nextFrame = () => new Promise<void>((resolve) => window.requestAnimationFr
 
 /** Documento ERS del proyecto: vista previa y salidas (copiar, Word, PDF). */
 export function ErsDialog() {
-  const open = useUiStore((state) => state.ersOpen);
+  const open = useScreen('ers') !== null;
   const project = useProjectStore((state) => state.project);
   if (!open || !project) return null;
   return <ErsScreen project={project} />;
 }
 
 function ErsScreen({ project }: { project: DiagramProject }) {
-  const close = useCallback(() => useUiStore.getState().setErsOpen(false), []);
+  const close = closeScreen;
   const dialogRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLIFrameElement>(null);
   useDialogBehavior(true, dialogRef, close);
