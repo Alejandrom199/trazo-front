@@ -59,6 +59,9 @@ interface UiState {
   /** Artefacto abierto desde la vista rápida, cuando el lienzo no tiene selección. */
   pinnedExplanation: string | null;
   setPinnedExplanation: (artifactType: string | null) => void;
+  /** Hoja de atajos de teclado (tecla ?). */
+  shortcutsOpen: boolean;
+  setShortcutsOpen: (open: boolean) => void;
   commandPaletteOpen: boolean;
   setCommandPaletteOpen: (open: boolean) => void;
   /** Nodo recién colocado que espera elegir el diagrama que enlaza (p. ej. un subproceso). */
@@ -213,6 +216,8 @@ export const useUiStore = create<UiState>()((set) => ({
   setPinnedExplanation: (artifactType) => set({ pinnedExplanation: artifactType }),
   commandPaletteOpen: false,
   setCommandPaletteOpen: (open) => set({ commandPaletteOpen: open }),
+  shortcutsOpen: false,
+  setShortcutsOpen: (open) => set({ shortcutsOpen: open }),
   mapFocus: null,
   setMapFocus: (focus) => set({ mapFocus: focus }),
   linkPickerNodeId: null,

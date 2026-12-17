@@ -9,6 +9,7 @@ import { ProjectSidebar, ProjectSidebarToggle } from '@/ui/projects/ProjectSideb
 import { TemplateGallery } from '@/ui/templates/TemplateGallery';
 import { TooltipLayer } from '@/ui/tooltip/TooltipLayer';
 import { CommandPalette } from '@/ui/commands/CommandPalette';
+import { ShortcutsDialog } from '@/ui/shortcuts/ShortcutsDialog';
 import { ArtifactsToggle, CanvasSelectionToolbar, ZoomControls } from '@/ui/toolbar/CanvasSelectionToolbar';
 import { CanvasViewControl } from '@/ui/toolbar/CanvasViewControl';
 import { AutoLayoutControl } from '@/ui/toolbar/AutoLayoutControl';
@@ -127,6 +128,7 @@ export function AppShell() {
           </>
         )}
         <CommandPalette />
+        <ShortcutsDialog />
         <DiagramLinkPicker />
         <OnDemand when={screen === 'map'}><ProjectMap /></OnDemand>
         <OnDemand when={screen === 'requirements'}><RequirementsScreen /></OnDemand>

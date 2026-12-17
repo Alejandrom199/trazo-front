@@ -188,6 +188,7 @@ export function CommandPalette() {
       },
     );
     if (route.page === 'editor') {
+      items.push({ id: 'shortcuts', group: 'Acciones', label: 'Atajos de teclado', keywords: 'teclas teclado atajos ayuda ?', run: go(() => useUiStore.getState().setShortcutsOpen(true)) });
       items.push({ id: 'tutorial', group: 'Acciones', label: 'Tutorial de 5 minutos', keywords: 'tutorial ayuda empezar', run: go(() => useUiStore.getState().restartTutorial()) });
     }
     for (const entry of diagramRegistry.list()) {
