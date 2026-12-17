@@ -4,7 +4,6 @@ import {
   faFileArrowDown,
   faFolderOpen,
   faFileLines,
-  faLink,
   faMap,
   faSliders,
 } from '@fortawesome/free-solid-svg-icons';
@@ -85,7 +84,6 @@ function ActiveProjectMenu({ project }: { project: DiagramProject }) {
               onClick={() => { close(); ui().setRequirementsOpen(true); }}
             />
             <MenuItem icon={faFileLines} label="Documento ERS" hint="Requisitos, casos de uso, modelos y pruebas en un documento" onClick={() => { close(); ui().setErsOpen(true); }} />
-            <MenuItem icon={faLink} label="Vínculos del diagrama" hint="Vínculos, relaciones y requisitos del diagrama abierto" onClick={() => { close(); ui().setInspectorOpen(true); ui().setInspectorTab('traceability'); }} />
           </MenuSection>
           <MenuSection title="Archivo del proyecto">
             <MenuItem icon={faFileArrowDown} label="Exportar proyecto (.trazo-project)" hint="Todo: diagramas, carpetas, vínculos y requisitos" onClick={() => { close(); exportFile(); }} />
