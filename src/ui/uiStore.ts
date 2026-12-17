@@ -53,9 +53,6 @@ interface UiState {
   /** Últimos artefactos agregados (más reciente primero); el menú del lienzo los ofrece primero. */
   recentArtifacts: string[];
   rememberArtifact: (artifactType: string) => void;
-  /** Pestaña del popup del lienzo; se recuerda para el siguiente elemento que se clique. */
-  popoverTab: PopoverTab;
-  setPopoverTab: (tab: PopoverTab) => void;
   /** Aviso breve para el usuario (p. ej. un archivo que no se pudo importar). */
   notice: string | null;
   showNotice: (message: string) => void;
@@ -102,8 +99,6 @@ interface UiState {
 }
 
 export type TutorialStatus = 'offer' | 'active' | 'dismissed' | 'done';
-
-export type PopoverTab = 'properties' | 'explanation';
 
 const NOTICE_DURATION_MS = 4000;
 let noticeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -223,8 +218,6 @@ export const useUiStore = create<UiState>()((set) => ({
       }
       return { recentArtifacts };
     }),
-  popoverTab: 'properties',
-  setPopoverTab: (tab) => set({ popoverTab: tab }),
   notice: null,
   showNotice: (message) => {
     clearTimeout(noticeTimer);
