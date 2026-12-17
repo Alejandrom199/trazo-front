@@ -8,8 +8,9 @@ import { useUiStore } from '@/ui/uiStore';
 const PROJECT_LIMIT = 3;
 
 /**
- * Los proyectos en la pantalla de inicio: retomar uno, crear otro o abrir el
- * de ejemplo sin pasar por el menú «Proyecto» (que sigue ofreciendo lo mismo).
+ * Los proyectos en la pantalla de inicio: retomar uno, ir al gestor o abrir el
+ * de ejemplo. Es la puerta del ejemplo en el editor; el gestor lo ofrece solo
+ * como punto de partida al crear un proyecto.
  */
 export function GalleryProjects({ onDone }: { onDone: () => void }) {
   const projects = useProjectStore((state) => state.projects);

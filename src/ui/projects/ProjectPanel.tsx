@@ -35,7 +35,7 @@ const ui = () => useUiStore.getState();
 
 /**
  * Gestor de proyectos en dos columnas: a la izquierda todos los proyectos del
- * navegador (con buscador, el nuevo y el de ejemplo); a la derecha, el elegido
+ * navegador (con buscador y el nuevo); a la derecha, el elegido
  * con sus cifras, la cobertura por fase y sus diagramas por carpeta, o el
  * formulario para crear uno. Elegir un proyecto no lo abre: «Abrir» lo hace.
  */
@@ -120,19 +120,6 @@ function ProjectManager() {
               );
             })}
           </ul>
-          <footer className="border-t border-line p-3">
-            <button
-              type="button"
-              onClick={() => { if (openSampleProject()) close(); }}
-              className="flex w-full items-start gap-3 rounded-lg px-2.5 py-2 text-left hover:bg-raised"
-            >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"><FontAwesomeIcon icon={faBookOpen} className="text-xs" /></span>
-              <span className="min-w-0">
-                <span className="block text-sm font-medium text-ink-900">Proyecto de ejemplo</span>
-                <span className="block text-[11px] leading-snug text-ink-400">«{SAMPLE_PROJECT_NAME}», con carpetas, subproceso, MER y relaciones</span>
-              </span>
-            </button>
-          </footer>
         </aside>
 
         {/* Columna derecha: el proyecto elegido o el formulario. */}
