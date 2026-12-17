@@ -1,5 +1,5 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
-import { faArrowUpRightFromSquare, faBookOpen, faChevronRight, faLink, faListCheck, faLock, faLockOpen, faSliders, faTriangleExclamation, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faArrowUpRightFromSquare, faChevronRight, faLink, faListCheck, faLock, faLockOpen, faPlay, faSliders, faTriangleExclamation, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useActiveModule } from '@/canvas/useActiveModule';
@@ -14,17 +14,19 @@ import { NarrationPanel } from '@/ui/narration/NarrationPanel';
 import { SelectionPanel } from '@/ui/selection/SelectionPanel';
 import { TraceabilityPanel } from '@/ui/traceability/TraceabilityPanel';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
-import { useUiStore, type InspectorTab } from '@/ui/uiStore';
+import { useUiStore, type ElementView, type InspectorTab } from '@/ui/uiStore';
 import { ValidationPanel } from '@/ui/validation/ValidationPanel';
 import { useProjectIssues } from '@/ui/validation/useProjectIssues';
 
 const TABS: { id: InspectorTab; label: string; icon: IconDefinition }[] = [
-  { id: 'properties', label: 'Propiedades', icon: faSliders },
-  { id: 'explanation', label: 'Explicación', icon: faBookOpen },
+  { id: 'element', label: 'Elemento', icon: faSliders },
   { id: 'problems', label: 'Problemas', icon: faTriangleExclamation },
-  { id: 'narration', label: 'Narración', icon: faListCheck },
+  { id: 'test', label: 'Probar', icon: faPlay },
   { id: 'traceability', label: 'Vínculos', icon: faLink },
 ];
+
+/** Sin recorrido (p. ej. un diagrama de clases) no hay nada que probar: la pestaña solo narra. */
+const NARRATION_ONLY_TAB = { label: 'Narración', icon: faListCheck };
 
 /** Inspector estable: conserva su lugar mientras cambia el contenido seleccionado. */
 export function InspectorDock() {
@@ -54,8 +56,9 @@ export function InspectorDock() {
   const dock = (sheet: boolean) => (
     <aside aria-label="Inspector" className={`flex shrink-0 flex-col bg-surface ${sheet ? 'h-[min(78dvh,640px)] w-full' : 'h-full w-[25rem] border-l border-line'}`}>
       <header className="flex h-16 shrink-0 items-center gap-1 border-b border-line px-2">
-        <div role="tablist" aria-label="Inspector del diagrama" className="grid min-w-0 flex-1 grid-cols-5 gap-0.5">
-          {TABS.map((item) => {
+        <div role="tablist" aria-label="Inspector del diagrama" className="grid min-w-0 flex-1 grid-cols-4 gap-0.5">
+          {TABS.map((tabItem) => {
+            const item = tabItem.id === 'test' && !module?.walkthrough ? { ...tabItem, ...NARRATION_ONLY_TAB } : tabItem;
             const active = item.id === tab;
             return (
               <button
@@ -99,10 +102,9 @@ export function InspectorDock() {
         </button>
       </header>
       <div className="min-h-0 flex-1 overflow-hidden">
-        {tab === 'properties' && <PropertiesContent />}
-        {tab === 'explanation' && <ExplanationPanel embedded alwaysOpen />}
+        {tab === 'element' && <ElementContent />}
         {tab === 'problems' && <ValidationPanel />}
-        {tab === 'narration' && <NarrationPanel />}
+        {tab === 'test' && <NarrationPanel />}
         {tab === 'traceability' && <TraceabilityPanel />}
       </div>
     </aside>
@@ -119,6 +121,37 @@ export function InspectorDock() {
   }
 
   return <div className="h-full">{dock(false)}</div>;
+}
+
+const ELEMENT_VIEWS: { id: ElementView; label: string }[] = [
+  { id: 'properties', label: 'Propiedades' },
+  { id: 'explanation', label: 'Qué es' },
+];
+
+/** Pestaña «Elemento»: lo seleccionado, para editarlo o para entender qué artefacto es. */
+function ElementContent() {
+  const view = useUiStore((state) => state.elementView);
+  return (
+    <div className="flex h-full flex-col overflow-hidden">
+      <div role="tablist" aria-label="Vista del elemento" className="mx-3 mt-2 grid shrink-0 grid-cols-2 gap-1 rounded-lg bg-canvas p-1">
+        {ELEMENT_VIEWS.map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            role="tab"
+            aria-selected={view === option.id}
+            onClick={() => useUiStore.getState().showElement(option.id)}
+            className={`h-7 rounded-md text-xs font-medium ${view === option.id ? 'bg-surface text-accent shadow-sm' : 'text-ink-600 hover:text-ink-900'}`}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+      <div className="min-h-0 flex-1 overflow-hidden">
+        {view === 'properties' ? <PropertiesContent /> : <ExplanationPanel embedded alwaysOpen />}
+      </div>
+    </div>
+  );
 }
 
 function PropertiesContent() {

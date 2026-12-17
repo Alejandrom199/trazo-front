@@ -159,7 +159,7 @@ export function ArtifactPopover({
                 type="button"
                 onClick={() => {
                   useUiStore.getState().setPinnedExplanation(artifact.type);
-                  useUiStore.getState().setInspectorTab('explanation');
+                  useUiStore.getState().showElement('explanation');
                   onClose();
                 }}
                 className="mt-4 text-sm font-medium text-accent hover:underline"

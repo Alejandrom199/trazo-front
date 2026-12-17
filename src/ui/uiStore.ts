@@ -9,7 +9,12 @@ const TUTORIAL_KEY = 'trazo.tutorial';
 const MAX_RECENT_ARTIFACTS = 4;
 
 export type Theme = 'light' | 'dark';
-export type InspectorTab = 'properties' | 'explanation' | 'problems' | 'narration' | 'traceability';
+/**
+ * Pestañas del inspector, por alcance: «element» es lo seleccionado; las demás,
+ * el diagrama entero (sus problemas, probarlo recorriéndolo y sus vínculos).
+ */
+export type InspectorTab = 'element' | 'problems' | 'test' | 'traceability';
+export type ElementView = 'properties' | 'explanation';
 
 /**
  * Preferencias de la interfaz (no forman parte del diagrama ni del historial).
@@ -32,11 +37,16 @@ interface UiState {
   /** Navegador lateral del proyecto activo. */
   projectSidebarOpen: boolean;
   setProjectSidebarOpen: (open: boolean) => void;
-  /** Inspector estable del editor: una sola superficie para selección, teoría, validación y narración. */
+  /** Inspector estable del editor: una sola superficie para la selección y para el diagrama entero. */
   inspectorOpen: boolean;
   setInspectorOpen: (open: boolean) => void;
   inspectorTab: InspectorTab;
+  /** Cambia de pestaña (y abre el inspector). En «Elemento» conserva la vista que se estaba usando. */
   setInspectorTab: (tab: InspectorTab) => void;
+  /** Qué muestra la pestaña «Elemento»: sus propiedades para editarlas o qué es ese artefacto. */
+  elementView: ElementView;
+  /** Abre la pestaña «Elemento» en la vista pedida. */
+  showElement: (view: ElementView) => void;
   /** Tira de herramientas de artefactos sobre el lienzo: visible hasta que el usuario la oculte (botón o tecla A). */
   artifactToolsVisible: boolean;
   setArtifactToolsVisible: (visible: boolean) => void;
@@ -189,8 +199,10 @@ export const useUiStore = create<UiState>()((set) => ({
   },
   inspectorOpen: typeof window !== 'undefined' && window.matchMedia?.('(min-width: 1024px)').matches,
   setInspectorOpen: (open) => set({ inspectorOpen: open }),
-  inspectorTab: 'properties',
+  inspectorTab: 'element',
   setInspectorTab: (tab) => set({ inspectorTab: tab, inspectorOpen: true }),
+  elementView: 'properties',
+  showElement: (view) => set({ inspectorTab: 'element', elementView: view, inspectorOpen: true }),
   artifactToolsVisible: readArtifactToolsVisible(),
   setArtifactToolsVisible: (visible) => {
     try {

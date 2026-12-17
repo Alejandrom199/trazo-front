@@ -362,7 +362,7 @@ export function buildErsHtml({ project, diagrams, images, date }: ErsInput): str
     ${table(['Código', 'Caso de prueba', 'Proceso', 'Dado', 'Cuando', 'Entonces', 'Verifica', 'Estado'], project.testCases.map((item) => [
       item.code, item.title, `${dgOf(item.diagramId)} ${diagrams.find((diagram) => diagram.id === item.diagramId)?.name ?? ''}`, item.given || '—', item.when, item.then,
       item.requirementIds.map(codeOf).filter(Boolean).join(', ') || '—', STATUS_LABEL[item.status],
-    ]), 'No hay casos de prueba (Narración → Escenarios).')}
+    ]), 'No hay casos de prueba (Probar → Escenarios).')}
   </body></html>`;
 }
 
