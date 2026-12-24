@@ -59,9 +59,11 @@ export function ArtifactBento({ module, definition, definitionsByType, onOpenRel
       <Tile className="md:col-span-3">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-medium text-accent capitalize">{definition.category}</span>
-          <span className="text-xs text-ink-400">
-            Nombre UML: <span className="text-ink-600">{definition.umlName}</span>
-          </span>
+          {definition.umlName && (
+            <span className="text-xs text-ink-400">
+              Nombre UML: <span className="text-ink-600">{definition.umlName}</span>
+            </span>
+          )}
         </div>
         <p className="mt-2 text-[15px] leading-relaxed text-ink-900">{definition.whatIs}</p>
       </Tile>

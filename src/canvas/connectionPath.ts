@@ -1,7 +1,11 @@
-import { absolutePosition, horizontalEdgeY, SELF_EDGE_DROP, type Diagram, type DiagramEdge, type DiagramNode, type Position } from '@/core/model';
+import {
+  absolutePosition, EDGE_SIDES, horizontalEdgeY, isLooseEnd, readEdgeSide, SELF_EDGE_DROP,
+  type Diagram, type DiagramEdge, type DiagramNode, type EdgeEnd, type EdgeSide, type Position,
+} from '@/core/model';
 import type { DiagramModule } from '@/core/registry';
 import type { Rect } from './edgeGeometry';
-import { buildEdgePath, type EdgePath } from './edgePath';
+import { buildEdgePath, distance, type EdgeEndShape, type EdgePath } from './edgePath';
+import { centerOf, connectionPoint } from './figureContour';
 
 /**
  * Recorrido de cualquier conexión según cómo la declara su módulo: libre (con
@@ -13,7 +17,10 @@ export function connectionPath(diagram: Diagram, module: DiagramModule, edge: Di
   const source = visibleRect(module, diagram, edge.sourceId, sourceBox);
   const target = visibleRect(module, diagram, edge.targetId, targetBox);
   if (module.edgeKinds[edge.artifactType]?.layout !== 'horizontal') {
-    return buildEdgePath(source, target, edge.routing, edge.waypoints);
+    return buildEdgePath(source, target, edge.routing, edge.waypoints, {
+      source: endShape(module, diagram, edge, 'source'),
+      target: { ...endShape(module, diagram, edge, 'target'), sharesArrow: sharesArrow(diagram, module, edge) },
+    });
   }
   const y = horizontalEdgeY(diagram, edge);
   const isSelf = edge.sourceId === edge.targetId;
@@ -30,8 +37,61 @@ function visibleRect(module: DiagramModule, diagram: Diagram, nodeId: string, bo
   const type = diagram.nodes.find((node) => node.id === nodeId)?.artifactType;
   const insets = type ? module.nodeKinds[type]?.edgeInsets : undefined;
   if (!insets) return box;
-  const { top = 0, right = 0, bottom = 0, left = 0 } = insets;
+  const { top = 0, right = 0, bottom = 0, left = 0 } = typeof insets === 'function' ? insets(box) : insets;
   return { x: box.x + left, y: box.y + top, width: box.width - left - right, height: box.height - top - bottom };
+}
+
+function endShape(module: DiagramModule, diagram: Diagram, edge: DiagramEdge, end: EdgeEnd): EdgeEndShape {
+  const node = diagram.nodes.find((candidate) => candidate.id === (end === 'source' ? edge.sourceId : edge.targetId));
+  if (!node) return {};
+  return { side: readEdgeSide(edge, end), outline: module.nodeKinds[node.artifactType]?.outline, loose: isLooseEnd(node) };
+}
+
+/** Si la punta de esta flecha, fijada en un punto de conexión, coincide con la de otra. */
+function sharesArrow(diagram: Diagram, module: DiagramModule, edge: DiagramEdge): boolean {
+  const side = readEdgeSide(edge, 'target');
+  if (!side || !hasArrow(module, edge)) return false;
+  return diagram.edges.some(
+    (other) => other.id !== edge.id && other.targetId === edge.targetId && hasArrow(module, other) && arrivesAt(diagram, module, other, side),
+  );
+}
+
+const hasArrow = (module: DiagramModule, edge: DiagramEdge) => Boolean(module.edgeKinds[edge.artifactType]?.arrow);
+
+/** Diferencia, en unidades del lienzo, con la que dos puntas se ven en el mismo sitio. */
+const SAME_SPOT = 0.5;
+
+/** Si una flecha llega a ese punto de conexión de su destino, fijada en él o porque su recorrido automático acaba ahí. */
+function arrivesAt(diagram: Diagram, module: DiagramModule, edge: DiagramEdge, side: EdgeSide): boolean {
+  const pinned = readEdgeSide(edge, 'target');
+  if (pinned) return pinned === side;
+  const source = diagram.nodes.find((node) => node.id === edge.sourceId);
+  const target = diagram.nodes.find((node) => node.id === edge.targetId);
+  if (!source || !target) return false;
+  const tip = connectionPath(diagram, module, edge, nodeRect(diagram, source), nodeRect(diagram, target)).controlPoints.at(-1)!;
+  const spot = connectionPointsOf(module, diagram, target).find((anchor) => anchor.side === side)!.point;
+  return distance(tip, spot) < SAME_SPOT;
+}
+
+/** Caja del nodo en el lienzo; es la misma que mide React Flow (adapters fija `measured` con el tamaño). */
+export function nodeRect(diagram: Diagram, node: DiagramNode): Rect {
+  return { ...absolutePosition(diagram, node), ...node.size };
+}
+
+/** Los cuatro puntos de conexión de un nodo, en el lienzo, apoyados en su figura visible. */
+export function connectionPointsOf(module: DiagramModule, diagram: Diagram, node: DiagramNode): { side: EdgeSide; point: Position }[] {
+  const rect = visibleRect(module, diagram, node.id, nodeRect(diagram, node));
+  const outline = module.nodeKinds[node.artifactType]?.outline;
+  return EDGE_SIDES.map((side) => ({ side, point: connectionPoint(rect, side, outline) }));
+}
+
+/** Hacia dónde apunta una línea recta en ese extremo: el punto en el que está fijada o, si es automático, el centro de la figura. */
+export function endAnchor(module: DiagramModule, diagram: Diagram, edge: DiagramEdge, end: EdgeEnd): Position | null {
+  const node = diagram.nodes.find((candidate) => candidate.id === (end === 'source' ? edge.sourceId : edge.targetId));
+  if (!node) return null;
+  const side = readEdgeSide(edge, end);
+  const pinned = connectionPointsOf(module, diagram, node).find((anchor) => anchor.side === side);
+  return pinned?.point ?? centerOf(visibleRect(module, diagram, node.id, nodeRect(diagram, node)));
 }
 
 /** Cuánto sobresale de la vuelta de un mensaje a sí mismo, a la derecha de la línea. */

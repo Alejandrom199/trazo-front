@@ -7,10 +7,12 @@ import {
   faBookOpen,
   faCircleInfo,
   faClone,
+  faLink,
+  faLinkSlash,
   faLock,
   faLockOpen,
   faMagnifyingGlass,
-  faPen,
+  faPen, faRightLeft, faScissors, faSquareRootVariable,
   faTrashCan,
   type IconDefinition,
 } from '@fortawesome/free-solid-svg-icons';
@@ -18,12 +20,13 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useContextMenuStore, type CanvasContextMenu as MenuState } from '@/canvas/contextMenuStore';
 import { duplicate } from '@/canvas/clipboardActions';
-import { acceptsWaypoints, addWaypointAt } from '@/canvas/edgeActions';
+import { acceptsWaypoints, addWaypointAt, canReverseEdge, editEdgeEquation, hasDirection, reverseEdge } from '@/canvas/edgeActions';
 import { LAYER_SHORTCUTS, moveLayers } from '@/canvas/layerActions';
+import { canSplitEdge, joinAt, segmentJoints, splitAt } from '@/canvas/splitEdge';
 import { placeArtifact, useAddArtifactAtCenter } from '@/canvas/placeArtifact';
 import { useActiveModule } from '@/canvas/useActiveModule';
-import { ARTIFACT_CATEGORIES, protectedNodeIds, type ArtifactDefinition, type Diagram } from '@/core/model';
-import type { DiagramModule } from '@/core/registry';
+import { ARTIFACT_CATEGORIES, protectedNodeIds, type ArtifactDefinition, type Diagram, isEquationLabel } from '@/core/model';
+import { attachmentHost, attachmentsOf, attachNodes, attachPlan, detachNodes, displayName, groupByOrigin, originOf, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { ArtifactFigure } from '@/ui/artifacts/ArtifactFigure';
 import { ArtifactPopover, type PopoverAnchor } from '@/ui/explanation/ArtifactPopover';
@@ -34,6 +37,7 @@ import { useUiStore } from '@/ui/uiStore';
  * Menú del clic derecho en el lienzo, en un panel de vidrio junto al puntero:
  *   - sobre el fondo: buscador de artefactos; el elegido se crea en el punto del clic.
  *   - sobre un nodo o una flecha: sus acciones (explicar, editar, bloquear, duplicar, capas, eliminar).
+ * El doble clic en una flecha que se puede dividir abre el mismo menú en pequeño (brief).
  * Se maneja entero con el teclado: ↑ ↓ para moverse, Enter para elegir, Esc para cerrar.
  */
 export function CanvasContextMenu() {
@@ -53,6 +57,7 @@ export function CanvasContextMenu() {
 }
 
 const WIDTH = 320;
+const BRIEF_WIDTH = 210;
 const VIEWPORT_MARGIN = 12;
 
 /** Panel de vidrio en el punto del menú; si no cabe abajo o a la derecha, se abre hacia el otro lado. */
@@ -68,15 +73,16 @@ function MenuShell({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const width = menu.brief ? BRIEF_WIDTH : WIDTH;
   const [position, setPosition] = useState({ left: menu.screen.x, top: menu.screen.y });
 
   useLayoutEffect(() => {
     const height = ref.current?.offsetHeight ?? 0;
     const { x, y } = menu.screen;
-    const left = x + WIDTH + VIEWPORT_MARGIN <= window.innerWidth ? x : Math.max(VIEWPORT_MARGIN, x - WIDTH);
+    const left = x + width + VIEWPORT_MARGIN <= window.innerWidth ? x : Math.max(VIEWPORT_MARGIN, x - width);
     const top = y + height + VIEWPORT_MARGIN <= window.innerHeight ? y : Math.max(VIEWPORT_MARGIN, y - height);
     setPosition({ left, top });
-  }, [menu.screen]);
+  }, [menu.screen, width]);
 
   useEffect(() => {
     const closeOnEscape = (event: globalThis.KeyboardEvent) => event.key === 'Escape' && onClose();
@@ -102,7 +108,7 @@ function MenuShell({
       data-canvas-menu
       onContextMenu={(event) => event.preventDefault()}
       className="glass-panel fixed z-50 flex max-h-[min(460px,calc(100vh-24px))] flex-col overflow-hidden rounded-xl"
-      style={{ ...position, width: WIDTH }}
+      style={{ ...position, width }}
     >
       {children}
     </div>
@@ -127,7 +133,7 @@ function ArtifactPicker({ menu, module, onClose }: { menu: MenuState; module: Di
 
   // Solo los artefactos que son nodos: las conexiones se crean uniendo nodos.
   const placeable = useMemo(() => module.artifacts.filter((artifact) => module.nodeKinds[artifact.type]), [module]);
-  const sections = useMemo(() => buildSections(placeable, query, recentTypes), [placeable, query, recentTypes]);
+  const sections = useMemo(() => buildSections(module, placeable, query, recentTypes), [module, placeable, query, recentTypes]);
   const items = sections.flatMap((section) => section.artifacts);
   const activeIndex = Math.min(active, Math.max(items.length - 1, 0));
 
@@ -199,6 +205,7 @@ function ArtifactPicker({ menu, module, onClose }: { menu: MenuState; module: Di
               const itemIndex = index;
               const kind = module.nodeKinds[artifact.type]!;
               const isActive = itemIndex === activeIndex;
+              const origin = originOf(module, artifact.type).title;
               return (
                 <div
                   key={`${section.title}-${artifact.type}`}
@@ -214,6 +221,7 @@ function ArtifactPicker({ menu, module, onClose }: { menu: MenuState; module: Di
                 >
                   <ArtifactFigure kind={kind} artifactType={artifact.type} box={{ width: 36, height: 24 }} />
                   <span className="min-w-0 flex-1 truncate">{artifact.name}</span>
+                  {origin && section.title !== origin && <span className="max-w-24 shrink-0 truncate text-[11px] text-ink-400">{origin}</span>}
                   <button
                     type="button"
                     tabIndex={-1}
@@ -250,20 +258,22 @@ function ArtifactPicker({ menu, module, onClose }: { menu: MenuState; module: Di
 }
 
 /**
- * Sin búsqueda: primero los recientes y luego todo por categoría.
+ * Sin búsqueda: primero los recientes, luego lo propio por categoría y al final lo
+ * tomado de otros diagramas, por su origen (diagrama libre).
  * Con búsqueda: una sola lista ordenada por relevancia.
  */
-function buildSections(placeable: ArtifactDefinition[], query: string, recentTypes: string[]): PickerSection[] {
+function buildSections(module: DiagramModule, placeable: ArtifactDefinition[], query: string, recentTypes: string[]): PickerSection[] {
   if (query.trim()) return [{ title: 'Resultados', artifacts: searchArtifacts(placeable, query) }];
 
   const recent = recentTypes
     .map((type) => placeable.find((artifact) => artifact.type === type))
     .filter((artifact): artifact is ArtifactDefinition => artifact !== undefined);
+  const { own, borrowed } = groupByOrigin(module, placeable);
   const byCategory = ARTIFACT_CATEGORIES.map(({ category, shortTitle }) => ({
     title: shortTitle,
-    artifacts: placeable.filter((artifact) => artifact.category === category),
+    artifacts: own.filter((artifact) => artifact.category === category),
   }));
-  return [{ title: 'Recientes', artifacts: recent }, ...byCategory].filter((section) => section.artifacts.length > 0);
+  return [{ title: 'Recientes', artifacts: recent }, ...byCategory, ...borrowed].filter((section) => section.artifacts.length > 0);
 }
 
 // ── Nodo o flecha: acciones ────────────────────────────────────────────────────
@@ -280,6 +290,9 @@ interface Action {
   run: () => void;
 }
 
+/** Lo que ofrece el doble clic en una flecha: escribir en ella o dividirla. */
+const BRIEF_ACTIONS = ['edit', 'equation', 'split'];
+
 function ElementActions({
   menu,
   module,
@@ -293,7 +306,8 @@ function ElementActions({
 }) {
   const [active, setActive] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
-  const actions = menu.target.kind === 'pane' ? [] : buildActions(menu, module, diagram);
+  const available = menu.target.kind === 'pane' ? [] : buildActions(menu, module, diagram);
+  const actions = menu.brief ? available.filter((action) => BRIEF_ACTIONS.includes(action.id)) : available;
   const enabled = actions.map((action, index) => (action.disabledReason ? -1 : index)).filter((index) => index >= 0);
 
   useEffect(() => ref.current?.focus(), []);
@@ -326,10 +340,12 @@ function ElementActions({
 
   return (
     <MenuShell menu={menu} label="Acciones del elemento" onClose={onClose}>
-      <header className="border-b border-line/70 px-3.5 py-2.5">
-        <p className="truncate text-sm font-semibold text-ink-900">{definition?.name ?? 'Elemento'}</p>
-        {label && <p className="truncate text-xs text-ink-400">«{label}»</p>}
-      </header>
+      {!menu.brief && (
+        <header className="border-b border-line/70 px-3.5 py-2.5">
+          <p className="truncate text-sm font-semibold text-ink-900">{definition?.name ?? 'Elemento'}</p>
+          {label && <p className="truncate text-xs text-ink-400">«{label}»</p>}
+        </header>
+      )}
       <div ref={ref} tabIndex={-1} onKeyDown={onKeyDown} className="p-1.5 outline-none">
         {actions.map((action, index) => (
           <button
@@ -379,14 +395,22 @@ function buildActions(menu: MenuState, module: DiagramModule, diagram: Diagram):
     const edge = diagram.edges.find((candidate) => candidate.id === id);
     if (!edge) return [];
     const edgeKind = module.edgeKinds[edge.artifactType];
-    const editLabel = edgeKind?.text === 'guard' ? 'Escribir guarda' : `Escribir ${(edgeKind?.textCaption ?? 'texto').toLowerCase()}`;
+    const isEquation = isEquationLabel(edge);
+    const editLabel = isEquation ? 'Editar ecuación' : edgeKind?.text === 'guard' ? 'Escribir guarda' : `Escribir ${(edgeKind?.textCaption ?? 'texto').toLowerCase()}`;
     // Solo con clic derecho sobre la línea: sin ese punto no hay dónde ponerlo.
     const clicked = menu.flow;
+    const splittable = canSplitEdge(module, edge);
     return [
       explain,
-      ...(edgeKind?.text ? [{ id: 'edit', label: editLabel, icon: faPen, shortcut: 'Doble clic en el texto', run: () => store.startEditingEdge(id) }] : []),
+      ...(edgeKind?.text ? [{ id: 'edit', label: editLabel, icon: faPen, shortcut: splittable ? undefined : 'Doble clic', run: () => store.startEditingEdge(id) }] : []),
+      ...(edgeKind?.richText && !isEquation ? [{ id: 'equation', label: 'Escribir ecuación', icon: faSquareRootVariable, run: () => editEdgeEquation(id) }] : []),
+      ...(clicked && splittable ? [{ id: 'split', label: 'Dividir aquí', icon: faScissors, run: () => splitAt(module, id, clicked) }] : []),
+      ...segmentJoints(diagram, edge).map(({ jointId, label }) => ({ id: `join-${jointId}`, label, icon: faLink, run: () => joinAt(module, jointId) })),
       ...(clicked && acceptsWaypoints(module, edge.artifactType)
         ? [{ id: 'add-vertex', label: 'Agregar vértice aquí', icon: faBezierCurve, run: () => addWaypointAt(module, id, clicked) }]
+        : []),
+      ...(hasDirection(module, edge.artifactType) && canReverseEdge(module, diagram, edge)
+        ? [{ id: 'reverse', label: 'Invertir sentido', icon: faRightLeft, run: () => reverseEdge(module, id) }]
         : []),
       { id: 'delete', label: 'Eliminar', icon: faTrashCan, shortcut: 'Supr', danger: true, run: () => store.removeElements({ nodeIds: [], edgeIds: [id] }) },
     ];
@@ -396,12 +420,31 @@ function buildActions(menu: MenuState, module: DiagramModule, diagram: Diagram):
   const kind = node && module.nodeKinds[node.artifactType];
   if (!node || !kind) return [];
   const isProtected = protectedNodeIds(diagram).has(id);
+  const host = attachmentHost(module, diagram, node);
+  // Con varios seleccionados, el clic derecho sobre uno de ellos ofrece enlazarlos.
+  const selectedIds = store.selection.nodeIds;
+  const plan = selectedIds.includes(id) ? attachPlan(module, diagram.nodes.filter((candidate) => selectedIds.includes(candidate.id))) : null;
 
   return [
     explain,
     ...(kind.hasLabel
       ? [{ id: 'edit', label: `Editar ${(kind.labelCaption ?? 'nombre').toLowerCase()}`, icon: faPen, shortcut: 'Doble clic', run: () => store.startEditing(id) }]
       : []),
+    ...(plan && !plan.attached
+      ? [{ id: 'attach', label: `Enlazar a «${displayName(module, plan.host)}»`, icon: faLink, run: () => {
+            store.applyChange((current) => attachNodes(current, plan.attachments.map((item) => item.id), plan.host.id));
+            store.setSelection({ nodeIds: [plan.host.id], edgeIds: [] });
+          } }]
+      : []),
+    ...(host
+      ? [{ id: 'detach', label: `Desenlazar de «${displayName(module, host)}»`, icon: faLinkSlash, run: () => store.applyChange((current) => detachNodes(module, current, [id])) }]
+      : []),
+    ...attachmentsOf(module, diagram, node).map((item) => ({
+      id: `detach-${item.id}`,
+      label: `Desenlazar «${displayName(module, item)}»`,
+      icon: faLinkSlash,
+      run: () => store.applyChange((current) => detachNodes(module, current, [item.id])),
+    })),
     {
       id: 'lock',
       label: node.locked ? 'Desbloquear' : 'Bloquear',

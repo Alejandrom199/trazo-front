@@ -1,6 +1,6 @@
 import { MarkerType, type Edge, type Node } from '@xyflow/react';
-import { containerJoints, depthOf, protectedNodeIds, type ContainerJoints, type Diagram, type DiagramEdge, type DiagramNode, type ElementIds } from '@/core/model';
-import type { ArrowHead, DiagramModule } from '@/core/registry';
+import { containerJoints, depthOf, isLooseEnd, protectedNodeIds, readEdgeColor, type ContainerJoints, type Diagram, type DiagramEdge, type DiagramNode, type ElementIds } from '@/core/model';
+import { mergedHost, type ArrowHead, type DiagramModule } from '@/core/registry';
 import { dashArrayFor } from './edgePath';
 import type { CanvasPresentation } from './canvasView';
 
@@ -36,6 +36,8 @@ const EDGE_COLOR_SELECTED = 'var(--color-accent)';
 /** Puntas de React Flow; la hueca es un marcador propio definido en DiagramCanvas. */
 const ARROW_MARKERS: Record<Exclude<ArrowHead, 'hollow'>, MarkerType> = { filled: MarkerType.ArrowClosed, open: MarkerType.Arrow };
 export const HOLLOW_TRIANGLE_MARKER = 'trazo-triangle-hollow';
+/** La punta hueca de cada color: un marcador no puede tomar el color de su línea en todos los navegadores. */
+export const hollowMarkerId = (colorId?: string) => (colorId ? `${HOLLOW_TRIANGLE_MARKER}-${colorId}` : HOLLOW_TRIANGLE_MARKER);
 
 export function toFlowNodes(
   diagram: Diagram,
@@ -47,6 +49,9 @@ export function toFlowNodes(
   const selected = new Set(selection.nodeIds);
   const undeletable = protectedNodeIds(diagram);
   const isContainer = (node: DiagramNode) => module.nodeKinds[node.artifactType]?.isContainer ?? false;
+  // Un texto o ecuación enlazado y encima de su figura es parte de ella: el ratón y el recuadro
+  // de selección lo atraviesan. Elegido desde Propiedades o Capas se comporta como cualquier nodo.
+  const isMerged = (node: DiagramNode) => !selected.has(node.id) && mergedHost(module, diagram, node) !== null;
   return [...diagram.nodes]
     .sort((a, b) => drawOrder(a, module, diagram) - drawOrder(b, module, diagram))
     .map((node) => ({
@@ -54,6 +59,8 @@ export function toFlowNodes(
       type: 'artifact',
       className: classNames(
         (module.nodeKinds[node.artifactType]?.isContainer || module.nodeKinds[node.artifactType]?.gripOnly) && 'trazo-container',
+        isMerged(node) && 'trazo-merged',
+        isLooseEnd(node) && 'trazo-loose-end',
         highlight.ids.has(node.id) && highlight.className,
         presentation?.dimmedNodeIds.has(node.id) && 'trazo-dimmed',
         module.nodeKinds[node.artifactType]?.secondaryDetail && 'trazo-secondary-detail',
@@ -67,6 +74,7 @@ export function toFlowNodes(
       measured: { width: node.size.width, height: node.size.height },
       parentId: node.parentId ?? undefined,
       selected: selected.has(node.id),
+      ...(isMerged(node) ? { selectable: false } : {}),
       connectable: module.nodeKinds[node.artifactType]?.connectable ?? false,
       // Bloqueado: React Flow no lo deja arrastrar; ni a él ni a su carril, borrar con Supr.
       draggable: !node.locked,
@@ -98,7 +106,9 @@ export function toFlowEdges(
   return diagram.edges.map((edge) => {
     const kind = module.edgeKinds[edge.artifactType];
     const isSelected = selected.has(edge.id);
-    const color = isSelected ? EDGE_COLOR_SELECTED : EDGE_COLOR;
+    // Con color propio lo conserva al seleccionarla (si no, no se vería el que se elige) y solo se engrosa.
+    const chosen = readEdgeColor(edge);
+    const color = chosen?.css ?? (isSelected ? EDGE_COLOR_SELECTED : EDGE_COLOR);
     return {
       id: edge.id,
       type: 'flow',
@@ -112,12 +122,12 @@ export function toFlowEdges(
       markerEnd: !kind?.arrow
         ? undefined
         : kind.arrow === 'hollow'
-          ? HOLLOW_TRIANGLE_MARKER
+          ? hollowMarkerId(chosen?.id)
           : { type: ARROW_MARKERS[kind.arrow], color, width: 16, height: 16 },
       markerStart: undefined,
       style: {
         stroke: color,
-        strokeWidth: 1.5,
+        strokeWidth: chosen && isSelected ? 2 : 1.5,
         // Estilo elegido por el usuario; si no eligió, el de su tipo de conexión.
         strokeDasharray: edge.lineStyle ? dashArrayFor(edge.lineStyle) : kind?.dashed ? dashArrayFor('dashed') : undefined,
         strokeLinecap: edge.lineStyle === 'dotted' ? 'round' : undefined,

@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useMemo, useState, type ReactNode } from 'react';
 import { nodeName, type ArtifactDefinition, type Diagram, type DiagramEdge, type DiagramNode } from '@/core/model';
 import { useActiveModule } from '@/canvas/useActiveModule';
+import { attachmentHost, displayName } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { Panel } from '@/ui/layout/Panel';
 import { useUiStore } from '@/ui/uiStore';
@@ -177,13 +178,19 @@ function NodeInstance({ node, diagram }: { node: DiagramNode; diagram: Diagram }
   const incoming = diagram.edges.filter((edge) => edge.targetId === node.id).length;
   const outgoing = diagram.edges.filter((edge) => edge.sourceId === node.id).length;
   const parent = node.parentId ? diagram.nodes.find((candidate) => candidate.id === node.parentId) : undefined;
+  const module = useActiveModule();
+  const host = module && attachmentHost(module, diagram, node);
 
   return (
     <InstanceBox>
       {node.label && <p className="font-medium">«{node.label}»</p>}
       <p className="text-xs text-ink-600">
         {plural(incoming, 'conexión de entrada', 'conexiones de entrada')} y {plural(outgoing, 'de salida', 'de salida')}.
-        {parent && <span className="block">Está en el carril «{parent.label}».</span>}
+        {host ? (
+          <span className="block">Está enlazado a «{displayName(module, host)}» y se mueve con esa forma.</span>
+        ) : (
+          parent && <span className="block">Está en el carril «{parent.label}».</span>
+        )}
       </p>
     </InstanceBox>
   );

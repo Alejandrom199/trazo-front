@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { diagramRegistry } from '@/core/registry';
+import { useEffect, useMemo, useRef } from 'react';
+import { diagramRegistry, withOwnArtifacts } from '@/core/registry';
 import type { Route } from '@/ui/navigation/route';
 import { DiagramGuidePage } from './DiagramGuidePage';
 import { LearnHome } from './LearnHome';
@@ -12,7 +12,8 @@ import { SpecificationPage } from './SpecificationPage';
  */
 export function LearnPage({ route }: { route: Exclude<Route, { page: 'editor' }> }) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const module = route.page === 'learn-diagram' && diagramRegistry.has(route.diagramType) ? diagramRegistry.get(route.diagramType) : null;
+  const diagramType = route.page === 'learn-diagram' && diagramRegistry.has(route.diagramType) ? route.diagramType : null;
+  const module = useMemo(() => (diagramType ? withOwnArtifacts(diagramRegistry.get(diagramType)) : null), [diagramType]);
 
   // Cada página empieza arriba.
   const pageKey = route.page === 'learn-diagram' ? route.diagramType : route.page === 'learn-spec' ? `${route.page}:${route.section ?? ''}` : route.page;

@@ -1,11 +1,20 @@
-import { absolutePosition, nodeName, EDGE_OFFSET_KEY, LABEL_OFFSET_KEY, readEdgeOffset, readLabelOffset, type Diagram, type DiagramEdge, type DiagramNode, type EdgePatch, type NodePatch } from '@/core/model';
-import { readNumberProperty, readSelectProperty, readTextProperty, type DiagramModule } from '@/core/registry';
+import { faLink, faRightLeft } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { absolutePosition, EDGE_OFFSET_KEY, LABEL_OFFSET_KEY, readEdgeOffset, readLabelOffset, type Diagram, type DiagramEdge, type DiagramNode, type EdgePatch, type NodePatch, type Size } from '@/core/model';
+import { attachmentHost, displayName, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
-import { canReverseEdge, reverseEdge } from '@/canvas/edgeActions';
+import { keepingAlignment } from '@/canvas/attachmentActions';
+import { canReverseEdge, hasDirection, reverseEdge } from '@/canvas/edgeActions';
+import { joinAt, segmentJoints, segmentsAt } from '@/canvas/splitEdge';
 import { DiagramLinkField } from '@/ui/projects/DiagramLinkField';
 import { UseCaseSheetField } from '@/ui/usecase/UseCaseSheetField';
+import { AttachmentField } from './AttachmentField';
+import { EdgeColorField } from './ColorSwatches';
+import { EdgeLabelField } from './EdgeLabelField';
 import { FrameLanes } from './FrameLanes';
-import { Field, FieldGroup, inputClass, NumberInput, ROUTING_OPTIONS, Segmented, TextInput } from './formFields';
+import { LabelField } from './LabelField';
+import { PropertyFields } from './PropertyFields';
+import { Field, FieldGroup, NumberInput, ROUTING_OPTIONS, Segmented, TextInput } from './formFields';
 
 /**
  * Propiedades editables del elemento clicado en el lienzo. Cada campo confirma al
@@ -16,19 +25,21 @@ const MIN_SIZE = 6;
 
 export function NodeProperties({ node, diagram, module }: { node: DiagramNode; diagram: Diagram; module: DiagramModule }) {
   const kind = module.nodeKinds[node.artifactType];
+  const host = attachmentHost(module, diagram, node);
   const lane = node.parentId ? diagram.nodes.find((candidate) => candidate.id === node.parentId) : undefined;
   const update = (patch: NodePatch) => useDiagramStore.getState().updateNode(node.id, patch);
+  const resize = (size: Size) => keepingAlignment(module, () => update({ size }));
   const lockedHint = node.locked ? 'Desbloquéalo con el candado del encabezado para cambiarlo' : undefined;
 
   return (
     <div className="space-y-4">
       {kind?.hasLabel && (
-        <Field label={kind.labelCaption ?? 'Nombre'}>
-          <TextInput value={node.label} onCommit={(label) => update({ label })} />
-        </Field>
+        <LabelField node={node} kind={kind} />
       )}
 
-      <Field label={lane ? `Posición (dentro de «${lane.label || 'carril'}»)` : 'Posición'} hint={lockedHint}>
+      <AttachmentField node={node} diagram={diagram} module={module} />
+
+      <Field label={host ? `Posición (respecto a «${displayName(module, host)}»)` : lane ? `Posición (dentro de «${lane.label || 'carril'}»)` : 'Posición'} hint={lockedHint}>
         <div className="grid grid-cols-2 gap-2">
           <NumberInput prefix="X" value={node.position.x} disabled={node.locked} onCommit={(x) => update({ position: { ...node.position, x } })} />
           <NumberInput prefix="Y" value={node.position.y} disabled={node.locked} onCommit={(y) => update({ position: { ...node.position, y } })} />
@@ -38,53 +49,13 @@ export function NodeProperties({ node, diagram, module }: { node: DiagramNode; d
       {kind?.resizable && (
         <Field label="Tamaño" hint={lockedHint}>
           <div className="grid grid-cols-2 gap-2">
-            <NumberInput prefix="An" value={node.size.width} min={MIN_SIZE} disabled={node.locked} onCommit={(width) => update({ size: { ...node.size, width } })} />
-            <NumberInput prefix="Al" value={node.size.height} min={MIN_SIZE} disabled={node.locked} onCommit={(height) => update({ size: { ...node.size, height } })} />
+            <NumberInput prefix="An" value={node.size.width} min={MIN_SIZE} disabled={node.locked} onCommit={(width) => resize({ ...node.size, width })} />
+            <NumberInput prefix="Al" value={node.size.height} min={MIN_SIZE} disabled={node.locked} onCommit={(height) => resize({ ...node.size, height })} />
           </div>
         </Field>
       )}
 
-      {kind?.properties.map((property) => {
-        if (property.kind === 'text') {
-          return (
-            <Field key={property.key} label={property.label} hint={property.hint}>
-              <TextInput
-                value={readTextProperty(node, property)}
-                placeholder={property.placeholder}
-                onCommit={(value) => update({ props: { ...node.props, [property.key]: value } })}
-              />
-            </Field>
-          );
-        }
-        if (property.kind === 'select') {
-          return (
-            <Field key={property.key} label={property.label} hint={property.hint}>
-              <select
-                value={readSelectProperty(node, property)}
-                onChange={(event) => update({ props: { ...node.props, [property.key]: event.target.value } })}
-                className={inputClass}
-              >
-                {property.options.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          );
-        }
-        return (
-          <Field key={property.key} label={property.label} hint={`Entre ${property.min} y ${property.max}${property.unit ?? ''}`}>
-            <NumberInput
-              prefix={property.unit ?? ''}
-              value={readNumberProperty(node, property)}
-              min={property.min}
-              max={property.max}
-              onCommit={(value) => update({ props: { ...node.props, [property.key]: value } })}
-            />
-          </Field>
-        );
-      })}
+      {kind && <PropertyFields nodes={[node]} properties={kind.properties} module={module} />}
 
       {kind?.diagramLink && <DiagramLinkField node={node} link={kind.diagramLink} />}
 
@@ -108,7 +79,11 @@ export function EdgeProperties({
   diagram: Diagram;
   module: DiagramModule;
 }) {
-  const nameOf = (id: string) => nodeName(diagram.nodes.find((node) => node.id === id), 'nodo sin nombre');
+  const nameOf = (id: string) => {
+    if (segmentsAt(diagram, id)) return 'punto de unión';
+    const node = diagram.nodes.find((candidate) => candidate.id === id);
+    return node ? displayName(module, node) : 'nodo sin nombre';
+  };
   const kind = module.edgeKinds[edge.artifactType];
   const isHorizontal = kind?.layout === 'horizontal';
   const labelOffset = readLabelOffset(edge);
@@ -116,11 +91,33 @@ export function EdgeProperties({
 
   return (
     <div className="space-y-4">
-      <Field label="Conecta">
+      <FieldGroup label="Conecta">
         <p className="text-sm text-ink-900">
           «{nameOf(edge.sourceId)}» → «{nameOf(edge.targetId)}»
         </p>
-      </Field>
+        {hasDirection(module, edge.artifactType) && !kind?.sourceMarker && (
+          <button
+            type="button"
+            disabled={!canReverseEdge(module, diagram, edge)}
+            onClick={() => reverseEdge(module, edge.id)}
+            className="mt-2 flex h-8 w-full items-center justify-center gap-2 rounded-lg border border-line text-xs font-medium text-ink-900 transition-colors hover:border-accent/50 hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <FontAwesomeIcon icon={faRightLeft} />
+            Invertir sentido
+          </button>
+        )}
+        {segmentJoints(diagram, edge).map(({ jointId, label }) => (
+          <button
+            key={jointId}
+            type="button"
+            onClick={() => joinAt(module, jointId)}
+            className="mt-2 flex h-8 w-full items-center justify-center gap-2 rounded-lg border border-line text-xs font-medium text-ink-900 transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            <FontAwesomeIcon icon={faLink} />
+            {label}
+          </button>
+        ))}
+      </FieldGroup>
       {kind?.sourceMarker && edge.sourceId !== edge.targetId && (
         // El rombo marca el todo y va siempre en el origen: elegir dónde va invierte la flecha.
         <Field label="Rombo en" hint="La clase que es el todo: la que contiene a la otra.">
@@ -144,11 +141,7 @@ export function EdgeProperties({
           />
         </Field>
       )}
-      {kind?.text === 'label' && (
-        <Field label={kind.textCaption ?? 'Texto'}>
-          <TextInput value={edge.label} placeholder="p. ej. validar(usuario)" onCommit={(label) => update({ label })} />
-        </Field>
-      )}
+      {kind?.text === 'label' && <EdgeLabelField edge={edge} kind={kind} />}
       {(labelOffset.x !== 0 || labelOffset.y !== 0) && (
         <button
           type="button"
@@ -172,7 +165,7 @@ export function EdgeProperties({
           />
         </Field>
       ) : (
-      <FieldGroup label="Trazado" hint="Con la flecha seleccionada, arrastra un tramo para moverlo. Doble clic sobre la línea crea un vértice (o clic derecho → Agregar vértice); doble clic en un vértice ● lo quita.">
+      <FieldGroup label="Trazado" hint="Con la flecha seleccionada, arrastra un tramo para moverlo. Clic derecho → Agregar vértice crea uno donde haces clic; doble clic en un vértice ● lo quita.">
         <Segmented
           value={edge.routing}
           options={ROUTING_OPTIONS}
@@ -189,6 +182,8 @@ export function EdgeProperties({
         )}
       </FieldGroup>
       )}
+
+      <EdgeColorField edges={[edge]} />
     </div>
   );
 }

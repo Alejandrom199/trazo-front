@@ -20,14 +20,17 @@ export function canSwitchEdgeTo(module: DiagramModule, fromType: string, toType:
  * Tipos que se pueden elegir para una conexión en sus propiedades: todos los
  * tipos de conexión de su diagrama, en el orden del catálogo (incluido el
  * actual), salvo los anclajes de notas, que no son relaciones del modelo.
+ * Una conexión horizontal (mensaje) solo cambia a otra horizontal, y al revés:
+ * se dibujan de formas distintas.
  * Vacío si la conexión es un anclaje o el diagrama tiene un solo tipo. Si el
  * tipo elegido no corresponde entre esos nodos, lo avisan las reglas del diagrama.
  * (La paleta y el reconectar siguen usando `switchableTo`, más estricto.)
  */
 export function edgeTypeOptions(module: DiagramModule, artifactType: string) {
   if (module.edgeKinds[artifactType]?.secondaryDetail) return [];
+  const layout = module.edgeKinds[artifactType]?.layout;
   const types = Object.entries(module.edgeKinds)
-    .filter(([, kind]) => !kind.secondaryDetail)
+    .filter(([, kind]) => !kind.secondaryDetail && kind.layout === layout)
     .map(([type]) => type);
   if (types.length < 2) return [];
   return types

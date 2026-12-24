@@ -1,4 +1,5 @@
 import type { Diagram, DiagramEdge, DiagramNode, DiagramType, Position } from './diagram';
+import { isLooseEnd } from './looseEnds';
 import type { ElementIds } from './operations';
 
 /**
@@ -25,6 +26,11 @@ export function copySelection(diagram: Diagram, selection: ElementIds): Clipboar
         grew = true;
       }
     }
+  }
+  // La punta suelta de una flecha elegida va con ella.
+  const looseEnds = new Set(diagram.nodes.filter(isLooseEnd).map((node) => node.id));
+  for (const edge of diagram.edges.filter((candidate) => selection.edgeIds.includes(candidate.id))) {
+    for (const end of [edge.sourceId, edge.targetId]) if (looseEnds.has(end)) ids.add(end);
   }
   const nodes = diagram.nodes.filter((node) => ids.has(node.id));
   if (nodes.length === 0) return null;

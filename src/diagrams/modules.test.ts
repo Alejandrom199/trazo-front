@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { UML_DIAGRAMS, umlKindOf } from '@/core/model';
+import { LOOSE_END_TYPE, UML_DIAGRAMS, umlKindOf } from '@/core/model';
 import { createRegistry } from '@/core/registry';
 import { registerDiagramModules } from '.';
 
@@ -9,11 +9,13 @@ registerDiagramModules(registry);
 describe('todos los módulos', () => {
   it.each(registry.list())('$displayName: todo artefacto se puede redimensionar desde sus bordes', (module) => {
     const fixed = Object.entries(module.nodeKinds).filter(([, kind]) => !kind.resizable).map(([type]) => type);
-    expect(fixed).toEqual([]);
+    // La punta suelta de una flecha es un punto, no un artefacto.
+    expect(fixed.filter((type) => type !== LOOSE_END_TYPE)).toEqual([]);
   });
 
-  it.each(registry.list())('$displayName: tiene al menos seis ejemplos, de distintas dificultades', (module) => {
-    expect(module.templates.length).toBeGreaterThanOrEqual(6);
+  // El diagrama libre no enseña una notación: le basta un ejemplo por dificultad.
+  it.each(registry.list())('$displayName: tiene suficientes ejemplos, de distintas dificultades', (module) => {
+    expect(module.templates.length).toBeGreaterThanOrEqual(module.diagramType === 'free' ? 3 : 6);
     expect(new Set(module.templates.map((template) => template.difficulty)).size).toBe(3);
   });
 });
@@ -26,7 +28,7 @@ describe('clasificación UML', () => {
     expect(UML_DIAGRAMS.filter((kind) => kind.interaction)).toHaveLength(4);
   });
 
-  it.each(registry.list())('$displayName: está en la clasificación UML', (module) => {
+  it.each(registry.list())('$displayName: está en la clasificación', (module) => {
     expect(umlKindOf(module.diagramType)).toBeDefined();
   });
 });

@@ -1,17 +1,23 @@
 import { BaseEdge, EdgeLabelRenderer, useInternalNode, useReactFlow, type EdgeProps, type InternalNode } from '@xyflow/react';
 import { useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { absolutePosition, EDGE_OFFSET_KEY, LABEL_OFFSET_KEY, readLabelOffset, type DiagramEdge, type Position } from '@/core/model';
+import { absolutePosition, EDGE_OFFSET_KEY, isEquationLabel, isLooseEnd, LABEL_OFFSET_KEY, LOOSE_END_SIZE, readLabelOffset, type DiagramEdge, type EdgeEnd, type Position } from '@/core/model';
 import type { EdgeTextKind } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
+import { Equation } from '@/diagrams/shared/Equation';
+import { centeredSpacingStyle } from '@/diagrams/shared/letterSpacing';
 import type { FlowEdge } from './adapters';
 import { connectionPath } from './connectionPath';
 import { EditableText } from './EditableText';
 import type { Rect } from './edgeGeometry';
 import { sourceDiamondPath } from './edgeMarkers';
 import { moveOrthogonalSegment, nearestSegment, type EdgePath } from './edgePath';
-import { addWaypointAt } from './edgeActions';
-import { snapPoint, useGridStore } from './gridStore';
+import { editEdgeAt } from './editEdgeAt';
+import { ALIGN_DISTANCE, allowsLooseEnds, CONNECTION_POINT_DISTANCE, connectionPointAt, looseEndSpot, moveEndToNode, moveEndToPoint, moveLooseEnd } from './looseEndActions';
+import { joinAt, jointAt, segmentsAt, straightJointSpot, straightWaypointSpot } from './splitEdge';
+import { snapPoint, useGridStore, visibleGridStep } from './gridStore';
+import { useCanvasInteractionStore } from './canvasInteractionStore';
 import { useActiveModule } from './useActiveModule';
+import { useExactPointer } from './useExactPointer';
 
 function rectOf(node: InternalNode): Rect {
   return {
@@ -25,8 +31,9 @@ function rectOf(node: InternalNode): Rect {
  * Conexión entre dos nodos, con el recorrido que declara su tipo y su texto
  * (guarda [condición] o etiqueta libre). Seleccionada:
  *   - recorrido libre: arrastrar un tramo de la línea lo desplaza (sin crear
- *     vértices); doble clic sobre la línea crea un vértice ahí; cada vértice ● se
- *     arrastra y con doble clic se quita.
+ *     vértices); los vértices se agregan con clic derecho, y cada uno ● se arrastra
+ *     y con doble clic se quita.
+ *   - doble clic sobre la línea escribe su texto o, donde se puede dividir, pregunta qué hacer.
  *   - horizontal (mensaje): un tirador en su origen que la sube o la baja.
  */
 export function FlowEdgeView({ id, source, target, data, style, markerEnd, selected }: EdgeProps<FlowEdge>) {
@@ -37,10 +44,12 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
   const isEditing = useDiagramStore((state) => state.editingEdgeId === id);
   const startDrag = useWaypointDrag(id);
   const startLineDrag = useLineDrag(id);
-  const { screenToFlowPosition } = useReactFlow();
+  const exactPointer = useExactPointer();
+  const startJointDrag = useJointDrag();
   const startHeightDrag = useHeightDrag(id);
   const startLabelDrag = useLabelDrag();
   const reconnect = useReconnect(id);
+  const pointerTool = useCanvasInteractionStore((state) => state.tool === 'pointer');
 
   if (!sourceNode || !targetNode || !data || !module || !diagram) return null;
 
@@ -48,6 +57,7 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
   const kind = module.edgeKinds[edge.artifactType];
   const path = connectionPath(diagram, module, edge, rectOf(sourceNode), rectOf(targetNode));
   const isHorizontal = kind?.layout === 'horizontal';
+  const isLooseAt = (end: EdgeEnd) => diagram.nodes.some((node) => node.id === (end === 'source' ? source : target) && isLooseEnd(node));
   const labelOffset = readLabelOffset(edge);
   const start = path.controlPoints[0];
   const toward = path.sourceHeading;
@@ -64,7 +74,7 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
       />
       {selected && !isHorizontal && !reconnect.preview && (
         // Franja invisible sobre la línea seleccionada: arrastrarla desplaza el tramo;
-        // doble clic crea un vértice donde se hace (no edita el texto: eso, sobre el texto).
+        // doble clic: ver editEdgeAt.
         <path
           d={path.d}
           className="nodrag nopan"
@@ -72,7 +82,7 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
           onPointerDown={(event) => startLineDrag(event, edge, path)}
           onDoubleClick={(event) => {
             event.stopPropagation();
-            addWaypointAt(module, id, screenToFlowPosition({ x: event.clientX, y: event.clientY }));
+            editEdgeAt(module, id, event, exactPointer);
           }}
         />
       )}
@@ -96,6 +106,10 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
           strokeDasharray="5 4"
         />
       )}
+      {reconnect.preview?.onConnectionPoint && (
+        // El punto de conexión en el que quedaría fijo.
+        <circle cx={reconnect.preview.to.x} cy={reconnect.preview.to.y} r={7} style={{ fill: 'var(--color-accent)', fillOpacity: 0.35, stroke: 'var(--color-accent)', pointerEvents: 'none' }} strokeWidth={1.5} />
+      )}
       <EdgeLabelRenderer>
         {kind?.text && (
           <EdgeText
@@ -103,7 +117,7 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
             textKind={kind.text}
             at={{ x: path.label.x + labelOffset.x, y: path.label.y + labelOffset.y }}
             above={isHorizontal}
-            isEditing={isEditing}
+            isEditing={isEditing && !isEquationLabel(edge)}
             onDragStart={(event) => startLabelDrag(event, edge)}
           />
         )}
@@ -117,20 +131,35 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
           />
         )}
         {/* Extremos: se arrastran a otro nodo para reconectar la flecha. En un mensaje
-            horizontal, el origen ya es el tirador de altura: solo se reconecta el destino. */}
-        {selected &&
+            horizontal, el origen ya es el tirador de altura: solo se reconecta el destino.
+            Una punta suelta se agarra igual sin seleccionar su flecha, con un tirador que aparece
+            al pasar el ratón; también el punto que une dos tramos, que los mueve a los dos. */}
+        {pointerTool &&
           (['source', 'target'] as const)
-            .filter((end) => !(isHorizontal && end === 'source'))
+            .filter((end) => (selected ? !(isHorizontal && end === 'source') : isLooseAt(end)))
             .map((end) => {
               const point = end === 'source' ? path.controlPoints[0]! : path.controlPoints.at(-1)!;
               const fixed = end === 'source' ? path.controlPoints.at(-1)! : path.controlPoints[0]!;
+              const jointId = jointAt(diagram, edge, end);
+              if (jointId) {
+                return (
+                  <Handle
+                    key={end}
+                    point={point}
+                    kind={selected ? 'vertex' : 'loose'}
+                    title="Arrastra para mover la unión; con Shift, la flecha queda recta. Doble clic para volver a unir los dos tramos"
+                    onPointerDown={(event) => startJointDrag(event, jointId)}
+                    onDoubleClick={() => joinAt(module, jointId)}
+                  />
+                );
+              }
               return (
                 <Handle
                   key={end}
                   point={point}
-                  kind="end"
+                  kind={selected ? 'end' : 'loose'}
                   title="Arrastra este extremo a otro nodo para reconectar la flecha"
-                  onPointerDown={(event) => reconnect.start(event, edge, end, fixed)}
+                  onPointerDown={(event) => reconnect.start(event, end, fixed)}
                 />
               );
             })}
@@ -141,8 +170,8 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
               key={`vertex-${index}`}
               point={point}
               kind="vertex"
-              title="Arrastra para mover el vértice. Doble clic para quitarlo"
-              onPointerDown={(event) => startDrag(event, edge.waypoints, index)}
+              title="Arrastra para mover el vértice; con Shift, la línea queda recta. Doble clic para quitarlo"
+              onPointerDown={(event) => startDrag(event, edge, index)}
               onDoubleClick={() =>
                 useDiagramStore.getState().updateEdge(id, { waypoints: edge.waypoints.filter((_, i) => i !== index) })
               }
@@ -166,9 +195,13 @@ interface EdgeTextProps {
 
 const store = () => useDiagramStore.getState();
 
-/** Texto de la conexión: la guarda entre corchetes o la etiqueta tal cual. Doble clic para escribirlo. */
+/**
+ * Texto de la conexión: la guarda entre corchetes, la ecuación dibujada o la etiqueta tal cual.
+ * Doble clic para escribirlo; la ecuación, en su propio editor (EquationEditorHost).
+ */
 function EdgeText({ edge, textKind, at, above, isEditing, onDragStart }: EdgeTextProps) {
   const isGuard = textKind === 'guard';
+  const isEquation = !isGuard && isEquationLabel(edge);
   const value = isGuard ? (edge.guard ?? '') : edge.label;
   if (!isEditing && !value) return null;
 
@@ -182,7 +215,7 @@ function EdgeText({ edge, textKind, at, above, isEditing, onDragStart }: EdgeTex
     <div
       title={isEditing ? undefined : 'Arrastra para mover el texto. Doble clic para editarlo'}
       onPointerDown={isEditing ? undefined : onDragStart}
-      className={`trazo-edge-label nodrag nopan pointer-events-auto absolute rounded-md px-1.5 py-0.5 text-xs whitespace-nowrap ${
+      className={`trazo-edge-label nodrag nopan pointer-events-auto absolute rounded-md px-1.5 py-0.5 whitespace-nowrap ${isEquation ? 'text-[17px]' : 'text-xs'} ${
         isEditing ? '' : 'cursor-move '
       }${
         above ? 'text-ink-900' : 'bg-board text-ink-600'
@@ -192,6 +225,7 @@ function EdgeText({ edge, textKind, at, above, isEditing, onDragStart }: EdgeTex
         transform: `translate(-50%, ${above ? '-100%' : '-50%'}) translate(${at.x}px, ${at.y - (above ? 2 : 0)}px)`,
         zIndex: 1000,
       }}
+      data-edge-label={edge.id}
       onDoubleClick={() => store().startEditingEdge(edge.id)}
     >
       {isEditing ? (
@@ -209,8 +243,10 @@ function EdgeText({ edge, textKind, at, above, isEditing, onDragStart }: EdgeTex
         </span>
       ) : isGuard ? (
         `[${value}]`
+      ) : isEquation ? (
+        <Equation latex={value} owner={edge} />
       ) : (
-        value
+        <span className="inline-block" style={centeredSpacingStyle(edge)}>{value}</span>
       )}
     </div>
   );
@@ -218,7 +254,7 @@ function EdgeText({ edge, textKind, at, above, isEditing, onDragStart }: EdgeTex
 
 interface HandleProps {
   point: Position;
-  kind: 'vertex' | 'height' | 'end';
+  kind: 'vertex' | 'height' | 'end' | 'loose';
   title: string;
   onPointerDown: (event: ReactPointerEvent) => void;
   onDoubleClick?: () => void;
@@ -233,6 +269,7 @@ const HANDLE_SIZE = 11;
  * la traslación y el tirador saltaría lejos de su punto.
  */
 function Handle({ point, kind, title, onPointerDown, onDoubleClick }: HandleProps) {
+  const size = kind === 'loose' ? LOOSE_END_SIZE : HANDLE_SIZE;
   return (
     <div className="absolute" style={{ transform: `translate(${point.x}px, ${point.y}px)`, zIndex: 1001 }}>
       <div
@@ -242,10 +279,10 @@ function Handle({ point, kind, title, onPointerDown, onDoubleClick }: HandleProp
           event.stopPropagation();
           onDoubleClick?.();
         }}
-        className={`nodrag nopan pointer-events-auto absolute border-[1.5px] border-accent transition-transform hover:scale-125 ${
+        className={`nodrag nopan pointer-events-auto absolute border-[1.5px] border-accent transition-transform hover:scale-125 ${kind === 'loose' ? 'opacity-0 hover:opacity-100' : ''} ${
           kind === 'end' ? 'rounded-[2px] bg-surface' : 'rounded-full bg-accent'
         } ${kind === 'height' ? 'cursor-ns-resize' : 'cursor-move'}`}
-        style={{ width: HANDLE_SIZE, height: HANDLE_SIZE, left: -HANDLE_SIZE / 2, top: -HANDLE_SIZE / 2 }}
+        style={{ width: size, height: size, left: -size / 2, top: -size / 2 }}
       />
     </div>
   );
@@ -260,19 +297,26 @@ function useSnap() {
 
 /**
  * Arrastre de un vértice existente. Al empezar se guarda un checkpoint (todo el
- * gesto se deshace de una vez). Con la cuadrícula visible, se ajusta a sus celdas.
+ * gesto se deshace de una vez). Con la cuadrícula visible, se ajusta a sus celdas; con
+ * Shift, se queda en la recta entre los puntos que tiene a cada lado.
  */
 function useWaypointDrag(edgeId: string) {
   const { screenToFlowPosition } = useReactFlow();
+  const exactPointer = useExactPointer();
+  const module = useActiveModule();
 
-  return (event: ReactPointerEvent, waypoints: Position[], index: number) => {
+  return (event: ReactPointerEvent, edge: DiagramEdge, index: number) => {
+    const diagram = store().diagram;
+    if (!diagram || !module) return;
     event.stopPropagation();
     event.preventDefault();
     store().checkpoint();
-    let points = [...waypoints];
+    let points = [...edge.waypoints];
 
-    followPointer((moveEvent) => {
-      const position = snapPoint(screenToFlowPosition({ x: moveEvent.clientX, y: moveEvent.clientY }));
+    followPointer((moveEvent, straighten) => {
+      const position = straighten
+        ? straightWaypointSpot(module, diagram, edge, index, exactPointer(moveEvent))
+        : snapPoint(screenToFlowPosition({ x: moveEvent.clientX, y: moveEvent.clientY }));
       points = points.map((point, i) => (i === index ? position : point));
       store().setEdgeWaypoints(edgeId, points);
     });
@@ -384,31 +428,62 @@ function useLabelDrag() {
 /**
  * Reconectar: se arrastra un extremo de la flecha y se suelta sobre otro nodo. Si
  * la conexión es válida (la misma regla del editor), la flecha pasa a ese nodo y
- * conserva su tipo si sigue valiendo; si no, vuelve a como estaba.
+ * conserva su tipo si sigue valiendo; si no, vuelve a como estaba. En el diagrama libre,
+ * soltado en un punto de conexión queda fijo en él (también si es de la misma figura), y
+ * en el vacío, suelto.
  */
 function useReconnect(edgeId: string) {
-  const { screenToFlowPosition } = useReactFlow();
+  const { getZoom } = useReactFlow();
+  const exactPointer = useExactPointer();
   const module = useActiveModule();
-  const [preview, setPreview] = useState<{ from: Position; to: Position } | null>(null);
+  const [preview, setPreview] = useState<{ from: Position; to: Position; onConnectionPoint: boolean } | null>(null);
 
-  const start = (event: ReactPointerEvent, edge: DiagramEdge, end: 'source' | 'target', fixed: Position) => {
+  const connectionPointUnder = (point: Position) => {
+    const diagram = store().diagram;
+    return diagram && module && allowsLooseEnds(module) ? connectionPointAt(module, diagram, point, CONNECTION_POINT_DISTANCE / getZoom()) : null;
+  };
+
+  /** Dónde quedaría la punta si se soltara en el vacío. */
+  const spotFor = (point: Position, end: EdgeEnd) => {
+    const diagram = store().diagram;
+    const edge = diagram?.edges.find((candidate) => candidate.id === edgeId);
+    if (!diagram || !edge || !module || !allowsLooseEnds(module)) return point;
+    return looseEndSpot(module, diagram, [end === 'source' ? edge.targetId : edge.sourceId], point, ALIGN_DISTANCE / getZoom(), visibleGridStep());
+  };
+
+  const start = (event: ReactPointerEvent, end: EdgeEnd, fixed: Position) => {
+    if (event.button !== 0) return;
     event.stopPropagation();
     event.preventDefault();
-    const move = (moveEvent: PointerEvent) => setPreview({ from: fixed, to: screenToFlowPosition({ x: moveEvent.clientX, y: moveEvent.clientY }) });
+    const origin = { x: event.clientX, y: event.clientY };
+    const move = (moveEvent: PointerEvent) => {
+      const pointer = exactPointer(moveEvent);
+      const anchor = connectionPointUnder(pointer);
+      setPreview({ from: fixed, to: anchor?.point ?? spotFor(pointer, end), onConnectionPoint: anchor !== null });
+    };
     const finish = (upEvent: PointerEvent) => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', finish);
       setPreview(null);
+      if (Math.hypot(upEvent.clientX - origin.x, upEvent.clientY - origin.y) < DRAG_THRESHOLD) return;
       const dropped = document.elementFromPoint(upEvent.clientX, upEvent.clientY)?.closest<HTMLElement>('.react-flow__node')?.dataset.id;
       const diagram = store().diagram;
-      if (!dropped || !diagram || !module) return;
-      const sourceId = end === 'source' ? dropped : edge.sourceId;
-      const targetId = end === 'target' ? dropped : edge.targetId;
-      if (sourceId === edge.sourceId && targetId === edge.targetId) return;
-      const result = module.resolveConnection({ ...diagram, edges: diagram.edges.filter((other) => other.id !== edgeId) }, sourceId, targetId);
-      if (!result.allowed) return;
-      const keepsType = edge.artifactType === result.edgeType || module.edgeKinds[result.edgeType]?.switchableTo?.includes(edge.artifactType);
-      store().updateEdge(edgeId, { sourceId, targetId, artifactType: keepsType ? edge.artifactType : result.edgeType, waypoints: [] });
+      if (!diagram || !module) return;
+      const point = exactPointer(upEvent);
+      // La punta suelta se agarra sin haber elegido antes su flecha.
+      store().setSelection({ nodeIds: [], edgeIds: [edgeId] });
+      const anchor = connectionPointUnder(point);
+      if (anchor) {
+        store().applyChange((current) => moveEndToNode(module, current, edgeId, end, anchor.nodeId, anchor.side));
+        return;
+      }
+      const droppedNode = diagram.nodes.find((node) => node.id === dropped);
+      if (droppedNode && !isLooseEnd(droppedNode)) {
+        store().applyChange((current) => moveEndToNode(module, current, edgeId, end, droppedNode.id));
+        return;
+      }
+      if (!allowsLooseEnds(module)) return;
+      store().applyChange((current) => moveEndToPoint(module, current, edgeId, end, spotFor(point, end)));
     };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', finish);
@@ -417,12 +492,60 @@ function useReconnect(edgeId: string) {
   return { preview, start };
 }
 
-/** Sigue el puntero hasta que se suelta el botón. */
-function followPointer(onMove: (event: PointerEvent) => void): void {
-  const stop = () => {
-    window.removeEventListener('pointermove', onMove);
-    window.removeEventListener('pointerup', stop);
+/**
+ * Arrastre del punto que une dos tramos: los dos lo siguen en vivo. Con Shift solo se
+ * desliza por la recta entre sus extremos. Todo el gesto es un paso de deshacer.
+ */
+function useJointDrag() {
+  const { getZoom } = useReactFlow();
+  const exactPointer = useExactPointer();
+  const module = useActiveModule();
+
+  return (event: ReactPointerEvent, jointId: string) => {
+    const diagram = store().diagram;
+    if (event.button !== 0 || !module || !diagram) return;
+    event.stopPropagation();
+    event.preventDefault();
+    const origin = { x: event.clientX, y: event.clientY };
+    const neighborIds = (segmentsAt(diagram, jointId) ?? []).map((edge) => (edge.sourceId === jointId ? edge.targetId : edge.sourceId));
+    let dragging = false;
+
+    followPointer((moveEvent, straighten) => {
+      if (!dragging) {
+        if (Math.hypot(moveEvent.clientX - origin.x, moveEvent.clientY - origin.y) < DRAG_THRESHOLD) return;
+        dragging = true;
+        store().checkpoint();
+      }
+      const point = exactPointer(moveEvent);
+      const spot = straighten
+        ? straightJointSpot(module, diagram, jointId, point)
+        : looseEndSpot(module, diagram, neighborIds, point, ALIGN_DISTANCE / getZoom(), visibleGridStep());
+      store().adjustLayout((current) => moveLooseEnd(current, jointId, spot));
+    });
   };
-  window.addEventListener('pointermove', onMove);
+}
+
+/**
+ * Sigue el puntero hasta que se suelta el botón. El segundo dato dice si Shift está pulsado;
+ * pulsarlo o soltarlo a mitad del arrastre se nota sin tener que mover el ratón.
+ */
+function followPointer(onMove: (event: PointerEvent, shiftHeld: boolean) => void): void {
+  let last: PointerEvent | null = null;
+  const move = (event: PointerEvent) => {
+    last = event;
+    onMove(event, event.shiftKey);
+  };
+  const toggleShift = (event: KeyboardEvent) => {
+    if (event.key === 'Shift' && !event.repeat && last) onMove(last, event.type === 'keydown');
+  };
+  const stop = () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', stop);
+    window.removeEventListener('keydown', toggleShift);
+    window.removeEventListener('keyup', toggleShift);
+  };
+  window.addEventListener('pointermove', move);
   window.addEventListener('pointerup', stop);
+  window.addEventListener('keydown', toggleShift);
+  window.addEventListener('keyup', toggleShift);
 }

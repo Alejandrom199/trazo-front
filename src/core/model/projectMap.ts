@@ -39,6 +39,8 @@ export const PHASE_OF: Record<DiagramType, MapPhaseId> = {
   composite: 'architecture',
   profile: 'architecture',
   deployment: 'deployment',
+  // Un boceto libre no pertenece a una fase concreta: se muestra al principio, con las ideas iniciales.
+  free: 'scope',
 };
 
 export type MapEdgeKind = 'subprocess' | 'trace' | 'relation';

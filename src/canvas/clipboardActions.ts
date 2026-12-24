@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { copySelection, pasteClipboard, type Clipboard, type ElementIds } from '@/core/model';
 import type { DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
+import { isTypingTarget } from '@/core/utils/typingTarget';
 import { createId } from '@/core/utils/id';
 
 /**
@@ -65,7 +66,7 @@ export function useClipboardShortcuts(module: DiagramModule | null | undefined) 
     function onKeyDown(event: KeyboardEvent) {
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
       const target = event.target;
-      if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (isTypingTarget(target)) return;
       if (window.getSelection()?.toString()) return; // texto seleccionado en un panel: copia del navegador
       const key = event.key.toLowerCase();
       if (key === 'c') copy();

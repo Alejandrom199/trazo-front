@@ -19,7 +19,8 @@ export type DiagramType =
   | 'communication'
   | 'interactionOverview'
   | 'timing'
-  | 'er';
+  | 'er'
+  | 'free';
 
 /**
  * Versión actual del formato guardado. Súbela cuando cambie la forma de Diagram

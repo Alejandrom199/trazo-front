@@ -18,26 +18,31 @@ import {
   type OnDelete,
   type OnNodeDrag,
 } from '@xyflow/react';
-import { DEFAULT_EDGE_SHAPE, absolutePosition, findContainerAt, snapContainerPosition, type Diagram, type DiagramNode, type NodeMove } from '@/core/model';
-import { isMagnetic, type DiagramModule } from '@/core/registry';
+import { absolutePosition, findContainerAt, isLooseEnd, PALETTE, snapContainerPosition, toEdgeSide, type Diagram, type DiagramNode, type EdgeSide, type EdgeSides, type NodeMove } from '@/core/model';
+import { attachmentHost, attachTarget, displayName, isMagnetic, mergedHost, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
-import { createId } from '@/core/utils/id';
+import { isTypingTarget } from '@/core/utils/typingTarget';
 import { useUiStore } from '@/ui/uiStore';
-import { HOLLOW_TRIANGLE_MARKER, toFlowEdges, toFlowNodes, type ArtifactFlowNode, type FlowEdge } from './adapters';
+import { hollowMarkerId, toFlowEdges, toFlowNodes, type ArtifactFlowNode, type FlowEdge } from './adapters';
 import { ArtifactNodeView } from './ArtifactNodeView';
+import { AttachmentMarks, useAttachTargetStore } from './AttachmentMarks';
 import { ARTIFACT_DRAG_MIME } from './dragAndDrop';
 import { FlowEdgeView } from './FlowEdgeView';
 import { useActiveModule } from './useActiveModule';
+import { useExactPointer } from './useExactPointer';
 import { useContextMenuStore, type ContextMenuTarget } from './contextMenuStore';
 import { adoptLanes, containersFor, magneticContainers, repackLaneFrames } from './laneFrames';
-import { useGridStore } from './gridStore';
+import { useGridStore, visibleGridStep } from './gridStore';
 import { useHighlightStore, type Highlight } from './highlightStore';
 import { GuideLines, useGuidesStore } from './GuideLines';
 import { snapToGuides, type Guide } from './alignmentGuides';
 import { useClipboardShortcuts } from './clipboardActions';
 import { useLayerShortcuts } from './layerActions';
 import { LassoLayer } from './LassoLayer';
+import { addLooseEdge, ALIGN_DISTANCE, allowsLooseEnds, connectableAt, looseEndSpot, newEdge } from './looseEndActions';
+import { editEdgeAt } from './editEdgeAt';
 import { LockBadges } from './LockBadges';
+import { keepingAlignment } from './attachmentActions';
 import { centerInParent, placeArtifact } from './placeArtifact';
 import { canvasPresentation } from './canvasView';
 import { useCanvasViewStore } from './canvasViewStore';
@@ -74,6 +79,7 @@ export function DiagramCanvas() {
   const diagram = useDiagramStore((state) => state.diagram);
   const selection = useDiagramStore((state) => state.selection);
   const { screenToFlowPosition, getZoom } = useReactFlow();
+  const exactPointer = useExactPointer();
   const { notice, showNotice } = useNotice();
   useUndoRedoShortcuts();
   useClipboardShortcuts(module);
@@ -127,7 +133,23 @@ export function DiagramCanvas() {
   const onNodeDragStop = useCallback<OnNodeDrag<ArtifactFlowNode>>(
     (_event, _node, draggedNodes) => {
       useGuidesStore.getState().setGuides([]);
-      if (module) placeIntoContainers(module, draggedNodes.map((node) => node.id));
+      useAttachTargetStore.getState().setTargetId(null);
+      if (!module) return;
+      const hosts = placeIntoContainers(module, draggedNodes.map((node) => node.id));
+      if (!hosts[0]) return;
+      // Desde ahora son una sola pieza: queda seleccionada la figura, y en Propiedades se ve el enlace.
+      store().setSelection({ nodeIds: [...new Set(hosts.map((host) => host.id))], edgeIds: [] });
+      showNotice(attachedNotice(module, hosts[0]));
+    },
+    [module, showNotice],
+  );
+
+  /** Mientras se arrastra un solo texto o ecuación, marca la figura a la que se enlazaría. */
+  const onNodeDrag = useCallback<OnNodeDrag<ArtifactFlowNode>>(
+    (_event, _node, draggedNodes) => {
+      const current = store().diagram;
+      const node = draggedNodes.length === 1 ? current?.nodes.find((candidate) => candidate.id === draggedNodes[0]!.id) : undefined;
+      useAttachTargetStore.getState().setTargetId(module && current && node ? (attachTarget(module, current, node)?.id ?? null) : null);
     },
     [module],
   );
@@ -136,47 +158,77 @@ export function DiagramCanvas() {
     (connection) => {
       const current = store().diagram;
       if (!current || !module) return false;
-      return module.resolveConnection(current, connection.source, connection.target).allowed;
+      const { source, target } = connectionEnds(module, current, connection.source, connection.target);
+      return module.resolveConnection(current, source, target).allowed;
     },
     [module],
   );
 
-  const onConnect = useCallback(
-    (connection: Connection) => {
+  const connectNodes = useCallback(
+    (sourceId: string, targetId: string, sides: EdgeSides) => {
       const current = store().diagram;
       if (!current || !module) return;
-      const result = module.resolveConnection(current, connection.source, connection.target);
+      const { source, target } = connectionEnds(module, current, sourceId, targetId);
+      const result = module.resolveConnection(current, source, target);
       if (!result.allowed) return showNotice(result.reason);
       const edgeType = chosenEdgeType(module, result.edgeType, useCanvasInteractionStore.getState().nextEdgeType);
-      const id = createId();
-      store().connect({
-        id,
-        artifactType: edgeType,
-        sourceId: connection.source,
-        targetId: connection.target,
-        guard: null,
-        ...DEFAULT_EDGE_SHAPE,
-        routing: module.edgeKinds[edgeType]?.defaultRouting ?? DEFAULT_EDGE_SHAPE.routing,
-        waypoints: [],
-        ...(module.initialEdge?.(current, edgeType, connection.source, connection.target) ?? { label: '', props: {} }),
-      });
-      // Deja solo la flecha nueva seleccionada para poder cambiar su tipo al instante.
-      store().setSelection({ nodeIds: [], edgeIds: [id] });
-      useUiStore.getState().showElement('properties');
+      const edge = newEdge(module, current, edgeType, source, target, sides);
+      store().connect(edge);
+      showNewEdge(edge.id);
     },
     [module, showNotice],
+  );
+  const onConnect = useCallback(
+    (connection: Connection) => {
+      // En el diagrama libre la flecha queda en los puntos elegidos; en los demás busca sola el mejor lado.
+      const pins = Boolean(module && allowsLooseEnds(module));
+      connectNodes(connection.source, connection.target, {
+        source: pins ? toEdgeSide(connection.sourceHandle) : null,
+        target: pins ? toEdgeSide(connection.targetHandle) : null,
+      });
+    },
+    [module, connectNodes],
+  );
+
+  /** Soltada lejos de todo punto de conexión: se une a la figura que haya debajo o, en el vacío, queda con la punta suelta. */
+  const finishAwayFromHandles = useCallback(
+    (sourceId: string, side: EdgeSide | null, screen: { x: number; y: number }) => {
+      const current = store().diagram;
+      if (!current || !module || !allowsLooseEnds(module)) return;
+      // Encima de un panel no hay lienzo donde dejarla.
+      if (!document.elementFromPoint(screen.x, screen.y)?.closest('.react-flow')) return;
+      const point = exactPointer({ clientX: screen.x, clientY: screen.y });
+      const { source } = connectionEnds(module, current, sourceId, sourceId);
+      const under = connectableAt(module, current, point);
+      if (under) {
+        if (under.id !== source) connectNodes(source, under.id, { source: side, target: null });
+        return;
+      }
+      const created = addLooseEdge(module, current, source, looseEndSpot(module, current, [source], point, ALIGN_DISTANCE / getZoom(), visibleGridStep()), (type) => chosenEdgeType(module, type, useCanvasInteractionStore.getState().nextEdgeType), side);
+      if (!created) return;
+      store().applyChange(() => created.diagram);
+      showNewEdge(created.edgeId);
+      showNotice('Flecha con la punta suelta. Arrastra la punta para moverla, o suéltala sobre una forma para unirla.');
+    },
+    [module, connectNodes, exactPointer, getZoom, showNotice],
   );
 
   /** Si se soltó sobre un nodo pero la conexión no es válida, explica por qué. */
   const onConnectEnd = useCallback<OnConnectEnd>(
-    (_event, connectionState) => {
+    (event, connectionState) => {
       const current = store().diagram;
-      const { fromNode, toNode, isValid } = connectionState;
+      const { fromNode, fromHandle, toNode, isValid } = connectionState;
+      if (fromNode && !toNode) {
+        const { clientX, clientY } = 'changedTouches' in event ? event.changedTouches[0]! : event;
+        finishAwayFromHandles(fromNode.id, toEdgeSide(fromHandle?.id), { x: clientX, y: clientY });
+        return;
+      }
       if (!current || !module || !fromNode || !toNode || isValid !== false) return;
-      const result = module.resolveConnection(current, fromNode.id, toNode.id);
+      const { source, target } = connectionEnds(module, current, fromNode.id, toNode.id);
+      const result = module.resolveConnection(current, source, target);
       if (!result.allowed) showNotice(result.reason);
     },
-    [module, showNotice],
+    [module, showNotice, finishAwayFromHandles],
   );
 
   const onDelete = useCallback<OnDelete<ArtifactFlowNode, FlowEdge>>(({ nodes: deletedNodes, edges: deletedEdges }) => {
@@ -197,9 +249,10 @@ export function DiagramCanvas() {
       const artifactType = event.dataTransfer.getData(ARTIFACT_DRAG_MIME);
       if (!artifactType || !module) return;
       event.preventDefault();
-      placeArtifact(module, artifactType, screenToFlowPosition({ x: event.clientX, y: event.clientY }));
+      const host = placeArtifact(module, artifactType, screenToFlowPosition({ x: event.clientX, y: event.clientY }), { attach: true });
+      if (host) showNotice(attachedNotice(module, host));
     },
-    [module, screenToFlowPosition],
+    [module, screenToFlowPosition, showNotice],
   );
 
   return (
@@ -218,12 +271,13 @@ export function DiagramCanvas() {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onNodeDragStart={onNodeDragStart}
+        onNodeDrag={onNodeDrag}
         onNodeDragStop={onNodeDragStop}
         onConnect={onConnect}
         onConnectEnd={onConnectEnd}
         isValidConnection={isValidConnection}
         onDelete={onDelete}
-        onEdgeDoubleClick={(_event, edge) => store().startEditingEdge(edge.id)}
+        onEdgeDoubleClick={(event, edge) => module && editEdgeAt(module, edge.id, event, exactPointer)}
         // Con la mano solo se navega: un clic no abre el popup de nada.
         onNodeClick={(event, node) => canvasTool !== 'hand' && publishNodeClick(event, node.id)}
         onEdgeClick={(event, edge) => canvasTool !== 'hand' && publishEdgeClick(event, edge.id)}
@@ -232,8 +286,12 @@ export function DiagramCanvas() {
           useContextMenuStore.getState().close();
         }}
         onPaneContextMenu={(event) => openContextMenu(event, { kind: 'pane' }, screenToFlowPosition)}
-        onNodeContextMenu={(event, node) => openContextMenu(event, { kind: 'node', id: node.id }, screenToFlowPosition)}
-        onEdgeContextMenu={(event, edge) => openContextMenu(event, { kind: 'edge', id: edge.id }, screenToFlowPosition)}
+        onNodeContextMenu={(event, node) => {
+          const edgeId = edgeOfLooseEnd(node.id);
+          openContextMenu(event, edgeId ? { kind: 'edge', id: edgeId } : { kind: 'node', id: node.id }, screenToFlowPosition);
+        }}
+        // Sobre una flecha cuenta el punto exacto de la línea, no el de la cuadrícula.
+        onEdgeContextMenu={(event, edge) => openContextMenu(event, { kind: 'edge', id: edge.id }, ({ x, y }) => exactPointer({ clientX: x, clientY: y }))}
         onPaneClick={() => {
           useHighlightStore.getState().setHighlight(null);
         }}
@@ -266,9 +324,11 @@ export function DiagramCanvas() {
       >
         <svg className="pointer-events-none absolute size-0" aria-hidden>
           <defs>
-            <marker id={HOLLOW_TRIANGLE_MARKER} markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-              <path d="M1 1 11 6 1 11Z" fill="var(--color-board)" stroke="var(--color-edge)" strokeWidth="1.3" strokeLinejoin="round" />
-            </marker>
+            {[null, ...PALETTE].map((color) => (
+              <marker key={hollowMarkerId(color?.id)} id={hollowMarkerId(color?.id)} markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+                <path d="M1 1 11 6 1 11Z" style={{ fill: 'var(--color-board)', stroke: color?.css ?? 'var(--color-edge)' }} strokeWidth="1.3" strokeLinejoin="round" />
+              </marker>
+            ))}
           </defs>
         </svg>
         {grid.visible ? (
@@ -278,6 +338,7 @@ export function DiagramCanvas() {
         )}
         {/* Con Alt presionado el lápiz se aparta para dejar desplazar la vista. */}
         {canvasTool === 'lasso' && !panKeyHeld && module && <LassoLayer module={module} />}
+        <AttachmentMarks />
         <LockBadges />
         <GuideLines />
       </ReactFlow>
@@ -295,6 +356,19 @@ export function DiagramCanvas() {
 }
 
 const store = () => useDiagramStore.getState();
+
+/** Deja solo la flecha nueva seleccionada para poder cambiar su tipo al instante. */
+function showNewEdge(edgeId: string): void {
+  store().setSelection({ nodeIds: [], edgeIds: [edgeId] });
+  useUiStore.getState().showElement('properties');
+}
+
+/** La flecha de la que un nodo es la punta suelta, o undefined si no es una punta. */
+function edgeOfLooseEnd(nodeId: string): string | undefined {
+  const diagram = store().diagram;
+  const node = diagram?.nodes.find((candidate) => candidate.id === nodeId);
+  return node && isLooseEnd(node) ? diagram?.edges.find((edge) => edge.sourceId === nodeId || edge.targetId === nodeId)?.id : undefined;
+}
 
 /** Clic derecho: en vez del menú del navegador, el de Trazo, en el punto exacto del clic. */
 function openContextMenu(
@@ -315,6 +389,8 @@ function openContextMenu(
  */
 function publishNodeClick(event: ReactMouseEvent, nodeId: string): void {
   if (event.shiftKey) return;
+  const edgeId = edgeOfLooseEnd(nodeId);
+  if (edgeId) return publishEdgeClick(event, edgeId);
   store().setSelection({ nodeIds: [nodeId], edgeIds: [] });
   useUiStore.getState().setInspectorTab('element');
 }
@@ -375,12 +451,16 @@ function applyNodeChanges(module: DiagramModule, changes: NodeChange<ArtifactFlo
   }
   // Solo los lotes con movimientos cambian las guías (otros lotes, como la selección, no las borran).
   if (changes.some((change) => change.type === 'position')) useGuidesStore.getState().setGuides(guides);
-  for (const change of changes) {
-    if (change.type === 'dimensions' && change.resizing && change.dimensions) {
-      store().resizeNode(change.id, { width: change.dimensions.width, height: change.dimensions.height });
+  const apply = () => {
+    for (const change of changes) {
+      if (change.type === 'dimensions' && change.resizing && change.dimensions) {
+        store().resizeNode(change.id, { width: change.dimensions.width, height: change.dimensions.height });
+      }
     }
-  }
-  if (moves.length > 0) store().moveNodes(moves);
+    if (moves.length > 0) store().moveNodes(moves);
+  };
+  if (resizing.size > 0) keepingAlignment(module, apply);
+  else apply();
 
   const selectChanges = changes.filter((change) => change.type === 'select');
   if (selectChanges.length > 0) {
@@ -405,10 +485,26 @@ function applySelect(current: string[], changes: { id: string; selected: boolean
   return [...ids];
 }
 
-/** Al soltar nodos tras arrastrarlos, entran en el carril que quede bajo su centro (o salen de él). */
-function placeIntoContainers(module: DiagramModule, draggedIds: string[]): void {
+/** Una flecha que llega a algo enlazado y encima de su figura se une a la figura, que es lo que se ve. */
+function connectionEnds(module: DiagramModule, diagram: Diagram, sourceId: string, targetId: string) {
+  const visible = (id: string) => {
+    const node = diagram.nodes.find((candidate) => candidate.id === id);
+    return (node && mergedHost(module, diagram, node)?.id) ?? id;
+  };
+  return { source: visible(sourceId), target: visible(targetId) };
+}
+
+const attachedNotice = (module: DiagramModule, host: DiagramNode) =>
+  `Enlazado a «${displayName(module, host)}»: ahora son una sola pieza. Edítalo en Propiedades o suéltalo con clic derecho → Desenlazar.`;
+
+/**
+ * Al soltar nodos tras arrastrarlos, entran en el carril que quede bajo su centro (o
+ * salen de él); un texto o ecuación soltado sobre una figura se enlaza a ella.
+ * Devuelve las figuras a las que se enlazó algo.
+ */
+function placeIntoContainers(module: DiagramModule, draggedIds: string[]): DiagramNode[] {
   const diagram = store().diagram;
-  if (!diagram) return;
+  if (!diagram) return [];
   const isContainer = (node: DiagramNode) => module.nodeKinds[node.artifactType]?.isContainer ?? false;
   const dragged = new Set(draggedIds);
 
@@ -419,7 +515,15 @@ function placeIntoContainers(module: DiagramModule, draggedIds: string[]): void 
     (node) => dragged.has(node.id) && placeable(node) && !(node.parentId && dragged.has(node.parentId)),
   );
   const touchedParents: (string | null)[] = [];
+  const newHosts: DiagramNode[] = [];
   for (const node of candidates) {
+    const currentHost = attachmentHost(module, diagram, node);
+    const host = attachTarget(module, diagram, node, dragged) ?? currentHost;
+    if (host) {
+      if (host.id !== currentHost?.id) newHosts.push(host);
+      store().reparentNodes([node.id], host.id);
+      continue;
+    }
     const container = findContainerAt(diagram, centerOf(diagram, node), containersFor(module, node.artifactType), node.id);
     touchedParents.push(node.parentId, container?.id ?? null);
     store().reparentNodes([node.id], container?.id ?? null);
@@ -429,6 +533,7 @@ function placeIntoContainers(module: DiagramModule, draggedIds: string[]): void 
   repackLaneFrames(module, touchedParents);
   // Un marco soltado encima de carriles sueltos los adopta.
   for (const id of draggedIds) adoptLanes(module, id);
+  return newHosts;
 }
 
 function centerOf(diagram: Diagram, node: DiagramNode) {
@@ -507,7 +612,7 @@ function useUndoRedoShortcuts() {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       const target = event.target as HTMLElement | null;
-      if (target?.closest('input, textarea, [contenteditable="true"]')) return;
+      if (isTypingTarget(target)) return;
       if (!(event.ctrlKey || event.metaKey)) return;
 
       const key = event.key.toLowerCase();

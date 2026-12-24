@@ -4,6 +4,7 @@ import { useReactFlow } from '@xyflow/react';
 import { useEffect } from 'react';
 import { useCanvasInteractionStore, type CanvasTool } from '@/canvas/canvasInteractionStore';
 import { useDiagramStore } from '@/core/store/diagramStore';
+import { isTypingTarget } from '@/core/utils/typingTarget';
 import { useUiStore } from '@/ui/uiStore';
 
 const TOOLS: { id: CanvasTool; label: string; key: string; help: string; icon: typeof faArrowPointer }[] = [
@@ -98,7 +99,7 @@ function useToolShortcuts(setTool: (tool: CanvasTool) => void, toggleArtifacts: 
     function onKeyDown(event: KeyboardEvent) {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       const target = event.target;
-      if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (isTypingTarget(target)) return;
       if (event.key.toUpperCase() === 'A') return toggleArtifacts();
       const item = TOOLS.find((candidate) => candidate.key === event.key.toUpperCase());
       if (item) setTool(item.id);

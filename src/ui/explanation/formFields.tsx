@@ -1,5 +1,6 @@
-import { useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { EdgeRouting, LineStyle } from '@/core/model';
+import type { NumberPropertyDefinition } from '@/core/registry';
 import { dashArrayFor } from '@/canvas/edgePath';
 
 /**
@@ -144,6 +145,70 @@ export function TextInput({
     className: inputClass,
   };
   return multiline ? <textarea rows={3} {...shared} className={`${inputClass} resize-none`} /> : <input {...shared} />;
+}
+
+/**
+ * Barra para un número que se elige a ojo. Cambia en vivo: `onStart` avisa al empezar cada
+ * gesto (un arrastre, una tecla mantenida) para que entero sea un solo paso de deshacer.
+ */
+export function SliderField({
+  property: { label, min, max, defaultValue, unit = '' },
+  value,
+  onStart,
+  onChange,
+}: {
+  property: NumberPropertyDefinition;
+  /** null = valores mezclados. */
+  value: number | null;
+  onStart: () => void;
+  onChange: (value: number) => void;
+}) {
+  const inGesture = useRef(false);
+  const endGesture = () => {
+    inGesture.current = false;
+  };
+  const change = (next: number) => {
+    if (next === value) return;
+    if (!inGesture.current) onStart();
+    inGesture.current = true;
+    onChange(next);
+  };
+  const reset = () => {
+    endGesture();
+    change(defaultValue);
+    endGesture();
+  };
+  return (
+    <div>
+      <div className="mb-1 flex h-5 items-center justify-between">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-400">{label}</span>
+        <span className="flex items-center gap-2 text-[11px] text-ink-600">
+          {value !== defaultValue && (
+            <button type="button" onClick={reset} className="rounded px-1 text-accent hover:underline">
+              Restablecer
+            </button>
+          )}
+          <span className="tabular-nums">{value === null ? 'Varios' : `${value}${unit}`}</span>
+        </span>
+      </div>
+      <input
+        type="range"
+        aria-label={label}
+        min={min}
+        max={max}
+        value={value ?? defaultValue}
+        onChange={(event) => change(Number(event.target.value))}
+        onPointerUp={endGesture}
+        onKeyUp={endGesture}
+        onBlur={endGesture}
+        className="block w-full accent-[var(--color-accent)]"
+      />
+      <div className="flex justify-between text-[11px] text-ink-400" aria-hidden>
+        <span>Más juntas</span>
+        <span>Más separadas</span>
+      </div>
+    </div>
+  );
 }
 
 /** Campo numérico. value null = valores mezclados: se muestra vacío con `placeholder` ("Varios"). */

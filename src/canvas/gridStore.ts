@@ -48,6 +48,12 @@ export function snapPoint(point: { x: number; y: number }): { x: number; y: numb
   return { x: Math.round(point.x / step) * step, y: Math.round(point.y / step) * step };
 }
 
+/** Lado de la celda, o null si la cuadrícula no se ve. */
+export const visibleGridStep = (): number | null => {
+  const { visible, size } = useGridStore.getState();
+  return visible ? size : null;
+};
+
 export const useGridStore = create<GridState>()((set, get) => ({
   ...readGrid(),
   setVisible: (visible) => {

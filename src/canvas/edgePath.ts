@@ -1,13 +1,16 @@
 import { getBezierPath, getSmoothStepPath, Position as Side } from '@xyflow/react';
-import type { EdgeRouting, LineStyle, Position } from '@/core/model';
-import { floatingEndpoints, type Rect } from './edgeGeometry';
+import type { EdgeRouting, EdgeSide, LineStyle, Position } from '@/core/model';
+import type { FigureOutline } from '@/core/registry';
+import { floatingEndpoints, type EdgeEndpoints, type Rect } from './edgeGeometry';
+import { boundaryPoint, centerOf, connectionPoint, ontoContour, outwardOf } from './figureContour';
 
 /**
  * Trazado de una conexión entre dos nodos, según su modo y sus vértices.
  *   - ortogonal: tramos horizontales y verticales con esquinas suaves.
  *   - recta: segmentos rectos de vértice en vértice.
  *   - curva: una curva suave (Catmull-Rom) que pasa por todos los vértices.
- * Los extremos "flotan": salen del borde del nodo que mira hacia el siguiente punto.
+ * Los extremos "flotan": salen del borde del nodo que mira hacia el siguiente punto, salvo
+ * que el usuario los haya fijado en un punto de conexión.
  */
 
 export interface EdgePath {
@@ -36,21 +39,42 @@ export interface EdgePath {
 
 const CORNER_RADIUS = 10;
 const ORTHOGONAL_OFFSET = 18;
+/** A qué distancia de la figura se juntan las flechas que comparten punta: la punta y un tallo corto. */
+export const SHARED_ARROW_LENGTH = 12;
 /** Muestras por tramo curvo para aproximarlo con una polilínea. */
 const CURVE_SAMPLES = 16;
+
+/** Lo que hay en un extremo, además de su caja. */
+export interface EdgeEndShape {
+  /** Punto de conexión en el que está fijado; null = automático. */
+  side?: EdgeSide | null;
+  outline?: FigureOutline;
+  /** Es una punta suelta: la línea puede llegarle por cualquier lado. */
+  loose?: boolean;
+  /**
+   * Otras flechas llegan a este mismo punto de conexión: la línea se junta con ellas un poco
+   * antes y entra en perpendicular, así todas las puntas coinciden y se ve una sola.
+   */
+  sharesArrow?: boolean;
+}
+
+export interface EdgeEndShapes {
+  source?: EdgeEndShape;
+  target?: EdgeEndShape;
+}
 
 type Axis = 'h' | 'v';
 type Anchor = { point: Position; axis: Axis };
 
-export function buildEdgePath(source: Rect, target: Rect, routing: EdgeRouting, waypoints: Position[]): EdgePath {
-  if (waypoints.length === 0 && routing !== 'straight') return buildWithoutWaypoints(source, target, routing);
+export function buildEdgePath(source: Rect, target: Rect, routing: EdgeRouting, waypoints: Position[], ends: EdgeEndShapes = {}): EdgePath {
+  if (waypoints.length === 0 && routing !== 'straight') return buildWithoutWaypoints(source, target, routing, ends);
 
-  const first = waypoints[0] ?? centerOf(target);
-  const last = waypoints.at(-1) ?? centerOf(source);
+  const first = waypoints[0] ?? pinnedPoint(target, ends.target) ?? centerOf(target);
+  const last = waypoints.at(-1) ?? pinnedPoint(source, ends.source) ?? centerOf(source);
 
   if (routing === 'orthogonal') {
-    const start = sideAnchor(source, first);
-    const end = sideAnchor(target, last);
+    const start = sideAnchor(source, first, ends.source);
+    const end = sideAnchor(target, last, ends.target);
     const legs = orthogonalLegs(start, waypoints, end);
     const points = withoutRedundantPoints(legs.flat());
     return {
@@ -63,36 +87,42 @@ export function buildEdgePath(source: Rect, target: Rect, routing: EdgeRouting, 
     };
   }
 
-  const start = boundaryPoint(source, first);
-  const end = boundaryPoint(target, last);
+  const start = pinnedPoint(source, ends.source) ?? boundaryPoint(source, first, ends.source?.outline);
+  const end = pinnedPoint(target, ends.target) ?? boundaryPoint(target, last, ends.target?.outline);
   const points = [start, ...waypoints, end];
+  const junction = arrowJunction(end, ends.target);
+  // Lo que se dibuja hasta la unión; desde ahí, un tramo recto común hasta la punta.
+  const drawn = junction ? [start, ...waypoints, junction] : points;
+  const stem = junction ? ` L${end.x},${end.y}` : '';
+  const withStem = (legs: Position[][]) => (junction ? legs.map((leg, index) => (index === legs.length - 1 ? [...leg, end] : leg)) : legs);
   if (routing === 'curved') {
-    const segments = catmullRomSegments(points);
+    const segments = catmullRomSegments(drawn);
     return {
-      d: curvePath(start, segments),
+      d: curvePath(start, segments) + stem,
       label: pointAtHalf(points),
       controlPoints: points,
       // La tangente de salida de la curva apunta a su primer punto de control.
       sourceHeading: segments[0]![1],
-      legs: segments.map(sampleBezier),
+      legs: withStem(segments.map(sampleBezier)),
       points,
     };
   }
   return {
-    d: polylinePath(points),
+    d: polylinePath(drawn) + stem,
     label: pointAtHalf(points),
     controlPoints: points,
-    sourceHeading: points[1]!,
-    legs: points.slice(1).map((point, index) => [points[index]!, point]),
+    sourceHeading: drawn[1]!,
+    legs: withStem(drawn.slice(1).map((point, index) => [drawn[index]!, point])),
     points,
   };
 }
 
 /** Sin vértices: ortogonal "flotante" de siempre, o una curva suave entre los lados que se miran. */
-function buildWithoutWaypoints(source: Rect, target: Rect, routing: EdgeRouting): EdgePath {
-  const endpoints = floatingEndpoints(source, target);
+function buildWithoutWaypoints(source: Rect, target: Rect, routing: EdgeRouting, ends: EdgeEndShapes): EdgePath {
+  const endpoints = endpointsBetween(source, target, ends);
   const start = { x: endpoints.sourceX, y: endpoints.sourceY };
   const end = { x: endpoints.targetX, y: endpoints.targetY };
+  if (routing === 'orthogonal' && (ends.source?.side || ends.target?.side)) return buildPinnedOrthogonal(endpoints, ends);
   const [d, labelX, labelY] =
     routing === 'curved'
       ? getBezierPath(endpoints)
@@ -113,6 +143,80 @@ function buildWithoutWaypoints(source: Rect, target: Rect, routing: EdgeRouting)
   };
 }
 
+/** El punto de conexión en el que está fijado un extremo, o null si es automático. */
+const pinnedPoint = (rect: Rect, end: EdgeEndShape | undefined): Position | null =>
+  end?.side ? connectionPoint(rect, end.side, end.outline) : null;
+
+/** Dónde se junta la línea con las demás que comparten su punta, o null si no la comparte. */
+function arrowJunction(tip: Position, end: EdgeEndShape | undefined): Position | null {
+  if (!end?.side || !end.sharesArrow) return null;
+  const outward = outwardOf(end.side);
+  return { x: tip.x + outward.x * SHARED_ARROW_LENGTH, y: tip.y + outward.y * SHARED_ARROW_LENGTH };
+}
+
+const pointRect = (point: Position): Rect => ({ ...point, width: 0, height: 0 });
+
+/** Extremos de una flecha sin vértices: los fijados, en su punto; los demás, frente al otro extremo. */
+function endpointsBetween(source: Rect, target: Rect, ends: EdgeEndShapes): EdgeEndpoints {
+  const from = pinnedPoint(source, ends.source);
+  const to = pinnedPoint(target, ends.target);
+  const facing = floatingEndpoints(from ? pointRect(from) : source, to ? pointRect(to) : target);
+  const start = from ?? floatingPoint(source, { x: facing.sourceX, y: facing.sourceY }, facing.sourcePosition, ends.source, ends.target);
+  const end = to ?? floatingPoint(target, { x: facing.targetX, y: facing.targetY }, facing.targetPosition, ends.target, ends.source);
+  return {
+    sourceX: start.x,
+    sourceY: start.y,
+    sourcePosition: from ? (ends.source!.side as Side) : facing.sourcePosition,
+    targetX: end.x,
+    targetY: end.y,
+    targetPosition: to ? (ends.target!.side as Side) : facing.targetPosition,
+  };
+}
+
+/**
+ * Un extremo automático, apoyado en el contorno. Si el otro está fijado en un lado que no
+ * mira hacia este, la línea tiene que doblar igual: entra por el centro del lado.
+ */
+function floatingPoint(rect: Rect, point: Position, side: Side, own: EdgeEndShape | undefined, other: EdgeEndShape | undefined): Position {
+  const bends = other?.side && !own?.loose && axisOf(other.side as Side) !== axisOf(side);
+  return bends ? connectionPoint(rect, side, own?.outline) : ontoContour(rect, point, side, own?.outline);
+}
+
+/** Ortogonal con algún extremo fijado: sale y entra perpendicular a los lados elegidos, rodeando si hace falta. */
+function buildPinnedOrthogonal(endpoints: EdgeEndpoints, ends: EdgeEndShapes): EdgePath {
+  const start = { x: endpoints.sourceX, y: endpoints.sourceY };
+  const end = { x: endpoints.targetX, y: endpoints.targetY };
+  const [stepped] = getSmoothStepPath({ ...endpoints, borderRadius: 0, offset: ORTHOGONAL_OFFSET });
+  const toLooseEnd = ends.target?.loose
+    ? legToLooseEnd(start, ends.source?.side, end)
+    : ends.source?.loose
+      ? legToLooseEnd(end, ends.target?.side, start)?.reverse()
+      : undefined;
+  const points = withoutRedundantPoints(toLooseEnd ?? pointsOfPath(stepped));
+  return {
+    d: roundedPolylinePath(points, CORNER_RADIUS),
+    label: pointAtHalf(points),
+    controlPoints: [start, end],
+    sourceHeading: points[1] ?? end,
+    legs: [points],
+    points,
+  };
+}
+
+/** Un solo codo hasta una punta suelta que no queda detrás del lado del que se sale; si queda detrás, hay que rodear. */
+function legToLooseEnd(from: Position, side: EdgeSide | null | undefined, to: Position): Position[] | undefined {
+  if (!side) return undefined;
+  const outward = outwardOf(side);
+  const ahead = (to.x - from.x) * outward.x + (to.y - from.y) * outward.y;
+  return ahead >= 0 ? lLeg(from, to, axisOf(side as Side)) : undefined;
+}
+
+/** Los puntos por los que pasa un recorrido SVG hecho solo de tramos rectos. */
+function pointsOfPath(d: string): Position[] {
+  const numbers = (d.match(/-?\d+(\.\d+)?(e-?\d+)?/g) ?? []).map(Number);
+  return Array.from({ length: Math.floor(numbers.length / 2) }, (_, index) => ({ x: numbers[index * 2]!, y: numbers[index * 2 + 1]! }));
+}
+
 /** Patrón de trazo SVG de cada estilo de línea. */
 export function dashArrayFor(style: LineStyle): string | undefined {
   switch (style) {
@@ -126,10 +230,6 @@ export function dashArrayFor(style: LineStyle): string | undefined {
 }
 
 // ── Geometría ──────────────────────────────────────────────────────────────────
-
-function centerOf(rect: Rect): Position {
-  return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
-}
 
 /** Un punto a un paso de `point`, hacia fuera del lado `side`. */
 function awayFrom(point: Position, side: Side): Position {
@@ -149,29 +249,21 @@ function axisOf(side: Side): Axis {
   return side === Side.Left || side === Side.Right ? 'h' : 'v';
 }
 
-/** Punto del borde del rectángulo en la dirección de `toward` (desde su centro). */
-export function boundaryPoint(rect: Rect, toward: Position): Position {
-  const center = centerOf(rect);
-  const dx = toward.x - center.x;
-  const dy = toward.y - center.y;
-  if (dx === 0 && dy === 0) return center;
-  const scale = Math.min(
-    dx === 0 ? Infinity : rect.width / 2 / Math.abs(dx),
-    dy === 0 ? Infinity : rect.height / 2 / Math.abs(dy),
-  );
-  return { x: center.x + dx * scale, y: center.y + dy * scale };
+/** Punto de conexión del que sale la línea (el fijado o el del lado que mira hacia `toward`), y si ese lado es horizontal o vertical. */
+function sideAnchor(rect: Rect, toward: Position, end: EdgeEndShape | undefined): Anchor {
+  const side = end?.side ?? sideFacing(rect, toward);
+  return { point: connectionPoint(rect, side, end?.outline), axis: axisOf(side as Side) };
 }
 
-/** Punto medio del lado que mira hacia `toward`, y si ese lado es horizontal o vertical. */
-function sideAnchor(rect: Rect, toward: Position): Anchor {
+function sideFacing(rect: Rect, toward: Position): EdgeSide {
   const center = centerOf(rect);
   const dx = toward.x - center.x;
   const dy = toward.y - center.y;
   // Se normaliza por el tamaño para que en nodos anchos (barras) gane el lado correcto.
   if (Math.abs(dx) / rect.width > Math.abs(dy) / rect.height) {
-    return { point: { x: dx > 0 ? rect.x + rect.width : rect.x, y: center.y }, axis: 'h' };
+    return dx > 0 ? 'right' : 'left';
   }
-  return { point: { x: center.x, y: dy > 0 ? rect.y + rect.height : rect.y }, axis: 'v' };
+  return dy > 0 ? 'bottom' : 'top';
 }
 
 /**
@@ -295,7 +387,8 @@ export function insertWaypoint(path: EdgePath, waypoints: Position[], point: Pos
   return { waypoints: [...waypoints.slice(0, index), point, ...waypoints.slice(index)], index };
 }
 
-function nearestLeg(legs: Position[][], point: Position): number {
+/** El tramo entre puntos de control que pasa más cerca de `point`. */
+export function nearestLeg(legs: Position[][], point: Position): number {
   let best = 0;
   let bestDistance = Infinity;
   legs.forEach((leg, index) => {
@@ -309,13 +402,18 @@ function nearestLeg(legs: Position[][], point: Position): number {
 }
 
 function distanceToSegment(point: Position, from: Position, to: Position): number {
-  const length = distance(from, to);
-  if (length === 0) return distance(point, from);
-  const t = Math.max(0, Math.min(1, ((point.x - from.x) * (to.x - from.x) + (point.y - from.y) * (to.y - from.y)) / (length * length)));
-  return distance(point, { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t });
+  return distance(point, nearestOnSegment(point, from, to));
 }
 
-function distance(a: Position, b: Position): number {
+/** El punto del segmento más cercano a `point`. */
+export function nearestOnSegment(point: Position, from: Position, to: Position): Position {
+  const length = distance(from, to);
+  if (length === 0) return from;
+  const t = Math.max(0, Math.min(1, ((point.x - from.x) * (to.x - from.x) + (point.y - from.y) * (to.y - from.y)) / (length * length)));
+  return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
+}
+
+export function distance(a: Position, b: Position): number {
   return Math.hypot(b.x - a.x, b.y - a.y);
 }
 

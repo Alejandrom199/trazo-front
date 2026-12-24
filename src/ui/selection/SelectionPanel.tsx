@@ -1,13 +1,17 @@
-import { faLock, faLockOpen, faTrashCan, faXmark } from '@fortawesome/free-solid-svg-icons';
+import { faLink, faLinkSlash, faLock, faLockOpen, faTrashCan, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useMemo } from 'react';
+import { keepingAlignment } from '@/canvas/attachmentActions';
 import { edgeTypeChangePatch } from '@/canvas/applyEdgeType';
 import { useActiveModule } from '@/canvas/useActiveModule';
-import { EDGE_OFFSET_KEY, readEdgeOffset, type DiagramEdge, type DiagramNode, type EdgePatch, type NodePatch } from '@/core/model';
-import { readNumberProperty, readSelectProperty, readTextProperty, type DiagramModule } from '@/core/registry';
+import { EDGE_OFFSET_KEY, LOOSE_END_TYPE, readEdgeOffset, type DiagramEdge, type DiagramNode, type EdgePatch, type NodePatch } from '@/core/model';
+import { attachNodes, attachPlan, detachNodes, displayName, type DiagramModule, type PropertyDefinition } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { ArtifactFigure } from '@/ui/artifacts/ArtifactFigure';
-import { Field, FieldGroup, inputClass, NumberInput, ROUTING_OPTIONS, Segmented, TextInput } from '@/ui/explanation/formFields';
+import { EdgeColorField } from '@/ui/explanation/ColorSwatches';
+import { EdgeTypePicker } from '@/ui/explanation/EdgeTypePicker';
+import { Field, FieldGroup, NumberInput, ROUTING_OPTIONS, Segmented, TextInput } from '@/ui/explanation/formFields';
+import { PropertyFields } from '@/ui/explanation/PropertyFields';
 import { EdgeFigure } from '@/ui/artifacts/EdgeFigure';
 import { edgeTypeOptions } from '@/canvas/edgeTypeChoice';
 import { ArrangeTools } from './ArrangeTools';
@@ -19,9 +23,9 @@ const store = () => useDiagramStore.getState();
 
 /**
  * Panel derecho de la selección múltiple: qué hay seleccionado, agrupado por
- * tipo. Con artefactos distintos solo se pueden bloquear o desbloquear juntos;
- * si todos son del mismo tipo, además se editan sus propiedades a la vez (cada
- * cambio es un solo paso de deshacer). Los campos que difieren dicen "Varios".
+ * tipo. Con artefactos distintos se pueden enlazar, organizar y bloquear juntos, y
+ * cambiar las propiedades que comparten (p. ej. el color); si todos son del mismo tipo,
+ * se editan todas a la vez (cada cambio es un solo paso de deshacer). Los campos que difieren dicen "Varios".
  */
 export function SelectionPanel() {
   const module = useActiveModule();
@@ -31,7 +35,7 @@ export function SelectionPanel() {
   if (!module || !summary) return null;
 
   const total = summary.nodes.length + summary.edges.length;
-  const nameOf = (type: string) => module.artifacts.find((artifact) => artifact.type === type)?.name ?? type;
+  const nameOf = (type: string) => module.artifacts.find((artifact) => artifact.type === type)?.name ?? (type === LOOSE_END_TYPE ? 'Punta suelta' : type);
 
   const content = (
     <>
@@ -69,6 +73,8 @@ export function SelectionPanel() {
           ))}
         </section>
 
+        <AttachToggle nodes={summary.nodes} module={module} />
+
         {summary.nodes.length > 0 && <LockAll nodes={summary.nodes} />}
 
         <ArrangeTools nodes={summary.nodes} module={module} />
@@ -85,10 +91,14 @@ export function SelectionPanel() {
             )}
           </section>
         ) : (
-          <p className="text-xs leading-relaxed text-ink-400">
-            Son artefactos distintos: solo puedes bloquearlos o desbloquearlos juntos. Selecciona elementos del mismo tipo
-            para cambiar sus propiedades a la vez.
-          </p>
+          <section className="space-y-4 border-t border-line pt-4">
+            <PropertyFields nodes={summary.nodes} properties={sharedProperties(module, summary.nodes)} module={module} />
+            {summary.edges.length > 0 && <EdgeColorField edges={summary.edges} />}
+            <p className="text-xs leading-relaxed text-ink-400">
+              Son artefactos distintos: puedes organizarlos, bloquearlos y cambiar lo que tienen en común. Selecciona
+              elementos del mismo tipo para cambiar todas sus propiedades a la vez.
+            </p>
+          </section>
         )}
       </div>
     </>
@@ -148,6 +158,31 @@ function GroupRow({ group, module, name }: { group: SelectionGroup; module: Diag
   );
 }
 
+/** Con una figura y uno o varios textos o ecuaciones seleccionados: los enlaza a ella, o los suelta si ya lo están. */
+function AttachToggle({ nodes, module }: { nodes: DiagramNode[]; module: DiagramModule }) {
+  const plan = attachPlan(module, nodes);
+  if (!plan) return null;
+  const ids = plan.attachments.map((node) => node.id);
+  const change = () => {
+    store().applyChange((diagram) => (plan.attached ? detachNodes(module, diagram, ids) : attachNodes(diagram, ids, plan.host.id)));
+    // Al enlazar queda solo la figura: sus propiedades muestran lo que lleva.
+    if (!plan.attached) store().setSelection({ nodeIds: [plan.host.id], edgeIds: [] });
+  };
+  return (
+    <div>
+      <button
+        type="button"
+        onClick={change}
+        className="flex w-full items-center justify-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-medium text-ink-900 transition-colors hover:border-accent/50 hover:text-accent"
+      >
+        <FontAwesomeIcon icon={plan.attached ? faLinkSlash : faLink} className="text-xs" />
+        <span className="truncate">{`${plan.attached ? 'Desenlazar de' : 'Enlazar a'} «${displayName(module, plan.host)}»`}</span>
+      </button>
+      {!plan.attached && <p className="mt-1.5 text-[11px] leading-relaxed text-ink-400">Al mover la forma, lo enlazado se moverá con ella.</p>}
+    </div>
+  );
+}
+
 /** Bloquea o desbloquea todos los nodos seleccionados (las flechas no se bloquean). */
 function LockAll({ nodes }: { nodes: DiagramNode[] }) {
   const allLocked = nodes.every((node) => node.locked);
@@ -168,6 +203,12 @@ function LockAll({ nodes }: { nodes: DiagramNode[] }) {
   );
 }
 
+/** Propiedades que tienen, iguales, todos los tipos seleccionados (la misma definición, no solo el mismo nombre). */
+function sharedProperties(module: DiagramModule, nodes: readonly DiagramNode[]): PropertyDefinition[] {
+  const [first, ...rest] = [...new Set(nodes.map((node) => node.artifactType))].map((type) => module.nodeKinds[type]?.properties ?? []);
+  return (first ?? []).filter((property) => rest.every((properties) => properties.includes(property)));
+}
+
 /** Propiedades comunes de varios nodos del mismo tipo. */
 function SharedNodeProperties({ nodes, module }: { nodes: DiagramNode[]; module: DiagramModule }) {
   const kind = module.nodeKinds[nodes[0]!.artifactType];
@@ -186,55 +227,12 @@ function SharedNodeProperties({ nodes, module }: { nodes: DiagramNode[]; module:
       {kind?.resizable && (
         <Field label="Tamaño" hint={anyLocked ? 'Hay nodos bloqueados: desbloquéalos para cambiar su tamaño' : undefined}>
           <div className="grid grid-cols-2 gap-2">
-            <NumberInput prefix="An" value={width} placeholder={MIXED} min={MIN_SIZE} disabled={anyLocked} onCommit={(value) => update((node) => ({ size: { ...node.size, width: value } }))} />
-            <NumberInput prefix="Al" value={height} placeholder={MIXED} min={MIN_SIZE} disabled={anyLocked} onCommit={(value) => update((node) => ({ size: { ...node.size, height: value } }))} />
+            <NumberInput prefix="An" value={width} placeholder={MIXED} min={MIN_SIZE} disabled={anyLocked} onCommit={(value) => keepingAlignment(module, () => update((node) => ({ size: { ...node.size, width: value } })))} />
+            <NumberInput prefix="Al" value={height} placeholder={MIXED} min={MIN_SIZE} disabled={anyLocked} onCommit={(value) => keepingAlignment(module, () => update((node) => ({ size: { ...node.size, height: value } })))} />
           </div>
         </Field>
       )}
-      {kind?.properties.map((property) => {
-        if (property.kind === 'text') {
-          return (
-            <Field key={property.key} label={property.label} hint={property.hint}>
-              <TextInput
-                value={commonValue(nodes.map((node) => readTextProperty(node, property))) ?? ''}
-                placeholder={MIXED}
-                onCommit={(value) => update((node) => ({ props: { ...node.props, [property.key]: value } }))}
-              />
-            </Field>
-          );
-        }
-        if (property.kind === 'select') {
-          const shared = commonValue(nodes.map((node) => readSelectProperty(node, property)));
-          return (
-            <Field key={property.key} label={property.label} hint={property.hint}>
-              <select
-                value={shared ?? ''}
-                onChange={(event) => update((node) => ({ props: { ...node.props, [property.key]: event.target.value } }))}
-                className={inputClass}
-              >
-                {shared === null && <option value="">{MIXED}</option>}
-                {property.options.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          );
-        }
-        return (
-          <Field key={property.key} label={property.label} hint={`Entre ${property.min} y ${property.max}${property.unit ?? ''}`}>
-            <NumberInput
-              prefix={property.unit ?? ''}
-              value={commonValue(nodes.map((node) => readNumberProperty(node, property)))}
-              placeholder={MIXED}
-              min={property.min}
-              max={property.max}
-              onCommit={(value) => update((node) => ({ props: { ...node.props, [property.key]: value } }))}
-            />
-          </Field>
-        );
-      })}
+      {kind && <PropertyFields nodes={nodes} properties={kind.properties} module={module} />}
     </>
   );
 }
@@ -249,24 +247,18 @@ function SharedEdgeProperties({ edges, module }: { edges: DiagramEdge[]; module:
   return (
     <>
       {options.length > 0 && current && (
-        <Field label="Tipo">
-          <select
+        <FieldGroup label="Tipo">
+          <EdgeTypePicker
+            module={module}
+            options={options}
             value={current.type}
-            onChange={(event) => {
+            onChange={(edgeType) => {
               const diagram = store().diagram;
-              const edgeType = event.target.value;
               if (!diagram) return;
               store().updateEdges(edges.map((edge) => ({ id: edge.id, patch: edgeTypeChangePatch(module, diagram, edge, edgeType) })));
             }}
-            className={inputClass}
-          >
-            {options.map((artifact) => (
-              <option key={artifact.type} value={artifact.type}>
-                {artifact.name}
-              </option>
-            ))}
-          </select>
-        </Field>
+          />
+        </FieldGroup>
       )}
       {kind?.layout === 'horizontal' ? (
         <Field label="Altura" hint="Pone todos los mensajes a la misma altura">
@@ -283,6 +275,7 @@ function SharedEdgeProperties({ edges, module }: { edges: DiagramEdge[]; module:
           <Segmented value={commonValue(edges.map((edge) => edge.routing))} options={ROUTING_OPTIONS} onChange={(routing) => update(() => ({ routing }))} />
         </FieldGroup>
       )}
+      <EdgeColorField edges={edges} />
     </>
   );
 }

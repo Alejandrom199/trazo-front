@@ -3,17 +3,22 @@ import {
   faBolt,
   faCircleDot,
   faCircleInfo,
+  faChevronRight,
   faCodeBranch,
   faCube,
   faFileCode,
+  faFont,
+  faLayerGroup,
   faMagnifyingGlass,
   faNoteSticky,
   faObjectGroup,
   faPlug,
+  faPlus,
   faPuzzlePiece,
   faServer,
   faShapes,
   faSquare,
+  faSquareRootVariable,
   faTableColumns,
   faTimeline,
   faUser,
@@ -22,7 +27,7 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { ARTIFACT_CATEGORIES, type ArtifactCategory, type ArtifactDefinition } from '@/core/model';
-import type { EdgeKind, NodeKind } from '@/core/registry';
+import { groupByOrigin, type EdgeKind, type NodeKind } from '@/core/registry';
 import { useCanvasInteractionStore } from '@/canvas/canvasInteractionStore';
 import { useContextMenuStore } from '@/canvas/contextMenuStore';
 import { ARTIFACT_DRAG_MIME } from '@/canvas/dragAndDrop';
@@ -52,19 +57,25 @@ const CATEGORY_ICONS: Partial<Record<ArtifactCategory, IconDefinition>> = {
   'artefacto desplegable': faFileCode,
   estado: faSquare,
   pseudoestado: faCircleDot,
+  forma: faShapes,
+  texto: faFont,
+  ecuación: faSquareRootVariable,
 };
 
 const TIP_SEEN_KEY = 'trazo.contextMenuTipSeen';
 
 /** Clave del desplegable de conexiones (no es una categoría de nodos). */
 const CONNECTORS = 'conexiones';
-type FlyoutKey = ArtifactCategory | typeof CONNECTORS;
+/** Clave del desplegable con las herramientas de otros diagramas (diagrama libre). */
+const BORROWED = 'otros diagramas';
+type FlyoutKey = ArtifactCategory | typeof CONNECTORS | typeof BORROWED;
 
 /**
  * Herramientas de dibujo del módulo activo: una tira vertical que flota sobre el
  * lienzo, con un icono por categoría y otro para las conexiones. Cada uno
  * despliega sus artefactos con su figura, su nombre y la (i) que los explica;
- * clic o arrastrar agrega el artefacto. La lupa abre el buscador del lienzo, el
+ * clic o arrastrar agrega el artefacto. En el diagrama libre, otro botón reúne las
+ * herramientas de los demás diagramas, agrupadas por su origen. La lupa abre el buscador del lienzo, el
  * mismo del clic derecho. Así el lienzo conserva todo el ancho.
  */
 export function PalettePanel() {
@@ -82,10 +93,12 @@ export function PalettePanel() {
     setOpened(opened?.artifact.type === artifact.type ? null : { artifact, anchor });
   }
 
-  const draggable = module.artifacts.filter((artifact) => module.nodeKinds[artifact.type]);
-  const connectors = module.artifacts.filter((artifact) => module.edgeKinds[artifact.type]);
+  const { own, borrowed } = groupByOrigin(module, module.artifacts);
+  const draggable = own.filter((artifact) => module.nodeKinds[artifact.type]);
+  const connectors = own.filter((artifact) => module.edgeKinds[artifact.type]);
   const categories = ARTIFACT_CATEGORIES.filter(({ category }) => draggable.some((artifact) => artifact.category === category));
-  const chosenConnector = connectors.find((artifact) => artifact.type === nextEdgeType);
+  // El conector elegido puede venir de otro diagrama: se busca en todo el catálogo.
+  const chosenConnector = module.artifacts.find((artifact) => artifact.type === nextEdgeType);
 
   function add(artifactType: string) {
     addAtCenter(artifactType);
@@ -97,6 +110,85 @@ export function PalettePanel() {
     setFlyout(null);
     useContextMenuStore.getState().open({ target: { kind: 'pane' }, screen: { x: anchor.right + 8, y: anchor.top }, flow: null });
   }
+
+  const nodeItem = (artifact: ArtifactDefinition) => {
+    const kind = module.nodeKinds[artifact.type];
+    return kind ? (
+      <PaletteItem
+        key={artifact.type}
+        artifact={artifact}
+        kind={kind}
+        isOpen={opened?.artifact.type === artifact.type}
+        onHover={undefined}
+        onLeave={() => undefined}
+        onAdd={() => {
+          add(artifact.type);
+          setFlyout(null);
+        }}
+        onDragEnd={() => setFlyout(null)}
+        onInfo={toggleExplanation}
+      />
+    ) : null;
+  };
+
+  /** Artefactos de una categoría: primero los botones destacados, luego los sueltos y al final los grupos, si los tiene. */
+  const categoryContent = (category: ArtifactCategory) => {
+    const artifacts = draggable.filter((artifact) => artifact.category === category);
+    const quick = (module.quickTools ?? []).filter((tool) => artifacts.some((artifact) => artifact.type === tool.artifactType));
+    const listed = artifacts.filter((artifact) => !quick.some((tool) => tool.artifactType === artifact.type));
+    const subgroups = [...new Set(listed.flatMap((artifact) => artifact.subgroup ?? []))];
+    return (
+      <>
+        {quick.map(({ artifactType, label }) => (
+          <button
+            key={artifactType}
+            type="button"
+            draggable
+            onDragStart={(event) => startArtifactDrag(event, artifactType)}
+            onDragEnd={() => setFlyout(null)}
+            onClick={() => {
+              add(artifactType);
+              setFlyout(null);
+            }}
+            title="Clic para agregarla en blanco, o arrástrala encima de una forma para enlazarla"
+            className="mb-1 flex h-9 w-full items-center gap-2 rounded-md bg-accent-soft px-2 text-[13px] font-medium text-accent hover:ring-1 hover:ring-accent/40"
+          >
+            <FontAwesomeIcon icon={faPlus} className="w-3 text-[11px]" />
+            {label}
+          </button>
+        ))}
+        {listed.filter((artifact) => !artifact.subgroup).map(nodeItem)}
+        {subgroups.map((title, index) => (
+          <FlyoutGroup key={title} title={title} name="category-tools" startsOpen={index === 0}>
+            {listed.filter((artifact) => artifact.subgroup === title).map(nodeItem)}
+          </FlyoutGroup>
+        ))}
+      </>
+    );
+  };
+
+  /** Elige el tipo para las próximas flechas (otro clic lo suelta) y lo aplica a las seleccionadas que lo admitan. */
+  function chooseConnector(edgeType: string) {
+    if (!module) return;
+    const { diagram, selection } = useDiagramStore.getState();
+    const targets = diagram ? switchableSelectedEdges(module, diagram.edges, selection.edgeIds, selection.nodeIds, edgeType) : [];
+    if (diagram && targets.length > 0) {
+      useDiagramStore.getState().updateEdges(targets.map((edge) => ({ id: edge.id, patch: edgeTypeChangePatch(module, diagram, edge, edgeType) })));
+    }
+    setNextEdgeType(nextEdgeType === edgeType ? null : edgeType);
+  }
+
+  const connectorItem = (artifact: ArtifactDefinition) => (
+    <ConnectorItem
+      key={artifact.type}
+      artifact={artifact}
+      kind={module.edgeKinds[artifact.type]}
+      chosen={nextEdgeType === artifact.type}
+      isOpen={opened?.artifact.type === artifact.type}
+      onChoose={() => chooseConnector(artifact.type)}
+      onInfo={toggleExplanation}
+    />
+  );
 
   const toolButton = (key: FlyoutKey, title: string, icon: IconDefinition, active = false) => {
     const isOpen = flyout?.key === key;
@@ -125,6 +217,7 @@ export function PalettePanel() {
       {categories.map(({ category, shortTitle }) => toolButton(category, shortTitle, CATEGORY_ICONS[category] ?? faShapes))}
       {connectors.length > 0 &&
         toolButton(CONNECTORS, chosenConnector ? chosenConnector.name : 'Conexiones', faArrowRightLong, chosenConnector !== undefined)}
+      {borrowed.length > 0 && toolButton(BORROWED, 'Otros diagramas', faLayerGroup)}
       <span className="mx-2 my-0.5 h-px bg-line" aria-hidden />
       <button
         type="button"
@@ -138,29 +231,9 @@ export function PalettePanel() {
         Buscar
       </button>
 
-      {flyout && flyout.key !== CONNECTORS && (
+      {flyout && flyout.key !== CONNECTORS && flyout.key !== BORROWED && (
         <CategoryFlyout title={categories.find((entry) => entry.category === flyout.key)?.shortTitle ?? ''} anchor={flyout.anchor} onClose={() => setFlyout(null)}>
-          {draggable
-            .filter((artifact) => artifact.category === flyout.key)
-            .map((artifact) => {
-              const kind = module.nodeKinds[artifact.type];
-              return kind ? (
-                <PaletteItem
-                  key={artifact.type}
-                  artifact={artifact}
-                  kind={kind}
-                  isOpen={opened?.artifact.type === artifact.type}
-                  onHover={undefined}
-                  onLeave={() => undefined}
-                  onAdd={() => {
-                    add(artifact.type);
-                    setFlyout(null);
-                  }}
-                  onDragEnd={() => setFlyout(null)}
-                  onInfo={toggleExplanation}
-                />
-              ) : null;
-            })}
+          {categoryContent(flyout.key)}
         </CategoryFlyout>
       )}
       {flyout?.key === CONNECTORS && (
@@ -168,27 +241,15 @@ export function PalettePanel() {
           <p className="px-2 pb-2 text-xs leading-relaxed text-ink-400">
             Arrastra desde un punto de un nodo hasta otro. Elige aquí el tipo para la flecha seleccionada o para las próximas; si no eliges, se deduce solo.
           </p>
-          {connectors.map((artifact) => (
-            <ConnectorItem
-              key={artifact.type}
-              artifact={artifact}
-              kind={module.edgeKinds[artifact.type]}
-              chosen={nextEdgeType === artifact.type}
-              isOpen={opened?.artifact.type === artifact.type}
-              onChoose={() => {
-                const { diagram, selection } = useDiagramStore.getState();
-                const targets = diagram
-                  ? switchableSelectedEdges(module, diagram.edges, selection.edgeIds, selection.nodeIds, artifact.type)
-                  : [];
-                if (diagram && targets.length > 0) {
-                  useDiagramStore.getState().updateEdges(
-                    targets.map((edge) => ({ id: edge.id, patch: edgeTypeChangePatch(module, diagram, edge, artifact.type) })),
-                  );
-                }
-                setNextEdgeType(nextEdgeType === artifact.type ? null : artifact.type);
-              }}
-              onInfo={toggleExplanation}
-            />
+          {connectors.map(connectorItem)}
+        </CategoryFlyout>
+      )}
+      {flyout?.key === BORROWED && (
+        <CategoryFlyout title="De otros diagramas" anchor={flyout.anchor} onClose={() => setFlyout(null)}>
+          {borrowed.map((group) => (
+            <FlyoutGroup key={group.diagramType} title={group.title} name="borrowed-tools">
+              {group.artifacts.map((artifact) => (module.nodeKinds[artifact.type] ? nodeItem(artifact) : connectorItem(artifact)))}
+            </FlyoutGroup>
           ))}
         </CategoryFlyout>
       )}
@@ -213,6 +274,11 @@ interface HintState {
   anchor: DOMRect;
 }
 
+function startArtifactDrag(event: DragEvent, artifactType: string) {
+  event.dataTransfer.setData(ARTIFACT_DRAG_MIME, artifactType);
+  event.dataTransfer.effectAllowed = 'move';
+}
+
 /** Caja de la miniatura en cada fila de la paleta. */
 const PREVIEW = { width: 44, height: 30 };
 
@@ -235,8 +301,7 @@ interface PaletteItemProps {
 function PaletteItem({ artifact, kind, isOpen, compact = false, onHover, onLeave, onAdd, onInfo, onDragEnd }: PaletteItemProps) {
   function handleDragStart(event: DragEvent) {
     onLeave();
-    event.dataTransfer.setData(ARTIFACT_DRAG_MIME, artifact.type);
-    event.dataTransfer.effectAllowed = 'move';
+    startArtifactDrag(event, artifact.type);
   }
 
   return (
@@ -288,6 +353,22 @@ function PaletteItem({ artifact, kind, isOpen, compact = false, onHover, onLeave
   );
 }
 
+/** Grupo plegable de un desplegable. Con el mismo `name`, abrir uno cierra los demás. */
+function FlyoutGroup({ title, name, startsOpen = false, children }: { title: string; name: string; startsOpen?: boolean; children: ReactNode }) {
+  return (
+    <details name={name} open={startsOpen} className="group/origin">
+      <summary className="flex h-9 cursor-pointer list-none items-center gap-2 rounded-md px-2 text-[13px] text-ink-600 select-none group-open/origin:font-medium group-open/origin:text-ink-900 hover:bg-raised hover:text-ink-900 focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none">
+        <FontAwesomeIcon icon={faChevronRight} className="w-3 text-[10px] transition-transform group-open/origin:rotate-90" />
+        {title}
+      </summary>
+      {children}
+    </details>
+  );
+}
+
+/** Alto que se deja libre abajo: ahí flota la barra de herramientas del lienzo, que taparía el final de la lista. */
+const TOOLBAR_CLEARANCE = 76;
+
 /**
  * Desplegable de una categoría junto al riel plegado, en vidrio. Se cierra con
  * Escape, al hacer clic fuera o al agregar un artefacto.
@@ -311,16 +392,20 @@ function CategoryFlyout({ title, anchor, onClose, children }: { title: string; a
     };
   }, [onClose]);
 
+  const top = Math.max(12, Math.min(anchor.top, window.innerHeight - 360));
+  const maxHeight = `calc(100vh - ${top + TOOLBAR_CLEARANCE}px)`;
   return (
     <div
       ref={ref}
       role="group"
       aria-label={title}
-      className="glass-panel fixed z-40 w-60 rounded-xl p-1.5"
-      style={{ left: anchor.right + 8, top: Math.max(12, Math.min(anchor.top, window.innerHeight - 360)) }}
+      className="glass-panel fixed z-40 flex w-72 flex-col rounded-xl p-1.5"
+      // Las categorías largas se desplazan por dentro en vez de salirse de la ventana.
+      style={{ left: anchor.right + 8, top, maxHeight }}
     >
       <h3 className="px-2 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-400">{title}</h3>
-      {children}
+      {/* Se desplaza el interior y no el panel: al desplazarse, el vidrio perdería su desenfoque. */}
+      <div className="min-h-0 overflow-y-auto">{children}</div>
     </div>
   );
 }

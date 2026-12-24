@@ -135,7 +135,7 @@ export function createSimpleModule(spec: SimpleModuleSpec): DiagramModule {
     resolveConnection: spec.semantics?.resolveConnection ?? ((diagram, sourceId, targetId) => resolve(diagram, sourceId, targetId, spec.defaultEdge)),
     initialEdge: (_diagram, edgeType) => ({ label: spec.edges.find((edge) => edge.type === edgeType)?.defaultLabel ?? '', props: {} }),
     rules: [...rulesFor(spec.diagramType, new Set(spec.nodes.filter((node) => node.hasLabel === false).map((node) => node.type))), ...(spec.semantics?.rules ?? [])],
-    narrate: spec.semantics?.narrate ?? narrate,
+    narrate: spec.semantics?.narrate ?? narrateRelations,
     templates,
     guide: { ...spec.guide, workshop: spec.guide.workshop ?? spec.semantics?.workshop?.(templates) },
   };
@@ -232,7 +232,8 @@ function rulesFor(diagramType: DiagramType, unlabeledTypes: ReadonlySet<string>)
   ];
 }
 
-function narrate(diagram: Diagram): Narration {
+/** Narración genérica: cuántos elementos hay y cómo se relacionan. */
+export function narrateRelations(diagram: Diagram): Narration {
   if (diagram.nodes.length === 0) return [];
   const byId = new Map(diagram.nodes.map((node) => [node.id, node]));
   const lines: Narration = [{ text: `El diagrama contiene ${diagram.nodes.length} elementos.`, kind: 'start', depth: 0, nodeIds: diagram.nodes.map((node) => node.id), edgeIds: [] }];
@@ -262,7 +263,8 @@ function SimpleShape({ node, selected, label, preview }: ArtifactNodeProps) {
   const visual = (node.props.visual as SimpleVisual | undefined) ?? 'box';
   const border = `${STROKE_WIDTH}px solid ${strokeFor(selected)}`;
   if (visual === 'port') return <div className="size-full" style={{ border, background: SHAPE_FILL }} />;
-  if (visual === 'diamond') return <div className="absolute inset-[15%] rotate-45" style={{ border, background: SHAPE_FILL }}><div className="absolute inset-[-30%] -rotate-45">{!preview && <span className={centeredLabelClass}>{label}</span>}</div></div>;
+  // El rombo se mide contra su propia caja: sin ella, en una lista tomaba el tamaño de la lista entera.
+  if (visual === 'diamond') return <div className="relative size-full"><div className="absolute inset-[15%] rotate-45" style={{ border, background: SHAPE_FILL }}><div className="absolute inset-[-30%] -rotate-45">{!preview && <span className={centeredLabelClass}>{label}</span>}</div></div></div>;
   if (visual === 'timeLane') return <div className="relative size-full border-l-2 border-ink-400"><div className="absolute top-1/2 right-0 left-0 border-t border-dashed border-ink-400" />{!preview && <div className="absolute top-1 left-3 text-xs font-medium text-ink-900">{label}</div>}</div>;
   if (visual === 'stateBar') return <div className="relative size-full rounded-sm" style={{ border, background: 'var(--color-accent-soft)' }}>{!preview && <span className={centeredLabelClass}>{label}</span>}</div>;
   if (visual === 'frame') return <div className="relative size-full" style={{ border, background: 'color-mix(in oklch, var(--color-shape-fill) 30%, transparent)' }}><div className="absolute top-0 left-0 border-r border-b border-ink-400 px-3 py-1 text-xs font-semibold text-ink-900">{!preview && label}</div></div>;

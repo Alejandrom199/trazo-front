@@ -1,16 +1,12 @@
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useRef } from 'react';
+import { isTypingTarget } from '@/core/utils/typingTarget';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
 import { useUiStore } from '@/ui/uiStore';
 import { SHORTCUT_GROUPS } from './shortcuts';
 
 const setOpen = (open: boolean) => useUiStore.getState().setShortcutsOpen(open);
-
-/** Si el foco está en un campo de texto, «?» se escribe en él: no abre la hoja. */
-function isTyping(target: EventTarget | null): boolean {
-  return target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"]') !== null;
-}
 
 /**
  * Hoja de atajos de teclado: se abre y se cierra con «?» (fuera de un campo de
@@ -21,7 +17,7 @@ export function ShortcutsDialog() {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== '?' || event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target)) return;
+      if (event.key !== '?' || event.ctrlKey || event.metaKey || event.altKey || isTypingTarget(event.target)) return;
       event.preventDefault();
       setOpen(!useUiStore.getState().shortcutsOpen);
     }

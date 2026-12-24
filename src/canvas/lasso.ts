@@ -1,4 +1,4 @@
-import { absolutePosition, type Diagram, type ElementIds, type Position } from '@/core/model';
+import { absolutePosition, type Diagram, type DiagramNode, type ElementIds, type Position } from '@/core/model';
 
 /**
  * Selección con lazo (el lápiz): el usuario dibuja un área a mano alzada y se
@@ -6,11 +6,12 @@ import { absolutePosition, type Diagram, type ElementIds, type Position } from '
  * entero dentro, para no arrastrar un carril por rozarlo) y las flechas cuyos
  * dos extremos quedaron seleccionados.
  */
-export function lassoSelection(diagram: Diagram, polygon: Position[], isContainer: (artifactType: string) => boolean): ElementIds {
+export function lassoSelection(diagram: Diagram, polygon: Position[], isContainer: (artifactType: string) => boolean, isSelectable: (node: DiagramNode) => boolean = () => true): ElementIds {
   if (polygon.length < 3) return { nodeIds: [], edgeIds: [] };
 
   const nodeIds = diagram.nodes
     .filter((node) => {
+      if (!isSelectable(node)) return false;
       const { x, y } = absolutePosition(diagram, node);
       const { width, height } = node.size;
       const points = isContainer(node.artifactType)
