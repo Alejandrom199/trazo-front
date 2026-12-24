@@ -38,6 +38,7 @@ export const SHORTCUT_GROUPS: ShortcutGroup[] = [
     title: 'Selección',
     shortcuts: [
       { keys: ['Shift', 'clic'], action: 'Sumar o quitar de la selección' },
+      { keys: ['Shift', 'arrastrar'], action: 'En un vértice o en la unión de dos tramos: enderezar la flecha' },
       { keys: ['Supr'], action: 'Borrar lo seleccionado (también Retroceso)' },
       { keys: ['Ctrl', 'C'], action: 'Copiar' },
       { keys: ['Ctrl', 'X'], action: 'Cortar' },

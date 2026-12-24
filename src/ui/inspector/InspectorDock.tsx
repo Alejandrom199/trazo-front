@@ -178,12 +178,7 @@ function PropertiesContent() {
             {edge ? (
               <>
                 <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-ink-400">Tipo</p>
-                <EdgeTypeSelect
-                  edgeId={edge.id}
-                  artifactType={edge.artifactType}
-                  module={module}
-                  className="h-9 w-full rounded-lg border border-line bg-surface px-2 text-sm text-ink-900 outline-none focus:border-accent/50"
-                />
+                <EdgeTypeSelect edgeId={edge.id} artifactType={edge.artifactType} module={module} />
                 {edgeTypeOptions(module, edge.artifactType).length === 0 && (
                   <p className="mt-1 text-sm font-semibold text-ink-900">{definition.name}</p>
                 )}

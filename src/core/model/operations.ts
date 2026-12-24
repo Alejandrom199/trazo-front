@@ -1,3 +1,4 @@
+import { withoutUnusedLooseEnds } from './looseEnds';
 import type { Diagram, DiagramEdge, DiagramNode, Position } from './diagram';
 
 /**
@@ -84,7 +85,7 @@ export function removeElements(diagram: Diagram, ids: ElementIds): Diagram {
   );
   const removedEdgeIds = new Set(ids.edgeIds);
 
-  return {
+  return withoutUnusedLooseEnds({
     ...diagram,
     nodes: diagram.nodes.filter((node) => !removedNodeIds.has(node.id)),
     edges: diagram.edges.filter(
@@ -93,7 +94,7 @@ export function removeElements(diagram: Diagram, ids: ElementIds): Diagram {
         !removedNodeIds.has(edge.sourceId) &&
         !removedNodeIds.has(edge.targetId),
     ),
-  };
+  });
 }
 
 function collectWithDescendants(diagram: Diagram, rootIds: string[]): Set<string> {

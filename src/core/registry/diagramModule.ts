@@ -63,6 +63,8 @@ export interface NumberPropertyDefinition {
   max: number;
   defaultValue: number;
   unit?: string;
+  /** Se ajusta con una barra, viendo el resultado mientras se arrastra. */
+  slider?: boolean;
 }
 
 export interface TextPropertyDefinition {
@@ -79,14 +81,15 @@ export interface SelectPropertyDefinition {
   key: string;
   label: string;
   defaultValue: string;
-  options: { value: string; label: string }[];
+  /** Con `swatch` (un color CSS), la opción se elige por su muestra de color. */
+  options: { value: string; label: string; swatch?: string }[];
   hint?: string;
 }
 
 export type PropertyDefinition = NumberPropertyDefinition | TextPropertyDefinition | SelectPropertyDefinition;
 
 /** Lee una propiedad numérica de un nodo; si falta o es inválida (diagramas viejos), usa la de por defecto. */
-export function readNumberProperty(node: DiagramNode, definition: NumberPropertyDefinition): number {
+export function readNumberProperty(node: Pick<DiagramNode, 'props'>, definition: NumberPropertyDefinition): number {
   const value = node.props[definition.key];
   if (typeof value !== 'number' || !Number.isFinite(value)) return definition.defaultValue;
   return Math.min(definition.max, Math.max(definition.min, value));
@@ -113,6 +116,8 @@ export interface NodeKind {
   defaultProps: Record<string, unknown>;
   /** Si tiene texto editable con doble clic. */
   hasLabel: boolean;
+  /** 'equation': el texto es LaTeX y se edita en el editor de ecuaciones, no escribiendo sobre la figura. */
+  labelEditor?: 'equation';
   /** Cómo se llama ese texto en el panel de propiedades (por defecto "Nombre"). */
   labelCaption?: string;
   resizable: boolean;
@@ -145,6 +150,8 @@ export interface NodeKind {
   previewSize?: Size;
   /** Detalle secundario (p. ej. una nota): la vista compacta del lienzo lo oculta al alejarse. */
   secondaryDetail?: boolean;
+  /** Texto o ecuación que se puede enlazar a una figura para moverse con ella (ver attachments). */
+  attachable?: boolean;
   /** Al redimensionarlo conserva su proporción (figuras redondas o simétricas, como un círculo o un rombo). */
   keepAspectRatio?: boolean;
   /** Contenedor que a su vez puede ir dentro de otro (p. ej. un entorno de ejecución dentro de un servidor). */
@@ -170,7 +177,22 @@ export interface NodeKind {
    * Cuánto se mete la figura visible dentro de su caja, por lado, para que las
    * flechas lleguen a ella y no al aire (p. ej. la cara frontal de un cubo 3D).
    */
-  edgeInsets?: { top?: number; right?: number; bottom?: number; left?: number };
+  edgeInsets?: EdgeInsets | ((size: Size) => EdgeInsets);
+  /** Contorno de la figura si no llena su caja: las flechas y los puntos de conexión se apoyan en él. Por defecto, la caja. */
+  outline?: FigureOutline;
+}
+
+/** Vértices de un polígono, en fracciones de su caja (0 a 1): así se estira con el nodo. */
+export type PolygonPoints = readonly (readonly [number, number])[];
+
+export type FigureOutline = 'ellipse' | PolygonPoints;
+
+/** Márgenes entre la caja de un nodo y su figura visible. Dependen del tamaño si la figura se estira con él (p. ej. un triángulo). */
+export interface EdgeInsets {
+  top?: number;
+  right?: number;
+  bottom?: number;
+  left?: number;
 }
 
 /** Lee si un nodo se pega a sus vecinos (imán). */
@@ -202,6 +224,8 @@ export interface EdgeKind {
   text: EdgeTextKind | null;
   /** Cómo se llama ese texto en el panel de propiedades (por defecto "Guarda" o "Texto"). */
   textCaption?: string;
+  /** Si ese texto también puede ser una ecuación (se edita en el editor de símbolos) y ajustar su espaciado. */
+  richText?: boolean;
   /**
    * 'horizontal': va de lado a lado a una altura propia (ver core/model/horizontalEdge),
    * sin vértices, como un mensaje de secuencia. Por defecto, un recorrido libre.
@@ -279,6 +303,28 @@ export interface LearningWorkshop {
   comparisons: ModelComparison[];
 }
 
+/** Un artefacto que se ofrece con un clic, y cómo se llama su botón. */
+export interface ShortcutTool {
+  artifactType: string;
+  label: string;
+}
+
+/** Un artefacto que un módulo toma de otro. */
+export interface BorrowedTool {
+  /** Clave en el módulo que lo toma. */
+  type: string;
+  /** Clave en su módulo de origen. */
+  originalType: string;
+}
+
+/** Herramientas que un módulo toma de otro tipo de diagrama. */
+export interface BorrowedToolGroup {
+  diagramType: DiagramType;
+  /** Nombre corto del diagrama de origen, p. ej. "Clases". */
+  title: string;
+  tools: BorrowedTool[];
+}
+
 /**
  * Contrato que cumple cada tipo de diagrama. Para soportar un tipo nuevo
  * se crea su carpeta en diagrams/ y se registra; el núcleo no cambia.
@@ -315,6 +361,15 @@ export interface DiagramModule {
    */
   autoLayout?: 'TB' | 'LR' | false;
   templates: Template[];
+  /**
+   * Artefactos tomados de otros tipos de diagrama (están también en `artifacts`).
+   * La interfaz los agrupa por su origen en vez de por categoría.
+   */
+  borrowedTools?: BorrowedToolGroup[];
+  /** Artefactos que encabezan la lista de su categoría con un botón destacado (p. ej. una ecuación en blanco). */
+  quickTools?: readonly ShortcutTool[];
+  /** Textos y ecuaciones en blanco que las propiedades de una figura ofrecen agregarle, ya enlazados. */
+  attachmentTools?: readonly ShortcutTool[];
   /** Guía para la página Aprender. */
   guide: DiagramGuide;
 }

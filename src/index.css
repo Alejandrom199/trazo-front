@@ -55,6 +55,17 @@
   --color-note-fill: oklch(97.5% 0.035 95);
   --color-dot: oklch(84% 0.01 300);
 
+  /* Colores que el usuario da a formas y flechas (core/model/palette). */
+  --color-mark-gray: oklch(56% 0.015 300);
+  --color-mark-blue: oklch(55% 0.17 250);
+  --color-mark-teal: oklch(58% 0.1 195);
+  --color-mark-green: oklch(57% 0.15 150);
+  --color-mark-yellow: oklch(72% 0.15 88);
+  --color-mark-orange: oklch(64% 0.17 55);
+  --color-mark-red: oklch(56% 0.2 25);
+  --color-mark-pink: oklch(63% 0.2 350);
+  --color-mark-purple: oklch(53% 0.21 300);
+
   --shadow-panel: 0 1px 2px oklch(19% 0.01 300 / 0.05), 0 8px 24px -12px oklch(19% 0.01 300 / 0.16);
 }
 
@@ -89,7 +100,23 @@
   --color-note-fill: oklch(30% 0.035 85);
   --color-dot: oklch(32% 0.012 304);
 
+  --color-mark-gray: oklch(66% 0.015 300);
+  --color-mark-blue: oklch(70% 0.14 250);
+  --color-mark-teal: oklch(74% 0.1 195);
+  --color-mark-green: oklch(74% 0.15 150);
+  --color-mark-yellow: oklch(83% 0.15 90);
+  --color-mark-orange: oklch(75% 0.15 60);
+  --color-mark-red: oklch(68% 0.18 25);
+  --color-mark-pink: oklch(74% 0.16 350);
+  --color-mark-purple: oklch(70% 0.17 300);
+
   --shadow-panel: 0 1px 2px oklch(0% 0 0 / 0.3), 0 10px 28px -12px oklch(0% 0 0 / 0.6);
+}
+
+/* El fondo de las figuras según el tema, aunque una figura cambie --color-shape-fill por su color:
+   un color que se mezcla con él no puede depender de la misma variable que redefine. */
+:root {
+  --shape-fill-base: var(--color-shape-fill);
 }
 
 html,
@@ -174,6 +201,54 @@ select {
 .react-flow__node.trazo-container .react-flow__resize-control,
 .react-flow__node.trazo-container .react-flow__handle {
   pointer-events: auto;
+}
+
+/* Texto o ecuación enlazado y encima de su figura: forman una sola pieza, así que el ratón
+   llega a la figura. Mientras se escribe en él, sí recibe el ratón. */
+.react-flow__node.trazo-merged:not(:has(textarea)),
+.react-flow__node.trazo-merged:not(:has(textarea)) .react-flow__handle {
+  pointer-events: none !important;
+}
+
+/* La punta suelta de una flecha se mueve o se engancha a una figura; de ella no salen otras flechas. */
+.react-flow__node.trazo-loose-end .react-flow__handle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Ecuaciones dibujadas (KaTeX): del tamaño del texto que las rodea y sin los márgenes de un párrafo.
+   Con :root ganan a la hoja de KaTeX, que se carga después. */
+:root .katex {
+  font-size: 1.08em;
+}
+:root .katex-display {
+  margin: 0;
+}
+/* El acento se centra sobre su letra, sin contar el espacio que se deja tras ella. */
+:root .katex .katex-accent .accent-body:not(.accent-full) {
+  margin-left: calc(-1 * var(--letter-spacing, 0em));
+}
+
+/* Campo del editor de ecuaciones (MathLive), con los colores del tema. */
+.trazo-math-field {
+  display: block;
+  min-height: 72px;
+  padding: 10px 14px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-ink-900);
+  font-size: 26px;
+  --caret-color: var(--color-accent);
+  --placeholder-color: var(--color-accent);
+  --placeholder-opacity: 0.8;
+  --selection-background-color: color-mix(in oklab, var(--color-accent) 25%, transparent);
+  --selection-color: var(--color-ink-900);
+  --contains-highlight-background-color: color-mix(in oklab, var(--color-accent) 8%, transparent);
+}
+.trazo-math-field::part(virtual-keyboard-toggle),
+.trazo-math-field::part(menu-toggle) {
+  display: none;
 }
 
 /* Puntos de conexión: invisibles hasta pasar el ratón por el nodo o durante una conexión. */

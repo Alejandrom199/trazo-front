@@ -1,7 +1,7 @@
 import { useReactFlow } from '@xyflow/react';
 import { useRef, useState, type PointerEvent } from 'react';
 import type { Position } from '@/core/model';
-import type { DiagramModule } from '@/core/registry';
+import { mergedHost, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { lassoSelection } from './lasso';
 
@@ -45,8 +45,8 @@ export function LassoLayer({ module }: { module: DiagramModule }) {
     setStroke(null);
     const { diagram, selection, setSelection } = useDiagramStore.getState();
     if (!drawn || !diagram) return;
-    const polygon = drawn.map((point) => screenToFlowPosition(point));
-    const found = lassoSelection(diagram, polygon, (type) => module.nodeKinds[type]?.isContainer ?? false);
+    const polygon = drawn.map((point) => screenToFlowPosition(point, { snapToGrid: false }));
+    const found = lassoSelection(diagram, polygon, (type) => module.nodeKinds[type]?.isContainer ?? false, (node) => !mergedHost(module, diagram, node));
     setSelection(
       event.shiftKey
         ? { nodeIds: [...new Set([...selection.nodeIds, ...found.nodeIds])], edgeIds: [...new Set([...selection.edgeIds, ...found.edgeIds])] }

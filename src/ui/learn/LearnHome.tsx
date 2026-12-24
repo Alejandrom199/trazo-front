@@ -1,14 +1,14 @@
 import { faArrowRight, faDiagramProject, faFileLines, faRoute } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { groupByUmlFamily, UML_DIAGRAMS, UML_FAMILIES, umlKindOf } from '@/core/model';
-import { diagramRegistry, type DiagramModule } from '@/core/registry';
+import { diagramRegistry, withOwnArtifacts, type DiagramModule } from '@/core/registry';
 import { navigate } from '@/ui/navigation/route';
 import { useLearningProgress, workshopDone, workshopTotal } from './learningProgress';
 import { UmlMap } from './UmlMap';
 
 /** Inicio de Aprender: el mapa de UML y una tarjeta por tipo de diagrama, agrupadas por familia. */
 export function LearnHome() {
-  const groups = groupByUmlFamily(diagramRegistry.list(), (module) => module.diagramType);
+  const groups = groupByUmlFamily(diagramRegistry.list().map(withOwnArtifacts), (module) => module.diagramType);
 
   return (
     <div className="mx-auto w-full max-w-5xl px-5 py-8 md:px-10 md:py-12">

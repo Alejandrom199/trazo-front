@@ -1,4 +1,4 @@
-import type { DiagramType } from '@/core/model';
+import { LOOSE_END_TYPE, type DiagramType } from '@/core/model';
 import type { DiagramModule } from './diagramModule';
 
 export interface DiagramRegistry {
@@ -55,7 +55,8 @@ function assertModuleIsConsistent(module: DiagramModule): void {
 
   const visualTypes = [...Object.keys(module.nodeKinds), ...Object.keys(module.edgeKinds)];
   for (const artifactType of visualTypes) {
-    if (!seenTypes.has(artifactType)) {
+    // La punta suelta de una flecha se dibuja, pero no es un artefacto que se elija ni se explique.
+    if (artifactType !== LOOSE_END_TYPE && !seenTypes.has(artifactType)) {
       throw new Error(
         `Hay un componente visual para "${artifactType}" pero no existe en el catálogo de "${module.diagramType}".`,
       );

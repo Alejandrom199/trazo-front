@@ -1,10 +1,24 @@
 import { Handle, NodeResizer, Position, type NodeProps } from '@xyflow/react';
+import type { CSSProperties, MouseEvent } from 'react';
+import { mergedAttachmentAt, type FigureOutline } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import type { ArtifactFlowNode } from './adapters';
 import { EditableText } from './EditableText';
+import { connectionPoint } from './figureContour';
 import { useActiveModule } from './useActiveModule';
+import { useExactPointer } from './useExactPointer';
 
 const SIDES = [Position.Top, Position.Right, Position.Bottom, Position.Left];
+
+const UNIT_BOX = { x: 0, y: 0, width: 100, height: 100 };
+
+/** Un punto de conexión va sobre el trazo de la figura, no en el borde vacío de su caja (p. ej. en un triángulo). */
+function onFigure(side: Position, outline: FigureOutline | undefined): CSSProperties | undefined {
+  if (!outline) return undefined;
+  const { x, y } = connectionPoint(UNIT_BOX, side, outline);
+  const distance = { [Position.Left]: x, [Position.Right]: 100 - x, [Position.Top]: y, [Position.Bottom]: 100 - y }[side];
+  return { [side]: `${distance}%` };
+}
 
 /** Lado mínimo al redimensionar: permite barras finas (fork/join) sin colapsar nodos. */
 const MAX_MIN_SIDE = 40;
@@ -15,7 +29,8 @@ const MAX_MIN_SIDE = 40;
  */
 export function ArtifactNodeView({ id, data, selected }: NodeProps<ArtifactFlowNode>) {
   const module = useActiveModule();
-  const isEditing = useDiagramStore((state) => state.editingNodeId === id);
+  const exactPointer = useExactPointer();
+  const isBeingEdited = useDiagramStore((state) => state.editingNodeId === id);
   const startEditing = useDiagramStore((state) => state.startEditing);
   const setNodeLabel = useDiagramStore((state) => state.setNodeLabel);
   const checkpoint = useDiagramStore((state) => state.checkpoint);
@@ -24,8 +39,18 @@ export function ArtifactNodeView({ id, data, selected }: NodeProps<ArtifactFlowN
   const kind = module?.nodeKinds[node.artifactType];
   if (!kind) return null;
 
+  // Una ecuación se escribe en su propio editor: aquí se sigue viendo dibujada.
+  const isEditing = isBeingEdited && kind.labelEditor === undefined;
   const Shape = kind.component;
   const minSide = Math.min(kind.defaultSize.width, kind.defaultSize.height, MAX_MIN_SIDE);
+
+  /** Doble clic: edita el texto o ecuación enlazado que esté bajo el puntero o, si no hay, el de la figura. */
+  function editText(event: MouseEvent) {
+    const { diagram } = useDiagramStore.getState();
+    const attachment = diagram && module ? mergedAttachmentAt(module, diagram, node, exactPointer(event)) : null;
+    if (attachment) startEditing(attachment.id);
+    else if (kind?.hasLabel) startEditing(id);
+  }
 
   const label = !kind.hasLabel ? null : isEditing ? (
     <EditableText
@@ -56,11 +81,11 @@ export function ArtifactNodeView({ id, data, selected }: NodeProps<ArtifactFlowN
           handleClassName="!size-2 !rounded-full !border-accent !bg-surface"
         />
       )}
-      <div className="trazo-node-body size-full" onDoubleClick={kind.hasLabel ? () => startEditing(id) : undefined}>
+      <div className="trazo-node-body size-full" onDoubleClick={editText}>
         <Shape node={node} selected={selected} editing={isEditing} label={label} joints={data.joints} />
       </div>
       {kind.connectable &&
-        SIDES.map((side) => <Handle key={side} id={side} type="source" position={side} className="trazo-handle" />)}
+        SIDES.map((side) => <Handle key={side} id={side} type="source" position={side} className="trazo-handle" style={onFigure(side, kind.outline)} />)}
     </>
   );
 }

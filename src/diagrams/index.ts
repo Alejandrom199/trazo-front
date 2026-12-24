@@ -14,6 +14,7 @@ import { communicationModule } from './communication';
 import { interactionOverviewModule } from './interactionOverview';
 import { timingModule } from './timing';
 import { erModule } from './er';
+import { createFreeModule } from './free';
 
 /** Único punto donde se enumeran los tipos de diagrama disponibles. */
 export function registerDiagramModules(registry: DiagramRegistry): void {
@@ -32,4 +33,6 @@ export function registerDiagramModules(registry: DiagramRegistry): void {
   registry.register(interactionOverviewModule);
   registry.register(timingModule);
   registry.register(erModule);
+  // Al final: el diagrama libre ofrece las herramientas de todos los registrados antes.
+  registry.register(createFreeModule(registry.list()));
 }

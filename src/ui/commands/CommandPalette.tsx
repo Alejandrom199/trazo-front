@@ -7,7 +7,7 @@ import { navigate, openScreen, useRoute } from '@/ui/navigation/route';
 import { openSampleProject } from '@/ui/projects/projectActions';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { searchProject, type Diagram, type SearchHit } from '@/core/model';
-import { diagramRegistry } from '@/core/registry';
+import { diagramRegistry, originOf } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
@@ -103,12 +103,13 @@ export function CommandPalette() {
     if (module) {
       for (const artifact of module.artifacts) {
         if (!module.nodeKinds[artifact.type]) continue;
+        const origin = originOf(module, artifact.type).title;
         items.push({
           id: `artifact:${artifact.type}`,
           group: 'Artefactos',
           label: artifact.name,
-          hint: 'Agregar al centro del lienzo',
-          keywords: artifact.umlName,
+          hint: origin ? `De ${origin} · agregar al centro` : 'Agregar al centro del lienzo',
+          keywords: `${artifact.umlName} ${origin ?? ''}`,
           run: go(() => addAtCenter(artifact.type)),
         });
       }

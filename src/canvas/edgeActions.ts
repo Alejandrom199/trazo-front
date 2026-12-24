@@ -1,8 +1,10 @@
-import { absolutePosition, type Diagram, type DiagramEdge, type DiagramNode, type Position } from '@/core/model';
+import {
+  isEquationLabel, latexToText, readEdgeSide, textToLatex, withEdgeSides, withLabelFormat,
+  type Diagram, type DiagramEdge, type EdgeLabelFormat, type Position,
+} from '@/core/model';
 import type { DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
-import { connectionPath } from './connectionPath';
-import type { Rect } from './edgeGeometry';
+import { connectionPath, nodeRect } from './connectionPath';
 import { insertWaypoint } from './edgePath';
 import { snapPoint } from './gridStore';
 
@@ -30,6 +32,15 @@ export function addWaypointAt(module: DiagramModule, edgeId: string, point: Posi
 }
 
 /**
+ * ¿Se nota el sentido de este tipo de flecha? Los mensajes horizontales no se invierten:
+ * su altura se mide desde el participante del que salen.
+ */
+export function hasDirection(module: DiagramModule, artifactType: string): boolean {
+  const kind = module.edgeKinds[artifactType];
+  return kind !== undefined && kind.layout !== 'horizontal' && (kind.arrow !== null || kind.sourceMarker !== undefined);
+}
+
+/**
  * ¿Se puede invertir la flecha? La misma regla que al conectar a mano, pero de
  * destino a origen (sin contar la propia flecha, que dejaría de existir así).
  */
@@ -40,7 +51,7 @@ export function canReverseEdge(module: DiagramModule, diagram: Diagram, edge: Di
 
 /**
  * Invierte la flecha: el destino pasa a ser el origen y los vértices se recorren al
- * revés, así sigue pasando por los mismos puntos (en ortogonal, los codos entre ellos
+ * revés, así sigue pasando por los mismos puntos y saliendo de los mismos lados (en ortogonal, los codos entre ellos
  * pueden cambiar, porque salen del nuevo origen). En agregación y composición, el
  * rombo (que va en el origen) pasa a la otra clase. Es un paso de deshacer.
  */
@@ -52,10 +63,21 @@ export function reverseEdge(module: DiagramModule, edgeId: string): void {
     sourceId: edge.targetId,
     targetId: edge.sourceId,
     waypoints: [...edge.waypoints].reverse(),
+    props: withEdgeSides(edge.props, { source: readEdgeSide(edge, 'target'), target: readEdgeSide(edge, 'source') }),
   });
 }
 
-/** Caja del nodo en el lienzo; es la misma que mide React Flow (adapters fija `measured` con el tamaño). */
-function nodeRect(diagram: Diagram, node: DiagramNode): Rect {
-  return { ...absolutePosition(diagram, node), ...node.size };
+/** El texto de la flecha pasa a ser una ecuación, o al revés, conservando lo escrito. */
+export function setEdgeLabelFormat(edgeId: string, format: EdgeLabelFormat): void {
+  const { diagram, updateEdge } = useDiagramStore.getState();
+  const edge = diagram?.edges.find((candidate) => candidate.id === edgeId);
+  if (!edge || isEquationLabel(edge) === (format === 'equation')) return;
+  const label = format === 'equation' ? textToLatex(edge.label) : latexToText(edge.label);
+  updateEdge(edgeId, { label, props: withLabelFormat(edge.props, format) });
+}
+
+/** Abre el editor de ecuaciones para el texto de la flecha. */
+export function editEdgeEquation(edgeId: string): void {
+  setEdgeLabelFormat(edgeId, 'equation');
+  useDiagramStore.getState().startEditingEdge(edgeId);
 }

@@ -2,6 +2,7 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ArtifactDefinition } from '@/core/model';
+import { diagramRegistry, originOf } from '@/core/registry';
 import { navigate } from '@/ui/navigation/route';
 import { useUiStore } from '@/ui/uiStore';
 import { ArtifactExplanation } from './ArtifactExplanation';
@@ -82,9 +83,11 @@ export function ArtifactPopover({ artifact, anchor, footer, keepOpenOn, onClose 
           <h3 id="artifact-popover-title" className="mt-1 text-base font-semibold text-ink-900">
             {artifact.name}
           </h3>
-          <p className="text-xs text-ink-400">
-            Nombre UML: <span className="text-ink-600">{artifact.umlName}</span>
-          </p>
+          {artifact.umlName && (
+            <p className="text-xs text-ink-400">
+              Nombre UML: <span className="text-ink-600">{artifact.umlName}</span>
+            </p>
+          )}
         </div>
         <button
           type="button"
@@ -113,7 +116,9 @@ export function ArtifactPopover({ artifact, anchor, footer, keepOpenOn, onClose 
           <button
             type="button"
             onClick={() => {
-              navigate({ page: 'learn-diagram', diagramType: artifact.diagramType, artifactType: artifact.type });
+              // Una herramienta tomada de otro diagrama se aprende en la guía de ese diagrama.
+              const { diagramType, artifactType } = originOf(diagramRegistry.get(artifact.diagramType), artifact.type);
+              navigate({ page: 'learn-diagram', diagramType, artifactType });
               onClose();
             }}
             className="text-sm font-medium text-accent hover:underline"

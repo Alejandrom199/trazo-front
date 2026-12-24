@@ -11,6 +11,7 @@ const ORDER: Severity[] = ['error', 'warning', 'info'];
 /** Las reglas que revisa el validador, explicadas: qué detecta y por qué es un problema. */
 export function RuleCatalog({ module }: { module: DiagramModule }) {
   const rules = [...module.rules].sort((a, b) => ORDER.indexOf(a.severity) - ORDER.indexOf(b.severity));
+  if (rules.length === 0) return <p className="text-sm text-ink-600">Este diagrama no tiene reglas: dibuja como quieras.</p>;
   return (
     <div className="grid gap-3 md:grid-cols-2">
       {rules.map((rule) => (

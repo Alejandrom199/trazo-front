@@ -1,4 +1,4 @@
-import type { Diagram, DiagramEdge, EdgePatch } from '@/core/model';
+import { isEquationLabel, withLabelFormat, type Diagram, type DiagramEdge, type EdgePatch } from '@/core/model';
 import type { DiagramModule } from '@/core/registry';
 
 /**
@@ -16,6 +16,8 @@ export function edgeTypeChangePatch(
   const patch: EdgePatch = { artifactType: edgeType, lineStyle: null };
   if (!edge.label.trim() || isStereotypeLabel(edge.label)) {
     patch.label = initial.label;
+    // Un estereotipo es texto, aunque antes se fuera a escribir una ecuación.
+    if (initial.label && isEquationLabel(edge)) patch.props = withLabelFormat(edge.props, 'text');
   }
   return patch;
 }

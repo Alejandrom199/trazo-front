@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { moveInLayers, placeRelativeTo, type DiagramNode, type LayerMove } from '@/core/model';
 import type { DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
+import { isTypingTarget } from '@/core/utils/typingTarget';
 import { drawOrder } from './adapters';
 
 /**
@@ -48,7 +49,7 @@ export function useLayerShortcuts(module: DiagramModule | null | undefined) {
     function onKeyDown(event: KeyboardEvent) {
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
       const target = event.target;
-      if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (isTypingTarget(target)) return;
       const up = event.key === 'ArrowUp' || event.key === ']' || event.key === '}';
       const down = event.key === 'ArrowDown' || event.key === '[' || event.key === '{';
       if (!up && !down) return;

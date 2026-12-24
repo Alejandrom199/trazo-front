@@ -1,5 +1,9 @@
+import { isEquationLabel } from './edgeLabel';
 import { packLanes } from './containerLayout';
 import type { Diagram, DiagramNode, Position, Size } from './diagram';
+
+/** Una orden de LaTeX (\frac) se dibuja como un signo: no ocupa todas sus letras. */
+const LATEX_COMMAND = /\\[A-Za-z]+/g;
 
 /**
  * Orden automático del lienzo: acomoda los nodos en capas siguiendo las flechas
@@ -15,7 +19,8 @@ import type { Diagram, DiagramNode, Position, Size } from './diagram';
  * de cada contenedor (que se ajusta a lo que tiene), después el nivel de arriba.
  * Los carriles de un marco de actividad se respetan: cada nodo queda en su
  * carril y las filas se alinean entre carriles. Los nodos bloqueados no se
- * mueven. Puro: misma entrada, mismo resultado.
+ * mueven, y un texto enlazado a una figura conserva su sitio respecto de ella.
+ * Puro: misma entrada, mismo resultado.
  */
 
 export type LayoutDirection = 'TB' | 'LR';
@@ -49,7 +54,10 @@ export function autoLayout(diagram: Diagram, options: AutoLayoutOptions): Diagra
   const nodesById = new Map(diagram.nodes.map((node) => [node.id, node]));
   const childrenOf = new Map<string | null, DiagramNode[]>();
   for (const node of diagram.nodes) {
-    const parent = node.parentId && nodesById.has(node.parentId) ? node.parentId : null;
+    const parentNode = node.parentId ? nodesById.get(node.parentId) : undefined;
+    // Hijo de algo que no es un contenedor: está enlazado a esa figura y va con ella.
+    if (parentNode && !options.isContainer(parentNode)) continue;
+    const parent = parentNode?.id ?? null;
     childrenOf.set(parent, [...(childrenOf.get(parent) ?? []), node]);
   }
 
@@ -76,7 +84,7 @@ export function autoLayout(diagram: Diagram, options: AutoLayoutOptions): Diagra
       const target = ancestorIn(edge.targetId, members);
       if (!source || !target || source === target) continue;
       const key = `${source}>${target}`;
-      const width = labelWidth([edge.guard ? `[${edge.guard}]` : '', edge.label].join(' '));
+      const width = labelWidth([edge.guard ? `[${edge.guard}]` : '', isEquationLabel(edge) ? edge.label.replace(LATEX_COMMAND, 'x') : edge.label].join(' '));
       const existing = result.find(([from, to]) => from === source && to === target);
       if (existing) existing[2] = Math.max(existing[2] ?? 0, width);
       if (seen.has(key)) continue;

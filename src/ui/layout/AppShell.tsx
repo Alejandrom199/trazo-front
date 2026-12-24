@@ -2,6 +2,7 @@ import { ReactFlowProvider } from '@xyflow/react';
 import { lazy, Suspense, type ReactNode } from 'react';
 import { DiagramCanvas } from '@/canvas/DiagramCanvas';
 import { CanvasContextMenu } from '@/ui/canvasMenu/CanvasContextMenu';
+import { EquationEditorHost } from '@/ui/equations/EquationEditorHost';
 import { InspectorDock, InspectorToggle } from '@/ui/inspector/InspectorDock';
 import { useRoute } from '@/ui/navigation/route';
 import { PalettePanel } from '@/ui/palette/PalettePanel';
@@ -125,6 +126,7 @@ export function AppShell() {
         {route.page === 'editor' && (
           <>
             <CanvasContextMenu />
+            <EquationEditorHost />
             <TemplateGallery />
             <ProjectPanel />
           </>

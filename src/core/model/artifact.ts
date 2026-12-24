@@ -21,13 +21,19 @@ export type ArtifactCategory =
   | 'pseudoestado'
   | 'entidad'
   | 'atributo'
-  | 'relación de datos';
+  | 'relación de datos'
+  | 'forma'
+  | 'texto'
+  | 'ecuación';
 
 /**
  * Orden y nombres de las categorías: la paleta, el menú del lienzo y la página
  * Aprender agrupan los artefactos con esta misma lista.
  */
 export const ARTIFACT_CATEGORIES: readonly { category: ArtifactCategory; title: string; shortTitle: string }[] = [
+  { category: 'forma', title: 'Formas', shortTitle: 'Formas' },
+  { category: 'texto', title: 'Texto', shortTitle: 'Texto' },
+  { category: 'ecuación', title: 'Ecuaciones', shortTitle: 'Ecuaciones' },
   { category: 'participante', title: 'Participantes', shortTitle: 'Participantes' },
   { category: 'ocurrencia', title: 'Activación y destrucción', shortTitle: 'Ocurrencias' },
   { category: 'fragmento combinado', title: 'Fragmentos combinados', shortTitle: 'Fragmentos' },
@@ -68,9 +74,11 @@ export interface ArtifactDefinition {
   type: string;
   diagramType: DiagramType;
   category: ArtifactCategory;
+  /** Grupo dentro de su categoría, si es larga (p. ej. «Derivadas» en las ecuaciones): la paleta los separa. */
+  subgroup?: string;
   /** Nombre en español, p. ej. "Nodo de decisión". */
   name: string;
-  /** Nombre oficial UML en inglés, p. ej. "DecisionNode". */
+  /** Nombre oficial UML en inglés, p. ej. "DecisionNode". Vacío si no es un elemento de UML (p. ej. una forma libre). */
   umlName: string;
   notation: string;
   whatIs: string;

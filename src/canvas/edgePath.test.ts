@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { boundaryPoint, buildEdgePath, dashArrayFor, insertWaypoint, pointAtHalf, moveOrthogonalSegment } from './edgePath';
+import { buildEdgePath, dashArrayFor, insertWaypoint, pointAtHalf, moveOrthogonalSegment } from './edgePath';
+import { boundaryPoint } from './figureContour';
 
 const box = (x: number, y: number) => ({ x, y, width: 100, height: 50 });
 
