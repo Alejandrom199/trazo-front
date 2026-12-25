@@ -120,6 +120,96 @@ Guarda versiones de un diagrama y las compara. Exporta a PNG, SVG, PlantUML, Mer
 
 ![Diagrama de secuencia en tema oscuro](docs/capturas/secuencia-oscuro.png)
 
+## Herramientas de la app
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/artefactos.svg" alt="" width="84" /><br />
+      <b>Artefactos</b><br />
+      La paleta con las piezas de cada diagrama y las generales. Se arrastran o se buscan por nombre.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/seleccion.svg" alt="" width="84" /><br />
+      <b>Selección</b><br />
+      Puntero, mano y un lápiz para encerrar varias figuras. Luego se alinean, copian o bloquean juntas.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/capas.svg" alt="" width="84" /><br />
+      <b>Capas</b><br />
+      Qué figura va delante y cuál detrás. Se cambia arrastrando la lista.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/ordenar.svg" alt="" width="84" /><br />
+      <b>Ordenar</b><br />
+      Acomoda el diagrama solo, siguiendo las flechas.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/cuadricula.svg" alt="" width="84" /><br />
+      <b>Cuadrícula</b><br />
+      Las figuras se ajustan a la malla. El tamaño de la celda se puede cambiar.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/vista.svg" alt="" width="84" /><br />
+      <b>Vista</b><br />
+      Atenúa lo que no está conectado con lo que seleccionaste y simplifica el dibujo al alejarte.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/buscar.svg" alt="" width="84" /><br />
+      <b>Buscar</b><br />
+      Con Ctrl + K encuentras diagramas, elementos, acciones y guías.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/problemas.svg" alt="" width="84" /><br />
+      <b>Problemas</b><br />
+      Lista los errores del diagrama mientras dibujas. Algunos se corrigen con un botón.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/recorrido.svg" alt="" width="84" /><br />
+      <b>Recorrido</b><br />
+      Ejecuta el diagrama paso a paso y eliges qué pasa en cada decisión. En actividades y estados.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/escenarios.svg" alt="" width="84" /><br />
+      <b>Escenarios</b><br />
+      Saca los caminos posibles del proceso y los guarda como casos de prueba.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/narracion.svg" alt="" width="84" /><br />
+      <b>Narración</b><br />
+      Cuenta el diagrama en texto. Al tocar una línea se resalta su parte en el lienzo.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/vinculos.svg" alt="" width="84" /><br />
+      <b>Vínculos</b><br />
+      Une elementos de distintos diagramas y los conecta con los requisitos que cumplen.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/versiones.svg" alt="" width="84" /><br />
+      <b>Versiones</b><br />
+      Guarda copias del diagrama, muestra qué cambió y permite volver a una anterior.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/fichas.svg" alt="" width="84" /><br />
+      <b>Fichas y ERS</b><br />
+      Fichas de casos de uso y de requisitos, y el documento ERS armado con ellas.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/exportar.svg" alt="" width="84" /><br />
+      <b>Exportar</b><br />
+      Como imagen (PNG o SVG), como texto (PlantUML o Mermaid) o en JSON para volver a abrirlo.
+    </td>
+  </tr>
+</table>
+
 ## Atajos
 
 Con la tecla `?` sale la lista completa. Los que más se usan:
@@ -140,7 +230,7 @@ Con la tecla `?` sale la lista completa. Los que más se usan:
 
 Los diagramas se guardan solos, pero en el navegador. Si borras los datos del navegador, se pierden. Para tener una copia o pasarlos a otro equipo, expórtalos desde el menú Archivo.
 
-## Herramientas que usé
+## Con qué está hecha
 
 <img src="docs/calcomanias/herramientas.svg" alt="" width="96" align="right" />
 
