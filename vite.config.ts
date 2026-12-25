@@ -34,6 +34,6 @@ export default defineConfig({
   test: {
     // El dominio (reglas, narrador, registry) es TypeScript puro: corre en Node, sin DOM.
     environment: 'node',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'pruebas/**/*.test.mjs'],
   },
 });
