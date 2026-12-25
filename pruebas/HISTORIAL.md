@@ -72,3 +72,44 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-24 20:39 | ARC-05 | falla | a525c12 | Primera prueba | Las puntas huecas de «extends», «implements» y las extensiones de perfil no salen en PNG ni en SVG |
 | 2026-12-24 20:39 | TIP-01 | falla | a525c12 | Fallaba desde 255c9f9 | Ya no hay avisos, pero la nota de «Facturación con impuestos y descuentos» sale con el texto cortado |
 | 2026-12-24 20:39 | TIP-13 | falla | a525c12 | Cambió: src/diagrams/shared/simpleModule.tsx | El texto de la decisión se sale del rombo, y el inicio y el final salen como cajas vacías |
+| 2026-12-24 20:58 | TIP-16.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-01.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-02.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-03.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-04.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-05.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-06.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-07.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-08.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-09.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-10.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-11.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-12.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-13.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-14.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-15.2 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | ARC-05 | aprobado | f028319+ | Fallaba desde a525c12 |  |
+| 2026-12-24 20:58 | FLE-07 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | CEL-02 | aprobado | f028319+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-24 20:58 | CEL-03.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | EDI-06 | aprobado | f028319+ | Cambió: src/diagrams/free, src/ui/palette |  |
+| 2026-12-24 20:58 | FLE-02 | aprobado | f028319+ | Cambió: src/canvas/looseEndActions.ts |  |
+| 2026-12-24 20:58 | FLE-04 | aprobado | f028319+ | Cambió: src/canvas/looseEndActions.ts |  |
+| 2026-12-24 20:58 | EDI-07 | aprobado | f028319+ | Cambió: src/ui/palette |  |
+| 2026-12-24 21:03 | TIP-05.1 | aprobado | f028319+ | Cambió: src/diagrams/package |  |
+| 2026-12-24 21:03 | TIP-12.1 | aprobado | f028319+ | Cambió: src/diagrams/communication |  |
+| 2026-12-24 21:06 | TIP-05.1 | aprobado | f028319+ | Cambió: src/diagrams/package |  |
+| 2026-12-24 21:06 | TIP-11.1 | aprobado | f028319+ | Cambió: src/diagrams/sequence |  |
+| 2026-12-24 21:06 | TIP-01 | aprobado | f028319+ | Fallaba desde a525c12 | La nota de «Facturación» ya se lee completa; Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-13 | aprobado | f028319+ | Fallaba desde a525c12 | Inicio y fin son círculos, la pregunta va fuera del rombo; vistos los seis ejemplos |
+| 2026-12-24 21:06 | TIP-04 | aprobado | f028319+ | Cambió: src/diagrams/shared/simpleModule.tsx | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-05 | aprobado | f028319+ | Cambió: src/diagrams/package | Recorrido completo con script y revisión de la imagen; «Arquitectura limpia» ya no encima flechas |
+| 2026-12-24 21:06 | TIP-06 | aprobado | f028319+ | Cambió: src/diagrams/shared/simpleModule.tsx | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-07 | aprobado | f028319+ | Cambió: src/diagrams/shared/simpleModule.tsx | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-09 | aprobado | f028319+ | Cambió: src/diagrams/activity | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-11 | aprobado | f028319+ | Cambió: src/diagrams/sequence | Recorrido completo con script y revisión de la imagen; la nota de «Cierre de sesión» ya no tapa la barra ni la destrucción |
+| 2026-12-24 21:06 | TIP-12 | aprobado | f028319+ | Cambió: src/diagrams/communication, src/diagrams/shared/simpleModule.tsx | Vistos los seis ejemplos: el mensaje de vuelta ya no va encima de otro |
+| 2026-12-24 21:06 | TIP-14 | aprobado | f028319+ | Cambió: src/diagrams/shared/simpleModule.tsx | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-16 | aprobado | f028319+ | Cambió: src/diagrams/free | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-16.2 | aprobado | f028319+ | Primera prueba | Visto en PNG, SVG y tema oscuro, sin avisos |
+| 2026-12-24 21:06 | CEL-03 | aprobado | f028319+ | Cambió: src/ui/palette | A 390 px con pantalla táctil simulada |

@@ -1,41 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-
-/** Abre la app sin el tutorial encima; la bienvenida queda a la vista. */
-async function openWelcome(page: Page) {
-  await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
-  return page.getByRole('dialog', { name: '¿Qué quieres crear?' });
-}
-
-/** De la bienvenida a la galería de tipos, guardados y ejemplos. */
-async function openGallery(page: Page) {
-  const welcome = await openWelcome(page);
-  await welcome.getByRole('button', { name: /Elegir un tipo de diagrama/ }).click();
-  return page.getByRole('dialog', { name: 'Nuevo o abrir' });
-}
-
-/** Abre la app directamente en un lienzo que no se guarda. */
-async function openScratch(page: Page) {
-  const welcome = await openWelcome(page);
-  await welcome.getByRole('button', { name: /Ir directo al lienzo/ }).click();
-  await expect(welcome).toBeHidden();
-}
-
-const palette = (page: Page) => page.getByRole('complementary', { name: 'Artefactos' });
-
-async function addTool(page: Page, category: string, tool: string) {
-  await palette(page).getByRole('button', { name: category, exact: true }).click();
-  await page.getByRole('button', { name: `Agregar ${tool} al lienzo` }).click();
-}
-
-/** Abre la app en un diagrama de actividades en blanco, sin el tutorial encima. */
-async function openBlankActivity(page: Page) {
-  const gallery = await openGallery(page);
-  await gallery.getByRole('button', { name: 'Actividades', exact: true }).click();
-  await expect(gallery).toBeHidden();
-}
-
-const nodes = (page: Page) => page.locator('.react-flow__node');
+import { expect, test } from '@playwright/test';
+import { addTool, nodes, openBlankActivity, openGallery, openScratch, openWelcome, palette } from './helpers';
 
 test('crear un diagrama y agregar una figura desde el menú del lienzo', async ({ page }) => {
   await openBlankActivity(page);

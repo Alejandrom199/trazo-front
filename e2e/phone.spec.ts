@@ -91,4 +91,37 @@ test.describe('en un teléfono', () => {
     await node.tap({ position: { x: 100, y: 40 } });
     await expect(inspector).toBeVisible();
   });
+
+  test('el menú de figuras se ve entero en cualquier teléfono, con lienzo rápido o con proyecto', async ({ page }) => {
+    const flyoutFits = async (where: string) => {
+      for (const width of [320, 340, 362, 390, 430]) {
+        await page.setViewportSize({ width, height: 740 });
+        const palette = page.getByRole('complementary', { name: 'Artefactos' });
+        if (!(await palette.isVisible())) await page.getByRole('button', { name: /Artefactos/ }).first().click();
+        for (const category of ['Formas', 'Ecuaciones']) {
+          await palette.getByRole('button', { name: category, exact: true }).click();
+          const flyout = page.getByRole('group', { name: category, exact: true });
+          const box = (await flyout.boundingBox())!;
+          const toolbar = (await page.getByRole('button', { name: 'Cuadrícula' }).boundingBox())!;
+          expect(box.x, `${where}, ${category} a ${width} px`).toBeGreaterThanOrEqual(0);
+          expect(box.x + box.width, `${where}, ${category} a ${width} px`).toBeLessThanOrEqual(width);
+          expect(box.y + box.height, `${where}, ${category} a ${width} px`).toBeLessThanOrEqual(toolbar.y);
+          await flyout.getByRole('button', { name: 'Volver a las categorías' }).click();
+          await expect(flyout).toHaveCount(0);
+        }
+      }
+    };
+    await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
+    await page.goto('/');
+    await page.getByRole('button', { name: /Ir directo al lienzo/ }).click();
+    await flyoutFits('lienzo rápido');
+
+    await page.reload();
+    await page.getByRole('button', { name: /Elegir un tipo de diagrama/ }).click();
+    await page.getByRole('button', { name: /Proyecto de ejemplo/ }).click();
+    await expect(page.locator('.react-flow__node').first()).toBeVisible();
+    // El proyecto se abre con su lista de diagramas encima; se cierra tocando fuera para llegar al lienzo.
+    await page.touchscreen.tap(380, 600);
+    await flyoutFits('con proyecto');
+  });
 });

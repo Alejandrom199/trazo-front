@@ -4,23 +4,20 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 
 | Estado | Casos |
 |---|---|
-| falla | 3 |
+| falla | 0 |
 | por repetir | 0 |
 | sin probar | 7 |
-| aprobado | 53 |
-| **Total** | 63 |
+| aprobado | 75 |
+| **Total** | 82 |
 
 ## Qué toca probar
 
 | Caso | Qué es | Estado | Detalle |
 |---|---|---|---|
-| TIP-01 | Clases | falla | Ya no hay avisos, pero la nota de «Facturación con impuestos y descuentos» sale con el texto cortado |
-| TIP-13 | Descripción general de la interacción | falla | El texto de la decisión se sale del rombo, y el inicio y el final salen como cajas vacías |
 | TIP-15.1 | Entidad-relación a PNG y SVG | sin probar | No se llegó a probar en la auditoría |
 | HER-05.1 | Ajustes de la cuadrícula | sin probar | En la auditoría solo se abrió el menú |
 | ARC-03 | Abrir en PlantUML | sin probar | Solo se comprobó que el archivo se genera |
 | ARC-04 | Abrir en Mermaid | sin probar | Solo se comprobó que el archivo se genera |
-| ARC-05 | Puntas de flecha en la imagen | falla | Las puntas huecas de «extends», «implements» y las extensiones de perfil no salen en PNG ni en SVG |
 | CEL-04 | En un teléfono real | sin probar | Solo se ha probado en un navegador que simula un teléfono |
 | NAV-01 | Firefox | sin probar | Solo se ha probado en Edge |
 | NAV-02 | Safari | sin probar | Solo se ha probado en Edge |
@@ -34,8 +31,8 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | EDI-03 | Hoja de atajos | Se abre con ? y se cierra con Escape. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
 | EDI-04 | Menú del lienzo | Cada miniatura se queda en su sitio. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
 | EDI-05 | Bienvenida y lienzo rápido | Deja ir directo al lienzo, que no se guarda hasta que se pide. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
-| EDI-06 | Diagrama libre | Junta formas, ecuaciones y piezas de otros diagramas. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
-| EDI-07 | Herramientas generales | En un diagrama con notación salen aparte y no cuentan como parte del modelo. | Automática | aprobado | 2026-12-24 20:38 en `a525c12` |
+| EDI-06 | Diagrama libre | Junta formas, ecuaciones y piezas de otros diagramas. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| EDI-07 | Herramientas generales | En un diagrama con notación salen aparte y no cuentan como parte del modelo. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | EDI-08 | Colores a mano | Relleno y borde admiten un color hex o rgba. | Automática | aprobado | 2026-12-24 20:38 en `a525c12` |
 
 ## Texto y ecuaciones
@@ -52,33 +49,51 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
 | FLE-01 | Texto de una flecha | El doble clic en una flecha escribe su texto. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
-| FLE-02 | Punta suelta | Una flecha puede quedar con la punta suelta y unirse después a otra forma. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
+| FLE-02 | Punta suelta | Una flecha puede quedar con la punta suelta y unirse después a otra forma. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | FLE-03 | Punto de conexión | La flecha queda en el punto elegido, se invierte y muestra la forma de su tipo. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
-| FLE-04 | Punta suelta con cuadrícula | Queda donde se deja y se alinea con el centro de la forma. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
+| FLE-04 | Punta suelta con cuadrícula | Queda donde se deja y se alinea con el centro de la forma. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | FLE-05 | Ecuación en una flecha | El texto de una flecha puede ser una ecuación. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
 | FLE-06 | Dividir una flecha | El doble clic la divide en dos tramos, cada uno con lo suyo, y se vuelven a unir. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
+| FLE-07 | Flechas sobre un área resaltada | El área queda detrás: las flechas que pasan por ella se ven y se pueden tocar. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 
 ## Tipos de diagrama
 
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
-| TIP-01 | Clases | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | falla | 2026-12-24 20:39 en `a525c12` |
+| TIP-01 | Clases | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-01.1 | Clases desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | TIP-02 | Componentes | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
+| TIP-02.1 | Componentes desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | TIP-03 | Despliegue | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| TIP-04 | Objetos | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 20:39 en `a525c12` |
-| TIP-05 | Paquetes | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| TIP-06 | Estructura compuesta | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 20:39 en `a525c12` |
-| TIP-07 | Perfiles | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 20:39 en `a525c12` |
+| TIP-03.1 | Despliegue desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| TIP-04 | Objetos | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-04.1 | Objetos desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| TIP-05 | Paquetes | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-05.1 | Paquetes desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-06 | Estructura compuesta | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-06.1 | Estructura compuesta desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| TIP-07 | Perfiles | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-07.1 | Perfiles desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | TIP-08 | Casos de uso | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| TIP-09 | Actividades | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
+| TIP-08.1 | Casos de uso desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| TIP-09 | Actividades | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-09.1 | Actividades desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | TIP-10 | Máquina de estados | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| TIP-11 | Secuencia | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| TIP-12 | Comunicación | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 20:39 en `a525c12` |
-| TIP-13 | Descripción general de la interacción | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | falla | 2026-12-24 20:39 en `a525c12` |
-| TIP-14 | Tiempos | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 20:39 en `a525c12` |
+| TIP-10.1 | Máquina de estados desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| TIP-11 | Secuencia | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-11.1 | Secuencia desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-12 | Comunicación | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-12.1 | Comunicación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 21:03 en `f028319+` |
+| TIP-13 | Descripción general de la interacción | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-13.1 | Descripción general de la interacción desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| TIP-14 | Tiempos | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-14.1 | Tiempos desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | TIP-15 | Entidad-relación | Un ejemplo se abre sin avisos, se narra, se exporta a PlantUML, Mermaid y JSON, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
 | TIP-15.1 | Entidad-relación a PNG y SVG | El ejemplo se exporta a PNG y a SVG y la imagen se ve completa. | A mano | sin probar | Nunca |
-| TIP-16 | Libre | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
+| TIP-15.2 | Entidad-relación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| TIP-16 | Libre | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-16.1 | Libre desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| TIP-16.2 | Ejemplo «Control PID de un motor» | Se abre sin avisos y se lee completo en tema claro y oscuro: lazo con sus flechas, ecuaciones, matrices y curva de respuesta. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
 
 ## Probar un diagrama
 
@@ -107,7 +122,7 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | ARC-02 | Versiones | Se guarda una versión, se compara y se restaura. | A mano | aprobado | 2026-12-24 en `255c9f9` |
 | ARC-03 | Abrir en PlantUML | Los archivos .puml se abren y se dibujan en PlantUML. | A mano | sin probar | Nunca |
 | ARC-04 | Abrir en Mermaid | Los archivos .mmd se abren y se dibujan en Mermaid. | A mano | sin probar | Nunca |
-| ARC-05 | Puntas de flecha en la imagen | Las imágenes PNG y SVG muestran las mismas puntas de flecha que el lienzo, también las huecas. | A mano | falla | 2026-12-24 20:39 en `a525c12` |
+| ARC-05 | Puntas de flecha en la imagen | Las imágenes PNG y SVG muestran las mismas puntas de flecha que el lienzo, también las huecas. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 
 ## Proyecto
 
@@ -130,8 +145,9 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
 | CEL-01 | Encabezado | Nada se encima ni se sale en ningún ancho, con lienzo rápido o con proyecto. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
-| CEL-02 | Barra de formato | Se ve completa, no tapa la figura, no abre el inspector, y el doble toque edita el texto. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
-| CEL-03 | Agregar una figura tocando | Se agrega con el dedo y la página no se desborda de ancho. | A mano | aprobado | 2026-12-24 20:39 en `a525c12` |
+| CEL-02 | Barra de formato | Se ve completa, no tapa la figura, no abre el inspector, y el doble toque edita el texto. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| CEL-03 | Agregar una figura tocando | Se agrega con el dedo y la página no se desborda de ancho. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| CEL-03.1 | Menú de figuras en el celular | Se ve entero entre 320 y 430 px, sin tapar la barra de abajo, y tiene un botón para volver a las categorías. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | CEL-04 | En un teléfono real | Se puede dibujar, escribir y guardar en un Android y en un iPhone. | A mano | sin probar | Nunca |
 
 ## Sin conexión

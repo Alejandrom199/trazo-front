@@ -134,14 +134,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
         "huellas": {
           "debe": "f123ed4025",
           "archivos": {
-            "src/diagrams/free": "e7ecbb0a7b",
+            "src/diagrams/free": "54864ce434",
             "src/core/registry/borrowedTools.ts": "c38c888b51",
-            "src/ui/palette": "ce0c2c94f1"
+            "src/ui/palette": "6414ef7d3e"
           }
         }
       }
@@ -157,13 +157,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:38",
-        "commit": "a525c12",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
         "huellas": {
           "debe": "fec9e2f08a",
           "archivos": {
             "src/core/registry/borrowedTools.ts": "c38c888b51",
-            "src/ui/palette": "ce0c2c94f1"
+            "src/ui/palette": "6414ef7d3e"
           }
         }
       }
@@ -323,12 +323,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
         "huellas": {
           "debe": "47102ef191",
           "archivos": {
-            "src/canvas/looseEndActions.ts": "b1ace9fee3",
+            "src/canvas/looseEndActions.ts": "56da813434",
             "src/core/model/looseEnds.ts": "7dd1276f5e"
           }
         }
@@ -372,12 +372,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
         "huellas": {
           "debe": "83f3217346",
           "archivos": {
-            "src/canvas/looseEndActions.ts": "b1ace9fee3",
+            "src/canvas/looseEndActions.ts": "56da813434",
             "src/canvas/gridStore.ts": "f1c3fcd9de",
             "src/canvas/useExactPointer.ts": "a3afe78ed6"
           }
@@ -431,6 +431,28 @@
       }
     },
     {
+      "id": "FLE-07",
+      "titulo": "Flechas sobre un área resaltada",
+      "debe": "El área queda detrás: las flechas que pasan por ella se ven y se pueden tocar.",
+      "prueba": "e2e/construir.spec.ts > un área resaltada queda detrás de las flechas que se dibujan sobre ella",
+      "archivos": [
+        "src/canvas/adapters.ts",
+        "src/diagrams/free/nodeKinds.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "7fdeb299ae",
+          "archivos": {
+            "src/canvas/adapters.ts": "d2a5016f4d",
+            "src/diagrams/free/nodeKinds.ts": "1ec6dbdada"
+          }
+        }
+      }
+    },
+    {
       "id": "TIP-01",
       "titulo": "Clases",
       "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
@@ -445,14 +467,36 @@
         "src/diagrams/class"
       ],
       "ultima": {
-        "resultado": "falla",
-        "fecha": "2026-12-24 20:39",
-        "commit": "a525c12",
-        "nota": "Ya no hay avisos, pero la nota de «Facturación con impuestos y descuentos» sale con el texto cortado",
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "La nota de «Facturación» ya se lee completa; Recorrido completo con script y revisión de la imagen",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/class": "cfee2d16f1"
+            "src/diagrams/class": "455291a737"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-01.1",
+      "titulo": "Clases desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Clases",
+      "archivos": [
+        "src/diagrams/class",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/class": "455291a737",
+            "src/canvas": "940349f383"
           }
         }
       }
@@ -484,6 +528,28 @@
       }
     },
     {
+      "id": "TIP-02.1",
+      "titulo": "Componentes desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Componentes",
+      "archivos": [
+        "src/diagrams/component",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/component": "1a3e8255ba",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
       "id": "TIP-03",
       "titulo": "Despliegue",
       "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
@@ -510,6 +576,28 @@
       }
     },
     {
+      "id": "TIP-03.1",
+      "titulo": "Despliegue desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Despliegue",
+      "archivos": [
+        "src/diagrams/deployment",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/deployment": "846f9d8b4f",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
       "id": "TIP-04",
       "titulo": "Objetos",
       "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
@@ -526,13 +614,38 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:39",
-        "commit": "a525c12",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
             "src/diagrams/object": "96d2c825a2",
-            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-04.1",
+      "titulo": "Objetos desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Objetos",
+      "archivos": [
+        "src/diagrams/object",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/object": "96d2c825a2",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
           }
         }
       }
@@ -553,12 +666,35 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen; «Arquitectura limpia» ya no encima flechas",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/package": "61d47633ad"
+            "src/diagrams/package": "3e0a47059e"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-05.1",
+      "titulo": "Paquetes desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Paquetes",
+      "archivos": [
+        "src/diagrams/package",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/package": "3e0a47059e",
+            "src/canvas": "940349f383"
           }
         }
       }
@@ -580,13 +716,38 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:39",
-        "commit": "a525c12",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
             "src/diagrams/composite": "d3292e20be",
-            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-06.1",
+      "titulo": "Estructura compuesta desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Estructura compuesta",
+      "archivos": [
+        "src/diagrams/composite",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/composite": "d3292e20be",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
           }
         }
       }
@@ -608,14 +769,38 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:39",
-        "commit": "a525c12",
-        "nota": "El nombre ya va arriba. Las puntas huecas que faltan en la imagen se siguen en ARC-05",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
             "src/diagrams/profile": "7e4e2c9971",
-            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-07.1",
+      "titulo": "Perfiles desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Perfiles",
+      "archivos": [
+        "src/diagrams/profile",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/profile": "7e4e2c9971",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
           }
         }
       }
@@ -647,6 +832,28 @@
       }
     },
     {
+      "id": "TIP-08.1",
+      "titulo": "Casos de uso desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Casos de uso",
+      "archivos": [
+        "src/diagrams/usecase",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/usecase": "adccd6f843",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
       "id": "TIP-09",
       "titulo": "Actividades",
       "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
@@ -662,12 +869,35 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/activity": "31bff83c0f"
+            "src/diagrams/activity": "61dc7c0784"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-09.1",
+      "titulo": "Actividades desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Actividades",
+      "archivos": [
+        "src/diagrams/activity",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/activity": "61dc7c0784",
+            "src/canvas": "940349f383"
           }
         }
       }
@@ -699,6 +929,28 @@
       }
     },
     {
+      "id": "TIP-10.1",
+      "titulo": "Máquina de estados desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Máquina de estados",
+      "archivos": [
+        "src/diagrams/state",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/state": "0321769f70",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
       "id": "TIP-11",
       "titulo": "Secuencia",
       "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
@@ -714,12 +966,35 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen; la nota de «Cierre de sesión» ya no tapa la barra ni la destrucción",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/sequence": "a50b544757"
+            "src/diagrams/sequence": "779cc19e03"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-11.1",
+      "titulo": "Secuencia desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Secuencia",
+      "archivos": [
+        "src/diagrams/sequence",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/sequence": "779cc19e03",
+            "src/canvas": "940349f383"
           }
         }
       }
@@ -741,13 +1016,38 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:39",
-        "commit": "a525c12",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Vistos los seis ejemplos: el mensaje de vuelta ya no va encima de otro",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/communication": "bf3f3f92f1",
-            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
+            "src/diagrams/communication": "5c40530cd8",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-12.1",
+      "titulo": "Comunicación desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Comunicación",
+      "archivos": [
+        "src/diagrams/communication",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:03",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/communication": "5c40530cd8",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
           }
         }
       }
@@ -768,15 +1068,39 @@
         "src/diagrams/shared/simpleModule.tsx"
       ],
       "ultima": {
-        "resultado": "falla",
-        "fecha": "2026-12-24 20:39",
-        "commit": "a525c12",
-        "nota": "El texto de la decisión se sale del rombo, y el inicio y el final salen como cajas vacías",
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Inicio y fin son círculos, la pregunta va fuera del rombo; vistos los seis ejemplos",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/interactionOverview": "8634d43695",
-            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
+            "src/diagrams/interactionOverview": "2bb475bec4",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-13.1",
+      "titulo": "Descripción general de la interacción desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Descripción general de la interacción",
+      "archivos": [
+        "src/diagrams/interactionOverview",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/interactionOverview": "2bb475bec4",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
           }
         }
       }
@@ -798,14 +1122,38 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:39",
-        "commit": "a525c12",
-        "nota": "Sin avisos y sin textos encimados",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
             "src/diagrams/timing": "7b599d1eb4",
-            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-14.1",
+      "titulo": "Tiempos desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Tiempos",
+      "archivos": [
+        "src/diagrams/timing",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/timing": "7b599d1eb4",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
           }
         }
       }
@@ -851,6 +1199,28 @@
       "pendiente": "No se llegó a probar en la auditoría"
     },
     {
+      "id": "TIP-15.2",
+      "titulo": "Entidad-relación desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Diagrama entidad-relación (MER)",
+      "archivos": [
+        "src/diagrams/er",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/er": "1ffb54f587",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
       "id": "TIP-16",
       "titulo": "Libre",
       "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
@@ -866,12 +1236,65 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/free": "e7ecbb0a7b"
+            "src/diagrams/free": "54864ce434"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-16.1",
+      "titulo": "Libre desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Diagrama libre",
+      "archivos": [
+        "src/diagrams/free",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/free": "54864ce434",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-16.2",
+      "titulo": "Ejemplo «Control PID de un motor»",
+      "debe": "Se abre sin avisos y se lee completo en tema claro y oscuro: lazo con sus flechas, ecuaciones, matrices y curva de respuesta.",
+      "pasos": [
+        "Abrir «Control PID de un motor» desde los ejemplos de Diagrama libre.",
+        "Mirar que no haya textos cortados, figuras encimadas ni flechas tapadas.",
+        "Abrir «Problemas»: no debe haber avisos.",
+        "Exportarlo a PNG y a SVG, y mirarlo también en tema oscuro."
+      ],
+      "archivos": [
+        "src/diagrams/free/motorControlTemplate.ts",
+        "src/diagrams/free/nodes",
+        "src/canvas/adapters.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Visto en PNG, SVG y tema oscuro, sin avisos",
+        "huellas": {
+          "debe": "8db8af8359",
+          "archivos": {
+            "src/diagrams/free/motorControlTemplate.ts": "591d61b732",
+            "src/diagrams/free/nodes": "301f2a5f85",
+            "src/canvas/adapters.ts": "d2a5016f4d"
           }
         }
       }
@@ -1173,27 +1596,22 @@
       "id": "ARC-05",
       "titulo": "Puntas de flecha en la imagen",
       "debe": "Las imágenes PNG y SVG muestran las mismas puntas de flecha que el lienzo, también las huecas.",
-      "pasos": [
-        "Abrir el ejemplo de clases «Facturación con impuestos y descuentos».",
-        "Exportarlo a PNG y a SVG.",
-        "Comparar las flechas «extends» e «implements» con las del lienzo."
-      ],
+      "prueba": "e2e/construir.spec.ts > un modelo de clases hecho a mano exporta sus puntas huecas",
       "archivos": [
         "src/canvas/exportImage.ts",
         "src/canvas/adapters.ts",
         "src/canvas/DiagramCanvas.tsx"
       ],
       "ultima": {
-        "resultado": "falla",
-        "fecha": "2026-12-24 20:39",
-        "commit": "a525c12",
-        "nota": "Las puntas huecas de «extends», «implements» y las extensiones de perfil no salen en PNG ni en SVG",
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
         "huellas": {
           "debe": "bac0a1daf1",
           "archivos": {
             "src/canvas/exportImage.ts": "8836092093",
-            "src/canvas/adapters.ts": "d2a14aa7c4",
-            "src/canvas/DiagramCanvas.tsx": "cf50eed186"
+            "src/canvas/adapters.ts": "d2a5016f4d",
+            "src/canvas/DiagramCanvas.tsx": "1e222972b5"
           }
         }
       }
@@ -1382,14 +1800,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
         "huellas": {
           "debe": "ab2a0214f2",
           "archivos": {
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
             "src/canvas/RichTextEditor.tsx": "affc4db2c8",
-            "src/canvas/DiagramCanvas.tsx": "cf50eed186",
+            "src/canvas/DiagramCanvas.tsx": "1e222972b5",
             "src/ui/useMediaQuery.ts": "c90e16f540"
           }
         }
@@ -1409,15 +1827,35 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:39",
-        "commit": "a525c12",
-        "nota": "En un navegador que simula un teléfono, a 390 px",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "A 390 px con pantalla táctil simulada",
         "huellas": {
           "debe": "ee90a0b40e",
           "archivos": {
-            "src/ui/palette": "ce0c2c94f1",
+            "src/ui/palette": "6414ef7d3e",
             "src/canvas/placeArtifact.ts": "080b0d1112",
             "src/ui/layout/AppShell.tsx": "19f1e56897"
+          }
+        }
+      }
+    },
+    {
+      "id": "CEL-03.1",
+      "titulo": "Menú de figuras en el celular",
+      "debe": "Se ve entero entre 320 y 430 px, sin tapar la barra de abajo, y tiene un botón para volver a las categorías.",
+      "prueba": "e2e/phone.spec.ts > el menú de figuras se ve entero en cualquier teléfono, con lienzo rápido o con proyecto",
+      "archivos": [
+        "src/ui/palette"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "8e0960c3b0",
+          "archivos": {
+            "src/ui/palette": "6414ef7d3e"
           }
         }
       }
