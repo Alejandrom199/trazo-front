@@ -1,4 +1,5 @@
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
+import { isScratch, keepOpenDiagram } from '@/core/persistence/scratchCanvas';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
 import { createId } from '@/core/utils/id';
@@ -7,13 +8,13 @@ import { useUiStore } from '@/ui/uiStore';
 
 /**
  * Guarda ya el diagrama abierto, sin esperar al guardado automático. Se llama antes
- * de cambiar de diagrama, para no perder lo último, y al agregar uno al proyecto,
- * para que aparezca en su lista (que se arma con los diagramas guardados).
+ * de cambiar de diagrama, para no perder lo último. Un lienzo rápido no se guarda
+ * por eso: solo cuando se pide (keepOpenDiagram).
  */
 export function saveCurrentNow(): void {
   const diagram = useDiagramStore.getState().diagram;
   const persistence = usePersistenceStore.getState();
-  if (!diagram || !persistence.repository) return;
+  if (!diagram || !persistence.repository || isScratch(diagram.id)) return;
   persistence.repository.save(diagram);
   persistence.refresh();
 }
@@ -45,7 +46,7 @@ export function openStoredProject(projectId: string): void {
 export function addCurrentToProject(): void {
   const id = useDiagramStore.getState().diagram?.id;
   if (!id || !useProjectStore.getState().project) return;
-  saveCurrentNow();
+  keepOpenDiagram();
   useProjectStore.getState().addDiagram(id);
 }
 

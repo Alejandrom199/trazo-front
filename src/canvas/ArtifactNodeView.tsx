@@ -2,8 +2,10 @@ import { Handle, NodeResizer, Position, type NodeProps } from '@xyflow/react';
 import type { CSSProperties, MouseEvent } from 'react';
 import { mergedAttachmentAt, type FigureOutline } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
+import { NodeLabel } from '@/diagrams/shared/RichText';
 import type { ArtifactFlowNode } from './adapters';
 import { EditableText } from './EditableText';
+import { RichTextEditor } from './RichTextEditor';
 import { connectionPoint } from './figureContour';
 import { useActiveModule } from './useActiveModule';
 import { useExactPointer } from './useExactPointer';
@@ -52,7 +54,11 @@ export function ArtifactNodeView({ id, data, selected }: NodeProps<ArtifactFlowN
     else if (kind?.hasLabel) startEditing(id);
   }
 
-  const label = !kind.hasLabel ? null : isEditing ? (
+  const label = !kind.hasLabel ? null : !isEditing ? (
+    <NodeLabel node={node} kind={kind} />
+  ) : kind.richText ? (
+    <RichTextEditor node={node} kind={kind} />
+  ) : (
     <EditableText
       initialValue={node.label}
       placeholder={kind.labelCaption}
@@ -64,8 +70,6 @@ export function ArtifactNodeView({ id, data, selected }: NodeProps<ArtifactFlowN
       }}
       onCancel={() => startEditing(null)}
     />
-  ) : (
-    <span className="whitespace-pre-wrap break-words">{node.label}</span>
   );
 
   return (

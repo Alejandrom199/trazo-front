@@ -1,28 +1,11 @@
-import { DEFAULT_EDGE_SHAPE, type Diagram, type DiagramEdge, type Template } from '@/core/model';
-import type { DiagramModule } from '@/core/registry';
-import { createTemplateDraft } from '@/diagrams/shared/templateDraft';
+import type { Template } from '@/core/model';
 import { FreeArtifact as F } from './artifactTypes';
-
-type FreeTools = Pick<DiagramModule, 'nodeKinds' | 'resolveConnection'> & {
-  initialEdge: (diagram: Diagram, edgeType: string, sourceId: string, targetId: string) => Pick<DiagramEdge, 'label' | 'props'>;
-};
+import { motorControl } from './motorControlTemplate';
+import { createFreeBuilder as createBuilder, type FreeTools } from './templateBuilder';
 
 /** Ejemplos del diagrama libre. Las conexiones pasan por la misma decisión que usa el editor. */
 export function freeTemplates(tools: FreeTools): Template[] {
-  return [pythagoras(tools), ideaMap(tools), mixedArchitecture(tools)];
-}
-
-function createBuilder(tools: FreeTools) {
-  const draft = createTemplateDraft('free', tools.nodeKinds, 'f');
-  return {
-    node: draft.node,
-    build: draft.build,
-    connect(sourceId: string, targetId: string, label?: string): void {
-      const edgeType = draft.resolve(tools.resolveConnection, sourceId, targetId);
-      const initial = tools.initialEdge(draft.diagram, edgeType, sourceId, targetId);
-      draft.edge({ id: draft.nextId(), artifactType: edgeType, sourceId, targetId, guard: null, ...DEFAULT_EDGE_SHAPE, waypoints: [], ...initial, label: label ?? initial.label });
-    },
-  };
+  return [pythagoras(tools), ideaMap(tools), orderFlow(tools), annotatedScreen(tools), mixedArchitecture(tools), motorControl(tools)];
 }
 
 function pythagoras(tools: FreeTools): Template {
@@ -49,6 +32,40 @@ function ideaMap(tools: FreeTools): Template {
   connect(center, risk);
   connect(center, goal);
   return build({ id: 'free.idea-map', name: 'Mapa de ideas', description: 'Una idea central y sus ramas, distinguidas por forma y color.', difficulty: 'intermedio', learningGoals: [F.ellipse, F.roundedRectangle, F.diamond, F.star, F.arrow] });
+}
+
+function orderFlow(tools: FreeTools): Template {
+  const { node, connect, build } = createBuilder(tools);
+  const start = node(F.roundedRectangle, 'Inicio', { x: 0, y: 0 }, { size: { width: 160, height: 56 }, props: { fill: 'green' } });
+  const input = node(F.manualInput, 'Escribir el pedido', { x: 0, y: 110 }, { size: { width: 160, height: 80 } });
+  const stock = node(F.diamond, '¿Hay existencias?', { x: -20, y: 240 }, { size: { width: 200, height: 120 }, props: { fill: 'yellow' } });
+  const restock = node(F.delay, 'Esperar la reposición', { x: 290, y: 260 }, { size: { width: 160, height: 80 } });
+  const payment = node(F.predefinedProcess, 'Cobrar', { x: 0, y: 420 }, { size: { width: 160, height: 80 } });
+  const invoice = node(F.document, 'Factura', { x: 0, y: 550 }, { size: { width: 160, height: 90 } });
+  const end = node(F.roundedRectangle, 'Fin', { x: 0, y: 690 }, { size: { width: 160, height: 56 }, props: { fill: 'red' } });
+  connect(start, input);
+  connect(input, stock);
+  connect(stock, payment, 'Sí');
+  connect(stock, restock, 'No');
+  connect(restock, input, 'reintentar');
+  connect(payment, invoice);
+  connect(invoice, end);
+  return build({ id: 'free.order-flow', name: 'Diagrama de flujo de un pedido', description: 'Los símbolos clásicos de un diagrama de flujo: entrada, decisión, espera, proceso y documento.', difficulty: 'básico', learningGoals: [F.manualInput, F.diamond, F.delay, F.predefinedProcess, F.document] });
+}
+
+function annotatedScreen(tools: FreeTools): Template {
+  const { node, rich, build } = createBuilder(tools);
+  node(F.heading, 'Revisión de la pantalla de pago', { x: 0, y: 0 }, { size: { width: 470, height: 50 } });
+  node(F.highlight, 'Cambia en esta versión', { x: 0, y: 90 }, { size: { width: 300, height: 290 } });
+  node(F.window, 'Total: $ 120', { x: 30, y: 125 }, { size: { width: 240, height: 180 } });
+  node(F.marker, '1', { x: 135, y: 335 });
+  rich(F.callout, [{ text: 'El botón ' }, { text: 'no se ve', bold: true }, { text: ' en el móvil' }], { x: 340, y: 90 }, { width: 210, height: 90 });
+  node(F.brace, '', { x: 320, y: 220 }, { size: { width: 24, height: 150 } });
+  rich(F.text, [{ text: 'El total ' }, { text: 'T', italic: true }, { text: ' suma el impuesto:\n' }, { equation: 'T = p \\left(1 + \\frac{i}{100}\\right)' }], { x: 375, y: 255 }, { width: 230, height: 80 });
+  node(F.stickyNote, 'Preguntar a ventas por los descuentos', { x: 640, y: 90 });
+  node(F.checkSignal, '', { x: 640, y: 259 });
+  node(F.text, 'Colores aprobados', { x: 705, y: 259 }, { size: { width: 160, height: 32 } });
+  return build({ id: 'free.annotated-screen', name: 'Pantalla comentada', description: 'Globos, notas, números y señales para revisar un diseño, con una fórmula dentro del texto.', difficulty: 'básico', learningGoals: [F.highlight, F.window, F.marker, F.callout, F.brace, F.stickyNote, F.checkSignal] });
 }
 
 function mixedArchitecture(tools: FreeTools): Template {

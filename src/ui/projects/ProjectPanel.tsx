@@ -19,6 +19,7 @@ import { groupByFolder, MAP_PHASES, PHASE_OF, type DiagramProject } from '@/core
 import { diagramRegistry } from '@/core/registry';
 import type { DiagramSummary } from '@/core/persistence/diagramRepository';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
+import { isScratch, keepOpenDiagram } from '@/core/persistence/scratchCanvas';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
 import { SAMPLE_PROJECT_NAME } from '@/diagrams/sampleProject';
@@ -156,8 +157,10 @@ type StartFrom = 'blank' | 'current' | 'sample';
 /** Crear un proyecto: nombre y cómo empezar (vacío, con el diagrama abierto o desde el ejemplo). */
 function NewProjectForm({ onCreated, hasProjects }: { onCreated: () => void; hasProjects: boolean }) {
   const current = useDiagramStore((state) => state.diagram);
+  // Un lienzo rápido sin usar no aporta nada al proyecto: se empieza en blanco.
+  const unusedScratch = current !== null && isScratch(current.id) && current.nodes.length === 0;
   const [name, setName] = useState('');
-  const [start, setStart] = useState<StartFrom>(current ? 'current' : 'blank');
+  const [start, setStart] = useState<StartFrom>(current && !unusedScratch ? 'current' : 'blank');
   const options: { id: StartFrom; title: string; text: string; icon: IconDefinition; disabled?: boolean }[] = [
     { id: 'current', title: 'Con el diagrama abierto', text: current ? `Empieza con «${current.name || 'Sin título'}».` : 'No hay un diagrama abierto.', icon: faFile, disabled: !current },
     { id: 'blank', title: 'En blanco', text: 'Un proyecto vacío; agregas los diagramas después.', icon: faFolder },
@@ -169,9 +172,12 @@ function NewProjectForm({ onCreated, hasProjects }: { onCreated: () => void; has
       if (!openSampleProject()) return;
       if (name.trim()) useProjectStore.getState().renameProject(name);
     } else {
-      saveCurrentNow();
+      if (start === 'current') keepOpenDiagram();
+      else saveCurrentNow();
       useProjectStore.getState().createProject(name || 'Proyecto sin título', start === 'current' ? current?.id : undefined);
       ui().setProjectSidebarOpen(true);
+      // Sin nada que mostrar todavía, se pasa directo a elegir su primer diagrama.
+      if (start === 'blank' && unusedScratch) ui().setGalleryOpen(true, { forProject: true });
     }
     onCreated();
   }

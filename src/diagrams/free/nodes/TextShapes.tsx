@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { readNumberProperty, readSelectProperty, type ArtifactNodeProps, type NumberPropertyDefinition } from '@/core/registry';
 import { Equation } from '@/diagrams/shared/Equation';
 import { spacingStyle } from '@/diagrams/shared/letterSpacing';
-import { equationFontSize, textAlign } from '../properties';
+import { chosenInk, equationFontSize, flexAlign, middleAlign, textAlign } from '../properties';
 
 /** En la paleta un texto no se lee a ese tamaño: se muestra un símbolo. */
 function Glyph({ children }: { children: string }) {
@@ -15,17 +15,18 @@ function Glyph({ children }: { children: string }) {
 const outlineFor = (selected: boolean) => (selected ? 'outline outline-1 outline-dashed outline-accent/60' : '');
 
 /** Texto suelto, sin figura alrededor. */
-export function textShape(fontSize: NumberPropertyDefinition, glyph: string, weight: number) {
+export function textShape(fontSize: NumberPropertyDefinition, glyph: string) {
   return function TextShape({ node, selected, label, preview }: ArtifactNodeProps) {
     if (preview) return <Glyph>{glyph}</Glyph>;
     const style: CSSProperties = {
       fontSize: readNumberProperty(node, fontSize),
-      fontWeight: weight,
+      color: chosenInk(node) ?? undefined,
+      alignItems: flexAlign(readSelectProperty(node, middleAlign)),
       textAlign: readSelectProperty(node, textAlign) as CSSProperties['textAlign'],
       ...spacingStyle(node),
     };
     return (
-      <div className={`flex size-full items-center rounded-sm px-1 leading-snug text-ink-900 ${outlineFor(selected)}`} style={style}>
+      <div className={`flex size-full rounded-sm px-1 leading-snug text-ink-900 ${outlineFor(selected)}`} style={style}>
         <div className="w-full">{label}</div>
       </div>
     );

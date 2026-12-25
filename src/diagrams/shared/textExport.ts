@@ -1,5 +1,6 @@
 import { absolutePosition, type Diagram, type DiagramEdge, type DiagramNode } from '@/core/model';
 import { ClassArtifact as C, CLASSIFIER_TYPES } from '@/diagrams/class/artifactTypes';
+import { withoutGeneralElements } from '@/diagrams/free/generalElements';
 import { SequenceArtifact as Q } from '@/diagrams/sequence/artifactTypes';
 import { buildSequenceModel } from '@/diagrams/sequence/sequenceModel';
 import { StateArtifact as S } from '@/diagrams/state/artifactTypes';
@@ -30,7 +31,9 @@ export function hasNativeText(diagram: Diagram, format: TextFormat): boolean {
   return NATIVE[format].has(diagram.diagramType);
 }
 
-export function diagramToText(diagram: Diagram, format: TextFormat): string {
+export function diagramToText(whole: Diagram, format: TextFormat): string {
+  // En su notación solo cabe lo que es del modelo; como cajas y flechas sale todo.
+  const diagram = hasNativeText(whole, format) ? withoutGeneralElements(whole) : whole;
   return format === 'plantuml' ? toPlantUml(diagram) : toMermaid(diagram);
 }
 

@@ -1,6 +1,6 @@
 import type { EdgeKind, NodeKind } from '@/core/registry';
 import { ActivityArtifact as A } from './artifactTypes';
-import { BarShape, DiamondShape, FlowFinalShape, ActivityFinalShape, InitialNodeShape } from './nodes/ControlNodes';
+import { BarShape, DiamondShape, FlowFinalShape, ActivityFinalShape, InitialNodeShape } from '@/diagrams/shared/ControlNodes';
 import { AcceptEventShape, ActionShape, CallBehaviorShape, ObjectNodeShape, SendSignalShape } from './nodes/ExecutableNodes';
 import { NoteShape } from '@/diagrams/shared/NoteShape';
 import { ACTIVITY_FRAME_HEADER, ActivityFrameShape, containerCornerRadius, PartitionShape } from './nodes/GroupingNodes';

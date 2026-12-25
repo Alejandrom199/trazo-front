@@ -80,7 +80,7 @@ const cleanArchitecture = (() => {
   b.connect(ui, app);
   b.connect(app, domain);
   b.connect(infra, domain);
-  b.connect(infra, app, { waypoints: [{ x: 150, y: 250 }, { x: 610, y: 250 }] });
+  b.connect(infra, app, { waypoints: [{ x: 150, y: 250 }, { x: 400, y: 250 }, { x: 400, y: 97 }] });
   b.connect(note, domain);
   return b.build({
     id: 'package.clean-architecture',

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { copySelection, createEmptyDiagram, isLooseEnd, removeElements, type Diagram, type DiagramNode } from '@/core/model';
 import { createNode, createRegistry } from '@/core/registry';
 import { registerDiagramModules } from '@/diagrams';
+import { DeploymentArtifact as D } from '@/diagrams/deployment/artifactTypes';
 import { FreeArtifact as F } from '@/diagrams/free/artifactTypes';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { reverseEdge } from './edgeActions';
@@ -82,9 +83,44 @@ describe('flechas con la punta suelta', () => {
     expect(copySelection(loose, { nodeIds: ['a'], edgeIds: [] })?.nodes).toHaveLength(1);
   });
 
-  it('solo el diagrama libre las admite, y un punto suelto no es sitio para enganchar otra', () => {
-    expect(registry.list().filter(allowsLooseEnds).map((module) => module.diagramType)).toEqual(['free']);
-    expect(connectableAt(free, loose, { x: 250, y: 50 })).toBeNull();
-    expect(connectableAt(free, loose, { x: 450, y: 50 })?.id).toBe('b');
+  it('Dada una flecha suelta en un diagrama de clases, Entonces al unirse a otra clase toma el tipo de su notación', () => {
+    const classes = registry.get('class');
+    const classNode = (id: string, x: number): DiagramNode => ({ ...createNode({ artifactType: 'class', kind: classes.nodeKinds.class!, position: { x, y: 0 }, parentId: null }), id });
+    const start: Diagram = { ...createEmptyDiagram({ diagramType: 'class', name: 'x' }), nodes: [classNode('a', 0), classNode('b', 600)] };
+    const { diagram, edgeId: id } = addLooseEdge(classes, start, 'a', { x: 400, y: 50 }, (type) => type)!;
+    expect(edgeOf(diagram).artifactType).toBe(F.arrow);
+    const native = classes.resolveConnection(start, 'a', 'b');
+    expect(edgeOf(moveEndToNode(classes, diagram, id, 'target', 'b')!).artifactType).toBe(native.allowed && native.edgeType);
+  });
+
+  it('las admiten todos menos los de mensajes horizontales, y un punto suelto no es sitio para enganchar otra', () => {
+    const horizontal = registry.list().filter((module) => module.diagramType !== 'free' && Object.values(module.edgeKinds).some((kind) => kind.layout === 'horizontal'));
+    expect(registry.list().filter((module) => !allowsLooseEnds(module))).toEqual(horizontal);
+    expect(horizontal.map((module) => module.diagramType)).toContain('sequence');
+    expect(connectableAt(free, loose, { x: 250, y: 50 }, 'a')).toBeNull();
+    expect(connectableAt(free, loose, { x: 450, y: 50 }, 'a')?.id).toBe('b');
+  });
+
+  describe('soltada sobre un contenedor', () => {
+    const deployment = registry.get('deployment');
+    const hosted = (id: string, artifactType: string, x: number, parentId: string | null = null): DiagramNode => ({
+      ...createNode({ artifactType, kind: deployment.nodeKinds[artifactType]!, position: { x, y: parentId ? 60 : 0 }, parentId }),
+      id,
+    });
+    const servers: Diagram = {
+      ...createEmptyDiagram({ diagramType: 'deployment', name: 'x' }),
+      nodes: [hosted('server', D.node, 0), hosted('app', D.artifact, 20, 'server'), hosted('other', D.node, 500), hosted('inner', D.artifact, 20, 'other')],
+    };
+
+    it('Dado su sitio vacío, Entonces se une al contenedor', () => {
+      expect(connectableAt(deployment, servers, { x: 750, y: 180 }, 'server')?.id).toBe('other');
+    });
+    it('Dada una figura dentro, Entonces se une a la figura', () => {
+      expect(connectableAt(deployment, servers, { x: 560, y: 80 }, 'server')?.id).toBe('inner');
+    });
+    it('Dada una flecha que sale de él o de algo que lleva dentro, Entonces es sitio libre', () => {
+      expect(connectableAt(deployment, servers, { x: 250, y: 180 }, 'server')).toBeNull();
+      expect(connectableAt(deployment, servers, { x: 250, y: 180 }, 'app')).toBeNull();
+    });
   });
 });

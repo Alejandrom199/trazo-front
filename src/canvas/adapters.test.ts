@@ -3,6 +3,9 @@ import { createEmptyDiagram, DEFAULT_EDGE_SHAPE, type Diagram, type DiagramEdge,
 import { activityModule } from '@/diagrams/activity';
 import { classModule } from '@/diagrams/class';
 import { ClassArtifact as C } from '@/diagrams/class/artifactTypes';
+import { createRegistry } from '@/core/registry';
+import { registerDiagramModules } from '@/diagrams';
+import { FreeArtifact as F } from '@/diagrams/free/artifactTypes';
 import { HOLLOW_TRIANGLE_MARKER, toFlowEdges, toFlowNodes } from './adapters';
 
 const node = (id: string, artifactType: string): DiagramNode => ({
@@ -43,6 +46,19 @@ describe('detalle secundario', () => {
     expect(classes.get('nota')).toContain('trazo-secondary-detail');
     expect(classes.get('paso')).not.toContain('trazo-secondary-detail');
     expect(toFlowEdges(diagram, activityModule, noSelection)[0]?.className).toContain('trazo-secondary-detail');
+  });
+});
+
+const registry = createRegistry();
+registerDiagramModules(registry);
+const free = registry.get('free');
+
+describe('capa de fondo', () => {
+  it('Dada un área resaltada con flechas encima, Entonces el lienzo la pone debajo de las flechas y a las demás figuras no', () => {
+    const diagram: Diagram = { ...createEmptyDiagram({ diagramType: 'free', name: '' }), nodes: [node('area', F.highlight), node('a', F.rectangle)] };
+    const [area, shape] = toFlowNodes(diagram, free, { nodeIds: [], edgeIds: [] });
+    expect(area?.zIndex).toBeLessThan(0);
+    expect(shape?.zIndex).toBeUndefined();
   });
 });
 

@@ -3,12 +3,14 @@ import {
   addNode,
   createEmptyDiagram,
   DEFAULT_EDGE_SHAPE,
+  withEdgeSides,
   type ArtifactCategory,
   type ArtifactDefinition,
   type ConnectionResult,
   type Diagram,
   type DiagramType,
   type Difficulty,
+  type EdgeSides,
   type Narration,
   type Position,
   type Size,
@@ -16,9 +18,10 @@ import {
   type ValidationRule,
 } from '@/core/model';
 import type { ArtifactNodeProps, DiagramGuide, DiagramModule, EdgeKind, LearningWorkshop, NodeKind, PropertyDefinition } from '@/core/registry';
+import { ActivityFinalShape, DiamondShape, InitialNodeShape } from './ControlNodes';
 import { centeredLabelClass, SHAPE_FILL, STROKE_WIDTH, strokeFor } from './shapeStyles';
 
-export type SimpleVisual = 'box' | 'object' | 'profile' | 'stereotype' | 'frame' | 'part' | 'port' | 'interaction' | 'timeLane' | 'stateBar' | 'diamond';
+export type SimpleVisual = 'box' | 'object' | 'profile' | 'stereotype' | 'frame' | 'part' | 'port' | 'interaction' | 'timeLane' | 'stateBar' | 'diamond' | 'initial' | 'final';
 
 export interface SimpleNodeSpec {
   type: string;
@@ -70,6 +73,8 @@ export interface SimpleTemplateEdge {
   sourceId: string;
   targetId: string;
   label?: string;
+  /** Por qué lado sale y llega; sin él, lo elige el lienzo. */
+  sides?: EdgeSides;
 }
 
 export interface SimpleTemplateSpec {
@@ -184,6 +189,13 @@ function defaultPropsFor(spec: SimpleNodeSpec): Record<string, unknown> {
   return props;
 }
 
+/** Contorno de las figuras que no son su caja: ahí llegan las flechas. */
+const OUTLINES: Partial<Record<SimpleVisual, NodeKind['outline']>> = {
+  initial: 'ellipse',
+  final: 'ellipse',
+  diamond: [[0.5, 0], [1, 0.5], [0.5, 1], [0, 0.5]],
+};
+
 function nodeKind(spec: SimpleNodeSpec): NodeKind {
   return {
     component: SimpleShape,
@@ -196,7 +208,8 @@ function nodeKind(spec: SimpleNodeSpec): NodeKind {
     isContainer: spec.container ?? false,
     connectable: spec.connectable ?? true,
     properties: spec.properties ?? [],
-    keepAspectRatio: spec.visual === 'port' || spec.visual === 'diamond',
+    keepAspectRatio: ['port', 'diamond', 'initial', 'final'].includes(spec.visual),
+    outline: OUTLINES[spec.visual],
     magnetic: false,
     nestable: spec.container,
   };
@@ -254,20 +267,25 @@ function buildTemplate(spec: SimpleModuleSpec, input: SimpleTemplateSpec): Templ
     diagram = addNode(diagram, { id: item.id, artifactType: item.type, label: item.label, position: item.position, size: item.size ?? definition.size, parentId: item.parentId ?? null, props: defaultPropsFor(definition), notes: '', locked: false });
   }
   for (const item of input.edges) {
-    diagram = addEdge(diagram, { id: item.id, artifactType: item.type, sourceId: item.sourceId, targetId: item.targetId, guard: null, label: item.label ?? '', ...DEFAULT_EDGE_SHAPE, props: {} });
+    diagram = addEdge(diagram, { id: item.id, artifactType: item.type, sourceId: item.sourceId, targetId: item.targetId, guard: null, label: item.label ?? '', ...DEFAULT_EDGE_SHAPE, props: item.sides ? withEdgeSides({}, item.sides) : {} });
   }
   return { id: input.id, diagramType: spec.diagramType, name: input.name, description: input.description, difficulty: input.difficulty, learningGoals: input.learningGoals, diagram: { ...diagram, id: input.id, name: input.name, description: input.description, templateId: input.id } };
 }
 
-function SimpleShape({ node, selected, label, preview }: ArtifactNodeProps) {
+function SimpleShape(props: ArtifactNodeProps) {
+  const { node, selected, label, preview } = props;
   const visual = (node.props.visual as SimpleVisual | undefined) ?? 'box';
   const border = `${STROKE_WIDTH}px solid ${strokeFor(selected)}`;
   if (visual === 'port') return <div className="size-full" style={{ border, background: SHAPE_FILL }} />;
-  // El rombo se mide contra su propia caja: sin ella, en una lista tomaba el tamaño de la lista entera.
-  if (visual === 'diamond') return <div className="relative size-full"><div className="absolute inset-[15%] rotate-45" style={{ border, background: SHAPE_FILL }}><div className="absolute inset-[-30%] -rotate-45">{!preview && <span className={centeredLabelClass}>{label}</span>}</div></div></div>;
+  // Los nodos de control son los mismos que en actividades.
+  if (visual === 'diamond') return <DiamondShape {...props} label={preview ? null : label} />;
+  if (visual === 'initial') return <InitialNodeShape {...props} />;
+  if (visual === 'final') return <ActivityFinalShape {...props} />;
   if (visual === 'timeLane') return <div className="relative size-full border-l-2 border-ink-400"><div className="absolute top-1/2 right-0 left-0 border-t border-dashed border-ink-400" />{!preview && <div className="absolute top-1 left-3 text-xs font-medium text-ink-900">{label}</div>}</div>;
   if (visual === 'stateBar') return <div className="relative size-full rounded-sm" style={{ border, background: 'var(--color-accent-soft)' }}>{!preview && <span className={centeredLabelClass}>{label}</span>}</div>;
   if (visual === 'frame') return <div className="relative size-full" style={{ border, background: 'color-mix(in oklch, var(--color-shape-fill) 30%, transparent)' }}><div className="absolute top-0 left-0 border-r border-b border-ink-400 px-3 py-1 text-xs font-semibold text-ink-900">{!preview && label}</div></div>;
-  const prefix = visual === 'profile' ? '«profile»' : visual === 'stereotype' ? '«stereotype»' : visual === 'interaction' ? 'ref' : '';
+  // Contiene estereotipos: su nombre va arriba, donde no lo tapan.
+  if (visual === 'profile') return <div className="size-full pt-1 text-center" style={{ border, background: SHAPE_FILL }}>{!preview && <><div className="text-[10px] text-ink-400">«profile»</div><div className="truncate px-3 text-[13px] text-ink-900">{label}</div></>}</div>;
+  const prefix = visual === 'stereotype' ? '«stereotype»' : visual === 'interaction' ? 'ref' : '';
   return <div className={`relative size-full ${visual === 'interaction' ? 'rounded-lg' : ''}`} style={{ border, background: SHAPE_FILL }}>{prefix && !preview && <div className="pt-1 text-center text-[10px] text-ink-400">{prefix}</div>}{!preview && <div className={`${centeredLabelClass} ${visual === 'object' ? 'underline underline-offset-4' : ''}`}>{label}</div>}</div>;
 }

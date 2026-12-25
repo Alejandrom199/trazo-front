@@ -1,7 +1,7 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faArrowUpRightFromSquare, faChevronRight, faLink, faListCheck, faLock, faLockOpen, faPlay, faSliders, faTriangleExclamation, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 import { useActiveModule } from '@/canvas/useActiveModule';
 import { createDiagramFromTemplate, linkedTemplateId, validateDiagram, type DiagramNode } from '@/core/model';
 import { diagramRegistry } from '@/core/registry';
@@ -14,6 +14,7 @@ import { NarrationPanel } from '@/ui/narration/NarrationPanel';
 import { SelectionPanel } from '@/ui/selection/SelectionPanel';
 import { TraceabilityPanel } from '@/ui/traceability/TraceabilityPanel';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
+import { INSPECTOR_SHEET_QUERY, useMediaQuery } from '@/ui/useMediaQuery';
 import { useUiStore, type ElementView, type InspectorTab } from '@/ui/uiStore';
 import { ValidationPanel } from '@/ui/validation/ValidationPanel';
 import { useProjectIssues } from '@/ui/validation/useProjectIssues';
@@ -38,18 +39,10 @@ export function InspectorDock() {
   const module = useActiveModule();
   const projectIssueCount = useProjectIssues().issues.length;
   const issueCount = useMemo(() => (diagram && module ? validateDiagram(diagram, module.rules).length : 0), [diagram, module]) + projectIssueCount;
-  const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 1023px)').matches);
+  const narrow = useMediaQuery(INSPECTOR_SHEET_QUERY);
   const sheetRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), [setOpen]);
   useDialogBehavior(open && narrow, sheetRef, close);
-
-  useEffect(() => {
-    const query = window.matchMedia('(max-width: 1023px)');
-    const apply = () => setNarrow(query.matches);
-    apply();
-    query.addEventListener('change', apply);
-    return () => query.removeEventListener('change', apply);
-  }, []);
 
   if (!open) return null;
 

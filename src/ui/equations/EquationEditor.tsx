@@ -1,6 +1,7 @@
 import { MathfieldElement } from 'mathlive';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { keepingAlignment } from '@/canvas/attachmentActions';
+import { useInlineEquationStore, type InlineEquation } from '@/canvas/inlineEquationStore';
 import type { DiagramEdge, DiagramNode } from '@/core/model';
 import { mergedHost, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
@@ -27,8 +28,10 @@ const ROW_COMMANDS = [
   { command: 'removeColumn', label: '− Columna' },
 ] as const satisfies readonly { command: MatrixCommand; label: string }[];
 
-/** Lo que se edita: una ecuación del lienzo o el texto de una flecha. */
-export type EquationTarget = { kind: 'node'; node: DiagramNode } | { kind: 'edge'; edge: DiagramEdge };
+/** Lo que se edita: una ecuación del lienzo, el texto de una flecha o una ecuación dentro de un texto que se está escribiendo. */
+export type EquationTarget = { kind: 'node'; node: DiagramNode } | { kind: 'edge'; edge: DiagramEdge } | { kind: 'inline'; equation: InlineEquation };
+
+const latexOf = (target: EquationTarget): string => (target.kind === 'node' ? target.node.label : target.kind === 'edge' ? target.edge.label : target.equation.latex);
 
 /**
  * Editor visual de ecuaciones: se elige una estructura o un símbolo y se rellenan sus
@@ -36,7 +39,7 @@ export type EquationTarget = { kind: 'node'; node: DiagramNode } | { kind: 'edge
  * fuera guardan; Escape descarta. Al guardar, la caja se ajusta a la ecuación.
  */
 export default function EquationEditor({ target, module }: { target: EquationTarget; module: DiagramModule }) {
-  const initialLatex = target.kind === 'node' ? target.node.label : target.edge.label;
+  const initialLatex = latexOf(target);
   const panel = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
   const field = useRef<MathfieldElement | null>(null);
@@ -46,13 +49,22 @@ export default function EquationEditor({ target, module }: { target: EquationTar
   const group = EQUATION_GROUPS.find((candidate) => candidate.id === groupId) ?? EQUATION_GROUPS[0]!;
   const position = usePanelPosition(() => anchorOf(module, target), panel);
 
+  /** El texto que la contiene se sigue escribiendo: solo se cierra este panel. */
+  const finishInline = (equation: InlineEquation, notify: () => void) => {
+    // El clic fuera y el botón pueden avisar a la vez: cuenta el primero.
+    if (useInlineEquationStore.getState().equation !== equation) return;
+    useInlineEquationStore.getState().close();
+    notify();
+  };
   const close = () => {
+    if (target.kind === 'inline') return finishInline(target.equation, target.equation.onCancel);
     // Quita de edición tanto un nodo como una flecha.
     useDiagramStore.getState().startEditing(null);
     if (target.kind === 'node') removeIfEmpty(target.node.id);
   };
   const save = () => {
     const written = (field.current?.getValue('latex') ?? initialLatex).trim();
+    if (target.kind === 'inline') return finishInline(target.equation, () => target.equation.onSave(written));
     if (target.kind === 'node') saveEquation(module, target.node.id, written);
     else if (written !== target.edge.label) useDiagramStore.getState().updateEdge(target.edge.id, { label: written });
     close();
@@ -303,6 +315,7 @@ function SmallButton({ onClick, children }: { onClick: () => void; children: Rea
 
 /** Junto a qué se abre el panel: la ecuación (si va encima de una figura, la figura entera) o el texto de la flecha (la flecha, si aún no tiene). */
 function anchorOf(module: DiagramModule, target: EquationTarget): Element | null {
+  if (target.kind === 'inline') return target.equation.anchor;
   if (target.kind === 'edge') {
     const { id } = target.edge;
     return document.querySelector(`[data-edge-label="${id}"]`) ?? document.querySelector(`.react-flow__edge[data-id="${id}"]`);

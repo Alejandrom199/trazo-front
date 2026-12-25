@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "pruebas": "node pruebas/herramienta/comando.mjs",
     "typecheck": "tsc -b"
   },
   "dependencies": {

@@ -1,3 +1,4 @@
+import { parseColor } from './color';
 import type { DiagramEdge } from './diagram';
 
 /**
@@ -23,11 +24,13 @@ export const PALETTE: readonly PaletteColor[] = [
   { id: 'purple', label: 'Morado', css: 'var(--color-mark-purple)' },
 ];
 
-/** Propiedad de una flecha con la clave de su color; sin ella, usa el del tema. */
+/** Propiedad de una flecha con la clave de su color, o uno escrito a mano (hex o rgba); sin ella, usa el del tema. */
 export const EDGE_COLOR_KEY = 'color';
 
 export function readEdgeColor(edge: DiagramEdge): PaletteColor | null {
-  return PALETTE.find((color) => color.id === edge.props[EDGE_COLOR_KEY]) ?? null;
+  const value = edge.props[EDGE_COLOR_KEY];
+  const custom = parseColor(value);
+  return PALETTE.find((color) => color.id === value) ?? (custom ? { id: custom, label: custom, css: custom } : null);
 }
 
 /** Propiedades de la flecha con ese color; null le devuelve el del tema. */

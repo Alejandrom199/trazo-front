@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LOOSE_END_TYPE, UML_DIAGRAMS, umlKindOf } from '@/core/model';
+import { LOOSE_END_TYPE, UML_DIAGRAMS, umlKindOf, validateDiagram } from '@/core/model';
 import { createRegistry } from '@/core/registry';
 import { registerDiagramModules } from '.';
 
@@ -17,6 +17,15 @@ describe('todos los módulos', () => {
   it.each(registry.list())('$displayName: tiene suficientes ejemplos, de distintas dificultades', (module) => {
     expect(module.templates.length).toBeGreaterThanOrEqual(module.diagramType === 'free' ? 3 : 6);
     expect(new Set(module.templates.map((template) => template.difficulty)).size).toBe(3);
+  });
+});
+
+describe('ejemplos', () => {
+  const examples = registry.list().flatMap((module) => module.templates.map((template) => ({ name: `${module.displayName}: ${template.name}`, module, template })));
+
+  // Un ejemplo enseña la notación: no puede salir con avisos de la propia app.
+  it.each(examples)('$name: cumple las reglas de su tipo', ({ module, template }) => {
+    expect(validateDiagram(template.diagram, module.rules).map((issue) => issue.message)).toEqual([]);
   });
 });
 

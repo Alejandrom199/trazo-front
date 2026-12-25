@@ -1,8 +1,8 @@
 import {
-  absolutePosition, addEdge, addNode, createLooseEnd, DEFAULT_EDGE_SHAPE, findContainerAt, isLooseEnd, LOOSE_END_TYPE, looseEndPosition, readEdgeSide, updateEdge, updateNode, withEdgeSide, withEdgeSides, withoutUnusedLooseEnds,
+  absolutePosition, addEdge, addNode, createLooseEnd, DEFAULT_EDGE_SHAPE, findContainerAt, isInsideOf, isLooseEnd, LOOSE_END_TYPE, looseEndPosition, readEdgeSide, updateEdge, updateNode, withEdgeSide, withEdgeSides, withoutUnusedLooseEnds,
   type Diagram, type DiagramEdge, type DiagramNode, type EdgeEnd, type EdgePatch, type EdgeSide, type EdgeSides, type Position,
 } from '@/core/model';
-import { mergedHost, type DiagramModule } from '@/core/registry';
+import { mergedHost, originOf, type DiagramModule } from '@/core/registry';
 import { createId } from '@/core/utils/id';
 import { connectionPointsOf } from './connectionPath';
 
@@ -11,14 +11,19 @@ import { connectionPointsOf } from './connectionPath';
 export const allowsLooseEnds = (module: DiagramModule): boolean => module.nodeKinds[LOOSE_END_TYPE] !== undefined;
 
 /**
- * Figura que hay en un punto para enganchar ahí una flecha. Un contenedor no cuenta: su
- * interior es sitio libre, y para unirse a él están sus puntos de conexión.
+ * Figura que hay en un punto para enganchar ahí una flecha que sale de `sourceId`. Lo que está
+ * dentro de un contenedor va antes que él; en su sitio vacío, la flecha se une al contenedor (una
+ * línea de vida, un servidor), salvo que salga de él o de algo que lleva dentro: ahí es sitio libre.
  */
-export function connectableAt(module: DiagramModule, diagram: Diagram, point: Position): DiagramNode | null {
-  return findContainerAt(diagram, point, (node) => {
-    const kind = module.nodeKinds[node.artifactType];
-    return kind !== undefined && kind.connectable && !kind.isContainer && !kind.gripOnly && !isLooseEnd(node) && !mergedHost(module, diagram, node);
-  });
+export function connectableAt(module: DiagramModule, diagram: Diagram, point: Position, sourceId: string): DiagramNode | null {
+  const source = diagram.nodes.find((node) => node.id === sourceId);
+  const at = (accepts: (node: DiagramNode, isContainer: boolean) => boolean) =>
+    findContainerAt(diagram, point, (node) => {
+      const kind = module.nodeKinds[node.artifactType];
+      return kind !== undefined && kind.connectable && !kind.gripOnly && !isLooseEnd(node) && !mergedHost(module, diagram, node) && accepts(node, kind.isContainer);
+    });
+  const holdsSource = (node: DiagramNode) => source !== undefined && (node.id === sourceId || isInsideOf(diagram, source, node.id));
+  return at((_node, isContainer) => !isContainer) ?? at((node, isContainer) => isContainer && !holdsSource(node));
 }
 
 /** Dónde se engancha un extremo: una figura y, si se eligió, uno de sus puntos de conexión. */
@@ -111,7 +116,16 @@ export function moveEndToNode(module: DiagramModule, diagram: Diagram, edgeId: s
   if (sourceId === edge.sourceId && targetId === edge.targetId) return readEdgeSide(edge, end) === side ? diagram : updateEdge(diagram, edgeId, { props });
   const result = module.resolveConnection({ ...diagram, edges: diagram.edges.filter((other) => other.id !== edgeId) }, sourceId, targetId);
   if (!result.allowed) return diagram;
-  const keepsType = edge.artifactType === result.edgeType || module.edgeKinds[result.edgeType]?.switchableTo?.includes(edge.artifactType);
+  const kindOf = (type: string) => module.edgeKinds[type];
+  const wasLoose = diagram.nodes.some((node) => node.id === (end === 'source' ? edge.sourceId : edge.targetId) && isLooseEnd(node));
+  const becomesLoose = diagram.nodes.some((node) => node.id === nodeId && isLooseEnd(node));
+  // Una flecha general que estaba suelta toma, al unirse, el tipo que su diagrama usa entre esas dos figuras.
+  const joinsModel = wasLoose && originOf(module, edge.artifactType).title !== null && originOf(module, result.edgeType).title === null;
+  const keepsType =
+    edge.artifactType === result.edgeType ||
+    // Al soltarla en el vacío sigue siendo lo que era, para no perder su tipo si se vuelve a unir.
+    (becomesLoose && kindOf(edge.artifactType)?.layout === kindOf(result.edgeType)?.layout) ||
+    (!joinsModel && kindOf(result.edgeType)?.switchableTo?.includes(edge.artifactType));
   const patch: EdgePatch = { sourceId, targetId, artifactType: keepsType ? edge.artifactType : result.edgeType, waypoints: [], props };
   return withoutUnusedLooseEnds(updateEdge(diagram, edgeId, patch));
 }

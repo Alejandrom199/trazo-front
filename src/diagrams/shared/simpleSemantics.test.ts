@@ -38,6 +38,10 @@ describe('semántica de los módulos UML especializados', () => {
     expect(profileModule.resolveConnection(diagram, 'm', 's').allowed).toBe(false);
   });
 
+  it('Dada una extensión de perfil, Entonces se dibuja como en UML: línea continua con punta rellena', () => {
+    expect(profileModule.edgeKinds.extension).toMatchObject({ dashed: false, arrow: 'filled' });
+  });
+
   it('estructura compuesta deduce una delegación de puerto a parte', () => {
     let diagram = withNode(base('composite'), 'p', 'port', 'HTTP');
     diagram = withNode(diagram, 'part', 'part', 'controlador: Controller');

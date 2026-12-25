@@ -1,7 +1,8 @@
-import { faChevronDown, faClockRotateLeft, faFileArrowDown, faFileCode, faFileImport, faFileImage, faFile, faFolderOpen } from '@fortawesome/free-solid-svg-icons';
+import { faChevronDown, faClockRotateLeft, faFileArrowDown, faFileCode, faFileImport, faFileImage, faFile, faFolderOpen, faPenRuler } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useRef, useState, type ChangeEvent } from 'react';
 import { useDiagramImageExport, type ImageExportOptions } from '@/canvas/exportImage';
+import { isScratch, openScratchCanvas } from '@/core/persistence/scratchCanvas';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { diagramToText, hasNativeText, TEXT_FORMATS, type TextFormat } from '@/diagrams/shared/textExport';
 import { ExportDialog } from '@/ui/files/ExportDialog';
@@ -90,8 +91,9 @@ export function FileMenu() {
           <>
             <MenuSection title="Diagrama">
               <MenuItem icon={faFolderOpen} label="Nuevo o abrir…" hint="En blanco, tus diagramas o un ejemplo" onClick={() => { close(); useUiStore.getState().setGalleryOpen(true); }} />
+              <MenuItem icon={faPenRuler} label="Lienzo rápido" hint="Para dibujar algo de una vez; no se guarda" onClick={() => { close(); openScratchCanvas(); }} />
               <MenuItem icon={faFileImport} label="Importar…" hint="Un diagrama (.json) o un proyecto completo (.trazo-project); se reconoce solo" onClick={() => { close(); fileInputRef.current?.click(); }} />
-              <MenuItem icon={faClockRotateLeft} label="Versiones…" hint="Guarda una foto, compárala con lo actual o vuelve a ella" disabled={!current()} onClick={() => { close(); openScreen({ kind: 'versions' }); }} />
+              <MenuItem icon={faClockRotateLeft} label="Versiones…" hint="Guarda una foto, compárala con lo actual o vuelve a ella" disabled={!current() || isScratch(current()?.id)} onClick={() => { close(); openScreen({ kind: 'versions' }); }} />
             </MenuSection>
             <MenuSection title="Exportar">
               <MenuItem icon={faFileImage} label="Imagen…" hint="PNG o SVG, con fondo claro, oscuro o transparente" disabled={!current()} onClick={() => { close(); setExporting(true); }} />

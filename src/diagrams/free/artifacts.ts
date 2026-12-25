@@ -35,8 +35,9 @@ function define(spec: FreeArtifactSpec): ArtifactDefinition {
 
 const figure = (type: string, name: string, notation: string, whatFor: string, example: string) => define({ type, category: 'forma', name, notation, whatFor, example });
 const equation = (type: string, name: string, notation: string, whatFor: string, example: string) => define({ type, category: 'ecuación', name, notation, whatFor, example });
-/** Ecuaciones que la paleta muestra juntas. */
+/** Piezas que la paleta muestra juntas. */
 const grouped = (subgroup: string, artifacts: ArtifactDefinition[]): ArtifactDefinition[] => artifacts.map((artifact) => ({ ...artifact, subgroup }));
+const annotation = (type: string, name: string, notation: string, whatFor: string, example: string) => define({ type, category: 'anotación', name, notation, whatFor, example });
 const connector = (type: string, name: string, notation: string, whatFor: string, example: string) => define({ type, category: 'conector', name, notation, whatFor, example });
 
 export const freeArtifacts: ArtifactDefinition[] = [
@@ -57,6 +58,35 @@ export const freeArtifacts: ArtifactDefinition[] = [
   figure(F.cloud, 'Nube', 'El contorno de una nube.', 'Representar internet o un servicio externo.', 'Internet'),
   figure(F.blockArrow, 'Flecha gruesa', 'Una flecha ancha con texto dentro.', 'Indicar un avance o una transformación.', 'Fase 2'),
   figure(F.line, 'Línea suelta', 'Una línea que no une nada, con o sin puntas.', 'Dibujar ejes, separadores o cotas.', 'Eje x'),
+  ...grouped('Diagrama de flujo', [
+    figure(F.document, 'Documento', 'Un rectángulo con el borde inferior ondulado.', 'Representar un informe, una factura o cualquier documento.', 'Factura'),
+    figure(F.predefinedProcess, 'Proceso definido', 'Un rectángulo con dos barras laterales.', 'Remitir a un proceso que se explica en otra parte.', 'Validar identidad'),
+    figure(F.manualInput, 'Entrada manual', 'Un cuadrilátero con el borde superior inclinado.', 'Mostrar un dato que escribe una persona.', 'Escribir la clave'),
+    figure(F.delay, 'Espera', 'Un rectángulo con el lado derecho redondo.', 'Marcar un tiempo de espera.', '24 horas'),
+    figure(F.offPage, 'Conector de página', 'Un pentágono que apunta hacia abajo.', 'Indicar que el flujo sigue en otra página o dibujo.', 'Sigue en B'),
+  ]),
+  ...grouped('Más figuras', [
+    figure(F.person, 'Persona', 'Una silueta con su nombre debajo.', 'Mostrar quién participa.', 'Cliente'),
+    figure(F.window, 'Ventana', 'El marco de una ventana con su barra de título.', 'Bocetar una pantalla o una página web.', 'Inicio de sesión'),
+    figure(F.cube, 'Cubo', 'Un cubo en perspectiva.', 'Representar un equipo, un paquete o un volumen.', 'Servidor'),
+    figure(F.octagon, 'Octágono', 'Un polígono de ocho lados.', 'Marcar una detención o dibujar geometría.', 'Alto'),
+    figure(F.cross, 'Cruz', 'Una cruz de brazos iguales.', 'Representar salud, una suma o un punto de unión.', 'Urgencias'),
+    figure(F.chevron, 'Etapa', 'Una banda que apunta a la derecha.', 'Encadenar las etapas de un proceso o de un plan.', 'Diseño'),
+    figure(F.doubleArrow, 'Flecha doble', 'Una flecha ancha con dos puntas.', 'Mostrar un intercambio o una equivalencia.', 'Sincroniza'),
+  ]),
+  annotation(F.callout, 'Globo', 'Un globo de diálogo cuyo pico señala un punto.', 'Comentar algo concreto del dibujo.', 'Aquí se pierde el pedido'),
+  annotation(F.stickyNote, 'Nota adhesiva', 'Un papel de color con la esquina levantada.', 'Juntar ideas, dudas o pendientes.', 'Preguntar a ventas'),
+  annotation(F.highlight, 'Área resaltada', 'Una zona de color con borde discontinuo, detrás de todo.', 'Agrupar a la vista varios elementos.', 'Primera versión'),
+  annotation(F.marker, 'Número', 'Un círculo de color con un número o una letra.', 'Ordenar pasos o remitir a una explicación.', '1'),
+  annotation(F.brace, 'Llave', 'Una llave que abarca lo que tiene a un lado.', 'Agrupar varios elementos bajo una misma explicación.', 'Costos fijos'),
+  annotation(F.bracket, 'Corchete', 'Un corchete que abarca lo que tiene a un lado.', 'Delimitar un tramo del dibujo.', 'Fase 1'),
+  annotation(F.dimension, 'Cota', 'Una medida entre dos topes, con su valor en medio.', 'Acotar un largo, un plazo o una distancia.', '12 cm'),
+  ...grouped('Señales', [
+    annotation(F.checkSignal, 'Correcto', 'Un visto bueno en un círculo verde.', 'Marcar lo que está bien o terminado.', 'Aprobado'),
+    annotation(F.crossSignal, 'Incorrecto', 'Una equis en un círculo rojo.', 'Marcar un error o algo descartado.', 'Descartado'),
+    annotation(F.warningSignal, 'Atención', 'Un signo de exclamación en un círculo naranja.', 'Avisar de un riesgo.', 'Cuello de botella'),
+    annotation(F.questionSignal, 'Duda', 'Un signo de interrogación en un círculo azul.', 'Marcar lo que falta por decidir.', 'Por confirmar'),
+  ]),
   define({ type: F.text, category: 'texto', name: 'Texto', notation: 'Texto sin figura alrededor.', whatFor: 'Escribir una explicación en cualquier parte del lienzo.', example: 'Datos de 2026' }),
   define({ type: F.heading, category: 'texto', name: 'Título', notation: 'Texto grande y en negrita.', whatFor: 'Nombrar el dibujo o una de sus partes.', example: 'Arquitectura propuesta' }),
   define({ type: F.note, category: 'texto', name: 'Nota', notation: 'Un papel con la esquina doblada.', whatFor: 'Comentar un elemento sin que forme parte del dibujo.', example: 'Pendiente de confirmar' }),

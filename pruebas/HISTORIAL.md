@@ -1,0 +1,117 @@
+# Historial de pruebas
+
+Cada fila es una prueba hecha. Solo se agregan filas al final: no se corrigen ni se borran.
+Un `+` después del commit indica que había cambios sin guardar en un commit.
+
+| Fecha | Caso | Resultado | Commit | Por qué se probó | Nota |
+|---|---|---|---|---|---|
+| 2026-12-24 | TIP-01 | falla | 255c9f9 | Auditoría inicial | Dos ejemplos («Facturación con impuestos y descuentos» y «Reservas en capas») tenían una nota sin anclar |
+| 2026-12-24 | TIP-02 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-03 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-04 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-05 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-06 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-07 | falla | 255c9f9 | Auditoría inicial | El nombre del perfil se encimaba con las figuras |
+| 2026-12-24 | TIP-08 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-09 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-10 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-11 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-12 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-13 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-14 | falla | 255c9f9 | Auditoría inicial | Los seis ejemplos salían con avisos |
+| 2026-12-24 | TIP-15 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | TIP-16 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | PRO-01 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | PRO-02 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | PRO-03 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | HER-01 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | HER-02 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | HER-03 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | HER-04 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | HER-05 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | ARC-02 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | PRY-02 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | PRY-03 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | PRY-04 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | PRY-05 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | APR-01 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | CEL-01 | falla | 255c9f9 | Auditoría inicial | El nombre y «Guardar» se encimaban con los botones |
+| 2026-12-24 | CEL-02 | falla | 255c9f9 | Auditoría inicial | La barra era más ancha que la pantalla |
+| 2026-12-24 | CEL-03 | aprobado | 255c9f9 | Auditoría inicial |  |
+| 2026-12-24 | SIN-01 | falla | 255c9f9 | Auditoría inicial | Quedaban en blanco las pantallas no visitadas antes, y las ecuaciones salían como código |
+| 2026-12-24 20:37 | SIN-02 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | SIN-01 | aprobado | a525c12 | Fallaba desde 255c9f9 |  |
+| 2026-12-24 20:37 | CEL-01 | aprobado | a525c12 | Fallaba desde 255c9f9 |  |
+| 2026-12-24 20:37 | CEL-02 | aprobado | a525c12 | Fallaba desde 255c9f9 |  |
+| 2026-12-24 20:37 | EDI-01 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | EDI-02 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | EDI-03 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | PRY-01 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | ARC-01 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | EDI-06 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | TXT-02 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | TXT-03 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-01 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-02 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-03 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-04 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-05 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | TXT-04 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | EDI-04 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-06 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | EDI-05 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:38 | EDI-07 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:38 | EDI-08 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:38 | TXT-01 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:39 | TIP-04 | aprobado | a525c12 | Cambió: src/diagrams/shared/simpleModule.tsx |  |
+| 2026-12-24 20:39 | TIP-06 | aprobado | a525c12 | Cambió: src/diagrams/shared/simpleModule.tsx |  |
+| 2026-12-24 20:39 | TIP-12 | aprobado | a525c12 | Cambió: src/diagrams/shared/simpleModule.tsx |  |
+| 2026-12-24 20:39 | TIP-14 | aprobado | a525c12 | Fallaba desde 255c9f9 | Sin avisos y sin textos encimados |
+| 2026-12-24 20:39 | TIP-07 | aprobado | a525c12 | Fallaba desde 255c9f9 | El nombre ya va arriba. Las puntas huecas que faltan en la imagen se siguen en ARC-05 |
+| 2026-12-24 20:39 | CEL-03 | aprobado | a525c12 | Cambió: src/ui/layout/AppShell.tsx | En un navegador que simula un teléfono, a 390 px |
+| 2026-12-24 20:39 | ARC-05 | falla | a525c12 | Primera prueba | Las puntas huecas de «extends», «implements» y las extensiones de perfil no salen en PNG ni en SVG |
+| 2026-12-24 20:39 | TIP-01 | falla | a525c12 | Fallaba desde 255c9f9 | Ya no hay avisos, pero la nota de «Facturación con impuestos y descuentos» sale con el texto cortado |
+| 2026-12-24 20:39 | TIP-13 | falla | a525c12 | Cambió: src/diagrams/shared/simpleModule.tsx | El texto de la decisión se sale del rombo, y el inicio y el final salen como cajas vacías |
+| 2026-12-24 20:58 | TIP-16.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-01.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-02.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-03.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-04.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-05.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-06.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-07.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-08.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-09.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-10.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-11.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-12.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-13.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-14.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | TIP-15.2 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | ARC-05 | aprobado | f028319+ | Fallaba desde a525c12 |  |
+| 2026-12-24 20:58 | FLE-07 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | CEL-02 | aprobado | f028319+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-24 20:58 | CEL-03.1 | aprobado | f028319+ | Primera prueba |  |
+| 2026-12-24 20:58 | EDI-06 | aprobado | f028319+ | Cambió: src/diagrams/free, src/ui/palette |  |
+| 2026-12-24 20:58 | FLE-02 | aprobado | f028319+ | Cambió: src/canvas/looseEndActions.ts |  |
+| 2026-12-24 20:58 | FLE-04 | aprobado | f028319+ | Cambió: src/canvas/looseEndActions.ts |  |
+| 2026-12-24 20:58 | EDI-07 | aprobado | f028319+ | Cambió: src/ui/palette |  |
+| 2026-12-24 21:03 | TIP-05.1 | aprobado | f028319+ | Cambió: src/diagrams/package |  |
+| 2026-12-24 21:03 | TIP-12.1 | aprobado | f028319+ | Cambió: src/diagrams/communication |  |
+| 2026-12-24 21:06 | TIP-05.1 | aprobado | f028319+ | Cambió: src/diagrams/package |  |
+| 2026-12-24 21:06 | TIP-11.1 | aprobado | f028319+ | Cambió: src/diagrams/sequence |  |
+| 2026-12-24 21:06 | TIP-01 | aprobado | f028319+ | Fallaba desde a525c12 | La nota de «Facturación» ya se lee completa; Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-13 | aprobado | f028319+ | Fallaba desde a525c12 | Inicio y fin son círculos, la pregunta va fuera del rombo; vistos los seis ejemplos |
+| 2026-12-24 21:06 | TIP-04 | aprobado | f028319+ | Cambió: src/diagrams/shared/simpleModule.tsx | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-05 | aprobado | f028319+ | Cambió: src/diagrams/package | Recorrido completo con script y revisión de la imagen; «Arquitectura limpia» ya no encima flechas |
+| 2026-12-24 21:06 | TIP-06 | aprobado | f028319+ | Cambió: src/diagrams/shared/simpleModule.tsx | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-07 | aprobado | f028319+ | Cambió: src/diagrams/shared/simpleModule.tsx | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-09 | aprobado | f028319+ | Cambió: src/diagrams/activity | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-11 | aprobado | f028319+ | Cambió: src/diagrams/sequence | Recorrido completo con script y revisión de la imagen; la nota de «Cierre de sesión» ya no tapa la barra ni la destrucción |
+| 2026-12-24 21:06 | TIP-12 | aprobado | f028319+ | Cambió: src/diagrams/communication, src/diagrams/shared/simpleModule.tsx | Vistos los seis ejemplos: el mensaje de vuelta ya no va encima de otro |
+| 2026-12-24 21:06 | TIP-14 | aprobado | f028319+ | Cambió: src/diagrams/shared/simpleModule.tsx | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-16 | aprobado | f028319+ | Cambió: src/diagrams/free | Recorrido completo con script y revisión de la imagen |
+| 2026-12-24 21:06 | TIP-16.2 | aprobado | f028319+ | Primera prueba | Visto en PNG, SVG y tema oscuro, sin avisos |
+| 2026-12-24 21:06 | CEL-03 | aprobado | f028319+ | Cambió: src/ui/palette | A 390 px con pantalla táctil simulada |
+| 2026-12-24 21:09 | TIP-07.1 | aprobado | cf914db+ | Cambió: src/diagrams/profile |  |
+| 2026-12-24 21:10 | TIP-07 | aprobado | cf914db+ | Cambió: src/diagrams/profile | La extensión sale continua con punta rellena; vistos los seis ejemplos exportados |

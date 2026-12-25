@@ -11,6 +11,8 @@ import {
   type Template,
 } from '@/core/model';
 import type { NodeKind } from '@/core/registry';
+import { noteHeight } from './noteHeight';
+import { NoteShape } from './NoteShape';
 
 /** Lo que una plantilla declara de sí misma; el diagrama y su tipo los pone el constructor. */
 export type TemplateInfo = Omit<Template, 'diagram' | 'diagramType'>;
@@ -54,12 +56,15 @@ export function createTemplateDraft(diagramType: DiagramType, nodeKinds: Record<
     node(artifactType: string, label: string, position: Position, options: { size?: Size; parentId?: string | null; props?: Record<string, unknown>; id?: string; withoutDefaultProps?: boolean } = {}): string {
       const kind = kindOf(artifactType);
       const id = options.id ?? nextId();
+      const size = { ...(options.size ?? kind.defaultSize) };
+      // Una nota recorta lo que no cabe: en un ejemplo crece hasta mostrar todo su texto.
+      if (kind.component === NoteShape) size.height = Math.max(size.height, Math.ceil(noteHeight(label, size.width)));
       diagram = addNode(diagram, {
         id,
         artifactType,
         label,
         position,
-        size: { ...(options.size ?? kind.defaultSize) },
+        size,
         parentId: options.parentId ?? null,
         props: options.withoutDefaultProps ? { ...options.props } : { ...kind.defaultProps, ...options.props },
         notes: '',

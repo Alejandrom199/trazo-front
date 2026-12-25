@@ -10,6 +10,7 @@ import {
   useStore,
   useStoreApi,
   useReactFlow,
+  ViewportPortal,
   type Connection,
   type EdgeChange,
   type IsValidConnection,
@@ -18,10 +19,11 @@ import {
   type OnDelete,
   type OnNodeDrag,
 } from '@xyflow/react';
-import { absolutePosition, findContainerAt, isLooseEnd, PALETTE, snapContainerPosition, toEdgeSide, type Diagram, type DiagramNode, type EdgeSide, type EdgeSides, type NodeMove } from '@/core/model';
+import { absolutePosition, findContainerAt, isLooseEnd, PALETTE, readEdgeColor, snapContainerPosition, toEdgeSide, type Diagram, type DiagramNode, type EdgeSide, type EdgeSides, type NodeMove, type PaletteColor } from '@/core/model';
 import { attachmentHost, attachTarget, displayName, isMagnetic, mergedHost, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { isTypingTarget } from '@/core/utils/typingTarget';
+import { INSPECTOR_SHEET_QUERY } from '@/ui/useMediaQuery';
 import { useUiStore } from '@/ui/uiStore';
 import { hollowMarkerId, toFlowEdges, toFlowNodes, type ArtifactFlowNode, type FlowEdge } from './adapters';
 import { ArtifactNodeView } from './ArtifactNodeView';
@@ -53,6 +55,12 @@ import { boundingBox, revealViewport, type Margins } from './revealViewport';
 // Fuera del componente: React Flow pide que estos objetos no cambien entre renders.
 const nodeTypes = { artifact: ArtifactNodeView };
 const edgeTypes = { flow: FlowEdgeView };
+
+/** Los colores escritos a mano que usan las flechas del diagrama: cada uno necesita su propia punta hueca. */
+function customEdgeColors(diagram: Diagram | null): PaletteColor[] {
+  const colors = (diagram?.edges ?? []).map(readEdgeColor).filter((color) => color !== null && !PALETTE.includes(color)) as PaletteColor[];
+  return [...new Map(colors.map((color) => [color.id, color])).values()];
+}
 
 const NOTICE_DURATION_MS = 3500;
 
@@ -194,16 +202,17 @@ export function DiagramCanvas() {
   const finishAwayFromHandles = useCallback(
     (sourceId: string, side: EdgeSide | null, screen: { x: number; y: number }) => {
       const current = store().diagram;
-      if (!current || !module || !allowsLooseEnds(module)) return;
+      if (!current || !module) return;
       // Encima de un panel no hay lienzo donde dejarla.
       if (!document.elementFromPoint(screen.x, screen.y)?.closest('.react-flow')) return;
       const point = exactPointer({ clientX: screen.x, clientY: screen.y });
       const { source } = connectionEnds(module, current, sourceId, sourceId);
-      const under = connectableAt(module, current, point);
+      const under = connectableAt(module, current, point, source);
       if (under) {
-        if (under.id !== source) connectNodes(source, under.id, { source: side, target: null });
+        if (under.id !== source) connectNodes(source, under.id, { source: allowsLooseEnds(module) ? side : null, target: null });
         return;
       }
+      if (!allowsLooseEnds(module)) return;
       const created = addLooseEdge(module, current, source, looseEndSpot(module, current, [source], point, ALIGN_DISTANCE / getZoom(), visibleGridStep()), (type) => chosenEdgeType(module, type, useCanvasInteractionStore.getState().nextEdgeType), side);
       if (!created) return;
       store().applyChange(() => created.diagram);
@@ -322,15 +331,18 @@ export function DiagramCanvas() {
         maxZoom={2}
         zoomOnDoubleClick={false}
       >
-        <svg className="pointer-events-none absolute size-0" aria-hidden>
-          <defs>
-            {[null, ...PALETTE].map((color) => (
-              <marker key={hollowMarkerId(color?.id)} id={hollowMarkerId(color?.id)} markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-                <path d="M1 1 11 6 1 11Z" style={{ fill: 'var(--color-board)', stroke: color?.css ?? 'var(--color-edge)' }} strokeWidth="1.3" strokeLinejoin="round" />
-              </marker>
-            ))}
-          </defs>
-        </svg>
+        {/* Dentro del viewport, que es lo que se captura al exportar: fuera, la imagen perdía las puntas huecas. */}
+        <ViewportPortal>
+          <svg className="pointer-events-none absolute size-0" aria-hidden>
+            <defs>
+              {[null, ...PALETTE, ...customEdgeColors(diagram)].map((color) => (
+                <marker key={hollowMarkerId(color?.id)} id={hollowMarkerId(color?.id)} markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+                  <path d="M1 1 11 6 1 11Z" style={{ fill: 'var(--color-board)', stroke: color?.css ?? 'var(--color-edge)' }} strokeWidth="1.3" strokeLinejoin="round" />
+                </marker>
+              ))}
+            </defs>
+          </svg>
+        </ViewportPortal>
         {grid.visible ? (
           <Background variant={BackgroundVariant.Lines} gap={grid.size} lineWidth={1} color="var(--color-line)" />
         ) : (
@@ -388,17 +400,39 @@ function openContextMenu(
  * Shift conserva la selección múltiple de React Flow.
  */
 function publishNodeClick(event: ReactMouseEvent, nodeId: string): void {
-  if (event.shiftKey) return;
+  // La barra de formato se dibuja fuera de la figura, pero React le hace llegar sus clics igual.
+  if (event.shiftKey || !event.currentTarget.contains(event.target as Node)) return;
   const edgeId = edgeOfLooseEnd(nodeId);
   if (edgeId) return publishEdgeClick(event, edgeId);
   store().setSelection({ nodeIds: [nodeId], edgeIds: [] });
-  useUiStore.getState().setInspectorTab('element');
+  showProperties(nodeId, event);
 }
 
 function publishEdgeClick(event: ReactMouseEvent, edgeId: string): void {
   if (event.shiftKey) return;
   store().setSelection({ nodeIds: [], edgeIds: [edgeId] });
-  useUiStore.getState().setInspectorTab('element');
+  showProperties(edgeId, event);
+}
+
+/** Lo que se espera un segundo toque antes de tomar el primero como un clic simple. */
+const DOUBLE_TAP_MS = 350;
+let pendingTap: number | undefined;
+
+/**
+ * Abre las propiedades del elemento. Donde el inspector tapa el lienzo, se espera por si viene un
+ * segundo toque: si no, lo recibiría el inspector y nunca se podría editar el texto.
+ */
+function showProperties(elementId: string, event: ReactMouseEvent): void {
+  const show = () => useUiStore.getState().setInspectorTab('element');
+  if (!window.matchMedia(INSPECTOR_SHEET_QUERY).matches) return show();
+  window.clearTimeout(pendingTap);
+  // El segundo toque edita el texto: no abre nada.
+  if (event.detail > 1) return;
+  pendingTap = window.setTimeout(() => {
+    const { selection, editingNodeId, editingEdgeId } = store();
+    const isStillSelected = [...selection.nodeIds, ...selection.edgeIds].includes(elementId);
+    if (isStillSelected && editingNodeId === null && editingEdgeId === null) show();
+  }, DOUBLE_TAP_MS);
 }
 
 /** Distancia en pantalla a la que una guía atrae al nodo: igual a cualquier zoom. */

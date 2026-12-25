@@ -1,8 +1,6 @@
-import { umlKindOf, type ArtifactDefinition, type DiagramNode } from '@/core/model';
-import type { CSSProperties } from 'react';
-import type { ArtifactNodeProps, BorrowedToolGroup, DiagramModule, EdgeKind, NodeKind } from '@/core/registry';
-import { letterSpacing, spacingStyle } from '@/diagrams/shared/letterSpacing';
-import { chosenStroke, fillColor, shapeFill, shapeStroke } from './properties';
+import { umlKindOf, type ArtifactDefinition } from '@/core/model';
+import type { BorrowedToolGroup, DiagramModule, EdgeKind, NodeKind } from '@/core/registry';
+import { withChosenColors } from './chosenColors';
 
 /** Las herramientas de otro diagrama, listas para usarse en el libre. */
 export interface BorrowedCatalog {
@@ -44,34 +42,14 @@ export function borrowTools(module: DiagramModule): BorrowedCatalog {
 }
 
 /** Se ve igual que en su diagrama, pero sin las ataduras que solo tienen sentido allí. */
-function freeNode(kind: NodeKind, originalType: string, keyOf: (type: string) => string): NodeKind {
-  const Original = kind.component;
-  return {
-    ...kind,
-    // Algunas figuras se dibujan según su tipo (p. ej. alt / opt / loop): reciben el original.
-    component: (props: ArtifactNodeProps) => (
-      <div className="contents" style={{ ...shapeColors(props.node), ...spacingStyle(props.node) }}>
-        <Original {...props} node={{ ...props.node, artifactType: originalType }} />
-      </div>
-    ),
-    properties: [...kind.properties, shapeFill, shapeStroke, ...(kind.hasLabel ? [letterSpacing] : [])],
-    nestsOnlyIn: kind.nestsOnlyIn?.map(keyOf),
-    // Una línea de vida se mueve en cualquier dirección, no solo por su fila.
-    dragAxis: undefined,
-    // La ficha de caso de uso pertenece a los diagramas de casos de uso del proyecto.
-    specSheet: undefined,
-  };
-}
-
-/** Las figuras de los demás diagramas se pintan con las variables del tema: aquí se les cambian por los colores elegidos. */
-function shapeColors(node: DiagramNode): CSSProperties {
-  const stroke = chosenStroke(node);
-  return {
-    '--color-shape-fill': shapeFill.defaultValue === (node.props[shapeFill.key] ?? shapeFill.defaultValue) ? undefined : fillColor(node),
-    // El de acento es el del contorno al seleccionarla: así el color elegido se ve al momento.
-    ...(stroke ? { '--color-shape-stroke': stroke, '--color-accent': stroke } : {}),
-  } as CSSProperties;
-}
+const freeNode = (kind: NodeKind, originalType: string, keyOf: (type: string) => string): NodeKind => ({
+  ...withChosenColors(kind, originalType),
+  nestsOnlyIn: kind.nestsOnlyIn?.map(keyOf),
+  // Una línea de vida se mueve en cualquier dirección, no solo por su fila.
+  dragAxis: undefined,
+  // La ficha de caso de uso pertenece a los diagramas de casos de uso del proyecto.
+  specSheet: undefined,
+});
 
 /** Toda conexión admite un texto cualquiera: al cambiarla de tipo no se pierde lo escrito. */
 function freeEdge(kind: EdgeKind): EdgeKind {

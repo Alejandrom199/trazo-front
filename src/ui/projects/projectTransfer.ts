@@ -7,6 +7,7 @@ import { useProjectStore } from '@/core/store/projectStore';
 import { createId } from '@/core/utils/id';
 import { downloadText, toFileName } from '@/ui/files/fileTransfer';
 import { writeBackupRecord } from './backupRecords';
+import { saveCurrentNow } from './projectActions';
 
 /**
  * Exportar e importar un proyecto completo (.trazo-project). Cada función
@@ -18,9 +19,8 @@ export function exportActiveProject(): string | null {
   const active = useProjectStore.getState().project;
   if (!active) return 'Primero crea o importa un proyecto.';
   const current = useDiagramStore.getState().diagram;
-  const { repository, refresh } = usePersistenceStore.getState();
-  if (current && repository) repository.save(current);
-  refresh();
+  const { repository } = usePersistenceStore.getState();
+  saveCurrentNow();
   const diagrams = active.diagramIds
     .map((id) => (current?.id === id ? current : repository?.load(id)))
     .filter((diagram) => diagram !== null && diagram !== undefined);

@@ -1,12 +1,18 @@
-import { LOOSE_END_SIZE, LOOSE_END_TYPE, type Size } from '@/core/model';
+import { LOOSE_END_SIZE, LOOSE_END_TYPE, type Size, type TextMarks } from '@/core/model';
+import { braceShape, CalloutShape, DimensionShape, HighlightAreaShape, MarkerShape, signalShape, StickyNoteShape } from './nodes/AnnotationShapes';
 import type { EdgeInsets, EdgeKind, NodeKind, PolygonPoints, PropertyDefinition } from '@/core/registry';
 import { letterSpacing } from '@/diagrams/shared/letterSpacing';
 import { NoteShape } from '@/diagrams/shared/NoteShape';
 import { FreeArtifact as F } from './artifactTypes';
-import { CloudShape, CylinderShape, EllipseShape, LineShape, polygonShape, RectangleShape, RoundedRectangleShape } from './nodes/FreeShapes';
+import {
+  CloudShape, CubeShape, CylinderShape, DelayShape, DocumentShape, EllipseShape, LineShape, PERSON_HEIGHT, PersonShape, polygonShape, PredefinedProcessShape, RectangleShape, RoundedRectangleShape, WindowShape,
+} from './nodes/FreeShapes';
 import { LooseEndShape } from './nodes/LooseEndShape';
 import { equationShape, textShape } from './nodes/TextShapes';
-import { equationFontSize, headingFontSize, lineDirection, lineStroke, lineTips, shapeFill, shapeFontSize, shapeStroke, textAlign, textFontSize } from './properties';
+import {
+  braceSide, calloutTail, dimensionDirection, equationFontSize, headingFontSize, lineDirection, lineStroke, lineTips, middleAlign, shapeAlign, shapeFill, shapeFontSize, shapeStroke, solidFill, textAlign, textColor,
+  textFontSize, topAlign,
+} from './properties';
 
 const base: Omit<NodeKind, 'component' | 'defaultSize'> = {
   defaultLabel: '',
@@ -24,7 +30,11 @@ const withProperties = (properties: PropertyDefinition[]) => ({
   defaultProps: Object.fromEntries(properties.map((property) => [property.key, property.defaultValue])),
 });
 
-const figure = { ...base, ...withProperties([shapeFill, shapeStroke, shapeFontSize, letterSpacing]) };
+const figure = {
+  ...base,
+  ...withProperties([shapeFill, shapeStroke, textColor, shapeFontSize, letterSpacing, shapeAlign, middleAlign]),
+  richText: { base: {} },
+} satisfies Partial<NodeKind>;
 
 /** Cuánto se mete en su caja una figura sin contorno declarado, en fracciones. */
 const insets = (fraction: EdgeInsets) => (size: Size): EdgeInsets => ({
@@ -41,10 +51,11 @@ const polygon = (defaultSize: Size, points: PolygonPoints, labelTop?: number): N
   outline: points,
 });
 
-const text = (fontSize: typeof textFontSize, glyph: string, weight: number, defaultSize: Size, defaultLabel: string): NodeKind => ({
+const text = (fontSize: typeof textFontSize, glyph: string, marks: TextMarks, defaultSize: Size, defaultLabel: string): NodeKind => ({
   ...base,
-  ...withProperties([fontSize, letterSpacing, textAlign]),
-  component: textShape(fontSize, glyph, weight),
+  ...withProperties([textColor, fontSize, letterSpacing, textAlign, middleAlign]),
+  component: textShape(fontSize, glyph),
+  richText: { base: marks, growthPadding: 4 },
   defaultSize,
   defaultLabel,
   attachable: true,
@@ -60,6 +71,31 @@ const equation = (glyph: string, defaultLabel: string, defaultSize: Size = { wid
   labelEditor: 'equation',
   attachable: true,
 });
+
+/** Una señal o un trazo: sin texto y con un solo color. */
+const signal = (kind: 'check' | 'cross' | 'warning' | 'question', color: string): NodeKind => ({
+  ...base,
+  ...withProperties([solidFill(color)]),
+  component: signalShape(kind, color),
+  defaultSize: { width: 32, height: 32 },
+  hasLabel: false,
+  keepAspectRatio: true,
+  outline: 'ellipse',
+});
+
+const brace = (form: 'brace' | 'bracket'): NodeKind => ({
+  ...base,
+  ...withProperties([lineStroke, braceSide]),
+  component: braceShape(form),
+  defaultSize: { width: 24, height: 140 },
+  hasLabel: false,
+});
+
+/** Un papel o una zona de color, con el texto arriba a la izquierda. */
+const paper = (color: string, stroke: string) => {
+  const properties = withProperties([shapeFill, shapeStroke, textColor, shapeFontSize, letterSpacing, textAlign, topAlign]);
+  return { ...base, ...properties, defaultProps: { ...properties.defaultProps, fill: color, stroke }, richText: { base: {} } } satisfies Partial<NodeKind>;
+};
 
 /** La flecha llega casi al centro de su punta suelta; el resto de la caja solo sirve para agarrarla. */
 const LOOSE_END_INSET = 0.45;
@@ -94,6 +130,51 @@ export const freeNodeKinds: Record<string, NodeKind> = {
     hasLabel: false,
     connectable: false,
   },
+  [F.document]: { ...figure, component: DocumentShape, defaultSize: { width: 140, height: 90 }, edgeInsets: insets({ bottom: 0.08 }) },
+  [F.predefinedProcess]: { ...figure, component: PredefinedProcessShape, defaultSize: { width: 160, height: 80 } },
+  [F.manualInput]: polygon({ width: 150, height: 80 }, [[0, 0.25], [1, 0], [1, 1], [0, 1]], 0.15),
+  [F.delay]: { ...figure, component: DelayShape, defaultSize: { width: 140, height: 80 } },
+  [F.offPage]: polygon({ width: 90, height: 90 }, [[0, 0], [1, 0], [1, 0.6], [0.5, 1], [0, 0.6]]),
+  [F.person]: { ...figure, component: PersonShape, defaultSize: { width: 90, height: 110 }, defaultLabel: 'Persona', edgeInsets: insets({ left: 0.12, right: 0.12, bottom: 1 - PERSON_HEIGHT }) },
+  [F.window]: { ...figure, component: WindowShape, defaultSize: { width: 220, height: 150 } },
+  [F.cube]: { ...figure, component: CubeShape, defaultSize: { width: 120, height: 110 } },
+  [F.octagon]: polygon({ width: 110, height: 110 }, [[0.3, 0], [0.7, 0], [1, 0.3], [1, 0.7], [0.7, 1], [0.3, 1], [0, 0.7], [0, 0.3]]),
+  [F.cross]: polygon({ width: 100, height: 100 }, [[0.33, 0], [0.67, 0], [0.67, 0.33], [1, 0.33], [1, 0.67], [0.67, 0.67], [0.67, 1], [0.33, 1], [0.33, 0.67], [0, 0.67], [0, 0.33], [0.33, 0.33]]),
+  [F.chevron]: polygon({ width: 160, height: 70 }, [[0, 0], [0.85, 0], [1, 0.5], [0.85, 1], [0, 1], [0.15, 0.5]]),
+  [F.doubleArrow]: polygon({ width: 160, height: 70 }, [[0, 0.5], [0.22, 0], [0.22, 0.25], [0.78, 0.25], [0.78, 0], [1, 0.5], [0.78, 1], [0.78, 0.75], [0.22, 0.75], [0.22, 1]]),
+  [F.callout]: {
+    ...figure,
+    ...withProperties([...figure.properties, calloutTail]),
+    component: CalloutShape,
+    defaultSize: { width: 180, height: 90 },
+    defaultLabel: 'Comentario',
+  },
+  [F.stickyNote]: { ...paper('yellow', 'plain'), component: StickyNoteShape, defaultSize: { width: 150, height: 130 }, defaultLabel: 'Idea' },
+  [F.highlight]: { ...paper('blue', 'blue'), component: HighlightAreaShape, defaultSize: { width: 320, height: 220 }, defaultLabel: 'Área', layer: 'back', previewSize: { width: 160, height: 110 } },
+  [F.marker]: {
+    ...base,
+    ...withProperties([solidFill('plain'), textColor, shapeFontSize]),
+    component: MarkerShape,
+    defaultSize: { width: 30, height: 30 },
+    defaultLabel: '1',
+    keepAspectRatio: true,
+    outline: 'ellipse',
+  },
+  [F.brace]: brace('brace'),
+  [F.bracket]: brace('bracket'),
+  [F.dimension]: {
+    ...base,
+    ...withProperties([lineStroke, textColor, shapeFontSize, dimensionDirection]),
+    component: DimensionShape,
+    defaultSize: { width: 180, height: 24 },
+    defaultLabel: '10 cm',
+    richText: { base: {} },
+    connectable: false,
+  },
+  [F.checkSignal]: signal('check', 'green'),
+  [F.crossSignal]: signal('cross', 'red'),
+  [F.warningSignal]: signal('warning', 'orange'),
+  [F.questionSignal]: signal('question', 'blue'),
   // Sin ficha ni sitio en la paleta: nace al soltar una flecha en el vacío.
   [LOOSE_END_TYPE]: {
     ...base,
@@ -103,9 +184,9 @@ export const freeNodeKinds: Record<string, NodeKind> = {
     resizable: false,
     edgeInsets: insets({ left: LOOSE_END_INSET, right: LOOSE_END_INSET, top: LOOSE_END_INSET, bottom: LOOSE_END_INSET }),
   },
-  [F.text]: text(textFontSize, 'T', 400, { width: 180, height: 40 }, 'Texto'),
-  [F.heading]: text(headingFontSize, 'H', 600, { width: 280, height: 50 }, 'Título'),
-  [F.note]: { ...base, component: NoteShape, defaultSize: { width: 170, height: 80 }, defaultLabel: 'Comentario', secondaryDetail: true, attachable: true },
+  [F.text]: text(textFontSize, 'T', {}, { width: 180, height: 40 }, 'Texto'),
+  [F.heading]: text(headingFontSize, 'H', { bold: true }, { width: 280, height: 50 }, 'Título'),
+  [F.note]: { ...base, component: NoteShape, richText: { base: {}, growthPadding: 20 }, defaultSize: { width: 170, height: 80 }, defaultLabel: 'Comentario', secondaryDetail: true, attachable: true },
   [F.equation]: equation('ƒ(x)', ''),
   [F.fraction]: equation('a⁄b', String.raw`\frac{\placeholder{}}{\placeholder{}}`, { width: 100, height: 90 }),
   [F.root]: equation('√x', String.raw`\sqrt{\placeholder{}}`),

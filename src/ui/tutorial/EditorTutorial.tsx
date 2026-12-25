@@ -15,7 +15,7 @@ export function EditorTutorial() {
   const step = useUiStore((state) => state.tutorialStep);
   const exportOnStep = useUiStore((state) => state.tutorialExportOnStep);
   const inspectorTab = useUiStore((state) => state.inspectorTab);
-  const galleryOpen = useUiStore((state) => state.galleryOpen);
+  const startScreenOpen = useUiStore((state) => state.galleryOpen || state.welcomeOpen);
   const diagram = useDiagramStore((state) => state.diagram);
   const module = useActiveModule();
   const [start, setStart] = useState<(TutorialSnapshot & { step: number }) | null>(null);
@@ -54,7 +54,7 @@ export function EditorTutorial() {
     else useUiStore.getState().setTutorialStep(step + 1);
   }, [diagram, exportOnStep, inspectorTab, issueCount, labelSignature, start, status, step]);
 
-  if (galleryOpen || status === 'dismissed') return null;
+  if (startScreenOpen || status === 'dismissed') return null;
 
   if (status === 'offer') {
     return (

@@ -1,0 +1,1958 @@
+{
+  "areas": {
+    "EDI": "Editor",
+    "TXT": "Texto y ecuaciones",
+    "FLE": "Flechas",
+    "TIP": "Tipos de diagrama",
+    "PRO": "Probar un diagrama",
+    "HER": "Herramientas del lienzo",
+    "ARC": "Guardar, abrir y exportar",
+    "PRY": "Proyecto",
+    "APR": "Aprender",
+    "CEL": "Celular",
+    "SIN": "Sin conexión",
+    "NAV": "Otros navegadores"
+  },
+  "casos": [
+    {
+      "id": "EDI-01",
+      "titulo": "Crear un diagrama",
+      "debe": "Se crea un diagrama y se le agrega una figura desde el menú del lienzo.",
+      "prueba": "e2e/smoke.spec.ts > crear un diagrama y agregar una figura desde el menú del lienzo",
+      "archivos": [
+        "src/ui/canvasMenu",
+        "src/ui/templates/TemplateGallery.tsx",
+        "src/canvas/placeArtifact.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "666fb0813c",
+          "archivos": {
+            "src/ui/canvasMenu": "3acedd8f16",
+            "src/ui/templates/TemplateGallery.tsx": "e0fc7a5c78",
+            "src/canvas/placeArtifact.ts": "080b0d1112"
+          }
+        }
+      }
+    },
+    {
+      "id": "EDI-02",
+      "titulo": "Inspector",
+      "debe": "El inspector muestra sus pestañas ordenadas por alcance.",
+      "prueba": "e2e/smoke.spec.ts > el inspector se ordena por alcance",
+      "archivos": [
+        "src/ui/inspector"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "bbb0394d86",
+          "archivos": {
+            "src/ui/inspector": "e72215ba75"
+          }
+        }
+      }
+    },
+    {
+      "id": "EDI-03",
+      "titulo": "Hoja de atajos",
+      "debe": "Se abre con ? y se cierra con Escape.",
+      "prueba": "e2e/smoke.spec.ts > la hoja de atajos se abre con ? y se cierra con Escape",
+      "archivos": [
+        "src/ui/shortcuts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "e6ddf9348b",
+          "archivos": {
+            "src/ui/shortcuts": "ac4cba379d"
+          }
+        }
+      }
+    },
+    {
+      "id": "EDI-04",
+      "titulo": "Menú del lienzo",
+      "debe": "Cada miniatura se queda en su sitio.",
+      "prueba": "e2e/smoke.spec.ts > en el menú del lienzo cada miniatura se queda en su sitio",
+      "archivos": [
+        "src/ui/canvasMenu",
+        "src/ui/artifacts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "494dfcdc6b",
+          "archivos": {
+            "src/ui/canvasMenu": "3acedd8f16",
+            "src/ui/artifacts": "81aa3b9f84"
+          }
+        }
+      }
+    },
+    {
+      "id": "EDI-05",
+      "titulo": "Bienvenida y lienzo rápido",
+      "debe": "Deja ir directo al lienzo, que no se guarda hasta que se pide.",
+      "prueba": "e2e/smoke.spec.ts > la bienvenida deja ir directo al lienzo, que no se guarda hasta que se pide",
+      "archivos": [
+        "src/ui/welcome",
+        "src/core/persistence/scratchCanvas.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "e09b036662",
+          "archivos": {
+            "src/ui/welcome": "e793a3bc10",
+            "src/core/persistence/scratchCanvas.ts": "b27a181431"
+          }
+        }
+      }
+    },
+    {
+      "id": "EDI-06",
+      "titulo": "Diagrama libre",
+      "debe": "Junta formas, ecuaciones y piezas de otros diagramas.",
+      "prueba": "e2e/smoke.spec.ts > el diagrama libre junta formas, ecuaciones y piezas de otros diagramas",
+      "archivos": [
+        "src/diagrams/free",
+        "src/core/registry/borrowedTools.ts",
+        "src/ui/palette"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "f123ed4025",
+          "archivos": {
+            "src/diagrams/free": "54864ce434",
+            "src/core/registry/borrowedTools.ts": "c38c888b51",
+            "src/ui/palette": "6414ef7d3e"
+          }
+        }
+      }
+    },
+    {
+      "id": "EDI-07",
+      "titulo": "Herramientas generales",
+      "debe": "En un diagrama con notación salen aparte y no cuentan como parte del modelo.",
+      "prueba": "e2e/smoke.spec.ts > un diagrama con notación trae las herramientas generales aparte, y no cuentan como parte del modelo",
+      "archivos": [
+        "src/core/registry/borrowedTools.ts",
+        "src/ui/palette"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "fec9e2f08a",
+          "archivos": {
+            "src/core/registry/borrowedTools.ts": "c38c888b51",
+            "src/ui/palette": "6414ef7d3e"
+          }
+        }
+      }
+    },
+    {
+      "id": "EDI-08",
+      "titulo": "Colores a mano",
+      "debe": "Relleno y borde admiten un color hex o rgba.",
+      "prueba": "e2e/smoke.spec.ts > relleno y borde admiten un color hex o rgba escrito a mano",
+      "archivos": [
+        "src/ui/explanation/ColorSwatches.tsx",
+        "src/core/model/color.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:38",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "f6454769c5",
+          "archivos": {
+            "src/ui/explanation/ColorSwatches.tsx": "dc198eef09",
+            "src/core/model/color.ts": "7d57d241a3"
+          }
+        }
+      }
+    },
+    {
+      "id": "TXT-01",
+      "titulo": "Texto con formato",
+      "debe": "Admite formato, saltos de línea con Enter y ecuaciones intercaladas.",
+      "prueba": "e2e/smoke.spec.ts > un texto lleva formato, saltos de línea con Enter y ecuaciones intercaladas",
+      "archivos": [
+        "src/canvas/RichTextEditor.tsx",
+        "src/canvas/RichTextToolbar.tsx",
+        "src/canvas/richTextDom.ts",
+        "src/core/model/richText.ts",
+        "src/ui/equations"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:38",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "022044d65e",
+          "archivos": {
+            "src/canvas/RichTextEditor.tsx": "affc4db2c8",
+            "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
+            "src/canvas/richTextDom.ts": "e04f8ddc0a",
+            "src/core/model/richText.ts": "b2589a46a0",
+            "src/ui/equations": "276fbc1407"
+          }
+        }
+      }
+    },
+    {
+      "id": "TXT-02",
+      "titulo": "Ecuación sobre una forma",
+      "debe": "Al soltarla queda como una sola pieza con la forma.",
+      "prueba": "e2e/smoke.spec.ts > una ecuación soltada sobre una forma queda como una sola pieza con ella",
+      "archivos": [
+        "src/core/registry/attachments.ts",
+        "src/canvas/attachmentActions.ts",
+        "src/ui/equations"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "ffa600af4e",
+          "archivos": {
+            "src/core/registry/attachments.ts": "e7f921d389",
+            "src/canvas/attachmentActions.ts": "4541a02373",
+            "src/ui/equations": "276fbc1407"
+          }
+        }
+      }
+    },
+    {
+      "id": "TXT-03",
+      "titulo": "Ecuación desde las propiedades",
+      "debe": "Se agrega a una forma, se alinea y se le da color.",
+      "prueba": "e2e/smoke.spec.ts > desde las propiedades de una forma se le agrega una ecuación, se alinea y se le da color",
+      "archivos": [
+        "src/ui/explanation/AttachmentField.tsx",
+        "src/ui/explanation/AlignmentGrid.tsx",
+        "src/core/registry/attachmentAlignment.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "cd82137fad",
+          "archivos": {
+            "src/ui/explanation/AttachmentField.tsx": "275c67cb74",
+            "src/ui/explanation/AlignmentGrid.tsx": "37a60b8a84",
+            "src/core/registry/attachmentAlignment.ts": "ef30e85b32"
+          }
+        }
+      }
+    },
+    {
+      "id": "TXT-04",
+      "titulo": "Espaciado entre letras",
+      "debe": "Se ajusta en vivo y se deshace en un solo paso.",
+      "prueba": "e2e/smoke.spec.ts > el espaciado entre letras se ajusta con una barra, en vivo y en un solo paso de deshacer",
+      "archivos": [
+        "src/ui/explanation/PropertyFields.tsx",
+        "src/diagrams/shared/letterSpacing.ts",
+        "src/core/store/diagramStore.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "650ee15d12",
+          "archivos": {
+            "src/ui/explanation/PropertyFields.tsx": "804c4bb381",
+            "src/diagrams/shared/letterSpacing.ts": "eafdbe43ff",
+            "src/core/store/diagramStore.ts": "d46e13c4be"
+          }
+        }
+      }
+    },
+    {
+      "id": "FLE-01",
+      "titulo": "Texto de una flecha",
+      "debe": "El doble clic en una flecha escribe su texto.",
+      "prueba": "e2e/smoke.spec.ts > doble clic en una flecha escribe su texto",
+      "archivos": [
+        "src/canvas/FlowEdgeView.tsx",
+        "src/canvas/editEdgeAt.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "e9c00eeac1",
+          "archivos": {
+            "src/canvas/FlowEdgeView.tsx": "95249472d6",
+            "src/canvas/editEdgeAt.ts": "8eca5473fb"
+          }
+        }
+      }
+    },
+    {
+      "id": "FLE-02",
+      "titulo": "Punta suelta",
+      "debe": "Una flecha puede quedar con la punta suelta y unirse después a otra forma.",
+      "prueba": "e2e/smoke.spec.ts > una flecha puede quedar con la punta suelta y unirse después a otra forma",
+      "archivos": [
+        "src/canvas/looseEndActions.ts",
+        "src/core/model/looseEnds.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "47102ef191",
+          "archivos": {
+            "src/canvas/looseEndActions.ts": "56da813434",
+            "src/core/model/looseEnds.ts": "7dd1276f5e"
+          }
+        }
+      }
+    },
+    {
+      "id": "FLE-03",
+      "titulo": "Punto de conexión",
+      "debe": "La flecha queda en el punto elegido, se invierte y muestra la forma de su tipo.",
+      "prueba": "e2e/smoke.spec.ts > una flecha queda en el punto de conexión elegido, se invierte y muestra la forma de su tipo",
+      "archivos": [
+        "src/canvas/edgeActions.ts",
+        "src/canvas/edgeGeometry.ts",
+        "src/canvas/edgeMarkers.ts",
+        "src/ui/explanation/EdgeTypePicker.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "22e7734638",
+          "archivos": {
+            "src/canvas/edgeActions.ts": "e30615cc66",
+            "src/canvas/edgeGeometry.ts": "0e02f11b11",
+            "src/canvas/edgeMarkers.ts": "74c8f912eb",
+            "src/ui/explanation/EdgeTypePicker.tsx": "6488979a47"
+          }
+        }
+      }
+    },
+    {
+      "id": "FLE-04",
+      "titulo": "Punta suelta con cuadrícula",
+      "debe": "Queda donde se deja y se alinea con el centro de la forma.",
+      "prueba": "e2e/smoke.spec.ts > con la cuadrícula visible, la punta suelta queda donde se deja y se alinea con el centro de la forma",
+      "archivos": [
+        "src/canvas/looseEndActions.ts",
+        "src/canvas/gridStore.ts",
+        "src/canvas/useExactPointer.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "83f3217346",
+          "archivos": {
+            "src/canvas/looseEndActions.ts": "56da813434",
+            "src/canvas/gridStore.ts": "f1c3fcd9de",
+            "src/canvas/useExactPointer.ts": "a3afe78ed6"
+          }
+        }
+      }
+    },
+    {
+      "id": "FLE-05",
+      "titulo": "Ecuación en una flecha",
+      "debe": "El texto de una flecha puede ser una ecuación.",
+      "prueba": "e2e/smoke.spec.ts > el texto de una flecha puede ser una ecuación",
+      "archivos": [
+        "src/ui/explanation/EdgeLabelField.tsx",
+        "src/core/model/edgeLabel.ts",
+        "src/ui/equations"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "644b69710c",
+          "archivos": {
+            "src/ui/explanation/EdgeLabelField.tsx": "6e07805c57",
+            "src/core/model/edgeLabel.ts": "cceb0a554a",
+            "src/ui/equations": "276fbc1407"
+          }
+        }
+      }
+    },
+    {
+      "id": "FLE-06",
+      "titulo": "Dividir una flecha",
+      "debe": "El doble clic la divide en dos tramos, cada uno con lo suyo, y se vuelven a unir.",
+      "prueba": "e2e/smoke.spec.ts > doble clic divide una flecha en dos tramos, cada uno con lo suyo, y se vuelven a unir",
+      "archivos": [
+        "src/canvas/splitEdge.ts",
+        "src/canvas/FlowEdgeView.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "3bbd2041ed",
+          "archivos": {
+            "src/canvas/splitEdge.ts": "ac2819e638",
+            "src/canvas/FlowEdgeView.tsx": "95249472d6"
+          }
+        }
+      }
+    },
+    {
+      "id": "FLE-07",
+      "titulo": "Flechas sobre un área resaltada",
+      "debe": "El área queda detrás: las flechas que pasan por ella se ven y se pueden tocar.",
+      "prueba": "e2e/construir.spec.ts > un área resaltada queda detrás de las flechas que se dibujan sobre ella",
+      "archivos": [
+        "src/canvas/adapters.ts",
+        "src/diagrams/free/nodeKinds.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "7fdeb299ae",
+          "archivos": {
+            "src/canvas/adapters.ts": "d2a5016f4d",
+            "src/diagrams/free/nodeKinds.ts": "1ec6dbdada"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-01",
+      "titulo": "Clases",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/class"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "La nota de «Facturación» ya se lee completa; Recorrido completo con script y revisión de la imagen",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/class": "455291a737"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-01.1",
+      "titulo": "Clases desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Clases",
+      "archivos": [
+        "src/diagrams/class",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/class": "455291a737",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-02",
+      "titulo": "Componentes",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/component"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/component": "1a3e8255ba"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-02.1",
+      "titulo": "Componentes desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Componentes",
+      "archivos": [
+        "src/diagrams/component",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/component": "1a3e8255ba",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-03",
+      "titulo": "Despliegue",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/deployment"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/deployment": "846f9d8b4f"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-03.1",
+      "titulo": "Despliegue desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Despliegue",
+      "archivos": [
+        "src/diagrams/deployment",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/deployment": "846f9d8b4f",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-04",
+      "titulo": "Objetos",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/object",
+        "src/diagrams/shared/simpleModule.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/object": "96d2c825a2",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-04.1",
+      "titulo": "Objetos desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Objetos",
+      "archivos": [
+        "src/diagrams/object",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/object": "96d2c825a2",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-05",
+      "titulo": "Paquetes",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/package"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen; «Arquitectura limpia» ya no encima flechas",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/package": "3e0a47059e"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-05.1",
+      "titulo": "Paquetes desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Paquetes",
+      "archivos": [
+        "src/diagrams/package",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/package": "3e0a47059e",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-06",
+      "titulo": "Estructura compuesta",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/composite",
+        "src/diagrams/shared/simpleModule.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/composite": "d3292e20be",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-06.1",
+      "titulo": "Estructura compuesta desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Estructura compuesta",
+      "archivos": [
+        "src/diagrams/composite",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/composite": "d3292e20be",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-07",
+      "titulo": "Perfiles",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/profile",
+        "src/diagrams/shared/simpleModule.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:10",
+        "commit": "cf914db+",
+        "nota": "La extensión sale continua con punta rellena; vistos los seis ejemplos exportados",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/profile": "149e4416af",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-07.1",
+      "titulo": "Perfiles desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Perfiles",
+      "archivos": [
+        "src/diagrams/profile",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:09",
+        "commit": "cf914db+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/profile": "149e4416af",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-08",
+      "titulo": "Casos de uso",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/usecase"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/usecase": "adccd6f843"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-08.1",
+      "titulo": "Casos de uso desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Casos de uso",
+      "archivos": [
+        "src/diagrams/usecase",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/usecase": "adccd6f843",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-09",
+      "titulo": "Actividades",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/activity"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/activity": "61dc7c0784"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-09.1",
+      "titulo": "Actividades desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Actividades",
+      "archivos": [
+        "src/diagrams/activity",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/activity": "61dc7c0784",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-10",
+      "titulo": "Máquina de estados",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/state"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/state": "0321769f70"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-10.1",
+      "titulo": "Máquina de estados desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Máquina de estados",
+      "archivos": [
+        "src/diagrams/state",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/state": "0321769f70",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-11",
+      "titulo": "Secuencia",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/sequence"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen; la nota de «Cierre de sesión» ya no tapa la barra ni la destrucción",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/sequence": "779cc19e03"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-11.1",
+      "titulo": "Secuencia desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Secuencia",
+      "archivos": [
+        "src/diagrams/sequence",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/sequence": "779cc19e03",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-12",
+      "titulo": "Comunicación",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/communication",
+        "src/diagrams/shared/simpleModule.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Vistos los seis ejemplos: el mensaje de vuelta ya no va encima de otro",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/communication": "5c40530cd8",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-12.1",
+      "titulo": "Comunicación desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Comunicación",
+      "archivos": [
+        "src/diagrams/communication",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:03",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/communication": "5c40530cd8",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-13",
+      "titulo": "Descripción general de la interacción",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/interactionOverview",
+        "src/diagrams/shared/simpleModule.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Inicio y fin son círculos, la pregunta va fuera del rombo; vistos los seis ejemplos",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/interactionOverview": "2bb475bec4",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-13.1",
+      "titulo": "Descripción general de la interacción desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Descripción general de la interacción",
+      "archivos": [
+        "src/diagrams/interactionOverview",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/interactionOverview": "2bb475bec4",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-14",
+      "titulo": "Tiempos",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/timing",
+        "src/diagrams/shared/simpleModule.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/timing": "7b599d1eb4",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-14.1",
+      "titulo": "Tiempos desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Tiempos",
+      "archivos": [
+        "src/diagrams/timing",
+        "src/diagrams/shared/simpleModule.tsx",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/timing": "7b599d1eb4",
+            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-15",
+      "titulo": "Entidad-relación",
+      "debe": "Un ejemplo se abre sin avisos, se narra, se exporta a PlantUML, Mermaid y JSON, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid y JSON desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/er"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "af0793d633",
+          "archivos": {
+            "src/diagrams/er": "1ffb54f587"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-15.1",
+      "titulo": "Entidad-relación a PNG y SVG",
+      "debe": "El ejemplo se exporta a PNG y a SVG y la imagen se ve completa.",
+      "pasos": [
+        "Abrir un ejemplo de entidad-relación.",
+        "Exportarlo a PNG y a SVG desde «Archivo», «Imagen».",
+        "Abrir los dos archivos y mirar que salga todo."
+      ],
+      "archivos": [
+        "src/diagrams/er"
+      ],
+      "pendiente": "No se llegó a probar en la auditoría"
+    },
+    {
+      "id": "TIP-15.2",
+      "titulo": "Entidad-relación desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Diagrama entidad-relación (MER)",
+      "archivos": [
+        "src/diagrams/er",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/er": "1ffb54f587",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-16",
+      "titulo": "Libre",
+      "debe": "Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar.",
+      "pasos": [
+        "Abrir un ejemplo del tipo y mirar que se lea bien.",
+        "Abrir la pestaña «Problemas»: no debe haber avisos.",
+        "Abrir la narración: debe contar el diagrama.",
+        "Exportar a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
+        "Recargar la página: el diagrama debe seguir ahí."
+      ],
+      "archivos": [
+        "src/diagrams/free"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Recorrido completo con script y revisión de la imagen",
+        "huellas": {
+          "debe": "a23bdff232",
+          "archivos": {
+            "src/diagrams/free": "54864ce434"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-16.1",
+      "titulo": "Libre desde cero",
+      "debe": "En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: Diagrama libre",
+      "archivos": [
+        "src/diagrams/free",
+        "src/canvas"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "577b9e2e34",
+          "archivos": {
+            "src/diagrams/free": "54864ce434",
+            "src/canvas": "940349f383"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-16.2",
+      "titulo": "Ejemplo «Control PID de un motor»",
+      "debe": "Se abre sin avisos y se lee completo en tema claro y oscuro: lazo con sus flechas, ecuaciones, matrices y curva de respuesta.",
+      "pasos": [
+        "Abrir «Control PID de un motor» desde los ejemplos de Diagrama libre.",
+        "Mirar que no haya textos cortados, figuras encimadas ni flechas tapadas.",
+        "Abrir «Problemas»: no debe haber avisos.",
+        "Exportarlo a PNG y a SVG, y mirarlo también en tema oscuro."
+      ],
+      "archivos": [
+        "src/diagrams/free/motorControlTemplate.ts",
+        "src/diagrams/free/nodes",
+        "src/canvas/adapters.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "Visto en PNG, SVG y tema oscuro, sin avisos",
+        "huellas": {
+          "debe": "8db8af8359",
+          "archivos": {
+            "src/diagrams/free/motorControlTemplate.ts": "591d61b732",
+            "src/diagrams/free/nodes": "301f2a5f85",
+            "src/canvas/adapters.ts": "d2a5016f4d"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01",
+      "titulo": "Recorrido paso a paso",
+      "debe": "En actividades avanza hasta «Recorrido terminado» y en estados empieza.",
+      "pasos": [
+        "Abrir un ejemplo de actividades, pestaña «Probar», «Empezar recorrido», y avanzar hasta el final.",
+        "Repetir el inicio con uno de máquina de estados."
+      ],
+      "archivos": [
+        "src/ui/narration",
+        "src/core/model/walkthrough.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "7c67c80243",
+          "archivos": {
+            "src/ui/narration": "dd3a3ffd9c",
+            "src/core/model/walkthrough.ts": "ed1d6606b9"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-02",
+      "titulo": "Escenarios y casos de prueba",
+      "debe": "Encuentra los caminos posibles de un diagrama de actividades.",
+      "pasos": [
+        "Abrir un ejemplo de actividades, pestaña «Probar», «Escenarios».",
+        "Debe haber al menos un camino posible."
+      ],
+      "archivos": [
+        "src/ui/scenarios",
+        "src/core/model/scenarios.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "2803bb05a7",
+          "archivos": {
+            "src/ui/scenarios": "e560bc058e",
+            "src/core/model/scenarios.ts": "8f6a2af7d5"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-03",
+      "titulo": "Problemas y «Arreglar»",
+      "debe": "Detecta un problema y «Arreglar» lo corrige.",
+      "pasos": [
+        "Abrir un ejemplo de actividades y borrar una figura hasta que salga un problema con «Arreglar».",
+        "Pulsar «Arreglar»: el problema debe desaparecer."
+      ],
+      "archivos": [
+        "src/ui/validation",
+        "src/core/model/fixes.ts",
+        "src/core/model/validation.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "a2611562e7",
+          "archivos": {
+            "src/ui/validation": "526447c1e8",
+            "src/core/model/fixes.ts": "0b925a50c1",
+            "src/core/model/validation.ts": "022af3d41d"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-01",
+      "titulo": "Buscar con Ctrl+K",
+      "debe": "Abre el buscador y encuentra acciones.",
+      "pasos": [
+        "Pulsar Ctrl+K y escribir «valid».",
+        "Debe salir «Validar»."
+      ],
+      "archivos": [
+        "src/ui/commands"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "8232495c60",
+          "archivos": {
+            "src/ui/commands": "62703da31a"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-02",
+      "titulo": "Ordenar y deshacer",
+      "debe": "Ordenar mueve las figuras y deshacer las deja igual que antes.",
+      "pasos": [
+        "Abrir un ejemplo de actividades y pulsar «Ordenar».",
+        "Pulsar Ctrl+Z: todo debe volver a su sitio."
+      ],
+      "archivos": [
+        "src/ui/toolbar/AutoLayoutControl.tsx",
+        "src/core/model/autoLayout.ts",
+        "src/diagrams/shared/autoLayoutModule.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "7e38aac5f8",
+          "archivos": {
+            "src/ui/toolbar/AutoLayoutControl.tsx": "fcce1a359c",
+            "src/core/model/autoLayout.ts": "8887d33593",
+            "src/diagrams/shared/autoLayoutModule.ts": "b058282dc4"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-03",
+      "titulo": "Capas",
+      "debe": "El panel muestra las figuras en su orden.",
+      "pasos": [
+        "Abrir un ejemplo y pulsar «Capas»."
+      ],
+      "archivos": [
+        "src/ui/layers",
+        "src/core/model/layers.ts",
+        "src/canvas/layerActions.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "732b294ef9",
+          "archivos": {
+            "src/ui/layers": "7682a12a37",
+            "src/core/model/layers.ts": "d8e1e3d0a2",
+            "src/canvas/layerActions.ts": "0a452555a1"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-04",
+      "titulo": "Enfocar la selección",
+      "debe": "Con una figura seleccionada, lo que no tiene que ver se atenúa.",
+      "pasos": [
+        "Seleccionar una figura.",
+        "Activar «Enfocar selección» en «Vista»."
+      ],
+      "archivos": [
+        "src/ui/toolbar/CanvasViewControl.tsx",
+        "src/canvas/canvasView.ts",
+        "src/canvas/canvasViewStore.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "03c2a00cf1",
+          "archivos": {
+            "src/ui/toolbar/CanvasViewControl.tsx": "a1a923036a",
+            "src/canvas/canvasView.ts": "66572781c2",
+            "src/canvas/canvasViewStore.ts": "3634008f72"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-05",
+      "titulo": "Menú de la cuadrícula",
+      "debe": "El menú se abre y muestra sus opciones.",
+      "pasos": [
+        "Pulsar «Cuadrícula»."
+      ],
+      "archivos": [
+        "src/ui/toolbar/GridControl.tsx",
+        "src/canvas/gridStore.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "91e7029ba3",
+          "archivos": {
+            "src/ui/toolbar/GridControl.tsx": "c5d61104b0",
+            "src/canvas/gridStore.ts": "f1c3fcd9de"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-05.1",
+      "titulo": "Ajustes de la cuadrícula",
+      "debe": "Cambiar el tamaño y el ajuste de la cuadrícula se nota en el lienzo.",
+      "pasos": [
+        "Abrir «Cuadrícula», mostrarla y cambiar su tamaño.",
+        "Mover una figura con el ajuste puesto y sin él."
+      ],
+      "archivos": [
+        "src/ui/toolbar/GridControl.tsx",
+        "src/canvas/gridStore.ts"
+      ],
+      "pendiente": "En la auditoría solo se abrió el menú"
+    },
+    {
+      "id": "ARC-01",
+      "titulo": "Exportar e importar JSON",
+      "debe": "Un diagrama exportado a JSON se importa igual.",
+      "prueba": "e2e/smoke.spec.ts > exportar un diagrama a JSON e importarlo de vuelta",
+      "archivos": [
+        "src/ui/files",
+        "src/core/persistence/diagramFormat.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "aa32e86403",
+          "archivos": {
+            "src/ui/files": "63a4d261f6",
+            "src/core/persistence/diagramFormat.ts": "4968b9b1ab"
+          }
+        }
+      }
+    },
+    {
+      "id": "ARC-02",
+      "titulo": "Versiones",
+      "debe": "Se guarda una versión, se compara y se restaura.",
+      "pasos": [
+        "Guardar una versión en «Archivo», «Versiones».",
+        "Borrar una figura, comparar y restaurar: la figura debe volver."
+      ],
+      "archivos": [
+        "src/ui/versions",
+        "src/core/persistence/versionRepository.ts",
+        "src/core/model/diagramDiff.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "b855602fe3",
+          "archivos": {
+            "src/ui/versions": "e1181d0397",
+            "src/core/persistence/versionRepository.ts": "0871d63540",
+            "src/core/model/diagramDiff.ts": "fcca465cad"
+          }
+        }
+      }
+    },
+    {
+      "id": "ARC-03",
+      "titulo": "Abrir en PlantUML",
+      "debe": "Los archivos .puml se abren y se dibujan en PlantUML.",
+      "pasos": [
+        "Exportar un ejemplo de cada tipo.",
+        "Abrir cada archivo en PlantUML y mirar que no dé error."
+      ],
+      "archivos": [
+        "src/diagrams/shared/textExport.ts"
+      ],
+      "pendiente": "Solo se comprobó que el archivo se genera"
+    },
+    {
+      "id": "ARC-04",
+      "titulo": "Abrir en Mermaid",
+      "debe": "Los archivos .mmd se abren y se dibujan en Mermaid.",
+      "pasos": [
+        "Exportar un ejemplo de cada tipo.",
+        "Abrir cada archivo en el editor de Mermaid y mirar que no dé error."
+      ],
+      "archivos": [
+        "src/diagrams/shared/textExport.ts"
+      ],
+      "pendiente": "Solo se comprobó que el archivo se genera"
+    },
+    {
+      "id": "ARC-05",
+      "titulo": "Puntas de flecha en la imagen",
+      "debe": "Las imágenes PNG y SVG muestran las mismas puntas de flecha que el lienzo, también las huecas.",
+      "prueba": "e2e/construir.spec.ts > un modelo de clases hecho a mano exporta sus puntas huecas",
+      "archivos": [
+        "src/canvas/exportImage.ts",
+        "src/canvas/adapters.ts",
+        "src/canvas/DiagramCanvas.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "bac0a1daf1",
+          "archivos": {
+            "src/canvas/exportImage.ts": "8836092093",
+            "src/canvas/adapters.ts": "d2a5016f4d",
+            "src/canvas/DiagramCanvas.tsx": "1e222972b5"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRY-01",
+      "titulo": "Direcciones de las pantallas",
+      "debe": "Cada pantalla del proyecto tiene dirección y «Atrás» la cierra.",
+      "prueba": "e2e/smoke.spec.ts > las pantallas del proyecto tienen dirección y Atrás las cierra",
+      "archivos": [
+        "src/ui/navigation/route.ts",
+        "src/ui/layout/AppShell.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "92c26b916c",
+          "archivos": {
+            "src/ui/navigation/route.ts": "dfe4aeadb4",
+            "src/ui/layout/AppShell.tsx": "19f1e56897"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRY-02",
+      "titulo": "Mapa del proyecto",
+      "debe": "Abre el proyecto de ejemplo y el mapa muestra sus 8 diagramas.",
+      "pasos": [
+        "Abrir «Proyecto de ejemplo».",
+        "Ir a «Mapa del proyecto»."
+      ],
+      "archivos": [
+        "src/ui/projects/ProjectMap.tsx",
+        "src/ui/projects/mapLayout.ts",
+        "src/core/model/projectMap.ts",
+        "src/diagrams/sampleProject.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "0d0c39acc7",
+          "archivos": {
+            "src/ui/projects/ProjectMap.tsx": "7da7e41749",
+            "src/ui/projects/mapLayout.ts": "ed2433e74c",
+            "src/core/model/projectMap.ts": "30ef3635f9",
+            "src/diagrams/sampleProject.ts": "d7b3013d0d"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRY-03",
+      "titulo": "Requisitos y matriz",
+      "debe": "Se ven los requisitos y su matriz.",
+      "pasos": [
+        "En el proyecto de ejemplo, abrir «Requisitos» y luego «Matriz»."
+      ],
+      "archivos": [
+        "src/ui/requirements",
+        "src/core/model/requirements.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "1246944ded",
+          "archivos": {
+            "src/ui/requirements": "6742064446",
+            "src/core/model/requirements.ts": "9f0f08a588"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRY-04",
+      "titulo": "Documento ERS",
+      "debe": "Se genera completo, y con las imágenes de los 8 diagramas si se piden.",
+      "pasos": [
+        "En el proyecto de ejemplo, abrir «Documento ERS».",
+        "Pulsar el botón que agrega las imágenes y contar 8."
+      ],
+      "archivos": [
+        "src/ui/documents",
+        "src/canvas/exportImage.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "f46e4036d4",
+          "archivos": {
+            "src/ui/documents": "50a301d44b",
+            "src/canvas/exportImage.ts": "8836092093"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRY-05",
+      "titulo": "Exportar e importar el proyecto",
+      "debe": "El archivo .trazo-project se importa en otro navegador con todo.",
+      "pasos": [
+        "Exportar el proyecto de ejemplo.",
+        "Importarlo en una ventana privada."
+      ],
+      "archivos": [
+        "src/ui/projects/projectTransfer.ts",
+        "src/ui/files/importTrazoFile.ts",
+        "src/core/persistence/projectFormat.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "00fdaaf246",
+          "archivos": {
+            "src/ui/projects/projectTransfer.ts": "d5aaa7e5ba",
+            "src/ui/files/importTrazoFile.ts": "78dd2fc429",
+            "src/core/persistence/projectFormat.ts": "c5acafa5c0"
+          }
+        }
+      }
+    },
+    {
+      "id": "APR-01",
+      "titulo": "Guías de los 16 tipos",
+      "debe": "Cada guía abre y trae sus secciones.",
+      "pasos": [
+        "Abrir «Aprender» y entrar a la guía de cada tipo."
+      ],
+      "archivos": [
+        "src/ui/learn"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24",
+        "commit": "255c9f9",
+        "huellas": {
+          "debe": "7eedafcd57",
+          "archivos": {
+            "src/ui/learn": "fa37f977ce"
+          }
+        }
+      }
+    },
+    {
+      "id": "CEL-01",
+      "titulo": "Encabezado",
+      "debe": "Nada se encima ni se sale en ningún ancho, con lienzo rápido o con proyecto.",
+      "prueba": "e2e/phone.spec.ts > el encabezado no se encima en ningún ancho, con lienzo rápido o con proyecto",
+      "archivos": [
+        "src/ui/layout/AppHeader.tsx",
+        "src/ui/projects/ProjectMenu.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "e69ee581a7",
+          "archivos": {
+            "src/ui/layout/AppHeader.tsx": "0f154301ab",
+            "src/ui/projects/ProjectMenu.tsx": "d7a9ff0e15"
+          }
+        }
+      }
+    },
+    {
+      "id": "CEL-02",
+      "titulo": "Barra de formato",
+      "debe": "Se ve completa, no tapa la figura, no abre el inspector, y el doble toque edita el texto.",
+      "prueba": "e2e/phone.spec.ts > la barra de formato se ve entera y no tapa la figura que se escribe",
+      "archivos": [
+        "src/canvas/RichTextToolbar.tsx",
+        "src/canvas/RichTextEditor.tsx",
+        "src/canvas/DiagramCanvas.tsx",
+        "src/ui/useMediaQuery.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "ab2a0214f2",
+          "archivos": {
+            "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
+            "src/canvas/RichTextEditor.tsx": "affc4db2c8",
+            "src/canvas/DiagramCanvas.tsx": "1e222972b5",
+            "src/ui/useMediaQuery.ts": "c90e16f540"
+          }
+        }
+      }
+    },
+    {
+      "id": "CEL-03",
+      "titulo": "Agregar una figura tocando",
+      "debe": "Se agrega con el dedo y la página no se desborda de ancho.",
+      "pasos": [
+        "A 390 px, ir directo al lienzo y agregar un rectángulo."
+      ],
+      "archivos": [
+        "src/ui/palette",
+        "src/canvas/placeArtifact.ts",
+        "src/ui/layout/AppShell.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 21:06",
+        "commit": "f028319+",
+        "nota": "A 390 px con pantalla táctil simulada",
+        "huellas": {
+          "debe": "ee90a0b40e",
+          "archivos": {
+            "src/ui/palette": "6414ef7d3e",
+            "src/canvas/placeArtifact.ts": "080b0d1112",
+            "src/ui/layout/AppShell.tsx": "19f1e56897"
+          }
+        }
+      }
+    },
+    {
+      "id": "CEL-03.1",
+      "titulo": "Menú de figuras en el celular",
+      "debe": "Se ve entero entre 320 y 430 px, sin tapar la barra de abajo, y tiene un botón para volver a las categorías.",
+      "prueba": "e2e/phone.spec.ts > el menú de figuras se ve entero en cualquier teléfono, con lienzo rápido o con proyecto",
+      "archivos": [
+        "src/ui/palette"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:58",
+        "commit": "f028319+",
+        "huellas": {
+          "debe": "8e0960c3b0",
+          "archivos": {
+            "src/ui/palette": "6414ef7d3e"
+          }
+        }
+      }
+    },
+    {
+      "id": "CEL-04",
+      "titulo": "En un teléfono real",
+      "debe": "Se puede dibujar, escribir y guardar en un Android y en un iPhone.",
+      "pasos": [
+        "Abrir la app publicada en el teléfono.",
+        "Agregar una figura, escribir con el teclado en pantalla y darle formato.",
+        "Moverse por el lienzo y acercarlo con dos dedos."
+      ],
+      "archivos": [
+        "src/canvas/RichTextEditor.tsx",
+        "src/canvas/DiagramCanvas.tsx",
+        "src/ui/layout/AppHeader.tsx"
+      ],
+      "pendiente": "Solo se ha probado en un navegador que simula un teléfono"
+    },
+    {
+      "id": "SIN-01",
+      "titulo": "Todas las pantallas sin internet",
+      "debe": "Tras la primera visita se abren todas y se dibujan ecuaciones.",
+      "prueba": "e2e/offline.spec.ts > tras la primera visita, todas las pantallas y las ecuaciones funcionan sin conexión",
+      "archivos": [
+        "public/sw.js",
+        "src/main.tsx",
+        "vite.config.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "2caa42f390",
+          "archivos": {
+            "public/sw.js": "496a81363a",
+            "src/main.tsx": "2f14aa7a9c",
+            "vite.config.ts": "b261e84742"
+          }
+        }
+      }
+    },
+    {
+      "id": "SIN-02",
+      "titulo": "Aviso con «Reintentar»",
+      "debe": "Si una pantalla no carga, avisa, deja reintentar y no se pierde el lienzo.",
+      "prueba": "e2e/offline.spec.ts > si una pantalla no se puede cargar, avisa, deja reintentar y no se pierde el lienzo",
+      "archivos": [
+        "src/ui/layout/onDemand.tsx",
+        "src/ui/layout/AppShell.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "6956085817",
+          "archivos": {
+            "src/ui/layout/onDemand.tsx": "216a000d32",
+            "src/ui/layout/AppShell.tsx": "19f1e56897"
+          }
+        }
+      }
+    },
+    {
+      "id": "NAV-01",
+      "titulo": "Firefox",
+      "debe": "Se puede crear, escribir, conectar, guardar y exportar a PNG en Firefox.",
+      "pasos": [
+        "Abrir la app en Firefox.",
+        "Crear un diagrama con dos figuras, una flecha y un texto con formato.",
+        "Exportarlo a PNG y recargar."
+      ],
+      "archivos": [
+        "src/main.tsx",
+        "src/canvas/DiagramCanvas.tsx",
+        "src/canvas/exportImage.ts"
+      ],
+      "pendiente": "Solo se ha probado en Edge"
+    },
+    {
+      "id": "NAV-02",
+      "titulo": "Safari",
+      "debe": "Se puede crear, escribir, conectar, guardar y exportar a PNG en Safari.",
+      "pasos": [
+        "Abrir la app en Safari.",
+        "Crear un diagrama con dos figuras, una flecha y un texto con formato.",
+        "Exportarlo a PNG y recargar."
+      ],
+      "archivos": [
+        "src/main.tsx",
+        "src/canvas/DiagramCanvas.tsx",
+        "src/canvas/exportImage.ts"
+      ],
+      "pendiente": "Solo se ha probado en Edge"
+    }
+  ]
+}

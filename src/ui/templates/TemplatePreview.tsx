@@ -4,6 +4,7 @@ import type { Rect } from '@/canvas/edgeGeometry';
 import { drawOrder } from '@/canvas/adapters';
 import { connectionPath } from '@/canvas/connectionPath';
 import { dashArrayFor } from '@/canvas/edgePath';
+import { NodeLabel } from '@/diagrams/shared/RichText';
 
 interface TemplatePreviewProps {
   diagram: Diagram;
@@ -49,7 +50,7 @@ export function TemplatePreview({ diagram, module, width, height }: TemplatePrev
           const Shape = kind.component;
           return (
             <div key={node.id} className="absolute" style={{ left: rect.x, top: rect.y, width: rect.width, height: rect.height }}>
-              <Shape node={node} selected={false} label={kind.hasLabel ? node.label : null} />
+              <Shape node={node} selected={false} label={kind.hasLabel ? <NodeLabel node={node} kind={kind} /> : null} />
             </div>
           );
         })}

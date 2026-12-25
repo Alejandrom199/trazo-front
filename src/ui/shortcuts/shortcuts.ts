@@ -52,7 +52,9 @@ export const SHORTCUT_GROUPS: ShortcutGroup[] = [
     title: 'Edición',
     shortcuts: [
       { keys: ['doble clic'], action: 'Escribir el nombre de una figura o el texto de una flecha' },
-      { keys: ['Enter'], action: 'Terminar de escribir (Shift + Enter: nueva línea)' },
+      { keys: ['Enter'], action: 'En un texto o una forma: nueva línea. En el nombre de una figura UML: terminar (Shift + Enter: nueva línea)' },
+      { keys: ['Ctrl', 'Enter'], action: 'Terminar de escribir un texto o una forma (también clic fuera)' },
+      { keys: ['Ctrl', 'B'], action: 'Negrita mientras escribes (Ctrl + I: cursiva, Ctrl + U: subrayado)' },
       { keys: ['clic derecho'], action: 'Menú del lienzo: agregar artefactos o acciones del elemento' },
     ],
   },

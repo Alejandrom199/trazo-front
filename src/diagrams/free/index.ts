@@ -1,12 +1,12 @@
 import type { Diagram } from '@/core/model';
 import type { DiagramModule, EdgeKind } from '@/core/registry';
 import { narrateRelations } from '@/diagrams/shared/simpleModule';
-import { FreeArtifact as F } from './artifactTypes';
 import { freeArtifacts } from './artifacts';
 import { borrowTools } from './borrowedTools';
 import { initialFreeEdge, resolveFreeConnection, type ToolSource } from './connections';
 import { freeGuide } from './guide';
 import { freeEdgeKinds, freeNodeKinds } from './nodeKinds';
+import { FREE_ATTACHMENT_TOOLS, FREE_QUICK_TOOLS } from './shortcutTools';
 import { freeTemplates } from './templates';
 
 /**
@@ -32,11 +32,8 @@ export function createFreeModule(otherModules: readonly DiagramModule[]): Diagra
     narrate: narrateRelations,
     templates: freeTemplates({ nodeKinds, resolveConnection, initialEdge }),
     borrowedTools: borrowed.map((catalog) => catalog.group),
-    quickTools: [{ artifactType: F.equation, label: 'Nueva ecuación' }],
-    attachmentTools: [
-      { artifactType: F.equation, label: 'Ecuación' },
-      { artifactType: F.text, label: 'Texto' },
-    ],
+    quickTools: FREE_QUICK_TOOLS,
+    attachmentTools: FREE_ATTACHMENT_TOOLS,
     guide: freeGuide,
   };
 }

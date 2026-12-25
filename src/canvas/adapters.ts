@@ -37,7 +37,11 @@ const EDGE_COLOR_SELECTED = 'var(--color-accent)';
 const ARROW_MARKERS: Record<Exclude<ArrowHead, 'hollow'>, MarkerType> = { filled: MarkerType.ArrowClosed, open: MarkerType.Arrow };
 export const HOLLOW_TRIANGLE_MARKER = 'trazo-triangle-hollow';
 /** La punta hueca de cada color: un marcador no puede tomar el color de su línea en todos los navegadores. */
-export const hollowMarkerId = (colorId?: string) => (colorId ? `${HOLLOW_TRIANGLE_MARKER}-${colorId}` : HOLLOW_TRIANGLE_MARKER);
+/** El id del <marker> de ese color. Un color escrito a mano trae símbolos (#, paréntesis) que no caben en una referencia url(#…). */
+export const hollowMarkerId = (colorId?: string) => (colorId ? `${HOLLOW_TRIANGLE_MARKER}-${colorId.replace(/[^a-z0-9]+/g, '_')}` : HOLLOW_TRIANGLE_MARKER);
+
+/** Las flechas van en la capa 0; lo de fondo, justo debajo. */
+const BEHIND_EDGES = -1;
 
 export function toFlowNodes(
   diagram: Diagram,
@@ -73,6 +77,8 @@ export function toFlowNodes(
       // medirlos: parpadeaban al arrastrar un vértice. El tamaño ya lo fija el modelo.
       measured: { width: node.size.width, height: node.size.height },
       parentId: node.parentId ?? undefined,
+      // React Flow dibuja las flechas antes que las figuras: sin esto, un área de color las taparía.
+      ...(module.nodeKinds[node.artifactType]?.layer === 'back' ? { zIndex: BEHIND_EDGES } : {}),
       selected: selected.has(node.id),
       ...(isMerged(node) ? { selectable: false } : {}),
       connectable: module.nodeKinds[node.artifactType]?.connectable ?? false,

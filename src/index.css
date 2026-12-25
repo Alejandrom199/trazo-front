@@ -205,8 +205,8 @@ select {
 
 /* Texto o ecuación enlazado y encima de su figura: forman una sola pieza, así que el ratón
    llega a la figura. Mientras se escribe en él, sí recibe el ratón. */
-.react-flow__node.trazo-merged:not(:has(textarea)),
-.react-flow__node.trazo-merged:not(:has(textarea)) .react-flow__handle {
+.react-flow__node.trazo-merged:not(:has(textarea, [contenteditable='true'])),
+.react-flow__node.trazo-merged:not(:has(textarea, [contenteditable='true'])) .react-flow__handle {
   pointer-events: none !important;
 }
 
@@ -230,6 +230,21 @@ select {
 }
 
 /* Campo del editor de ecuaciones (MathLive), con los colores del tema. */
+.trazo-rich-text:empty::before {
+  content: attr(data-placeholder);
+  opacity: 0.5;
+}
+.trazo-rich-text b {
+  font-weight: 600;
+}
+.trazo-equation-chip {
+  display: inline-block;
+  padding: 0 2px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--color-accent) 12%, transparent);
+  cursor: pointer;
+}
+
 .trazo-math-field {
   display: block;
   min-height: 72px;
