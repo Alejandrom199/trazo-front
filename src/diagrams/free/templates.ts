@@ -1,28 +1,11 @@
-import { DEFAULT_EDGE_SHAPE, withRichText, type Diagram, type DiagramEdge, type RichRun, type Template } from '@/core/model';
-import type { DiagramModule } from '@/core/registry';
-import { createTemplateDraft } from '@/diagrams/shared/templateDraft';
+import type { Template } from '@/core/model';
 import { FreeArtifact as F } from './artifactTypes';
-
-type FreeTools = Pick<DiagramModule, 'nodeKinds' | 'resolveConnection'> & {
-  initialEdge: (diagram: Diagram, edgeType: string, sourceId: string, targetId: string) => Pick<DiagramEdge, 'label' | 'props'>;
-};
+import { motorControl } from './motorControlTemplate';
+import { createFreeBuilder as createBuilder, type FreeTools } from './templateBuilder';
 
 /** Ejemplos del diagrama libre. Las conexiones pasan por la misma decisión que usa el editor. */
 export function freeTemplates(tools: FreeTools): Template[] {
-  return [pythagoras(tools), ideaMap(tools), orderFlow(tools), annotatedScreen(tools), mixedArchitecture(tools)];
-}
-
-function createBuilder(tools: FreeTools) {
-  const draft = createTemplateDraft('free', tools.nodeKinds, 'f');
-  return {
-    node: draft.node,
-    build: draft.build,
-    connect(sourceId: string, targetId: string, label?: string): void {
-      const edgeType = draft.resolve(tools.resolveConnection, sourceId, targetId);
-      const initial = tools.initialEdge(draft.diagram, edgeType, sourceId, targetId);
-      draft.edge({ id: draft.nextId(), artifactType: edgeType, sourceId, targetId, guard: null, ...DEFAULT_EDGE_SHAPE, waypoints: [], ...initial, label: label ?? initial.label });
-    },
-  };
+  return [pythagoras(tools), ideaMap(tools), orderFlow(tools), annotatedScreen(tools), mixedArchitecture(tools), motorControl(tools)];
 }
 
 function pythagoras(tools: FreeTools): Template {
@@ -71,12 +54,7 @@ function orderFlow(tools: FreeTools): Template {
 }
 
 function annotatedScreen(tools: FreeTools): Template {
-  const { node, build } = createBuilder(tools);
-  /** Un nodo cuyo texto lleva formato o ecuaciones. */
-  const rich = (type: string, runs: readonly RichRun[], position: { x: number; y: number }, size: { width: number; height: number }, props: Record<string, unknown> = {}) => {
-    const text = withRichText({ label: '', props }, runs);
-    return node(type, text.label, position, { size, props: text.props });
-  };
+  const { node, rich, build } = createBuilder(tools);
   node(F.heading, 'Revisión de la pantalla de pago', { x: 0, y: 0 }, { size: { width: 470, height: 50 } });
   node(F.highlight, 'Cambia en esta versión', { x: 0, y: 90 }, { size: { width: 300, height: 290 } });
   node(F.window, 'Total: $ 120', { x: 30, y: 125 }, { size: { width: 240, height: 180 } });
