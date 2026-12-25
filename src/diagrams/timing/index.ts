@@ -27,12 +27,13 @@ function loanLike(
 ): SimpleTemplateSpec {
   return {
     id, name, description, difficulty, learningGoals: [T.lifeline, T.state, T.event, T.duration],
+    // Los estados van dentro de su línea (posiciones relativas a ella) y avanzan hacia la derecha, como el tiempo.
     nodes: [
-      { id: 't1', type: T.lifeline, label: labels.t1, position: { x: 0, y: 50 }, size: { width: 900, height: 120 } },
-      { id: 't2', type: T.state, label: labels.t2, position: { x: 80, y: 85 } },
-      { id: 't3', type: T.state, label: labels.t3, position: { x: 330, y: 85 }, size: { width: 260, height: 46 } },
-      { id: 't4', type: T.state, label: labels.t4, position: { x: 660, y: 85 } },
-      { id: 't5', type: T.state, label: labels.t5, position: { x: 370, y: 260 } },
+      { id: 't1', type: T.lifeline, label: labels.t1, position: { x: 0, y: 50 }, size: { width: 1060, height: 240 } },
+      { id: 't2', type: T.state, label: labels.t2, position: { x: 40, y: 170 }, parentId: 't1' },
+      { id: 't3', type: T.state, label: labels.t3, position: { x: 330, y: 170 }, size: { width: 260, height: 46 }, parentId: 't1' },
+      { id: 't4', type: T.state, label: labels.t4, position: { x: 700, y: 170 }, parentId: 't1' },
+      { id: 't5', type: T.state, label: labels.t5, position: { x: 830, y: 30 }, parentId: 't1' },
     ],
     edges: [
       { id: 'e1', type: T.event, sourceId: 't2', targetId: 't3', label: edgeLabels.e1 },
@@ -49,7 +50,7 @@ const templates: SimpleTemplateSpec[] = [
   }, { e1: 'aprobar', e2: 'día 15', e3: 'devolver', e4: '{15 días}' }),
   loanLike('timing.traffic-light', 'Semáforo', 'Verde, amarillo y rojo con duraciones conocidas en un ciclo.', 'básico', {
     t1: 'Semáforo', t2: 'Verde', t3: 'Amarillo: 3 s', t4: 'Rojo', t5: 'Verde',
-  }, { e1: 'temporizador', e2: '3 s', e3: '30 s', e4: '{ciclo}' }),
+  }, { e1: 'temporizador', e2: '3 s', e3: '30 s', e4: '{33 s}' }),
   loanLike('timing.session', 'Sesión de usuario', 'Una sesión pasa de activa a inactiva y expira tras media hora.', 'intermedio', {
     t1: 'Sesión', t2: 'Creada', t3: 'Activa: 0–30 min', t4: 'Inactiva', t5: 'Expirada',
   }, { e1: 'login', e2: 'sin actividad', e3: 'timeout', e4: '{30 min}' }),
@@ -60,13 +61,13 @@ const templates: SimpleTemplateSpec[] = [
     id: 'timing.device', name: 'Dispositivo IoT', description: 'Dos líneas temporales: sensor y radio, con solape de transmisión.', difficulty: 'avanzado', learningGoals: [T.lifeline, T.state, T.event],
     nodes: [
       { id: 'd1', type: T.lifeline, label: 'Sensor', position: { x: 0, y: 20 }, size: { width: 880, height: 110 } },
-      { id: 'd2', type: T.state, label: 'Reposo', position: { x: 60, y: 55 } },
-      { id: 'd3', type: T.state, label: 'Muestreo: 100 ms', position: { x: 280, y: 55 }, size: { width: 220, height: 46 } },
-      { id: 'd4', type: T.state, label: 'Listo', position: { x: 560, y: 55 } },
+      { id: 'd2', type: T.state, label: 'Reposo', position: { x: 60, y: 35 }, parentId: 'd1' },
+      { id: 'd3', type: T.state, label: 'Muestreo: 100 ms', position: { x: 340, y: 35 }, size: { width: 220, height: 46 }, parentId: 'd1' },
+      { id: 'd4', type: T.state, label: 'Listo', position: { x: 680, y: 35 }, parentId: 'd1' },
       { id: 'd5', type: T.lifeline, label: 'Radio', position: { x: 0, y: 200 }, size: { width: 880, height: 110 } },
-      { id: 'd6', type: T.state, label: 'Apagada', position: { x: 60, y: 235 } },
-      { id: 'd7', type: T.state, label: 'Transmitiendo', position: { x: 400, y: 235 }, size: { width: 220, height: 46 } },
-      { id: 'd8', type: T.state, label: 'Apagada', position: { x: 700, y: 235 } },
+      { id: 'd6', type: T.state, label: 'Apagada', position: { x: 60, y: 35 }, parentId: 'd5' },
+      { id: 'd7', type: T.state, label: 'Transmitiendo', position: { x: 340, y: 35 }, size: { width: 220, height: 46 }, parentId: 'd5' },
+      { id: 'd8', type: T.state, label: 'Apagada', position: { x: 680, y: 35 }, parentId: 'd5' },
     ],
     edges: [
       { id: 'e1', type: T.event, sourceId: 'd2', targetId: 'd3', label: 'despertar' },

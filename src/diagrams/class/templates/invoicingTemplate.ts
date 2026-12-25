@@ -30,7 +30,7 @@ b.relation(vat, tax, C.generalization);
 b.relation(excise, tax, C.generalization);
 b.relation(volume, discount, C.realization);
 b.relation(coupon, discount, C.realization);
-b.relation(note, tax);
+b.relation(note, tax, C.annotationLink);
 
 export const invoicingTemplate = b.build({
   id: 'class.invoicing',

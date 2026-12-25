@@ -37,7 +37,7 @@ b.relation(service, booking, C.dependency, '«crea»');
 b.relation(service, repository, C.dependency, '«use»');
 b.relation(sqlRepository, repository, C.realization);
 b.relation(mailer, observer, C.realization);
-b.relation(note, repository);
+b.relation(note, repository, C.annotationLink);
 
 export const layeredBookingTemplate = b.build({
   id: 'class.layered-booking',
