@@ -10,6 +10,7 @@ export * from './containerLayout';
 export * from './horizontalEdge';
 export * from './viewMetadata';
 export * from './edgeLabel';
+export * from './edgeLock';
 export * from './edgeSides';
 export * from './color';
 export * from './palette';

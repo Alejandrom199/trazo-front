@@ -82,7 +82,7 @@ export interface DiagramEdge {
   waypoints: Position[];
   /** Estilo del trazo; null = el que corresponde a su tipo de conexión. */
   lineStyle: LineStyle | null;
-  /** Propiedades específicas del tipo de conexión (p. ej. la altura de un mensaje). */
+  /** Propiedades específicas del tipo de conexión (p. ej. la altura de un mensaje) y su candado (edgeLock.ts). */
   props: Record<string, unknown>;
 }
 

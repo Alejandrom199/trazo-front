@@ -1,5 +1,5 @@
 import {
-  isEquationLabel, latexToText, readEdgeSide, textToLatex, withEdgeSides, withLabelFormat,
+  isEdgeFixed, isEquationLabel, latexToText, readEdgeSide, textToLatex, withEdgeSides, withLabelFormat,
   type Diagram, type DiagramEdge, type EdgeLabelFormat, type Position,
 } from '@/core/model';
 import type { DiagramModule } from '@/core/registry';
@@ -22,7 +22,7 @@ export function addWaypointAt(module: DiagramModule, edgeId: string, point: Posi
   const edge = diagram?.edges.find((candidate) => candidate.id === edgeId);
   const source = diagram?.nodes.find((node) => node.id === edge?.sourceId);
   const target = diagram?.nodes.find((node) => node.id === edge?.targetId);
-  if (!diagram || !edge || !source || !target || !acceptsWaypoints(module, edge.artifactType)) return;
+  if (!diagram || !edge || !source || !target || !acceptsWaypoints(module, edge.artifactType) || isEdgeFixed(diagram, edge)) return;
 
   const path = connectionPath(diagram, module, edge, nodeRect(diagram, source), nodeRect(diagram, target));
   // El tramo se elige con el punto exacto del clic; el vértice queda en la celda más cercana.

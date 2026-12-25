@@ -1,3 +1,4 @@
+import { withEdgeLock } from './edgeLock';
 import type { Diagram, DiagramEdge, DiagramNode, DiagramType, NodeGroup, Position } from './diagram';
 import { createGroupId } from './groups';
 import { isLooseEnd } from './looseEnds';
@@ -83,6 +84,7 @@ export function pasteClipboard(diagram: Diagram, clipboard: Clipboard, options: 
       sourceId: newIds.get(edge.sourceId)!,
       targetId: newIds.get(edge.targetId)!,
       waypoints: edge.waypoints.map((point) => ({ x: point.x + options.offset.x, y: point.y + options.offset.y })),
+      props: withEdgeLock(structuredClone(edge.props), false),
     }),
   );
   const taken = diagram.groups.map((group) => group.id);
