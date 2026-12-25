@@ -134,12 +134,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-25 16:44",
+        "commit": "c6d5a7f+",
         "huellas": {
           "debe": "f123ed4025",
           "archivos": {
-            "src/diagrams/free": "54864ce434",
+            "src/diagrams/free": "c1d582cfb1",
             "src/core/registry/borrowedTools.ts": "c38c888b51",
             "src/ui/palette": "71c59b40d1"
           }
@@ -1294,13 +1294,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Recorrido completo con script y revisión de la imagen",
+        "fecha": "2026-12-25 16:46",
+        "commit": "c6d5a7f+",
+        "nota": "Con el ejemplo «Red neuronal»: sin avisos, narración, PlantUML, Mermaid, JSON, PNG, SVG y recarga.",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/free": "54864ce434"
+            "src/diagrams/free": "c1d582cfb1"
           }
         }
       }
@@ -1316,12 +1316,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-25 16:44",
+        "commit": "c6d5a7f+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/free": "54864ce434",
+            "src/diagrams/free": "c1d582cfb1",
             "src/canvas": "24b4bf2f33"
           }
         }
@@ -1344,13 +1344,46 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:34",
-        "commit": "62f3655+",
+        "fecha": "2026-12-25 16:46",
+        "commit": "c6d5a7f+",
         "nota": "Claro y oscuro, sin avisos, PNG y SVG.",
         "huellas": {
           "debe": "8db8af8359",
           "archivos": {
-            "src/diagrams/free/motorControlTemplate.ts": "591d61b732",
+            "src/diagrams/free/motorControlTemplate.ts": "f2d866ad17",
+            "src/diagrams/free/nodes": "301f2a5f85",
+            "src/canvas/adapters.ts": "0fde48454e"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-16.3",
+      "titulo": "Ejemplo «Red neuronal»",
+      "debe": "Se abre sin avisos y se lee completo en tema claro y oscuro: las capas con todas sus uniones, la neurona con sus números, la curva de activación y el ciclo de aprendizaje.",
+      "pasos": [
+        "Abrir «Red neuronal» desde los ejemplos de Diagrama libre.",
+        "Mirar que no haya textos cortados, figuras encimadas ni uniones que falten entre capas.",
+        "Comprobar que los números de la nota «Con números» dan el resultado marcado en la curva.",
+        "Abrir «Problemas»: no debe haber avisos.",
+        "Exportarlo a PNG y a SVG, y mirarlo también en tema oscuro."
+      ],
+      "archivos": [
+        "src/diagrams/free/neuralNetworkTemplate.ts",
+        "src/diagrams/free/templateBuilder.ts",
+        "src/diagrams/free/nodes",
+        "src/canvas/adapters.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:46",
+        "commit": "c6d5a7f+",
+        "nota": "Claro y oscuro, sin avisos, PNG y SVG. Las cuentas cuadran: z = 0,7 y a = 0,67.",
+        "huellas": {
+          "debe": "92846a98d7",
+          "archivos": {
+            "src/diagrams/free/neuralNetworkTemplate.ts": "5fdebf7361",
+            "src/diagrams/free/templateBuilder.ts": "371d122c1e",
             "src/diagrams/free/nodes": "301f2a5f85",
             "src/canvas/adapters.ts": "0fde48454e"
           }

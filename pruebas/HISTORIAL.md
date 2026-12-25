@@ -201,3 +201,8 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-25 16:34 | TIP-16.2 | aprobado | 62f3655+ | Cambió: src/canvas/adapters.ts | Claro y oscuro, sin avisos, PNG y SVG. |
 | 2026-12-25 16:34 | PRY-04 | aprobado | 62f3655+ | Cambió: src/canvas/exportImage.ts | 8 imágenes. |
 | 2026-12-25 16:34 | CEL-03 | aprobado | 62f3655+ | Cambió: src/ui/palette | Navegador emulando un Pixel 7 a 390 px. |
+| 2026-12-25 16:44 | TIP-16.1 | aprobado | c6d5a7f+ | Cambió: src/diagrams/free |  |
+| 2026-12-25 16:44 | EDI-06 | aprobado | c6d5a7f+ | Cambió: src/diagrams/free |  |
+| 2026-12-25 16:46 | TIP-16 | aprobado | c6d5a7f+ | Cambió: src/diagrams/free | Con el ejemplo «Red neuronal»: sin avisos, narración, PlantUML, Mermaid, JSON, PNG, SVG y recarga. |
+| 2026-12-25 16:46 | TIP-16.2 | aprobado | c6d5a7f+ | Cambió: src/diagrams/free/motorControlTemplate.ts | Claro y oscuro, sin avisos, PNG y SVG. |
+| 2026-12-25 16:46 | TIP-16.3 | aprobado | c6d5a7f+ | Primera prueba | Claro y oscuro, sin avisos, PNG y SVG. Las cuentas cuadran: z = 0,7 y a = 0,67. |

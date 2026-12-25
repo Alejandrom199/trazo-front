@@ -1,11 +1,12 @@
 import type { Template } from '@/core/model';
 import { FreeArtifact as F } from './artifactTypes';
 import { motorControl } from './motorControlTemplate';
+import { neuralNetwork } from './neuralNetworkTemplate';
 import { createFreeBuilder as createBuilder, type FreeTools } from './templateBuilder';
 
 /** Ejemplos del diagrama libre. Las conexiones pasan por la misma decisión que usa el editor. */
 export function freeTemplates(tools: FreeTools): Template[] {
-  return [pythagoras(tools), ideaMap(tools), orderFlow(tools), annotatedScreen(tools), mixedArchitecture(tools), motorControl(tools)];
+  return [pythagoras(tools), ideaMap(tools), orderFlow(tools), annotatedScreen(tools), mixedArchitecture(tools), motorControl(tools), neuralNetwork(tools)];
 }
 
 function pythagoras(tools: FreeTools): Template {

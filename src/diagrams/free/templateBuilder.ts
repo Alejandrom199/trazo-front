@@ -6,6 +6,11 @@ export type FreeTools = Pick<DiagramModule, 'nodeKinds' | 'resolveConnection'> &
   initialEdge: (diagram: Diagram, edgeType: string, sourceId: string, targetId: string) => Pick<DiagramEdge, 'label' | 'props'>;
 };
 
+/** Fondo de cada área de un ejemplo: apenas un tinte, para que lo de encima se lea en tema claro y oscuro. */
+export const AREA_TINT = { gray: 'rgba(125, 125, 140, 0.08)', orange: 'rgba(235, 130, 40, 0.09)', blue: 'rgba(50, 120, 235, 0.08)' };
+
+export type FreeBuilder = ReturnType<typeof createFreeBuilder>;
+
 /** Lo que una flecha puede cambiar de como nacería en el editor. */
 type EdgeOverrides = Partial<Pick<DiagramEdge, 'artifactType' | 'routing' | 'waypoints' | 'props'>> & { sides?: EdgeSides };
 
