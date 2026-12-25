@@ -1,11 +1,12 @@
 import { faArrowRight, faFolderPlus, faPenRuler, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { openScratchCanvas } from '@/core/persistence/scratchCanvas';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { Logo } from '@/ui/brand/Logo';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
+import { pickTrazoFile } from '@/ui/files/pickTrazoFile';
 import { useUiStore } from '@/ui/uiStore';
 
 const ui = () => useUiStore.getState();
@@ -20,6 +21,7 @@ export function WelcomeDialog() {
   // Solo hay algo que retomar si lo abierto está guardado: un lienzo rápido recién creado no.
   const canContinue = usePersistenceStore((state) => state.summaries.some((summary) => summary.id === diagram?.id));
   const dialogRef = useRef<HTMLDivElement>(null);
+  const [importProblem, setImportProblem] = useState<string | null>(null);
   const close = useCallback(() => ui().setWelcomeOpen(false), []);
   useDialogBehavior(isOpen, dialogRef, close);
   if (!isOpen) return null;
@@ -28,6 +30,15 @@ export function WelcomeDialog() {
     close();
     action();
   };
+
+  function importFile() {
+    pickTrazoFile(({ ok, message }) => {
+      setImportProblem(ok ? null : message);
+      if (!ok) return;
+      close();
+      ui().showNotice(message);
+    });
+  }
 
   return (
     <div className="motion-backdrop fixed inset-0 z-50 flex overflow-y-auto bg-black/40 p-4 backdrop-blur-[2px]" onMouseDown={(event) => event.target === event.currentTarget && close()}>
@@ -46,6 +57,8 @@ export function WelcomeDialog() {
         <div className="mt-5 flex flex-col gap-1 border-t border-line pt-4">
           {canContinue && <Shortcut label={`Continuar con «${diagram?.name || 'Sin título'}»`} onClick={close} />}
           <Shortcut label="Elegir un tipo de diagrama, uno guardado o un ejemplo" onClick={closeAnd(() => ui().setGalleryOpen(true))} />
+          <Shortcut label="Importar un proyecto o diagrama" onClick={importFile} />
+          {importProblem && <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-xs text-ink-900">{importProblem}</p>}
         </div>
       </div>
     </div>

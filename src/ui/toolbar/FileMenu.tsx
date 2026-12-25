@@ -1,13 +1,13 @@
 import { faChevronDown, faClockRotateLeft, faFileArrowDown, faFileCode, faFileImport, faFileImage, faFile, faFolderOpen, faPenRuler } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useState } from 'react';
 import { useDiagramImageExport, type ImageExportOptions } from '@/canvas/exportImage';
 import { isScratch, openScratchCanvas } from '@/core/persistence/scratchCanvas';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { diagramToText, hasNativeText, TEXT_FORMATS, type TextFormat } from '@/diagrams/shared/textExport';
 import { ExportDialog } from '@/ui/files/ExportDialog';
 import { diagramToJson, downloadText, downloadUrl, toFileName } from '@/ui/files/fileTransfer';
-import { importTrazoFile, TRAZO_FILE_ACCEPT } from '@/ui/files/importTrazoFile';
+import { pickTrazoFile } from '@/ui/files/pickTrazoFile';
 import { useUiStore } from '@/ui/uiStore';
 import { DropdownMenu, MenuItem, MenuSection } from './menu';
 import { openScreen } from '@/ui/navigation/route';
@@ -16,13 +16,12 @@ const current = () => useDiagramStore.getState().diagram;
 
 /**
  * Menú «Archivo»: lo del diagrama abierto. Crear o abrir otro, exportarlo
- * (imagen o .json) y el único «Importar…» de la app, que reconoce solo si el
- * archivo es un diagrama o un proyecto. Lo demás del proyecto vive en su menú.
+ * (imagen o .json) e «Importar…», que reconoce solo si el archivo es un diagrama
+ * o un proyecto. Lo demás del proyecto vive en su menú.
  */
 export function FileMenu() {
   const [busy, setBusy] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const exportImage = useDiagramImageExport();
   const showNotice = useUiStore((state) => state.showNotice);
 
@@ -65,13 +64,6 @@ export function FileMenu() {
     }
   }
 
-  async function importJson(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = ''; // permite volver a elegir el mismo archivo
-    if (!file) return;
-    showNotice(importTrazoFile(await file.text(), file.name));
-  }
-
   return (
     <>
       <DropdownMenu
@@ -92,7 +84,7 @@ export function FileMenu() {
             <MenuSection title="Diagrama">
               <MenuItem icon={faFolderOpen} label="Nuevo o abrir…" hint="En blanco, tus diagramas o un ejemplo" onClick={() => { close(); useUiStore.getState().setGalleryOpen(true); }} />
               <MenuItem icon={faPenRuler} label="Lienzo rápido" hint="Para dibujar algo de una vez; no se guarda" onClick={() => { close(); openScratchCanvas(); }} />
-              <MenuItem icon={faFileImport} label="Importar…" hint="Un diagrama (.json) o un proyecto completo (.trazo-project); se reconoce solo" onClick={() => { close(); fileInputRef.current?.click(); }} />
+              <MenuItem icon={faFileImport} label="Importar…" hint="Un diagrama (.json) o un proyecto completo (.trazo-project); se reconoce solo" onClick={() => { close(); pickTrazoFile(({ message }) => showNotice(message)); }} />
               <MenuItem icon={faClockRotateLeft} label="Versiones…" hint="Guarda una foto, compárala con lo actual o vuelve a ella" disabled={!current() || isScratch(current()?.id)} onClick={() => { close(); openScreen({ kind: 'versions' }); }} />
             </MenuSection>
             <MenuSection title="Exportar">
@@ -113,7 +105,6 @@ export function FileMenu() {
         )}
       </DropdownMenu>
       {exporting && <ExportDialog title={current()?.name ?? ''} onCancel={() => setExporting(false)} onExport={(options) => void exportAs(options)} />}
-      <input ref={fileInputRef} type="file" accept={TRAZO_FILE_ACCEPT} className="hidden" onChange={importJson} />
     </>
   );
 }

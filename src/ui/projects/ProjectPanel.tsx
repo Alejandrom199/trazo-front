@@ -4,13 +4,13 @@ import {
   faBookOpen,
   faDiagramProject,
   faFile,
+  faFileImport,
   faFolder,
   faFolderOpen,
   faLink,
   faMagnifyingGlass,
   faMap,
   faPlus,
-  faTrash,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -24,7 +24,9 @@ import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
 import { SAMPLE_PROJECT_NAME } from '@/diagrams/sampleProject';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
+import { pickTrazoFile } from '@/ui/files/pickTrazoFile';
 import { useUiStore } from '@/ui/uiStore';
+import { RemoveDiagramButton, RemoveDiagramConfirm } from './RemoveDiagram';
 import { openSampleProject, openSavedDiagram, openStoredProject, saveCurrentNow } from './projectActions';
 import { openScreen } from '@/ui/navigation/route';
 
@@ -55,6 +57,7 @@ function ProjectManager() {
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogBehavior(true, dialogRef, close);
   const [query, setQuery] = useState('');
+  const [importProblem, setImportProblem] = useState<string | null>(null);
   const [selection, setSelection] = useState<Selection>(() =>
     project ? { kind: 'project', id: project.id } : projects[0] ? { kind: 'project', id: projects[0].id } : { kind: 'new' });
 
@@ -64,6 +67,15 @@ function ProjectManager() {
   );
   const filtered = sorted.filter((item) => item.name.toLowerCase().includes(query.trim().toLowerCase()));
   const selected = selection.kind === 'project' ? projects.find((item) => item.id === selection.id) : undefined;
+
+  function importProject() {
+    pickTrazoFile(({ ok, message }) => {
+      setImportProblem(ok ? null : message);
+      if (!ok) return;
+      close();
+      ui().showNotice(message);
+    });
+  }
 
   // Si el elegido se borra, se pasa al abierto, al primero o al formulario.
   useEffect(() => {
@@ -90,6 +102,15 @@ function ProjectManager() {
             >
               <FontAwesomeIcon icon={faPlus} className="text-xs" /> Nuevo proyecto
             </button>
+            <button
+              type="button"
+              onClick={importProject}
+              title="Desde un archivo .trazo-project"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-medium text-ink-900 hover:border-accent/50 hover:text-accent"
+            >
+              <FontAwesomeIcon icon={faFileImport} className="text-xs" /> Importar proyecto
+            </button>
+            {importProblem && <p role="alert" className="rounded-lg bg-danger-soft px-3 py-2 text-xs text-ink-900">{importProblem}</p>}
             {projects.length > 4 && (
               <label className="flex items-center gap-2 rounded-lg border border-line bg-surface px-2.5 focus-within:border-accent">
                 <FontAwesomeIcon icon={faMagnifyingGlass} className="text-[11px] text-ink-400" />
@@ -220,6 +241,7 @@ function NewProjectForm({ onCreated, hasProjects }: { onCreated: () => void; has
 /** Detalle de un proyecto: nombre, cifras, cobertura por fase, diagramas por carpeta y acciones. */
 function ProjectDetail({ project, isOpen, summaries, onDone }: { project: DiagramProject; isOpen: boolean; summaries: DiagramSummary[]; onDone: () => void }) {
   const [name, setName] = useState(project.name);
+  const [removingId, setRemovingId] = useState<string | null>(null);
   const summaryOf = (id: string) => summaries.find((summary) => summary.id === id);
   const diagrams = project.diagramIds.map(summaryOf).filter((summary) => summary !== undefined);
   const covered = new Set(diagrams.map((summary) => PHASE_OF[summary.diagramType]));
@@ -319,19 +341,18 @@ function ProjectDetail({ project, isOpen, summaries, onDone }: { project: Diagra
                   {items.length > 0 && (
                     <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line">
                       {items.map((summary) => (
-                        <li key={summary.id} className="group flex items-center gap-3 px-3 py-2">
-                          <button type="button" onClick={() => openDiagram(summary.id)} className="min-w-0 flex-1 text-left">
-                            <span className="block truncate text-sm font-medium text-ink-900 group-hover:text-accent">{summary.name || 'Sin título'}</span>
-                            <span className="text-[11px] text-ink-400">{diagramRegistry.has(summary.diagramType) ? diagramRegistry.get(summary.diagramType).displayName : summary.diagramType}</span>
-                          </button>
-                          <button type="button" onClick={() => openDiagram(summary.id)} aria-label={`Abrir «${summary.name}»`} className="flex size-8 items-center justify-center rounded-md text-ink-400 opacity-0 hover:bg-raised hover:text-accent focus-visible:opacity-100 group-hover:opacity-100">
-                            <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="text-[11px]" />
-                          </button>
-                          {isOpen && (
-                            <button type="button" aria-label={`Quitar «${summary.name}» del proyecto`} title="Quitar del proyecto (el diagrama sigue guardado)" onClick={() => useProjectStore.getState().removeDiagram(summary.id)} className="flex size-8 items-center justify-center rounded-md text-ink-400 opacity-0 hover:bg-danger-soft hover:text-danger focus-visible:opacity-100 group-hover:opacity-100">
-                              <FontAwesomeIcon icon={faTrash} className="text-[11px]" />
+                        <li key={summary.id} className="px-3 py-2">
+                          <div className="group/diagram flex items-center gap-3">
+                            <button type="button" onClick={() => openDiagram(summary.id)} className="min-w-0 flex-1 text-left">
+                              <span className="block truncate text-sm font-medium text-ink-900 group-hover/diagram:text-accent">{summary.name || 'Sin título'}</span>
+                              <span className="text-[11px] text-ink-400">{diagramRegistry.has(summary.diagramType) ? diagramRegistry.get(summary.diagramType).displayName : summary.diagramType}</span>
                             </button>
-                          )}
+                            <button type="button" onClick={() => openDiagram(summary.id)} aria-label={`Abrir «${summary.name}»`} className="flex size-8 items-center justify-center rounded-md text-ink-400 opacity-0 hover:bg-raised hover:text-accent focus-visible:opacity-100 group-hover/diagram:opacity-100">
+                              <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="text-[11px]" />
+                            </button>
+                            <RemoveDiagramButton name={summary.name || 'Sin título'} onClick={() => setRemovingId(summary.id)} />
+                          </div>
+                          {removingId === summary.id && <RemoveDiagramConfirm project={project} diagramId={summary.id} name={summary.name || 'Sin título'} onDone={() => setRemovingId(null)} />}
                         </li>
                       ))}
                     </ul>
