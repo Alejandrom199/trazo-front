@@ -39,3 +39,36 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-24 | CEL-02 | falla | 255c9f9 | Auditoría inicial | La barra era más ancha que la pantalla |
 | 2026-12-24 | CEL-03 | aprobado | 255c9f9 | Auditoría inicial |  |
 | 2026-12-24 | SIN-01 | falla | 255c9f9 | Auditoría inicial | Quedaban en blanco las pantallas no visitadas antes, y las ecuaciones salían como código |
+| 2026-12-24 20:37 | SIN-02 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | SIN-01 | aprobado | a525c12 | Fallaba desde 255c9f9 |  |
+| 2026-12-24 20:37 | CEL-01 | aprobado | a525c12 | Fallaba desde 255c9f9 |  |
+| 2026-12-24 20:37 | CEL-02 | aprobado | a525c12 | Fallaba desde 255c9f9 |  |
+| 2026-12-24 20:37 | EDI-01 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | EDI-02 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | EDI-03 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | PRY-01 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | ARC-01 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | EDI-06 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | TXT-02 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | TXT-03 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-01 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-02 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-03 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-04 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-05 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | TXT-04 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | EDI-04 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | FLE-06 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:37 | EDI-05 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:38 | EDI-07 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:38 | EDI-08 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:38 | TXT-01 | aprobado | a525c12 | Primera prueba |  |
+| 2026-12-24 20:39 | TIP-04 | aprobado | a525c12 | Cambió: src/diagrams/shared/simpleModule.tsx |  |
+| 2026-12-24 20:39 | TIP-06 | aprobado | a525c12 | Cambió: src/diagrams/shared/simpleModule.tsx |  |
+| 2026-12-24 20:39 | TIP-12 | aprobado | a525c12 | Cambió: src/diagrams/shared/simpleModule.tsx |  |
+| 2026-12-24 20:39 | TIP-14 | aprobado | a525c12 | Fallaba desde 255c9f9 | Sin avisos y sin textos encimados |
+| 2026-12-24 20:39 | TIP-07 | aprobado | a525c12 | Fallaba desde 255c9f9 | El nombre ya va arriba. Las puntas huecas que faltan en la imagen se siguen en ARC-05 |
+| 2026-12-24 20:39 | CEL-03 | aprobado | a525c12 | Cambió: src/ui/layout/AppShell.tsx | En un navegador que simula un teléfono, a 390 px |
+| 2026-12-24 20:39 | ARC-05 | falla | a525c12 | Primera prueba | Las puntas huecas de «extends», «implements» y las extensiones de perfil no salen en PNG ni en SVG |
+| 2026-12-24 20:39 | TIP-01 | falla | a525c12 | Fallaba desde 255c9f9 | Ya no hay avisos, pero la nota de «Facturación con impuestos y descuentos» sale con el texto cortado |
+| 2026-12-24 20:39 | TIP-13 | falla | a525c12 | Cambió: src/diagrams/shared/simpleModule.tsx | El texto de la decisión se sale del rombo, y el inicio y el final salen como cajas vacías |

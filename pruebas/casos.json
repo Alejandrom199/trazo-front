@@ -23,7 +23,20 @@
         "src/ui/canvasMenu",
         "src/ui/templates/TemplateGallery.tsx",
         "src/canvas/placeArtifact.ts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "666fb0813c",
+          "archivos": {
+            "src/ui/canvasMenu": "3acedd8f16",
+            "src/ui/templates/TemplateGallery.tsx": "e0fc7a5c78",
+            "src/canvas/placeArtifact.ts": "080b0d1112"
+          }
+        }
+      }
     },
     {
       "id": "EDI-02",
@@ -32,7 +45,18 @@
       "prueba": "e2e/smoke.spec.ts > el inspector se ordena por alcance",
       "archivos": [
         "src/ui/inspector"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "bbb0394d86",
+          "archivos": {
+            "src/ui/inspector": "e72215ba75"
+          }
+        }
+      }
     },
     {
       "id": "EDI-03",
@@ -41,7 +65,18 @@
       "prueba": "e2e/smoke.spec.ts > la hoja de atajos se abre con ? y se cierra con Escape",
       "archivos": [
         "src/ui/shortcuts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "e6ddf9348b",
+          "archivos": {
+            "src/ui/shortcuts": "ac4cba379d"
+          }
+        }
+      }
     },
     {
       "id": "EDI-04",
@@ -51,7 +86,19 @@
       "archivos": [
         "src/ui/canvasMenu",
         "src/ui/artifacts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "494dfcdc6b",
+          "archivos": {
+            "src/ui/canvasMenu": "3acedd8f16",
+            "src/ui/artifacts": "81aa3b9f84"
+          }
+        }
+      }
     },
     {
       "id": "EDI-05",
@@ -61,7 +108,19 @@
       "archivos": [
         "src/ui/welcome",
         "src/core/persistence/scratchCanvas.ts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "e09b036662",
+          "archivos": {
+            "src/ui/welcome": "e793a3bc10",
+            "src/core/persistence/scratchCanvas.ts": "b27a181431"
+          }
+        }
+      }
     },
     {
       "id": "EDI-06",
@@ -72,7 +131,20 @@
         "src/diagrams/free",
         "src/core/registry/borrowedTools.ts",
         "src/ui/palette"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "f123ed4025",
+          "archivos": {
+            "src/diagrams/free": "e7ecbb0a7b",
+            "src/core/registry/borrowedTools.ts": "c38c888b51",
+            "src/ui/palette": "ce0c2c94f1"
+          }
+        }
+      }
     },
     {
       "id": "EDI-07",
@@ -82,7 +154,19 @@
       "archivos": [
         "src/core/registry/borrowedTools.ts",
         "src/ui/palette"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:38",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "fec9e2f08a",
+          "archivos": {
+            "src/core/registry/borrowedTools.ts": "c38c888b51",
+            "src/ui/palette": "ce0c2c94f1"
+          }
+        }
+      }
     },
     {
       "id": "EDI-08",
@@ -92,7 +176,19 @@
       "archivos": [
         "src/ui/explanation/ColorSwatches.tsx",
         "src/core/model/color.ts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:38",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "f6454769c5",
+          "archivos": {
+            "src/ui/explanation/ColorSwatches.tsx": "dc198eef09",
+            "src/core/model/color.ts": "7d57d241a3"
+          }
+        }
+      }
     },
     {
       "id": "TXT-01",
@@ -105,7 +201,22 @@
         "src/canvas/richTextDom.ts",
         "src/core/model/richText.ts",
         "src/ui/equations"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:38",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "022044d65e",
+          "archivos": {
+            "src/canvas/RichTextEditor.tsx": "affc4db2c8",
+            "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
+            "src/canvas/richTextDom.ts": "e04f8ddc0a",
+            "src/core/model/richText.ts": "b2589a46a0",
+            "src/ui/equations": "276fbc1407"
+          }
+        }
+      }
     },
     {
       "id": "TXT-02",
@@ -116,7 +227,20 @@
         "src/core/registry/attachments.ts",
         "src/canvas/attachmentActions.ts",
         "src/ui/equations"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "ffa600af4e",
+          "archivos": {
+            "src/core/registry/attachments.ts": "e7f921d389",
+            "src/canvas/attachmentActions.ts": "4541a02373",
+            "src/ui/equations": "276fbc1407"
+          }
+        }
+      }
     },
     {
       "id": "TXT-03",
@@ -127,7 +251,20 @@
         "src/ui/explanation/AttachmentField.tsx",
         "src/ui/explanation/AlignmentGrid.tsx",
         "src/core/registry/attachmentAlignment.ts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "cd82137fad",
+          "archivos": {
+            "src/ui/explanation/AttachmentField.tsx": "275c67cb74",
+            "src/ui/explanation/AlignmentGrid.tsx": "37a60b8a84",
+            "src/core/registry/attachmentAlignment.ts": "ef30e85b32"
+          }
+        }
+      }
     },
     {
       "id": "TXT-04",
@@ -138,7 +275,20 @@
         "src/ui/explanation/PropertyFields.tsx",
         "src/diagrams/shared/letterSpacing.ts",
         "src/core/store/diagramStore.ts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "650ee15d12",
+          "archivos": {
+            "src/ui/explanation/PropertyFields.tsx": "804c4bb381",
+            "src/diagrams/shared/letterSpacing.ts": "eafdbe43ff",
+            "src/core/store/diagramStore.ts": "d46e13c4be"
+          }
+        }
+      }
     },
     {
       "id": "FLE-01",
@@ -148,7 +298,19 @@
       "archivos": [
         "src/canvas/FlowEdgeView.tsx",
         "src/canvas/editEdgeAt.ts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "e9c00eeac1",
+          "archivos": {
+            "src/canvas/FlowEdgeView.tsx": "95249472d6",
+            "src/canvas/editEdgeAt.ts": "8eca5473fb"
+          }
+        }
+      }
     },
     {
       "id": "FLE-02",
@@ -158,7 +320,19 @@
       "archivos": [
         "src/canvas/looseEndActions.ts",
         "src/core/model/looseEnds.ts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "47102ef191",
+          "archivos": {
+            "src/canvas/looseEndActions.ts": "b1ace9fee3",
+            "src/core/model/looseEnds.ts": "7dd1276f5e"
+          }
+        }
+      }
     },
     {
       "id": "FLE-03",
@@ -170,7 +344,21 @@
         "src/canvas/edgeGeometry.ts",
         "src/canvas/edgeMarkers.ts",
         "src/ui/explanation/EdgeTypePicker.tsx"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "22e7734638",
+          "archivos": {
+            "src/canvas/edgeActions.ts": "e30615cc66",
+            "src/canvas/edgeGeometry.ts": "0e02f11b11",
+            "src/canvas/edgeMarkers.ts": "74c8f912eb",
+            "src/ui/explanation/EdgeTypePicker.tsx": "6488979a47"
+          }
+        }
+      }
     },
     {
       "id": "FLE-04",
@@ -181,7 +369,20 @@
         "src/canvas/looseEndActions.ts",
         "src/canvas/gridStore.ts",
         "src/canvas/useExactPointer.ts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "83f3217346",
+          "archivos": {
+            "src/canvas/looseEndActions.ts": "b1ace9fee3",
+            "src/canvas/gridStore.ts": "f1c3fcd9de",
+            "src/canvas/useExactPointer.ts": "a3afe78ed6"
+          }
+        }
+      }
     },
     {
       "id": "FLE-05",
@@ -192,7 +393,20 @@
         "src/ui/explanation/EdgeLabelField.tsx",
         "src/core/model/edgeLabel.ts",
         "src/ui/equations"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "644b69710c",
+          "archivos": {
+            "src/ui/explanation/EdgeLabelField.tsx": "6e07805c57",
+            "src/core/model/edgeLabel.ts": "cceb0a554a",
+            "src/ui/equations": "276fbc1407"
+          }
+        }
+      }
     },
     {
       "id": "FLE-06",
@@ -202,7 +416,19 @@
       "archivos": [
         "src/canvas/splitEdge.ts",
         "src/canvas/FlowEdgeView.tsx"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "3bbd2041ed",
+          "archivos": {
+            "src/canvas/splitEdge.ts": "ac2819e638",
+            "src/canvas/FlowEdgeView.tsx": "95249472d6"
+          }
+        }
+      }
     },
     {
       "id": "TIP-01",
@@ -220,13 +446,13 @@
       ],
       "ultima": {
         "resultado": "falla",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
-        "nota": "Dos ejemplos («Facturación con impuestos y descuentos» y «Reservas en capas») tenían una nota sin anclar",
+        "fecha": "2026-12-24 20:39",
+        "commit": "a525c12",
+        "nota": "Ya no hay avisos, pero la nota de «Facturación con impuestos y descuentos» sale con el texto cortado",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/class": "fc4a24a658"
+            "src/diagrams/class": "cfee2d16f1"
           }
         }
       }
@@ -300,13 +526,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-24 20:39",
+        "commit": "a525c12",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
             "src/diagrams/object": "96d2c825a2",
-            "src/diagrams/shared/simpleModule.tsx": "dda994a863"
+            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
           }
         }
       }
@@ -354,13 +580,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-24 20:39",
+        "commit": "a525c12",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
             "src/diagrams/composite": "d3292e20be",
-            "src/diagrams/shared/simpleModule.tsx": "dda994a863"
+            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
           }
         }
       }
@@ -381,15 +607,15 @@
         "src/diagrams/shared/simpleModule.tsx"
       ],
       "ultima": {
-        "resultado": "falla",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
-        "nota": "El nombre del perfil se encimaba con las figuras",
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:39",
+        "commit": "a525c12",
+        "nota": "El nombre ya va arriba. Las puntas huecas que faltan en la imagen se siguen en ARC-05",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/profile": "0686171cca",
-            "src/diagrams/shared/simpleModule.tsx": "dda994a863"
+            "src/diagrams/profile": "7e4e2c9971",
+            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
           }
         }
       }
@@ -515,13 +741,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-24 20:39",
+        "commit": "a525c12",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
             "src/diagrams/communication": "bf3f3f92f1",
-            "src/diagrams/shared/simpleModule.tsx": "dda994a863"
+            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
           }
         }
       }
@@ -542,14 +768,15 @@
         "src/diagrams/shared/simpleModule.tsx"
       ],
       "ultima": {
-        "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "resultado": "falla",
+        "fecha": "2026-12-24 20:39",
+        "commit": "a525c12",
+        "nota": "El texto de la decisión se sale del rombo, y el inicio y el final salen como cajas vacías",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
             "src/diagrams/interactionOverview": "8634d43695",
-            "src/diagrams/shared/simpleModule.tsx": "dda994a863"
+            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
           }
         }
       }
@@ -570,15 +797,15 @@
         "src/diagrams/shared/simpleModule.tsx"
       ],
       "ultima": {
-        "resultado": "falla",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
-        "nota": "Los seis ejemplos salían con avisos",
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:39",
+        "commit": "a525c12",
+        "nota": "Sin avisos y sin textos encimados",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/timing": "4f38370943",
-            "src/diagrams/shared/simpleModule.tsx": "dda994a863"
+            "src/diagrams/timing": "7b599d1eb4",
+            "src/diagrams/shared/simpleModule.tsx": "a24b3b6b39"
           }
         }
       }
@@ -875,7 +1102,19 @@
       "archivos": [
         "src/ui/files",
         "src/core/persistence/diagramFormat.ts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "aa32e86403",
+          "archivos": {
+            "src/ui/files": "63a4d261f6",
+            "src/core/persistence/diagramFormat.ts": "4968b9b1ab"
+          }
+        }
+      }
     },
     {
       "id": "ARC-02",
@@ -931,6 +1170,35 @@
       "pendiente": "Solo se comprobó que el archivo se genera"
     },
     {
+      "id": "ARC-05",
+      "titulo": "Puntas de flecha en la imagen",
+      "debe": "Las imágenes PNG y SVG muestran las mismas puntas de flecha que el lienzo, también las huecas.",
+      "pasos": [
+        "Abrir el ejemplo de clases «Facturación con impuestos y descuentos».",
+        "Exportarlo a PNG y a SVG.",
+        "Comparar las flechas «extends» e «implements» con las del lienzo."
+      ],
+      "archivos": [
+        "src/canvas/exportImage.ts",
+        "src/canvas/adapters.ts",
+        "src/canvas/DiagramCanvas.tsx"
+      ],
+      "ultima": {
+        "resultado": "falla",
+        "fecha": "2026-12-24 20:39",
+        "commit": "a525c12",
+        "nota": "Las puntas huecas de «extends», «implements» y las extensiones de perfil no salen en PNG ni en SVG",
+        "huellas": {
+          "debe": "bac0a1daf1",
+          "archivos": {
+            "src/canvas/exportImage.ts": "8836092093",
+            "src/canvas/adapters.ts": "d2a14aa7c4",
+            "src/canvas/DiagramCanvas.tsx": "cf50eed186"
+          }
+        }
+      }
+    },
+    {
       "id": "PRY-01",
       "titulo": "Direcciones de las pantallas",
       "debe": "Cada pantalla del proyecto tiene dirección y «Atrás» la cierra.",
@@ -938,7 +1206,19 @@
       "archivos": [
         "src/ui/navigation/route.ts",
         "src/ui/layout/AppShell.tsx"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "92c26b916c",
+          "archivos": {
+            "src/ui/navigation/route.ts": "dfe4aeadb4",
+            "src/ui/layout/AppShell.tsx": "19f1e56897"
+          }
+        }
+      }
     },
     {
       "id": "PRY-02",
@@ -1077,15 +1357,14 @@
         "src/ui/projects/ProjectMenu.tsx"
       ],
       "ultima": {
-        "resultado": "falla",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
-        "nota": "El nombre y «Guardar» se encimaban con los botones",
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
         "huellas": {
           "debe": "e69ee581a7",
           "archivos": {
-            "src/ui/layout/AppHeader.tsx": "48843f6735",
-            "src/ui/projects/ProjectMenu.tsx": "ab272f254b"
+            "src/ui/layout/AppHeader.tsx": "0f154301ab",
+            "src/ui/projects/ProjectMenu.tsx": "d7a9ff0e15"
           }
         }
       }
@@ -1102,17 +1381,16 @@
         "src/ui/useMediaQuery.ts"
       ],
       "ultima": {
-        "resultado": "falla",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
-        "nota": "La barra era más ancha que la pantalla",
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
         "huellas": {
           "debe": "ab2a0214f2",
           "archivos": {
-            "src/canvas/RichTextToolbar.tsx": "db168e5adc",
-            "src/canvas/RichTextEditor.tsx": "f0bad00166",
-            "src/canvas/DiagramCanvas.tsx": "d7913e8cd3",
-            "src/ui/useMediaQuery.ts": null
+            "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
+            "src/canvas/RichTextEditor.tsx": "affc4db2c8",
+            "src/canvas/DiagramCanvas.tsx": "cf50eed186",
+            "src/ui/useMediaQuery.ts": "c90e16f540"
           }
         }
       }
@@ -1131,14 +1409,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-24 20:39",
+        "commit": "a525c12",
+        "nota": "En un navegador que simula un teléfono, a 390 px",
         "huellas": {
           "debe": "ee90a0b40e",
           "archivos": {
             "src/ui/palette": "ce0c2c94f1",
             "src/canvas/placeArtifact.ts": "080b0d1112",
-            "src/ui/layout/AppShell.tsx": "4777b2b7fb"
+            "src/ui/layout/AppShell.tsx": "19f1e56897"
           }
         }
       }
@@ -1170,16 +1449,15 @@
         "vite.config.ts"
       ],
       "ultima": {
-        "resultado": "falla",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
-        "nota": "Quedaban en blanco las pantallas no visitadas antes, y las ecuaciones salían como código",
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
         "huellas": {
           "debe": "2caa42f390",
           "archivos": {
-            "public/sw.js": "56f3fa02ac",
-            "src/main.tsx": "aa6354a7df",
-            "vite.config.ts": "bf3db0c4d3"
+            "public/sw.js": "496a81363a",
+            "src/main.tsx": "2f14aa7a9c",
+            "vite.config.ts": "b261e84742"
           }
         }
       }
@@ -1192,7 +1470,19 @@
       "archivos": [
         "src/ui/layout/onDemand.tsx",
         "src/ui/layout/AppShell.tsx"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-24 20:37",
+        "commit": "a525c12",
+        "huellas": {
+          "debe": "6956085817",
+          "archivos": {
+            "src/ui/layout/onDemand.tsx": "216a000d32",
+            "src/ui/layout/AppShell.tsx": "19f1e56897"
+          }
+        }
+      }
     },
     {
       "id": "NAV-01",
