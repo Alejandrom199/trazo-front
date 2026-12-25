@@ -41,7 +41,7 @@ export function RichTextToolbar({ containerRef, node, kind, onInsertEquation, on
       // Que pulsar un botón no le quite el cursor al texto.
       onMouseDown={(event) => event.preventDefault()}
       onKeyDown={(event) => event.stopPropagation()}
-      className="nodrag nopan nowheel nokey glass-panel flex items-center gap-0.5 rounded-xl p-1"
+      className="nodrag nopan nowheel nokey glass-panel flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-xl p-1 max-md:bg-surface!"
     >
       {TEXT_FORMATS.map(({ mark, label, icon, command, key }) => (
         <ToolbarButton key={mark} label={key ? `${label} (Ctrl+${key.toUpperCase()})` : label} pressed={active.has(mark)} onClick={() => document.execCommand(command)}>
@@ -73,7 +73,7 @@ export function RichTextToolbar({ containerRef, node, kind, onInsertEquation, on
       <Divider />
       <button type="button" onClick={onInsertEquation} title="Insertar una ecuación en el cursor" className="flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-ink-600 hover:bg-raised hover:text-ink-900">
         <FontAwesomeIcon icon={faSquareRootVariable} />
-        Ecuación
+        <span className="max-[389px]:sr-only">Ecuación</span>
       </button>
       <button type="button" onClick={onDone} title="Guardar (Ctrl+Enter)" className="ml-0.5 h-8 rounded-lg bg-brand px-3 text-xs font-medium text-white">
         Listo
@@ -82,7 +82,7 @@ export function RichTextToolbar({ containerRef, node, kind, onInsertEquation, on
   );
 }
 
-const Divider = () => <span className="mx-1 h-5 w-px bg-line" aria-hidden />;
+const Divider = () => <span className="mx-1 h-5 w-px bg-line max-md:hidden" aria-hidden />;
 
 function ToolbarButton({ label, pressed, onClick, children }: { label: string; pressed?: boolean; onClick: () => void; children: ReactNode }) {
   return (

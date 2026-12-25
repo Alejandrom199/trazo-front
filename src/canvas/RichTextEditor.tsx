@@ -1,14 +1,19 @@
-import { NodeToolbar, Position } from '@xyflow/react';
+import { NodeToolbar, Position, useReactFlow, useStore } from '@xyflow/react';
 import { useEffect, useLayoutEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { readRichText, withRichText, type DiagramNode } from '@/core/model';
 import type { NodeKind } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
+import { PHONE_QUERY, useMediaQuery } from '@/ui/useMediaQuery';
 import { keepingAlignment } from './attachmentActions';
 import { useInlineEquationStore } from './inlineEquationStore';
 import { createEquationChip, domToRuns, paintEquationChip, runsToDom } from './richTextDom';
 import { RichTextToolbar } from './RichTextToolbar';
 import { TEXT_FORMATS } from './textFormat';
 import { useActiveModule } from './useActiveModule';
+
+/** Aire entre la barra anclada (teléfonos) y la figura que se escribe. */
+const DOCKED_GAP = 12;
 
 /** Sitio que necesita la barra encima de la figura; si no lo hay, va debajo. */
 const TOOLBAR_ROOM = 130;
@@ -25,6 +30,9 @@ export function RichTextEditor({ node, kind }: { node: DiagramNode; kind: NodeKi
   const finished = useRef(false);
   const [toolbarSide, setToolbarSide] = useState(Position.Top);
   const base = kind.richText?.base ?? {};
+  const isPhone = useMediaQuery(PHONE_QUERY);
+  const canvasTop = useStore((state) => state.domNode?.getBoundingClientRect().top ?? 0);
+  const { getViewport, setViewport } = useReactFlow();
 
   useLayoutEffect(() => {
     const element = field.current!;
@@ -36,6 +44,16 @@ export function RichTextEditor({ node, kind }: { node: DiagramNode; kind: NodeKi
     if (element.closest('.react-flow__node')!.getBoundingClientRect().top < TOOLBAR_ROOM) setToolbarSide(Position.Bottom);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al abrir: después manda lo que se va escribiendo
   }, []);
+
+  // La barra anclada va siempre arriba: si taparía la figura, el lienzo baja lo justo.
+  useLayoutEffect(() => {
+    if (!isPhone) return;
+    const figureTop = field.current!.closest('.react-flow__node')!.getBoundingClientRect().top;
+    const covered = toolbar.current!.getBoundingClientRect().bottom + DOCKED_GAP - figureTop;
+    if (covered <= 0) return;
+    const viewport = getViewport();
+    void setViewport({ ...viewport, y: viewport.y + covered });
+  }, [isPhone, getViewport, setViewport]);
 
   function finish(save: boolean) {
     if (finished.current) return;
@@ -129,6 +147,8 @@ export function RichTextEditor({ node, kind }: { node: DiagramNode; kind: NodeKi
     if (chip) editEquation(chip);
   }
 
+  const formatBar = <RichTextToolbar containerRef={toolbar} node={node} kind={kind} onInsertEquation={() => editEquation(null)} onDone={() => finish(true)} />;
+
   return (
     <>
       <div
@@ -149,9 +169,12 @@ export function RichTextEditor({ node, kind }: { node: DiagramNode; kind: NodeKi
         // nodrag, nopan, nowheel y nokey: React Flow no mueve, no hace zoom ni atiende el teclado aquí.
         className="trazo-rich-text nodrag nopan nowheel nokey w-full cursor-text break-words whitespace-pre-wrap outline-none select-text"
       />
-      <NodeToolbar nodeId={node.id} isVisible position={toolbarSide} offset={14}>
-        <RichTextToolbar containerRef={toolbar} node={node} kind={kind} onInsertEquation={() => editEquation(null)} onDone={() => finish(true)} />
-      </NodeToolbar>
+      {isPhone ? (
+        // Es más ancha que la pantalla: anclada al borde del lienzo se parte en filas y se ve entera.
+        createPortal(<div className="pointer-events-none fixed inset-x-2 z-30 flex justify-center *:pointer-events-auto" style={{ top: canvasTop + 8 }}>{formatBar}</div>, document.body)
+      ) : (
+        <NodeToolbar nodeId={node.id} isVisible position={toolbarSide} offset={14}>{formatBar}</NodeToolbar>
+      )}
     </>
   );
 }

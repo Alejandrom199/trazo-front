@@ -1,4 +1,5 @@
 import { ReactFlowProvider } from '@xyflow/react';
+import { useDiagramStore } from '@/core/store/diagramStore';
 import { DiagramCanvas } from '@/canvas/DiagramCanvas';
 import { CanvasContextMenu } from '@/ui/canvasMenu/CanvasContextMenu';
 import { EquationEditorHost } from '@/ui/equations/EquationEditorHost';
@@ -54,6 +55,7 @@ function LoadingLearn() {
 export function AppShell() {
   const notice = useUiStore((state) => state.notice);
   const artifactToolsVisible = useUiStore((state) => state.artifactToolsVisible);
+  const isWriting = useDiagramStore((state) => state.editingNodeId !== null);
   const route = useRoute();
   const inEditor = route.page === 'editor';
   // Las pantallas del proyecto viven en la URL (#/mapa, #/requisitos…): Atrás las cierra.
@@ -78,7 +80,8 @@ export function AppShell() {
                 <div className="relative">
                   <ArtifactsToggle />
                   {artifactToolsVisible && (
-                    <div className="absolute top-full left-0 mt-2">
+                    // En un teléfono la tira taparía la figura que se está escribiendo.
+                    <div className={`absolute top-full left-0 mt-2 ${isWriting ? 'max-md:hidden' : ''}`}>
                       <PalettePanel />
                     </div>
                   )}

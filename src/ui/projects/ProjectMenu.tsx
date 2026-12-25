@@ -62,7 +62,7 @@ function ActiveProjectMenu({ project }: { project: DiagramProject }) {
         <>
           <FontAwesomeIcon icon={faFolderOpen} className="text-[11px]" />
           <span className="hidden truncate md:inline">{project.name}</span>
-          <span className="rounded-full bg-surface px-1.5 text-[10px] text-accent">{project.diagramIds.length}</span>
+          <span className="hidden rounded-full bg-surface px-1.5 text-[10px] text-accent sm:inline">{project.diagramIds.length}</span>
           <FontAwesomeIcon icon={faChevronDown} className="text-[9px]" />
         </>
       )}

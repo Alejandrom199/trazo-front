@@ -22,6 +22,7 @@ import { absolutePosition, findContainerAt, isLooseEnd, PALETTE, readEdgeColor, 
 import { attachmentHost, attachTarget, displayName, isMagnetic, mergedHost, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { isTypingTarget } from '@/core/utils/typingTarget';
+import { INSPECTOR_SHEET_QUERY } from '@/ui/useMediaQuery';
 import { useUiStore } from '@/ui/uiStore';
 import { hollowMarkerId, toFlowEdges, toFlowNodes, type ArtifactFlowNode, type FlowEdge } from './adapters';
 import { ArtifactNodeView } from './ArtifactNodeView';
@@ -394,17 +395,39 @@ function openContextMenu(
  * Shift conserva la selección múltiple de React Flow.
  */
 function publishNodeClick(event: ReactMouseEvent, nodeId: string): void {
-  if (event.shiftKey) return;
+  // La barra de formato se dibuja fuera de la figura, pero React le hace llegar sus clics igual.
+  if (event.shiftKey || !event.currentTarget.contains(event.target as Node)) return;
   const edgeId = edgeOfLooseEnd(nodeId);
   if (edgeId) return publishEdgeClick(event, edgeId);
   store().setSelection({ nodeIds: [nodeId], edgeIds: [] });
-  useUiStore.getState().setInspectorTab('element');
+  showProperties(nodeId, event);
 }
 
 function publishEdgeClick(event: ReactMouseEvent, edgeId: string): void {
   if (event.shiftKey) return;
   store().setSelection({ nodeIds: [], edgeIds: [edgeId] });
-  useUiStore.getState().setInspectorTab('element');
+  showProperties(edgeId, event);
+}
+
+/** Lo que se espera un segundo toque antes de tomar el primero como un clic simple. */
+const DOUBLE_TAP_MS = 350;
+let pendingTap: number | undefined;
+
+/**
+ * Abre las propiedades del elemento. Donde el inspector tapa el lienzo, se espera por si viene un
+ * segundo toque: si no, lo recibiría el inspector y nunca se podría editar el texto.
+ */
+function showProperties(elementId: string, event: ReactMouseEvent): void {
+  const show = () => useUiStore.getState().setInspectorTab('element');
+  if (!window.matchMedia(INSPECTOR_SHEET_QUERY).matches) return show();
+  window.clearTimeout(pendingTap);
+  // El segundo toque edita el texto: no abre nada.
+  if (event.detail > 1) return;
+  pendingTap = window.setTimeout(() => {
+    const { selection, editingNodeId, editingEdgeId } = store();
+    const isStillSelected = [...selection.nodeIds, ...selection.edgeIds].includes(elementId);
+    if (isStillSelected && editingNodeId === null && editingEdgeId === null) show();
+  }, DOUBLE_TAP_MS);
 }
 
 /** Distancia en pantalla a la que una guía atrae al nodo: igual a cualquier zoom. */

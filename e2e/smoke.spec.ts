@@ -693,6 +693,7 @@ test('un texto lleva formato, saltos de línea con Enter y ecuaciones intercalad
   await page.getByRole('button', { name: 'Ecuación', exact: true }).click();
   const editor = page.getByRole('dialog', { name: 'Editor de ecuaciones' });
   await expect(editor).toBeVisible();
+  await expect(editor.locator('.trazo-math-field')).toBeFocused();
   await page.keyboard.type('x=2');
   await page.keyboard.press('Enter');
   await expect(editor).toHaveCount(0);

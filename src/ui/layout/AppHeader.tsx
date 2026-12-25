@@ -11,7 +11,8 @@ import { ProjectMenu } from '@/ui/projects/ProjectMenu';
 import { useUiStore } from '@/ui/uiStore';
 
 /**
- * Barra superior de toda la app, en una sola fila (el lienzo queda con todo el ancho):
+ * Barra superior de toda la app, en una sola fila (el lienzo queda con todo el ancho).
+ * En pantallas angostas el documento baja a una segunda fila: junto a los botones no cabe.
  *   izquierda: logo, menú Archivo y el documento (nombre, tipo, guardado);
  *   derecha: deshacer, la sección (Editor / Aprender) y el tema.
  *   Vista, zoom y cuadrícula viven en la barra inferior del lienzo.
@@ -21,8 +22,8 @@ export function AppHeader() {
   const inEditor = route.page === 'editor';
 
   return (
-    <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-surface px-2 sm:gap-3 sm:px-3">
-      <div className="size-8 shrink-0 overflow-hidden rounded-lg" title="Trazo Diagram">
+    <header className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-1 border-b border-line bg-surface px-2 sm:gap-x-3 sm:px-3 lg:flex-nowrap">
+      <div className="size-8 shrink-0 overflow-hidden rounded-lg max-[359px]:hidden" title="Trazo Diagram">
         <Logo size={32} />
       </div>
       {inEditor && <FileMenu />}
@@ -37,7 +38,7 @@ export function AppHeader() {
             <Divider />
           </>
         )}
-        <button type="button" onClick={() => useUiStore.getState().setCommandPaletteOpen(true)} aria-label="Buscar" aria-keyshortcuts="Control+K" className="flex size-11 items-center justify-center rounded-md text-ink-600 hover:bg-raised hover:text-ink-900 sm:hidden">
+        <button type="button" onClick={() => useUiStore.getState().setCommandPaletteOpen(true)} aria-label="Buscar" aria-keyshortcuts="Control+K" className="flex h-11 w-10 items-center justify-center rounded-md text-ink-600 hover:bg-raised hover:text-ink-900 sm:hidden">
           <FontAwesomeIcon icon={faMagnifyingGlass} />
         </button>
         <button type="button" onClick={() => useUiStore.getState().setCommandPaletteOpen(true)} className="hidden h-11 items-center rounded-md px-2 text-xs text-ink-400 hover:bg-raised hover:text-ink-900 sm:flex" aria-keyshortcuts="Control+K">
@@ -56,7 +57,7 @@ function DocumentTitle() {
   const renameDiagram = useDiagramStore((state) => state.renameDiagram);
   if (!diagram) return null;
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-2">
+    <div className="order-last flex min-w-0 basis-full items-center gap-2 pb-1.5 lg:order-none lg:flex-1 lg:basis-0 lg:pb-0">
       <input
         value={diagram.name}
         onChange={(event) => renameDiagram(event.target.value)}
@@ -185,7 +186,7 @@ function IconButton({ label, icon, disabled, onClick }: IconButtonProps) {
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="flex size-11 items-center justify-center rounded-md text-ink-600 hover:bg-raised hover:text-ink-900 disabled:pointer-events-none disabled:opacity-35"
+      className="flex h-11 w-10 items-center justify-center rounded-md text-ink-600 hover:bg-raised hover:text-ink-900 sm:w-11 disabled:pointer-events-none disabled:opacity-35"
     >
       <FontAwesomeIcon icon={icon} className="text-[13px]" />
     </button>
