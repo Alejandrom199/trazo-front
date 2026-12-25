@@ -7,7 +7,7 @@ const nodes = (page: Page) => page.locator('.react-flow__node');
 /** Un lienzo rápido con un rectángulo: lo que se perdería si la app se cayera. */
 async function drawOnScratch(page: Page) {
   await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /Ir directo al lienzo/ }).click();
   await palette(page).getByRole('button', { name: 'Formas', exact: true }).click();
   await page.getByRole('button', { name: 'Agregar Rectángulo al lienzo' }).click();
@@ -36,7 +36,7 @@ test.describe('app compilada', () => {
     await expect(page.locator('.react-flow__node .katex').first()).toBeVisible();
 
     // Recargar sin red abre la app, y el proyecto de ejemplo con sus pantallas también.
-    await page.reload();
+    await page.reload({ waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: /Elegir un tipo de diagrama/ }).click();
     await page.getByRole('button', { name: /Proyecto de ejemplo/ }).click();
     await expect(nodes(page).first()).toBeVisible();
@@ -69,4 +69,11 @@ test('si una pantalla no se puede cargar, avisa, deja reintentar y no se pierde 
   await notice.getByRole('button', { name: 'Reintentar' }).click();
   await expect(notice).toBeHidden();
   await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
+});
+
+test('con la fuente sin llegar, la app se dibuja igual', async ({ page }) => {
+  // La petición se queda en el aire, como con internet muy lento.
+  await page.route('https://fonts.googleapis.com/**', () => {});
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.getByRole('dialog', { name: '¿Qué quieres crear?' })).toBeVisible({ timeout: 25_000 });
 });

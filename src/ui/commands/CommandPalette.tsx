@@ -1,9 +1,11 @@
 import { useReactFlow } from '@xyflow/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { selectGroup } from '@/canvas/groupActions';
 import { useAddArtifactAtCenter } from '@/canvas/placeArtifact';
 import { useActiveModule } from '@/canvas/useActiveModule';
 import { diagramToJson, downloadText, toFileName } from '@/ui/files/fileTransfer';
 import { navigate, openScreen, useRoute } from '@/ui/navigation/route';
+import { pickTrazoFile } from '@/ui/files/pickTrazoFile';
 import { openSampleProject } from '@/ui/projects/projectActions';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { searchProject, type Diagram, type SearchHit } from '@/core/model';
@@ -114,6 +116,18 @@ export function CommandPalette() {
         });
       }
     }
+    for (const group of openDiagram?.groups ?? []) {
+      items.push({
+        id: `group:${group.id}`,
+        group: 'Grupos del diagrama',
+        label: group.name,
+        hint: `${group.id} · ${group.nodeIds.length} figuras`,
+        run: go(() => {
+          selectGroup(group.id);
+          void fitView({ nodes: group.nodeIds.map((id) => ({ id })), padding: 0.4, maxZoom: 1.2, duration: 300 });
+        }),
+      });
+    }
     for (const summary of summaries) {
       items.push({
         id: `saved:${summary.id}`,
@@ -151,6 +165,7 @@ export function CommandPalette() {
     }
     items.push(
       { id: 'new', group: 'Acciones', label: 'Nuevo diagrama', keywords: 'archivo galeria', run: go(() => useUiStore.getState().setGalleryOpen(true)) },
+      { id: 'import', group: 'Acciones', label: 'Importar un proyecto o un diagrama', keywords: 'archivo abrir trazo-project json cargar', run: go(() => pickTrazoFile(({ message }) => useUiStore.getState().showNotice(message))) },
       { id: 'validate', group: 'Acciones', label: 'Validar', keywords: 'problemas', run: go(() => useUiStore.getState().setInspectorTab('problems')) },
       { id: 'narrate', group: 'Acciones', label: 'Probar el diagrama', keywords: 'narración narrar explicar recorrido simular escenarios casos de prueba', run: go(() => useUiStore.getState().setInspectorTab('test')) },
       {
@@ -202,7 +217,7 @@ export function CommandPalette() {
       });
     }
     return items;
-  }, [addAtCenter, module, project, route.page, setOpen, summaries]);
+  }, [addAtCenter, fitView, module, openDiagram?.groups, project, route.page, setOpen, summaries]);
 
   const visible = [...filterCommands(commands, query), ...contentItems];
   const selected = visible[Math.min(cursor, Math.max(visible.length - 1, 0))];

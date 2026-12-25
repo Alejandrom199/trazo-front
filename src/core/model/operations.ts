@@ -44,11 +44,38 @@ export function updateEdge(diagram: Diagram, edgeId: string, patch: EdgePatch): 
 
 export function moveNodes(diagram: Diagram, moves: NodeMove[]): Diagram {
   const positionById = new Map(moves.map((move) => [move.id, move.position]));
-  return {
+  const moved = {
     ...diagram,
     nodes: diagram.nodes.map((node) => {
       const position = positionById.get(node.id);
       return position ? { ...node, position } : node;
+    }),
+  };
+  return diagram.edges.some((edge) => edge.waypoints.length > 0) ? carryWaypoints(diagram, moved) : moved;
+}
+
+/** Diferencia que solo es redondeo al sumar las posiciones de los contenedores. */
+const SAME_SHIFT = 0.01;
+
+/** Si los dos extremos de una flecha se movieron juntos, sus vértices van con ellos: el dibujo conserva su forma. */
+function carryWaypoints(before: Diagram, after: Diagram): Diagram {
+  const shiftOf = (nodeId: string): Position => {
+    const previous = before.nodes.find((node) => node.id === nodeId);
+    const current = after.nodes.find((node) => node.id === nodeId);
+    if (!previous || !current) return { x: 0, y: 0 };
+    const from = absolutePosition(before, previous);
+    const to = absolutePosition(after, current);
+    return { x: to.x - from.x, y: to.y - from.y };
+  };
+  return {
+    ...after,
+    edges: after.edges.map((edge) => {
+      if (edge.waypoints.length === 0) return edge;
+      const shift = shiftOf(edge.sourceId);
+      const other = shiftOf(edge.targetId);
+      const isStill = shift.x === 0 && shift.y === 0;
+      if (isStill || Math.abs(shift.x - other.x) > SAME_SHIFT || Math.abs(shift.y - other.y) > SAME_SHIFT) return edge;
+      return { ...edge, waypoints: edge.waypoints.map((point) => ({ x: point.x + shift.x, y: point.y + shift.y })) };
     }),
   };
 }

@@ -39,11 +39,11 @@ test('las pantallas del proyecto tienen dirección y Atrás las cierra', async (
   const requirements = page.getByRole('dialog').filter({ hasText: 'Requisitos' }).first();
   await expect(requirements).toBeVisible();
 
-  await page.goBack();
+  await page.goBack({ waitUntil: 'commit' });
   await expect(page).toHaveURL(/#\/$|\/$/);
   await expect(page.getByRole('dialog')).toHaveCount(0);
 
-  await page.goto('/#/mapa');
+  await page.goto('/#/mapa', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('dialog').first()).toBeVisible();
 });
 
@@ -593,7 +593,7 @@ test('la bienvenida deja ir directo al lienzo, que no se guarda hasta que se pid
   const continueSaved = welcome.getByRole('button', { name: /Continuar con «Lienzo rápido»/ });
   // Más que lo que tarda el guardado automático.
   await page.waitForTimeout(1500);
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(welcome).toBeVisible();
   await expect(continueSaved).toHaveCount(0);
 
@@ -604,7 +604,7 @@ test('la bienvenida deja ir directo al lienzo, que no se guarda hasta que se pid
   await page.getByRole('button', { name: /Sin guardar/ }).click();
   await expect(page.getByRole('button', { name: /Sin guardar/ })).toHaveCount(0);
   await page.waitForTimeout(500);
-  await page.reload();
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await continueSaved.click();
   await expect(nodes(page)).toHaveCount(1);
 });

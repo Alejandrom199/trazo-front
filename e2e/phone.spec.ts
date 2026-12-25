@@ -23,12 +23,12 @@ test('el encabezado no se encima en ningún ancho, con lienzo rápido o con proy
     }
   };
   await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /Ir directo al lienzo/ }).click();
   await check();
 
-  await page.goto('/');
-  await page.reload();
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /Elegir un tipo de diagrama/ }).click();
   await page.getByRole('button', { name: /Proyecto de ejemplo/ }).click();
   await expect(page.locator('.react-flow__node').first()).toBeVisible();
@@ -40,7 +40,7 @@ test.describe('en un teléfono', () => {
 
   test('la barra de formato se ve entera y no tapa la figura que se escribe', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: /Ir directo al lienzo/ }).tap();
     const palette = page.getByRole('complementary', { name: 'Artefactos' });
     await palette.getByRole('button', { name: 'Formas', exact: true }).tap();
@@ -112,11 +112,11 @@ test.describe('en un teléfono', () => {
       }
     };
     await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-    await page.goto('/');
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: /Ir directo al lienzo/ }).click();
     await flyoutFits('lienzo rápido');
 
-    await page.reload();
+    await page.reload({ waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: /Elegir un tipo de diagrama/ }).click();
     await page.getByRole('button', { name: /Proyecto de ejemplo/ }).click();
     await expect(page.locator('.react-flow__node').first()).toBeVisible();

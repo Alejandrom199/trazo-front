@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /** Abre la app sin el tutorial encima; la bienvenida queda a la vista. */
 export async function openWelcome(page: Page) {
   await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   return page.getByRole('dialog', { name: '¿Qué quieres crear?' });
 }
 
@@ -50,6 +50,27 @@ export async function drag(page: Page, from: Point, to: Point) {
   await page.mouse.move((from.x + to.x) / 2, (from.y + to.y) / 2, { steps: 5 });
   await page.mouse.move(to.x, to.y, { steps: 5 });
   await page.mouse.up();
+}
+
+export const boxOf = async (locator: Locator) => (await locator.boundingBox())!;
+export const centerOf = async (locator: Locator): Promise<Point> => {
+  const box = await boxOf(locator);
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+};
+
+/** Agrega una figura (nace en el centro del lienzo) y la lleva a su sitio tomándola de cerca de su borde de arriba. */
+export async function place(page: Page, category: string, tool: string, by: Point): Promise<Locator> {
+  const known = await nodes(page).evaluateAll((elements) => elements.map((element) => element.getAttribute('data-id')));
+  await addTool(page, category, tool);
+  await page.keyboard.press('Escape');
+  await expect(nodes(page)).toHaveCount(known.length + 1);
+  const ids = await nodes(page).evaluateAll((elements) => elements.map((element) => element.getAttribute('data-id')));
+  const node = page.locator(`.react-flow__node[data-id="${ids.find((id) => !known.includes(id))}"]`);
+  const before = await boxOf(node);
+  const grip = { x: before.x + before.width / 2, y: before.y + Math.min(before.height / 2, 24) };
+  await drag(page, grip, { x: grip.x + by.x, y: grip.y + by.y });
+  expect((await boxOf(node)).x, `${tool} se movió`).not.toBeCloseTo(before.x, 0);
+  return node;
 }
 
 /** Descarga el diagrama en ese formato y devuelve el contenido del archivo. */

@@ -6,15 +6,15 @@ import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
 import { createId } from '@/core/utils/id';
 import { downloadText, toFileName } from '@/ui/files/fileTransfer';
+import type { ImportResult } from '@/ui/files/importTrazoFile';
 import { writeBackupRecord } from './backupRecords';
 import { saveCurrentNow } from './projectActions';
 
 /**
- * Exportar e importar un proyecto completo (.trazo-project). Cada función
- * devuelve el aviso para el usuario: el éxito o por qué no se pudo.
+ * Exportar e importar un proyecto completo (.trazo-project).
  */
 
-/** Descarga el proyecto abierto con todos sus diagramas (guardando antes el abierto). */
+/** Descarga el proyecto abierto con todos sus diagramas (guardando antes el abierto). Devuelve por qué no se pudo, o null. */
 export function exportActiveProject(): string | null {
   const active = useProjectStore.getState().project;
   if (!active) return 'Primero crea o importa un proyecto.';
@@ -35,13 +35,15 @@ export function exportActiveProject(): string | null {
  * vínculos, relaciones) y los subprocesos, carpetas y requisitos se traducen
  * a ellos, para no chocar con lo que ya hay en el navegador.
  */
-export function importProjectText(text: string, fileName: string): string {
+export function importProjectText(text: string, fileName: string): ImportResult {
   const parsed = projectFromJson(text);
-  if (!parsed.ok) return `No se pudo importar «${fileName}»: ${parsed.error}`;
+  const failed = (reason: string): ImportResult => ({ ok: false, message: `No se pudo importar «${fileName}»: ${reason}` });
+  if (!parsed.ok) return failed(parsed.error);
   const unsupported = parsed.project.diagrams.find((diagram) => !diagramRegistry.has(diagram.diagramType));
-  if (unsupported) return `Trazo no conoce el tipo de diagrama «${unsupported.diagramType}».`;
+  if (unsupported) return failed(`Trazo no conoce el tipo de diagrama «${unsupported.diagramType}».`);
   const persistence = usePersistenceStore.getState();
-  if (!persistence.repository) return 'Este navegador no permite guardar un proyecto con varios diagramas.';
+  const { repository } = persistence;
+  if (!repository) return failed('este navegador no permite guardar un proyecto con varios diagramas.');
 
   const now = new Date().toISOString();
   const diagramIds = new Map(parsed.project.diagrams.map((diagram) => [diagram.id, createId()]));
@@ -55,8 +57,15 @@ export function importProjectText(text: string, fileName: string): string {
       return linked ? { ...node, props: withLinkedDiagram(node.props, diagramIds.get(linked) ?? null) } : node;
     }),
   }));
-  for (const diagram of diagrams) persistence.repository.save(diagram);
-  persistence.refresh();
+  try {
+    for (const diagram of diagrams) repository.save(diagram);
+  } catch {
+    // Todo o nada: sin espacio para el proyecto entero no se dejan diagramas sueltos.
+    for (const diagram of diagrams) repository.remove(diagram.id);
+    return failed('no queda espacio en el navegador para guardarlo.');
+  } finally {
+    persistence.refresh();
+  }
 
   useProjectStore.getState().openProject({
     id: createId(),
@@ -84,5 +93,5 @@ export function importProjectText(text: string, fileName: string): string {
     updatedAt: now,
   });
   useDiagramStore.getState().openDiagram(diagrams[0]!);
-  return `Se importó el proyecto «${parsed.project.name}» con ${diagrams.length} diagramas.`;
+  return { ok: true, message: `Se importó el proyecto «${parsed.project.name}» con ${diagrams.length} ${diagrams.length === 1 ? 'diagrama' : 'diagramas'}.` };
 }

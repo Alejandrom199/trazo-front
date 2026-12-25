@@ -55,6 +55,7 @@ export function createEmptyDiagram(input: NewDiagramInput, now: Date = new Date(
     description: input.description ?? '',
     nodes: [],
     edges: [],
+    groups: [],
     templateId: null,
     schemaVersion: CURRENT_SCHEMA_VERSION,
     createdAt: timestamp,

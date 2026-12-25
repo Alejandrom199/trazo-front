@@ -67,7 +67,7 @@ export function revisar(raiz, casos) {
     ...enCasos.filter((prueba) => !escritas.includes(prueba)).map((prueba) => `Caso con una prueba que no existe: ${prueba}`),
     ...casos.flatMap((caso) => [
       ...(caso.archivos.length === 0 ? [`${caso.id} no dice de qué archivos depende.`] : []),
-      ...caso.archivos.filter((ruta) => huellaDe(raiz, ruta) === null).map((ruta) => `${caso.id} depende de un archivo que no existe: ${ruta}`),
+      ...caso.archivos.filter((ruta) => !existsSync(join(raiz, ruta))).map((ruta) => `${caso.id} depende de un archivo que no existe: ${ruta}`),
       ...(esAutomatico(caso) === Boolean(caso.pasos) ? [`${caso.id} debe tener «prueba» o «pasos», solo uno.`] : []),
     ]),
   ];

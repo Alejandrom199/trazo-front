@@ -50,13 +50,13 @@ export function duplicate(module: DiagramModule, selection: ElementIds = store()
 function insert(module: DiagramModule, from: Clipboard, distance: number): void {
   const diagram = store().diagram;
   if (!diagram) return;
-  const { nodes, edges } = pasteClipboard(diagram, from, {
+  const { nodes, edges, groups } = pasteClipboard(diagram, from, {
     offset: { x: distance, y: distance },
     createId,
     // Los participantes de una secuencia comparten fila: la copia solo se corre a un lado.
     keepsRow: (node) => module.nodeKinds[node.artifactType]?.dragAxis === 'x',
   });
-  store().addElements(nodes, edges);
+  store().addElements(nodes, edges, groups);
 }
 
 /** Ctrl+C, Ctrl+X, Ctrl+V y Ctrl+D sobre el lienzo, salvo mientras se escribe en un campo. */

@@ -112,6 +112,14 @@ export function withoutDiagrams(project: ProjectContents, removed: ReadonlySet<s
   };
 }
 
+/** Cuántos vínculos (con otros diagramas, requisitos y casos de prueba) pierde el proyecto si se quita ese diagrama. */
+export function linksLostWithout(project: ProjectContents, diagramId: string): number {
+  const rest = withoutDiagrams(project, new Set([diagramId]));
+  if (!rest) return 0;
+  const count = ({ traceLinks, diagramRelations, requirementLinks, testCases }: ProjectContents) => traceLinks.length + diagramRelations.length + requirementLinks.length + testCases.length;
+  return count(project) - count(rest);
+}
+
 /** Un grupo de la barra lateral: una carpeta (o null, los diagramas sin carpeta) con sus diagramas en orden. */
 export interface FolderGroup {
   folder: ProjectFolder | null;

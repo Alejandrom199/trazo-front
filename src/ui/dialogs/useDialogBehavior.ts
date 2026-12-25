@@ -43,9 +43,17 @@ export function useDialogBehavior(active: boolean, ref: RefObject<HTMLElement | 
       }
     }
 
+    /** Si se quitó lo que tenía el foco, el foco cae en la página: las teclas siguen siendo del diálogo de encima. */
+    function onOrphanKey(event: KeyboardEvent) {
+      const isOnTop = [...document.querySelectorAll('[aria-modal="true"]')].at(-1) === root;
+      if (document.activeElement === document.body && isOnTop) onKey(event);
+    }
+
     root.addEventListener('keydown', onKey);
+    document.addEventListener('keydown', onOrphanKey);
     return () => {
       root.removeEventListener('keydown', onKey);
+      document.removeEventListener('keydown', onOrphanKey);
       previouslyFocused?.focus();
     };
   }, [active, ref]);

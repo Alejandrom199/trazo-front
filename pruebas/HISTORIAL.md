@@ -115,3 +115,45 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-24 21:06 | CEL-03 | aprobado | f028319+ | Cambió: src/ui/palette | A 390 px con pantalla táctil simulada |
 | 2026-12-24 21:09 | TIP-07.1 | aprobado | cf914db+ | Cambió: src/diagrams/profile |  |
 | 2026-12-24 21:10 | TIP-07 | aprobado | cf914db+ | Cambió: src/diagrams/profile | La extensión sale continua con punta rellena; vistos los seis ejemplos exportados |
+| 2026-12-25 13:37 | TIP-16.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-01.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-02.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-03.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-04.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-05.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-06.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-07.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-08.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-09.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-10.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-11.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-12.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-13.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-14.1 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | TIP-15.2 | aprobado | e810f26+ | Cambió: src/canvas |  |
+| 2026-12-25 13:37 | ARC-05 | aprobado | e810f26+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-25 13:37 | FLE-07 | falla | e810f26 | Se repitió sin cambios | ReferenceError: addTool is not defined |
+| 2026-12-25 13:37 | HER-06 | aprobado | e810f26+ | Primera prueba |  |
+| 2026-12-25 13:37 | HER-06.1 | aprobado | e810f26+ | Primera prueba |  |
+| 2026-12-25 13:37 | SIN-03 | aprobado | e810f26+ | Primera prueba |  |
+| 2026-12-25 13:37 | SIN-01 | falla | e810f26 | Se repitió sin cambios | Error: expect(received).toBe(expected) // Object.is equality |
+| 2026-12-25 13:37 | CEL-01 | aprobado | e810f26+ | Cambió: src/ui/projects/ProjectMenu.tsx |  |
+| 2026-12-25 13:37 | CEL-02 | aprobado | e810f26+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-25 13:37 | PRY-05.1 | aprobado | e810f26+ | Primera prueba |  |
+| 2026-12-25 13:37 | PRY-06 | aprobado | e810f26+ | Primera prueba |  |
+| 2026-12-25 13:37 | PRY-06.1 | aprobado | e810f26+ | Primera prueba |  |
+| 2026-12-25 13:37 | EDI-01 | aprobado | e810f26+ | Cambió: src/ui/canvasMenu |  |
+| 2026-12-25 13:37 | EDI-03 | aprobado | e810f26+ | Cambió: src/ui/shortcuts |  |
+| 2026-12-25 13:37 | PRY-01 | falla | e810f26 | Se repitió sin cambios | Test timeout of 30000ms exceeded. |
+| 2026-12-25 13:37 | ARC-01 | aprobado | e810f26+ | Cambió: src/ui/files, src/core/persistence/diagramFormat.ts |  |
+| 2026-12-25 13:37 | TXT-04 | aprobado | e810f26+ | Cambió: src/core/store/diagramStore.ts |  |
+| 2026-12-25 13:37 | EDI-04 | aprobado | e810f26+ | Cambió: src/ui/canvasMenu |  |
+| 2026-12-25 13:37 | EDI-05 | aprobado | e810f26+ | Cambió: src/ui/welcome |  |
+| 2026-12-25 14:08 | HER-01 | aprobado | e810f26+ | Cambió: src/ui/commands | También sale «Importar un proyecto o un diagrama». |
+| 2026-12-25 14:08 | HER-03 | aprobado | e810f26+ | Cambió: src/ui/layers |  |
+| 2026-12-25 14:08 | ARC-02 | aprobado | e810f26+ | Cambió: src/ui/versions, src/core/persistence/versionRepository.ts, src/core/model/diagramDiff.ts | La comparación también muestra los grupos. |
+| 2026-12-25 14:08 | PRY-05 | aprobado | e810f26+ | Cambió: src/ui/projects/projectTransfer.ts, src/ui/files/importTrazoFile.ts | Importado desde Proyectos: mismos 8 diagramas y carpetas. |
+| 2026-12-25 14:08 | HER-06.2 | aprobado | e810f26+ | Primera prueba | Navegador emulando un Pixel 7. |
+| 2026-12-25 14:11 | FLE-07 | aprobado | e810f26 | Fallaba desde e810f26 |  |
+| 2026-12-25 14:11 | SIN-01 | aprobado | e810f26+ | Fallaba desde e810f26 |  |
+| 2026-12-25 14:11 | PRY-01 | aprobado | e810f26 | Fallaba desde e810f26 |  |

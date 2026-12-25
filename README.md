@@ -95,6 +95,8 @@ Los colores se eligen de la paleta o se escriben a mano, por ejemplo `#7c3aed` o
 
 Un proyecto junta los diagramas de un mismo sistema y los relaciona entre sí. Tiene un mapa para ver cómo se conectan y una lista de requisitos que dice cuáles ya están cubiertos por el modelo. De ahí sale el documento ERS.
 
+Un proyecto se exporta en un solo archivo `.trazo-project` y se importa en otro navegador desde «Proyectos». Si un diagrama ya no va en el proyecto, quítalo desde la barra lateral: sigue guardado en «Tus diagramas».
+
 Si quieres ver uno ya armado, abre el proyecto de ejemplo, «Biblioteca Digital».
 
 ![Mapa del proyecto de ejemplo](docs/capturas/mapa-del-proyecto.png)
@@ -125,7 +127,7 @@ Guarda versiones de un diagrama y las compara. Exporta a PNG, SVG, PlantUML, Mer
     <td align="center" valign="top" width="33%">
       <img src="docs/calcomanias/app/seleccion.svg" alt="" width="84" /><br />
       <b>Selección</b><br />
-      Puntero, mano y un lápiz para encerrar varias figuras. Luego se alinean, copian o bloquean juntas.
+      Puntero, mano y un lápiz para encerrar varias figuras. Luego se alinean, copian o bloquean juntas. También se agrupan con un nombre, y cada grupo tiene un código corto para encontrarlo.
     </td>
     <td align="center" valign="top" width="33%">
       <img src="docs/calcomanias/app/capas.svg" alt="" width="84" /><br />
@@ -213,6 +215,8 @@ Con la tecla `?` sale la lista completa. Los que más se usan:
 | Doble clic | Escribir en una figura o en una flecha |
 | Ctrl + K | Buscar en el proyecto y en las acciones |
 | Ctrl + D | Duplicar |
+| Ctrl + G | Agrupar lo seleccionado |
+| Ctrl + Shift + G | Desagrupar |
 | Ctrl + Z | Deshacer |
 | V | Puntero |
 | H | Mano |

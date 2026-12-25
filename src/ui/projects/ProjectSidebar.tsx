@@ -20,6 +20,7 @@ import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import type { DiagramSummary } from '@/core/persistence/diagramRepository';
 import { useUiStore } from '@/ui/uiStore';
 import { addCurrentToProject, openSavedDiagram } from './projectActions';
+import { RemoveDiagramButton, RemoveDiagramConfirm } from './RemoveDiagram';
 
 /** Dónde caerá el diagrama que se arrastra: antes o después de otro, o dentro de una carpeta (null = sin carpeta). */
 type DropSpot = { kind: 'diagram'; targetId: string; after: boolean } | { kind: 'folder'; folderId: string | null };
@@ -41,6 +42,7 @@ export function ProjectSidebar() {
   const [dropSpot, setDropSpot] = useState<DropSpot | null>(null);
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(new Set());
   const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [removingId, setRemovingId] = useState<string | null>(null);
 
   if (!project || !open) return null;
   const summaryOf = (id: string) => summaries.find((summary) => summary.id === id);
@@ -131,7 +133,10 @@ export function ProjectSidebar() {
             onDrop={drop}
             onDragEnd={endDrag}
             onKeyDown={(event) => onItemKeyDown(event, summary.id, siblings)}
-          />
+            onRemove={() => setRemovingId(summary.id)}
+          >
+            {removingId === summary.id && <RemoveDiagramConfirm project={project} diagramId={summary.id} name={summary.name || 'Sin título'} onDone={() => setRemovingId(null)} />}
+          </DiagramItem>
         ))}
       </ul>
     );
@@ -308,9 +313,12 @@ interface DiagramItemProps {
   onDrop: (event: DragEvent<HTMLLIElement>) => void;
   onDragEnd: () => void;
   onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
+  onRemove: () => void;
+  /** La pregunta antes de quitarlo, cuando toca. */
+  children: ReactNode;
 }
 
-function DiagramItem({ summary, active, dragging, marker, onDragStart, onDragOver, onDrop, onDragEnd, onKeyDown }: DiagramItemProps) {
+function DiagramItem({ summary, active, dragging, marker, onDragStart, onDragOver, onDrop, onDragEnd, onKeyDown, onRemove, children }: DiagramItemProps) {
   return (
     <li
       draggable
@@ -322,7 +330,7 @@ function DiagramItem({ summary, active, dragging, marker, onDragStart, onDragOve
       onDragOver={onDragOver}
       onDrop={onDrop}
       onDragEnd={onDragEnd}
-      className={`relative ${dragging ? 'opacity-40' : ''}`}
+      className={`group/diagram relative ${dragging ? 'opacity-40' : ''}`}
     >
       {/* Línea que marca dónde caerá el diagrama arrastrado. */}
       {marker && <span aria-hidden className={`pointer-events-none absolute inset-x-1 h-0.5 rounded-full bg-accent ${marker === 'before' ? '-top-0.5' : '-bottom-0.5'}`} />}
@@ -332,7 +340,7 @@ function DiagramItem({ summary, active, dragging, marker, onDragStart, onDragOve
         onClick={() => openSavedDiagram(summary.id)}
         onKeyDown={onKeyDown}
         aria-current={active ? 'page' : undefined}
-        className={`group flex w-full cursor-grab items-start gap-2 rounded-lg px-2 py-2 text-left active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 ${
+        className={`group flex w-full cursor-grab items-start gap-2 rounded-lg py-2 pr-10 pl-2 text-left active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 ${
           active ? 'bg-accent-soft text-accent' : 'text-ink-600 hover:bg-raised hover:text-ink-900'
         }`}
       >
@@ -342,6 +350,8 @@ function DiagramItem({ summary, active, dragging, marker, onDragStart, onDragOve
           <span className={`block truncate text-[11px] ${active ? 'text-accent/75' : 'text-ink-400'}`}>{diagramRegistry.get(summary.diagramType).displayName}</span>
         </span>
       </button>
+      <RemoveDiagramButton name={summary.name || 'Sin título'} onClick={onRemove} className="absolute top-2 right-1" />
+      {children}
     </li>
   );
 }

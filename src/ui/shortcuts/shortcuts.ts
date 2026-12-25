@@ -44,6 +44,7 @@ export const SHORTCUT_GROUPS: ShortcutGroup[] = [
       { keys: ['Ctrl', 'X'], action: 'Cortar' },
       { keys: ['Ctrl', 'V'], action: 'Pegar' },
       { keys: ['Ctrl', 'D'], action: 'Duplicar' },
+      { keys: ['Ctrl', 'G'], action: 'Agrupar lo seleccionado (con Shift, desagrupar)' },
       { keys: ['Ctrl', '↑'], action: 'Traer adelante (con Shift, al frente)' },
       { keys: ['Ctrl', '↓'], action: 'Enviar atrás (con Shift, al fondo)' },
     ],

@@ -1,6 +1,6 @@
 import { useReactFlow } from '@xyflow/react';
 import { useRef, useState, type PointerEvent } from 'react';
-import type { Position } from '@/core/model';
+import { withWholeGroups, type Position } from '@/core/model';
 import { mergedHost, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { lassoSelection } from './lasso';
@@ -47,11 +47,10 @@ export function LassoLayer({ module }: { module: DiagramModule }) {
     if (!drawn || !diagram) return;
     const polygon = drawn.map((point) => screenToFlowPosition(point, { snapToGrid: false }));
     const found = lassoSelection(diagram, polygon, (type) => module.nodeKinds[type]?.isContainer ?? false, (node) => !mergedHost(module, diagram, node));
-    setSelection(
-      event.shiftKey
-        ? { nodeIds: [...new Set([...selection.nodeIds, ...found.nodeIds])], edgeIds: [...new Set([...selection.edgeIds, ...found.edgeIds])] }
-        : found,
-    );
+    const all = event.shiftKey
+      ? { nodeIds: [...new Set([...selection.nodeIds, ...found.nodeIds])], edgeIds: [...new Set([...selection.edgeIds, ...found.edgeIds])] }
+      : found;
+    setSelection({ ...all, nodeIds: withWholeGroups(diagram, all.nodeIds) });
   }
 
   const path = stroke?.points.map((point) => `${point.x - stroke.origin.x},${point.y - stroke.origin.y}`).join(' ');

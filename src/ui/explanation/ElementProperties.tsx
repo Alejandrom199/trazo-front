@@ -7,6 +7,7 @@ import { keepingAlignment } from '@/canvas/attachmentActions';
 import { canReverseEdge, hasDirection, reverseEdge } from '@/canvas/edgeActions';
 import { joinAt, segmentJoints, segmentsAt } from '@/canvas/splitEdge';
 import { DiagramLinkField } from '@/ui/projects/DiagramLinkField';
+import { GroupMembership } from '@/ui/selection/GroupField';
 import { UseCaseSheetField } from '@/ui/usecase/UseCaseSheetField';
 import { AttachmentField } from './AttachmentField';
 import { EdgeColorField } from './ColorSwatches';
@@ -33,6 +34,8 @@ export function NodeProperties({ node, diagram, module }: { node: DiagramNode; d
 
   return (
     <div className="space-y-4">
+      <GroupMembership diagram={diagram} nodeId={node.id} />
+
       {kind?.hasLabel && (
         <LabelField node={node} kind={kind} />
       )}

@@ -40,7 +40,7 @@ interface ProjectState {
   /** Renombra el proyecto abierto, o el guardado con `projectId`. */
   renameProject: (name: string, projectId?: string) => void;
   addDiagram: (diagramId: string) => void;
-  removeDiagram: (diagramId: string) => void;
+  removeDiagram: (diagramId: string, projectId?: string) => void;
   /**
    * Quita de todos los proyectos los diagramas que ya no están guardados (p. ej. se
    * borraron desde «Tus diagramas»), con sus vínculos. `savedIds`: los ids guardados.
@@ -145,7 +145,12 @@ export const useProjectStore = create<ProjectState>()((set) => ({
     return commit(state.projects.map((project) => (project.id === target.id ? update(project, { name: trimmed }) : project)), state.project?.id ?? null);
   }),
   addDiagram: (diagramId) => set((state) => changeActive(state, (project) => (project.diagramIds.includes(diagramId) ? null : { diagramIds: [...project.diagramIds, diagramId] }))),
-  removeDiagram: (diagramId) => set((state) => changeActive(state, (project) => withoutDiagrams(project, new Set([diagramId])))),
+  removeDiagram: (diagramId, projectId) => set((state) => {
+    const target = state.projects.find((project) => project.id === (projectId ?? state.project?.id));
+    const remaining = target && withoutDiagrams(target, new Set([diagramId]));
+    if (!remaining) return state;
+    return commit(state.projects.map((project) => (project === target ? update(project, remaining) : project)), state.project?.id ?? null);
+  }),
   forgetMissingDiagrams: (savedIds) => set((state) => {
     let changed = false;
     const projects = state.projects.map((project) => {

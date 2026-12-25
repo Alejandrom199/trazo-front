@@ -2,6 +2,7 @@ import {
   faBullseye,
   faChevronDown,
   faFileArrowDown,
+  faFileImport,
   faFolderOpen,
   faFileLines,
   faMap,
@@ -12,6 +13,7 @@ import { coverageSummary, requirementCoverage, type DiagramProject } from '@/cor
 import { useProjectStore } from '@/core/store/projectStore';
 import { DropdownMenu, MenuItem, MenuSection } from '@/ui/toolbar/menu';
 import { useUiStore } from '@/ui/uiStore';
+import { pickTrazoFile } from '@/ui/files/pickTrazoFile';
 import { exportActiveProject } from './projectTransfer';
 import { useProjectDiagrams } from './useProjectDiagrams';
 import { openScreen } from '@/ui/navigation/route';
@@ -88,6 +90,7 @@ function ActiveProjectMenu({ project }: { project: DiagramProject }) {
           </MenuSection>
           <MenuSection title="Archivo del proyecto">
             <MenuItem icon={faFileArrowDown} label="Exportar proyecto (.trazo-project)" hint="Todo: diagramas, carpetas, vínculos y requisitos" onClick={() => { close(); exportFile(); }} />
+            <MenuItem icon={faFileImport} label="Importar otro proyecto…" hint="Desde un archivo .trazo-project; el abierto queda guardado" onClick={() => { close(); pickTrazoFile(({ message }) => ui().showNotice(message)); }} />
           </MenuSection>
           <MenuSection title="Gestionar">
             <MenuItem icon={faSliders} label="Proyectos…" hint="Cambiar, crear, renombrar o eliminar" aside={saved > 1 ? `${saved}` : undefined} onClick={() => { close(); ui().setProjectOpen(true); }} />

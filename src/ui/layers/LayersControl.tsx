@@ -1,13 +1,15 @@
-import { faAngleDown, faAngleUp, faAnglesDown, faAnglesUp, faChevronRight, faLayerGroup, faLock, faLockOpen, faXmark, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { faAngleDown, faAngleUp, faAnglesDown, faAnglesUp, faChevronRight, faLayerGroup, faLock, faLockOpen, faObjectGroup, faXmark, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useMemo, useState, type DragEvent, type MouseEvent } from 'react';
 import { drawOrder } from '@/canvas/adapters';
+import { selectGroup } from '@/canvas/groupActions';
 import { LAYER_SHORTCUTS, layerGroup, moveLayers, placeLayer } from '@/canvas/layerActions';
 import { useActiveModule } from '@/canvas/useActiveModule';
-import type { Diagram, DiagramNode, LayerMove } from '@/core/model';
+import { selectedGroup, type Diagram, type DiagramNode, type LayerMove } from '@/core/model';
 import type { DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { ArtifactFigure } from '@/ui/artifacts/ArtifactFigure';
+import { GroupCode } from '@/ui/selection/GroupField';
 
 /**
  * Botón flotante «Capas» y su panel: el orden en que se apilan los artefactos,
@@ -129,6 +131,8 @@ function LayersPanel({ module, empty, onClose }: { module: DiagramModule; empty:
         ))}
       </div>
 
+      {diagram && diagram.groups.length > 0 && <GroupList diagram={diagram} selectedIds={selection.nodeIds} />}
+
       {empty ? (
         <p className="px-3.5 py-4 text-xs text-ink-400">Aún no hay artefactos en el lienzo.</p>
       ) : (
@@ -192,6 +196,29 @@ function LayersPanel({ module, empty, onClose }: { module: DiagramModule; empty:
       )}
       <p className="border-t border-line/70 px-3.5 py-2 text-[11px] text-ink-400">Arriba, lo que está al frente. Arrastra una fila para reordenar.</p>
     </section>
+  );
+}
+
+/** Los grupos del diagrama por nombre y código; clic en uno lo selecciona entero. */
+function GroupList({ diagram, selectedIds }: { diagram: Diagram; selectedIds: string[] }) {
+  const current = selectedGroup(diagram, selectedIds);
+  return (
+    <ul aria-label="Grupos" className="max-h-32 shrink-0 overflow-y-auto border-b border-line/70 p-1.5">
+      {diagram.groups.map((group) => (
+        <li key={group.id}>
+          <button
+            type="button"
+            aria-pressed={group === current}
+            onClick={() => selectGroup(group.id)}
+            className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] ${group === current ? 'bg-accent-soft text-accent' : 'text-ink-600 hover:bg-raised'}`}
+          >
+            <FontAwesomeIcon icon={faObjectGroup} className="text-xs" />
+            <span className="min-w-0 flex-1 truncate">{group.name}</span>
+            <GroupCode id={group.id} />
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
