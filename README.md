@@ -37,9 +37,7 @@ Los demás comandos:
 
 ## Qué se puede hacer
 
-### Entrar y dibujar
-
-<img src="docs/calcomanias/dibujar.svg" alt="" width="96" align="right" />
+### <img src="docs/calcomanias/dibujar.svg" alt="" width="44" align="absmiddle" /> Entrar y dibujar
 
 Al abrir la app puedes ir directo al lienzo o crear un proyecto. El lienzo directo no se guarda hasta que le das a Guardar, así que sirve para rayar algo rápido y olvidarse.
 
@@ -55,9 +53,7 @@ flowchart LR
     E -->|Agregar al proyecto| D
 ```
 
-### Diagramas que conocen sus reglas
-
-<img src="docs/calcomanias/reglas.svg" alt="" width="96" align="right" />
+### <img src="docs/calcomanias/reglas.svg" alt="" width="44" align="absmiddle" /> Diagramas que conocen sus reglas
 
 En un diagrama de clases, de secuencia o de actividades, el editor solo deja unir lo que tiene sentido unir y te marca los errores mientras dibujas. También puede contarte el diagrama con palabras y, en algunos tipos, recorrerlo paso a paso.
 
@@ -74,17 +70,13 @@ Estos son los tipos que hay:
 
 ![Galería de tipos de diagrama](docs/capturas/galeria.png)
 
-### Diagrama libre
-
-<img src="docs/calcomanias/libre.svg" alt="" width="96" align="right" />
+### <img src="docs/calcomanias/libre.svg" alt="" width="44" align="absmiddle" /> Diagrama libre
 
 Aquí no hay reglas. Tiene figuras geométricas, símbolos de diagrama de flujo, globos, notas adhesivas, cotas, llaves y señales, y además puedes traer piezas de los otros diagramas.
 
 ![Diagrama de flujo de un pedido](docs/capturas/diagrama-de-flujo.png)
 
-### Texto, ecuaciones y colores
-
-<img src="docs/calcomanias/ecuaciones.svg" alt="" width="96" align="right" />
+### <img src="docs/calcomanias/ecuaciones.svg" alt="" width="44" align="absmiddle" /> Texto, ecuaciones y colores
 
 El texto admite negrita, cursiva, subrayado, tachado y alineación. También puedes meter una ecuación en medio de una frase; hay un editor con los símbolos, así que no hace falta saber LaTeX.
 
@@ -94,9 +86,7 @@ Los colores se eligen de la paleta o se escriben a mano, por ejemplo `#7c3aed` o
 
 ![Texto con formato y una ecuación](docs/capturas/texto-con-formato.png)
 
-### Proyectos
-
-<img src="docs/calcomanias/proyectos.svg" alt="" width="96" align="right" />
+### <img src="docs/calcomanias/proyectos.svg" alt="" width="44" align="absmiddle" /> Proyectos
 
 Un proyecto junta los diagramas de un mismo sistema y los relaciona entre sí. Tiene un mapa para ver cómo se conectan y una lista de requisitos que dice cuáles ya están cubiertos por el modelo. De ahí sale el documento ERS.
 
@@ -106,9 +96,7 @@ Si quieres ver uno ya armado, abre el proyecto de ejemplo, «Biblioteca Digital�
 
 ![Requisitos del proyecto de ejemplo](docs/capturas/requisitos.png)
 
-### Aprender
-
-<img src="docs/calcomanias/aprender.svg" alt="" width="96" align="right" />
+### <img src="docs/calcomanias/aprender.svg" alt="" width="44" align="absmiddle" /> Aprender
 
 Cada tipo de diagrama tiene una guía que explica para qué sirve, cuándo usarlo, cómo se lee y qué errores son comunes.
 
@@ -224,15 +212,11 @@ Con la tecla `?` sale la lista completa. Los que más se usan:
 | V | Puntero |
 | H | Mano |
 
-## Ojo con el guardado
-
-<img src="docs/calcomanias/guardado.svg" alt="" width="96" align="right" />
+## <img src="docs/calcomanias/guardado.svg" alt="" width="52" align="absmiddle" /> Ojo con el guardado
 
 Los diagramas se guardan solos, pero en el navegador. Si borras los datos del navegador, se pierden. Para tener una copia o pasarlos a otro equipo, expórtalos desde el menú Archivo.
 
-## Con qué está hecha
-
-<img src="docs/calcomanias/herramientas.svg" alt="" width="96" align="right" />
+## <img src="docs/calcomanias/herramientas.svg" alt="" width="52" align="absmiddle" /> Con qué está hecha
 
 | Herramienta | Para qué la uso |
 | --- | --- |
@@ -305,8 +289,6 @@ Las unitarias usan Vitest y las de navegador, Playwright con Edge. Si prefieres 
 npm run test:e2e -- --workers=3
 ```
 
-## Publicarlo
-
-<img src="docs/calcomanias/publicar.svg" alt="" width="96" align="right" />
+## <img src="docs/calcomanias/publicar.svg" alt="" width="52" align="absmiddle" /> Publicarlo
 
 `npm run build` genera un sitio estático en `dist/` que se puede subir a cualquier hosting. La app está publicada en Netlify, en [trazo-diagram.netlify.app](https://trazo-diagram.netlify.app/), con la configuración de `netlify.toml`.
