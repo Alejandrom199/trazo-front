@@ -32,6 +32,8 @@ const EXPORTING_CLASS = 'trazo-exporting';
 const MARGIN = 40;
 /** Píxeles por punto en el PNG: nítido en pantallas de alta densidad. */
 const PIXEL_RATIO = 2;
+/** Lo más que se espera a la fuente de la app antes de exportar sin ella. */
+const FONT_WAIT_MS = 3000;
 
 /**
  * Lo que no debe salir en la imagen: elementos de edición y lo marcado con
@@ -44,7 +46,7 @@ const isExportable = (element: HTMLElement) =>
 /**
  * Exporta TODO el diagrama (no solo lo visible) como PNG o SVG, recortado al
  * rectángulo que ocupan los nodos y las flechas. Etapas: limpiar selección y resaltados →
- * poner el tema del fondo elegido → capturar → restaurar el tema → enmarcar.
+ * esperar la fuente → poner el tema del fondo elegido → capturar → restaurar el tema → enmarcar.
  * Devuelve la imagen como data URL; descargarla es cosa de quien llama.
  */
 export function useDiagramImageExport() {
@@ -59,6 +61,7 @@ export function useDiagramImageExport() {
       useDiagramStore.getState().setSelection({ nodeIds: [], edgeIds: [] });
       useHighlightStore.getState().setHighlight(null);
 
+      await fontsReady();
       const root = document.documentElement;
       const previousTheme = root.dataset.theme;
       root.dataset.theme = options.background === 'dark' ? 'dark' : 'light';
@@ -71,9 +74,11 @@ export function useDiagramImageExport() {
         const margin = options.frame === 'none' ? MARGIN : options.padding;
         const width = Math.ceil(bounds.width + margin * 2);
         const height = Math.ceil(bounds.height + margin * 2);
+        // Con marco, el fondo lo pone el marco (redondeado); la captura va sin fondo para no asomar por las esquinas.
+        const background = options.background === 'transparent' || options.frame !== 'none' ? null : colors.background;
         const capture = {
-          // Con marco, el fondo lo pone el marco (redondeado); la captura va sin fondo para no asomar por las esquinas.
-          backgroundColor: options.background === 'transparent' || options.frame !== 'none' ? undefined : colors.background,
+          // En el SVG se movería junto con el diagrama y dejaría una parte sin fondo: ahí se pone aparte.
+          backgroundColor: options.format === 'png' ? (background ?? undefined) : undefined,
           width,
           height,
           pixelRatio: PIXEL_RATIO,
@@ -85,7 +90,7 @@ export function useDiagramImageExport() {
           filter: isExportable,
         };
         const image = options.format === 'png' ? await toPng(viewportElement, capture) : await toSvg(viewportElement, capture);
-        if (options.frame === 'none') return image;
+        if (options.frame === 'none') return options.format === 'svg' && background ? withSvgBackground(image, background) : image;
         const frame = frameLayout(width, height, options);
         return options.format === 'png' ? framePng(image, frame, colors) : frameSvg(image, frame, colors);
       } finally {
@@ -122,6 +127,13 @@ function withEdges(bounds: Bounds, viewportElement: HTMLElement): Bounds {
     bottom = Math.max(bottom, (rect.bottom - origin.top) / zoom);
   }
   return { x: left, y: top, width: right - left, height: bottom - top };
+}
+
+/** Pone el fondo como primera pieza del SVG capturado, del tamaño de toda la imagen. */
+export function withSvgBackground(dataUrl: string, color: string): string {
+  const svg = decodeURIComponent(dataUrl.slice(dataUrl.indexOf(',') + 1));
+  const withRect = svg.replace(/<svg[^>]*>/, (opening) => `${opening}<rect width="100%" height="100%" fill="${escapeXml(color)}"/>`);
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(withRect)}`;
 }
 
 interface ThemeColors {
@@ -222,6 +234,26 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 
 function escapeXml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/**
+ * La fuente llega después que la app (ver index.html). Si se capturara antes, el texto se
+ * mediría con la letra de reserva y se dibujaría con la definitiva, partido en dos líneas.
+ */
+async function fontsReady(): Promise<void> {
+  const load = async () => {
+    const pending = document.querySelector('link[rel="stylesheet"][media="print"]');
+    if (pending) {
+      await new Promise((resolve) => {
+        pending.addEventListener('load', resolve, { once: true });
+        pending.addEventListener('error', resolve, { once: true });
+      });
+    }
+    // Las letras se piden al pintar con la hoja ya puesta.
+    await nextFrames(2);
+    await document.fonts.ready;
+  };
+  await Promise.race([load(), new Promise((resolve) => window.setTimeout(resolve, FONT_WAIT_MS))]);
 }
 
 function nextFrames(count: number): Promise<void> {

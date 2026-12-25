@@ -184,7 +184,8 @@ function toMermaid(diagram: Diagram): string {
   const alias = ids(diagram);
   const byId = nodeById(diagram);
   const ref = (id: string) => alias.get(id) ?? id;
-  const title = ['---', `title: ${mermaidText(diagram.name) || 'Diagrama'}`, '---'];
+  // Entre comillas: el encabezado es YAML, y un nombre con dos puntos («Biblioteca: préstamos») no se podría leer.
+  const title = ['---', `title: ${JSON.stringify(mermaidText(diagram.name) || 'Diagrama')}`, '---'];
 
   switch (diagram.diagramType) {
     case 'class': {
