@@ -268,6 +268,8 @@ function SimpleShape({ node, selected, label, preview }: ArtifactNodeProps) {
   if (visual === 'timeLane') return <div className="relative size-full border-l-2 border-ink-400"><div className="absolute top-1/2 right-0 left-0 border-t border-dashed border-ink-400" />{!preview && <div className="absolute top-1 left-3 text-xs font-medium text-ink-900">{label}</div>}</div>;
   if (visual === 'stateBar') return <div className="relative size-full rounded-sm" style={{ border, background: 'var(--color-accent-soft)' }}>{!preview && <span className={centeredLabelClass}>{label}</span>}</div>;
   if (visual === 'frame') return <div className="relative size-full" style={{ border, background: 'color-mix(in oklch, var(--color-shape-fill) 30%, transparent)' }}><div className="absolute top-0 left-0 border-r border-b border-ink-400 px-3 py-1 text-xs font-semibold text-ink-900">{!preview && label}</div></div>;
-  const prefix = visual === 'profile' ? '«profile»' : visual === 'stereotype' ? '«stereotype»' : visual === 'interaction' ? 'ref' : '';
+  // Contiene estereotipos: su nombre va arriba, donde no lo tapan.
+  if (visual === 'profile') return <div className="size-full pt-1 text-center" style={{ border, background: SHAPE_FILL }}>{!preview && <><div className="text-[10px] text-ink-400">«profile»</div><div className="truncate px-3 text-[13px] text-ink-900">{label}</div></>}</div>;
+  const prefix = visual === 'stereotype' ? '«stereotype»' : visual === 'interaction' ? 'ref' : '';
   return <div className={`relative size-full ${visual === 'interaction' ? 'rounded-lg' : ''}`} style={{ border, background: SHAPE_FILL }}>{prefix && !preview && <div className="pt-1 text-center text-[10px] text-ink-400">{prefix}</div>}{!preview && <div className={`${centeredLabelClass} ${visual === 'object' ? 'underline underline-offset-4' : ''}`}>{label}</div>}</div>;
 }
