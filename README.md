@@ -1,0 +1,222 @@
+<h1 align="center">Trazo Diagram</h1>
+
+<p align="center">
+  <img src="docs/calcomanias/portada.svg" alt="El icono de Trazo entre figuras unidas con flechas" width="560" />
+</p>
+
+Trazo es un editor de diagramas que corre en el navegador. Sirve para hacer UML, modelos entidad-relación y dibujos libres con formas, texto y ecuaciones. No pide cuenta y no tiene servidor: lo que dibujas se queda en tu equipo.
+
+Puedes usarlo en **[trazo-diagram.netlify.app](https://trazo-diagram.netlify.app/)**.
+
+Hecho por [Saúl Maldonado](https://github.com/Alejandrom199).
+
+![Una pantalla comentada con globos, notas y una fórmula](docs/capturas/pantalla-comentada.png)
+
+## Cómo correrlo
+
+Hace falta Node 22.
+
+```bash
+git clone https://github.com/Alejandrom199/trazo-front.git
+cd trazo-front
+npm install
+npm run dev
+```
+
+Después abre la dirección que sale en la terminal, casi siempre `http://localhost:5173`.
+
+Los demás comandos:
+
+| Comando | Para qué |
+| --- | --- |
+| `npm run build` | Revisa los tipos y compila en `dist/` |
+| `npm run preview` | Abre lo que se compiló |
+| `npm run typecheck` | Revisa solo los tipos |
+| `npm test` | Pruebas unitarias |
+| `npm run test:e2e` | Pruebas en el navegador |
+
+## Qué se puede hacer
+
+### Entrar y dibujar
+
+<img src="docs/calcomanias/dibujar.svg" alt="" width="96" align="right" />
+
+Al abrir la app puedes ir directo al lienzo o crear un proyecto. El lienzo directo no se guarda hasta que le das a Guardar, así que sirve para rayar algo rápido y olvidarse.
+
+![Pantalla de bienvenida](docs/capturas/bienvenida.png)
+
+```mermaid
+flowchart LR
+    A([Abrir Trazo]) --> B{¿Qué quieres crear?}
+    B -->|Ir directo al lienzo| C[Lienzo rápido, sin guardar]
+    B -->|Un proyecto| D[Varios diagramas y requisitos]
+    B -->|Un tipo o un ejemplo| E[Un diagrama suelto]
+    C -->|Guardar| E
+    E -->|Agregar al proyecto| D
+```
+
+### Diagramas que conocen sus reglas
+
+<img src="docs/calcomanias/reglas.svg" alt="" width="96" align="right" />
+
+En un diagrama de clases, de secuencia o de actividades, el editor solo deja unir lo que tiene sentido unir y te marca los errores mientras dibujas. También puede contarte el diagrama con palabras y, en algunos tipos, recorrerlo paso a paso.
+
+Debajo de las piezas de cada diagrama hay una sección de herramientas generales, que son las mismas en todos: formas, texto, ecuaciones, anotaciones y flechas. Puedes usarlas para comentar encima sin que afecten la validación.
+
+![Diagrama de clases con las herramientas generales abiertas](docs/capturas/clases-con-generales.png)
+
+Estos son los tipos que hay:
+
+- Diagrama libre
+- UML de estructura: clases, componentes, despliegue, objetos, paquetes, estructura compuesta y perfiles
+- UML de comportamiento: casos de uso, actividades, máquina de estados, secuencia, comunicación, descripción general de la interacción y tiempos
+- Entidad-relación (MER)
+
+![Galería de tipos de diagrama](docs/capturas/galeria.png)
+
+### Diagrama libre
+
+<img src="docs/calcomanias/libre.svg" alt="" width="96" align="right" />
+
+Aquí no hay reglas. Tiene figuras geométricas, símbolos de diagrama de flujo, globos, notas adhesivas, cotas, llaves y señales, y además puedes traer piezas de los otros diagramas.
+
+![Diagrama de flujo de un pedido](docs/capturas/diagrama-de-flujo.png)
+
+### Texto, ecuaciones y colores
+
+<img src="docs/calcomanias/ecuaciones.svg" alt="" width="96" align="right" />
+
+El texto admite negrita, cursiva, subrayado, tachado y alineación. También puedes meter una ecuación en medio de una frase; hay un editor con los símbolos, así que no hace falta saber LaTeX.
+
+Enter baja de línea. Para terminar de escribir, haz clic fuera o pulsa Ctrl + Enter.
+
+Los colores se eligen de la paleta o se escriben a mano, por ejemplo `#7c3aed` o `rgba(124, 58, 237, 0.12)`.
+
+![Texto con formato y una ecuación](docs/capturas/texto-con-formato.png)
+
+### Proyectos
+
+<img src="docs/calcomanias/proyectos.svg" alt="" width="96" align="right" />
+
+Un proyecto junta los diagramas de un mismo sistema y los relaciona entre sí. Tiene un mapa para ver cómo se conectan y una lista de requisitos que dice cuáles ya están cubiertos por el modelo. De ahí sale el documento ERS.
+
+Si quieres ver uno ya armado, abre el proyecto de ejemplo, «Biblioteca Digital».
+
+![Mapa del proyecto de ejemplo](docs/capturas/mapa-del-proyecto.png)
+
+![Requisitos del proyecto de ejemplo](docs/capturas/requisitos.png)
+
+### Aprender
+
+<img src="docs/calcomanias/aprender.svg" alt="" width="96" align="right" />
+
+Cada tipo de diagrama tiene una guía que explica para qué sirve, cuándo usarlo, cómo se lee y qué errores son comunes.
+
+![Guía del diagrama de actividades](docs/capturas/aprender.png)
+
+### Otras cosas
+
+Guarda versiones de un diagrama y las compara. Exporta a PNG, SVG, PlantUML, Mermaid y JSON. Se puede instalar como aplicación y abre sin internet. Y tiene tema oscuro:
+
+![Diagrama de secuencia en tema oscuro](docs/capturas/secuencia-oscuro.png)
+
+## Atajos
+
+Con la tecla `?` sale la lista completa. Los que más se usan:
+
+| Atajo | Qué hace |
+| --- | --- |
+| Clic derecho | Buscar una pieza y agregarla ahí |
+| Doble clic | Escribir en una figura o en una flecha |
+| Ctrl + K | Buscar en el proyecto y en las acciones |
+| Ctrl + D | Duplicar |
+| Ctrl + Z | Deshacer |
+| V | Puntero |
+| H | Mano |
+
+## Ojo con el guardado
+
+<img src="docs/calcomanias/guardado.svg" alt="" width="96" align="right" />
+
+Los diagramas se guardan solos, pero en el navegador. Si borras los datos del navegador, se pierden. Para tener una copia o pasarlos a otro equipo, expórtalos desde el menú Archivo.
+
+## Herramientas que usé
+
+<img src="docs/calcomanias/herramientas.svg" alt="" width="96" align="right" />
+
+| Herramienta | Para qué la uso |
+| --- | --- |
+| [React 18](https://react.dev) | Toda la interfaz |
+| [TypeScript 7](https://www.typescriptlang.org) | El lenguaje de todo el proyecto |
+| [Vite 8](https://vite.dev) | Servidor de desarrollo y compilación |
+| [React Flow 12](https://reactflow.dev) | El lienzo: mover, conectar y hacer zoom |
+| [Zustand 5](https://zustand.docs.pmnd.rs) | El estado de la app |
+| [Tailwind CSS 4](https://tailwindcss.com) | Los estilos y el tema claro y oscuro |
+| [KaTeX](https://katex.org) | Mostrar las ecuaciones |
+| [MathLive](https://mathlive.io) | Escribir las ecuaciones |
+| [html-to-image](https://github.com/bubkoo/html-to-image) | Exportar a PNG y SVG |
+| [Font Awesome](https://fontawesome.com) | Los iconos |
+| [Vitest](https://vitest.dev) | Pruebas unitarias |
+| [Playwright](https://playwright.dev) | Pruebas en el navegador |
+
+## Por dentro
+
+```mermaid
+flowchart TB
+    ui["ui: paneles, diálogos y pantallas"]
+    canvas["canvas: el lienzo"]
+    diagrams["diagrams: una carpeta por tipo de diagrama"]
+    registry["core/registry: lo que debe tener cada tipo"]
+    store["core/store: diagrama abierto y deshacer"]
+    persistence["core/persistence: guardado y versiones"]
+    model["core/model: la lógica, sin React"]
+    browser[("IndexedDB")]
+
+    ui --> canvas
+    ui --> store
+    canvas --> registry
+    canvas --> store
+    diagrams --> registry
+    registry --> model
+    store --> model
+    persistence --> store
+    persistence --> browser
+```
+
+Cada tipo de diagrama es un módulo que declara sus piezas, qué se puede conectar con qué, sus reglas y sus ejemplos. El editor no sabe de clases ni de secuencias, solo usa lo que el módulo le da. Esto es lo que pasa al unir dos figuras:
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Lienzo
+    participant Modulo as Módulo del diagrama
+    participant Store
+    participant Guardado
+
+    Usuario->>Lienzo: une dos figuras
+    Lienzo->>Modulo: ¿se pueden conectar?
+    Modulo-->>Lienzo: sí, con este tipo de flecha
+    Lienzo->>Store: agrega la flecha
+    Store-->>Lienzo: diagrama actualizado
+    Store-->>Guardado: hubo un cambio
+```
+
+Para agregar un tipo nuevo:
+
+1. Pon su clave en `DiagramType` (`src/core/model/diagram.ts`) y su ficha en `src/core/model/umlTaxonomy.ts`.
+2. Crea su carpeta en `src/diagrams/`. La de `activity` sirve de guía.
+3. Agrégalo a la lista `NOTATIONS` de `src/diagrams/index.ts`.
+
+## Pruebas
+
+Las unitarias usan Vitest y las de navegador, Playwright con Edge. Si prefieres Chrome, pon `PW_CHANNEL=chrome`. Si alguna de navegador se cae por tiempo, baja los procesos:
+
+```bash
+npm run test:e2e -- --workers=3
+```
+
+## Publicarlo
+
+<img src="docs/calcomanias/publicar.svg" alt="" width="96" align="right" />
+
+`npm run build` genera un sitio estático en `dist/` que se puede subir a cualquier hosting. La app está publicada en Netlify, en [trazo-diagram.netlify.app](https://trazo-diagram.netlify.app/), con la configuración de `netlify.toml`.
