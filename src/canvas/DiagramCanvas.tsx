@@ -10,6 +10,7 @@ import {
   useStore,
   useStoreApi,
   useReactFlow,
+  ViewportPortal,
   type Connection,
   type EdgeChange,
   type IsValidConnection,
@@ -201,16 +202,17 @@ export function DiagramCanvas() {
   const finishAwayFromHandles = useCallback(
     (sourceId: string, side: EdgeSide | null, screen: { x: number; y: number }) => {
       const current = store().diagram;
-      if (!current || !module || !allowsLooseEnds(module)) return;
+      if (!current || !module) return;
       // Encima de un panel no hay lienzo donde dejarla.
       if (!document.elementFromPoint(screen.x, screen.y)?.closest('.react-flow')) return;
       const point = exactPointer({ clientX: screen.x, clientY: screen.y });
       const { source } = connectionEnds(module, current, sourceId, sourceId);
-      const under = connectableAt(module, current, point);
+      const under = connectableAt(module, current, point, source);
       if (under) {
-        if (under.id !== source) connectNodes(source, under.id, { source: side, target: null });
+        if (under.id !== source) connectNodes(source, under.id, { source: allowsLooseEnds(module) ? side : null, target: null });
         return;
       }
+      if (!allowsLooseEnds(module)) return;
       const created = addLooseEdge(module, current, source, looseEndSpot(module, current, [source], point, ALIGN_DISTANCE / getZoom(), visibleGridStep()), (type) => chosenEdgeType(module, type, useCanvasInteractionStore.getState().nextEdgeType), side);
       if (!created) return;
       store().applyChange(() => created.diagram);
@@ -329,15 +331,18 @@ export function DiagramCanvas() {
         maxZoom={2}
         zoomOnDoubleClick={false}
       >
-        <svg className="pointer-events-none absolute size-0" aria-hidden>
-          <defs>
-            {[null, ...PALETTE, ...customEdgeColors(diagram)].map((color) => (
-              <marker key={hollowMarkerId(color?.id)} id={hollowMarkerId(color?.id)} markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-                <path d="M1 1 11 6 1 11Z" style={{ fill: 'var(--color-board)', stroke: color?.css ?? 'var(--color-edge)' }} strokeWidth="1.3" strokeLinejoin="round" />
-              </marker>
-            ))}
-          </defs>
-        </svg>
+        {/* Dentro del viewport, que es lo que se captura al exportar: fuera, la imagen perdía las puntas huecas. */}
+        <ViewportPortal>
+          <svg className="pointer-events-none absolute size-0" aria-hidden>
+            <defs>
+              {[null, ...PALETTE, ...customEdgeColors(diagram)].map((color) => (
+                <marker key={hollowMarkerId(color?.id)} id={hollowMarkerId(color?.id)} markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+                  <path d="M1 1 11 6 1 11Z" style={{ fill: 'var(--color-board)', stroke: color?.css ?? 'var(--color-edge)' }} strokeWidth="1.3" strokeLinejoin="round" />
+                </marker>
+              ))}
+            </defs>
+          </svg>
+        </ViewportPortal>
         {grid.visible ? (
           <Background variant={BackgroundVariant.Lines} gap={grid.size} lineWidth={1} color="var(--color-line)" />
         ) : (

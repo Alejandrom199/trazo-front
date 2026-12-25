@@ -26,7 +26,7 @@ b.message(S.asyncMessage, app, log, 'anotarSalida(usuario)', 270);
 b.message(S.syncMessage, app, app, 'limpiarCaché()', 310);
 b.message(S.replyMessage, app, user, 'sesión cerrada', 380);
 
-b.note('La sesión deja de existir: nadie puede volver a usarla.', { x: 450, y: 130, width: 140, height: 70 }, session);
+b.note('La sesión deja de existir: nadie puede volver a usarla.', { x: 490, y: 125, width: 150, height: 98 }, session);
 
 export const logoutSequenceTemplate = b.build({
   id: 'sequence.logout',

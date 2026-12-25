@@ -1,4 +1,5 @@
 import {
+  faArrowLeft,
   faArrowRightLong,
   faBolt,
   faCircleDot,
@@ -39,6 +40,7 @@ import { useDiagramStore } from '@/core/store/diagramStore';
 import { ArtifactFigure } from '@/ui/artifacts/ArtifactFigure';
 import { EdgeFigure } from '@/ui/artifacts/EdgeFigure';
 import { ArtifactPopover } from '@/ui/explanation/ArtifactPopover';
+import { PHONE_QUERY, useMediaQuery } from '@/ui/useMediaQuery';
 import { useUiStore } from '@/ui/uiStore';
 
 /** Icono de cada categoría en la tira de herramientas; las que no estén aquí usan uno genérico. */
@@ -412,6 +414,11 @@ function FlyoutGroup({ title, name, startsOpen = false, children }: { title: str
 
 /** Alto que se deja libre abajo: ahí flota la barra de herramientas del lienzo, que taparía el final de la lista. */
 const TOOLBAR_CLEARANCE = 76;
+/** En un teléfono esa barra ocupa dos filas. */
+const PHONE_TOOLBAR_CLEARANCE = 144;
+/** Ancho del desplegable (w-72) y aire hasta el borde de la pantalla. */
+const FLYOUT_WIDTH = 288;
+const FLYOUT_MARGIN = 8;
 
 /**
  * Desplegable de una categoría junto al riel plegado, en vidrio. Se cierra con
@@ -437,17 +444,27 @@ function CategoryFlyout({ title, anchor, onClose, children }: { title: string; a
   }, [onClose]);
 
   const top = Math.max(12, Math.min(anchor.top, window.innerHeight - 360));
-  const maxHeight = `calc(100vh - ${top + TOOLBAR_CLEARANCE}px)`;
+  const isPhone = useMediaQuery(PHONE_QUERY);
+  const maxHeight = `calc(100dvh - ${top + (isPhone ? PHONE_TOOLBAR_CLEARANCE : TOOLBAR_CLEARANCE)}px)`;
+  // En un teléfono no cabe al lado: se corre sobre la tira de categorías y lleva un botón para volver a ella.
+  const left = Math.max(FLYOUT_MARGIN, Math.min(anchor.right + FLYOUT_MARGIN, window.innerWidth - FLYOUT_WIDTH - FLYOUT_MARGIN));
   return (
     <div
       ref={ref}
       role="group"
       aria-label={title}
-      className="glass-panel fixed z-40 flex w-72 flex-col rounded-xl p-1.5"
+      className="glass-panel fixed z-40 flex w-72 flex-col rounded-xl p-1.5 max-md:bg-surface!"
       // Las categorías largas se desplazan por dentro en vez de salirse de la ventana.
-      style={{ left: anchor.right + 8, top, maxHeight }}
+      style={{ left, top, maxHeight }}
     >
-      <h3 className="px-2 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-400">{title}</h3>
+      <div className="flex items-center">
+        {isPhone && (
+          <button type="button" onClick={onClose} aria-label="Volver a las categorías" className="flex size-11 shrink-0 items-center justify-center rounded-lg text-ink-600 hover:bg-raised">
+            <FontAwesomeIcon icon={faArrowLeft} className="text-sm" />
+          </button>
+        )}
+        <h3 className="px-2 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-400 max-md:p-0">{title}</h3>
+      </div>
       {/* Se desplaza el interior y no el panel: al desplazarse, el vidrio perdería su desenfoque. */}
       <div className="min-h-0 overflow-y-auto">{children}</div>
     </div>

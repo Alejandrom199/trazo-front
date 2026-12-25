@@ -26,7 +26,7 @@ const star: SimpleTemplateSpec = {
     { id: 'e1', type: C.message, sourceId: 'n1', targetId: 'n2', label: '1: solicitarPréstamo()' },
     { id: 'e2', type: C.message, sourceId: 'n2', targetId: 'n3', label: '2: consultarDisponibilidad()' },
     { id: 'e3', type: C.message, sourceId: 'n2', targetId: 'n4', label: '3: crearPréstamo()' },
-    { id: 'e4', type: C.message, sourceId: 'n4', targetId: 'n1', label: '4: confirmar()' },
+    { id: 'e4', type: C.message, sourceId: 'n4', targetId: 'n1', label: '4: confirmar()', sides: { source: 'left', target: 'bottom' } },
   ],
 };
 
@@ -38,13 +38,13 @@ const templates: SimpleTemplateSpec[] = [
       { id: 'a1', type: C.actor, label: 'Usuario', position: { x: 0, y: 180 } },
       { id: 'a2', type: C.participant, label: 'pantalla: Login', position: { x: 260, y: 40 } },
       { id: 'a3', type: C.participant, label: 'auth: ServicioAuth', position: { x: 560, y: 40 } },
-      { id: 'a4', type: C.participant, label: 'db: Usuarios', position: { x: 560, y: 300 } },
+      { id: 'a4', type: C.participant, label: 'db: Usuarios', position: { x: 920, y: 40 } },
     ],
     edges: [
       { id: 'e1', type: C.message, sourceId: 'a1', targetId: 'a2', label: '1: iniciarSesión()' },
       { id: 'e2', type: C.message, sourceId: 'a2', targetId: 'a3', label: '1.1: validar()' },
       { id: 'e3', type: C.message, sourceId: 'a3', targetId: 'a4', label: '1.2: buscarUsuario()' },
-      { id: 'e4', type: C.message, sourceId: 'a3', targetId: 'a1', label: '2: mostrarInicio()' },
+      { id: 'e4', type: C.message, sourceId: 'a3', targetId: 'a1', label: '2: mostrarInicio()', sides: { source: 'bottom', target: 'right' } },
     ],
   },
   {
@@ -59,7 +59,7 @@ const templates: SimpleTemplateSpec[] = [
       { id: 'e1', type: C.message, sourceId: 'b1', targetId: 'b2', label: '1: confirmar()' },
       { id: 'e2', type: C.message, sourceId: 'b2', targetId: 'b3', label: '2: reservarStock()' },
       { id: 'e3', type: C.message, sourceId: 'b2', targetId: 'b4', label: '3: autorizarPago()' },
-      { id: 'e4', type: C.message, sourceId: 'b4', targetId: 'b1', label: '4: mostrarResultado()' },
+      { id: 'e4', type: C.message, sourceId: 'b4', targetId: 'b1', label: '4: mostrarResultado()', sides: { source: 'left', target: 'bottom' } },
     ],
   },
   {
@@ -74,7 +74,7 @@ const templates: SimpleTemplateSpec[] = [
       { id: 'e1', type: C.message, sourceId: 't1', targetId: 't2', label: '1: reservar()' },
       { id: 'e2', type: C.message, sourceId: 't2', targetId: 't3', label: '2: bloquearVuelo()' },
       { id: 'e3', type: C.message, sourceId: 't2', targetId: 't4', label: '3: bloquearHabitación()' },
-      { id: 'e4', type: C.message, sourceId: 't3', targetId: 't1', label: '4: confirmar()' },
+      { id: 'e4', type: C.message, sourceId: 't3', targetId: 't1', label: '4: confirmar()', sides: { source: 'top', target: 'top' } },
     ],
   },
   {
@@ -89,7 +89,7 @@ const templates: SimpleTemplateSpec[] = [
       { id: 'e1', type: C.message, sourceId: 'f1', targetId: 'f2', label: '1: autorizar()' },
       { id: 'e2', type: C.message, sourceId: 'f2', targetId: 'f3', label: '1.1: obtenerSeñales()' },
       { id: 'e3', type: C.message, sourceId: 'f2', targetId: 'f4', label: '1.2: evaluarRiesgo()' },
-      { id: 'e4', type: C.message, sourceId: 'f4', targetId: 'f1', label: '2: decisión()' },
+      { id: 'e4', type: C.message, sourceId: 'f4', targetId: 'f1', label: '2: decisión()', sides: { source: 'left', target: 'bottom' } },
     ],
   },
   {
@@ -104,7 +104,7 @@ const templates: SimpleTemplateSpec[] = [
       { id: 'e1', type: C.message, sourceId: 's1', targetId: 's2', label: '1: crearPedido()' },
       { id: 'e2', type: C.message, sourceId: 's2', targetId: 's3', label: '2: reservar()' },
       { id: 'e3', type: C.message, sourceId: 's2', targetId: 's4', label: '3: cobrar()' },
-      { id: 'e4', type: C.message, sourceId: 's4', targetId: 's1', label: '4: resultado()' },
+      { id: 'e4', type: C.message, sourceId: 's4', targetId: 's1', label: '4: resultado()', sides: { source: 'left', target: 'bottom' } },
     ],
   },
 ];

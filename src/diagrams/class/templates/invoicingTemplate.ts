@@ -22,7 +22,7 @@ const coupon = b.classifier(C.class, 'DescuentoCupon\n--\n-codigo: String\n--\n+
 const note = b.note('Abierto a extensión: un impuesto o un descuento nuevo es una clase nueva; Factura no se toca.', { x: 0, y: 340 });
 
 b.relation(line, product, C.association, '0..* de 1');
-b.relation(invoice, line, C.composition, '1 contiene 1..*');
+b.relation(invoice, line, C.composition, '1..* en 1');
 b.relation(invoice, status, C.association, 'estado');
 b.relation(invoice, tax, C.association, '1..* aplica');
 b.relation(invoice, discount, C.aggregation, '0..* descuentos');

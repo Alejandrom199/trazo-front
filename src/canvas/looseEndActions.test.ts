@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { copySelection, createEmptyDiagram, isLooseEnd, removeElements, type Diagram, type DiagramNode } from '@/core/model';
 import { createNode, createRegistry } from '@/core/registry';
 import { registerDiagramModules } from '@/diagrams';
+import { DeploymentArtifact as D } from '@/diagrams/deployment/artifactTypes';
 import { FreeArtifact as F } from '@/diagrams/free/artifactTypes';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { reverseEdge } from './edgeActions';
@@ -96,7 +97,30 @@ describe('flechas con la punta suelta', () => {
     const horizontal = registry.list().filter((module) => module.diagramType !== 'free' && Object.values(module.edgeKinds).some((kind) => kind.layout === 'horizontal'));
     expect(registry.list().filter((module) => !allowsLooseEnds(module))).toEqual(horizontal);
     expect(horizontal.map((module) => module.diagramType)).toContain('sequence');
-    expect(connectableAt(free, loose, { x: 250, y: 50 })).toBeNull();
-    expect(connectableAt(free, loose, { x: 450, y: 50 })?.id).toBe('b');
+    expect(connectableAt(free, loose, { x: 250, y: 50 }, 'a')).toBeNull();
+    expect(connectableAt(free, loose, { x: 450, y: 50 }, 'a')?.id).toBe('b');
+  });
+
+  describe('soltada sobre un contenedor', () => {
+    const deployment = registry.get('deployment');
+    const hosted = (id: string, artifactType: string, x: number, parentId: string | null = null): DiagramNode => ({
+      ...createNode({ artifactType, kind: deployment.nodeKinds[artifactType]!, position: { x, y: parentId ? 60 : 0 }, parentId }),
+      id,
+    });
+    const servers: Diagram = {
+      ...createEmptyDiagram({ diagramType: 'deployment', name: 'x' }),
+      nodes: [hosted('server', D.node, 0), hosted('app', D.artifact, 20, 'server'), hosted('other', D.node, 500), hosted('inner', D.artifact, 20, 'other')],
+    };
+
+    it('Dado su sitio vacío, Entonces se une al contenedor', () => {
+      expect(connectableAt(deployment, servers, { x: 750, y: 180 }, 'server')?.id).toBe('other');
+    });
+    it('Dada una figura dentro, Entonces se une a la figura', () => {
+      expect(connectableAt(deployment, servers, { x: 560, y: 80 }, 'server')?.id).toBe('inner');
+    });
+    it('Dada una flecha que sale de él o de algo que lleva dentro, Entonces es sitio libre', () => {
+      expect(connectableAt(deployment, servers, { x: 250, y: 180 }, 'server')).toBeNull();
+      expect(connectableAt(deployment, servers, { x: 250, y: 180 }, 'app')).toBeNull();
+    });
   });
 });

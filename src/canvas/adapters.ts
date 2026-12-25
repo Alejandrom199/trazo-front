@@ -40,6 +40,9 @@ export const HOLLOW_TRIANGLE_MARKER = 'trazo-triangle-hollow';
 /** El id del <marker> de ese color. Un color escrito a mano trae símbolos (#, paréntesis) que no caben en una referencia url(#…). */
 export const hollowMarkerId = (colorId?: string) => (colorId ? `${HOLLOW_TRIANGLE_MARKER}-${colorId.replace(/[^a-z0-9]+/g, '_')}` : HOLLOW_TRIANGLE_MARKER);
 
+/** Las flechas van en la capa 0; lo de fondo, justo debajo. */
+const BEHIND_EDGES = -1;
+
 export function toFlowNodes(
   diagram: Diagram,
   module: DiagramModule,
@@ -74,6 +77,8 @@ export function toFlowNodes(
       // medirlos: parpadeaban al arrastrar un vértice. El tamaño ya lo fija el modelo.
       measured: { width: node.size.width, height: node.size.height },
       parentId: node.parentId ?? undefined,
+      // React Flow dibuja las flechas antes que las figuras: sin esto, un área de color las taparía.
+      ...(module.nodeKinds[node.artifactType]?.layer === 'back' ? { zIndex: BEHIND_EDGES } : {}),
       selected: selected.has(node.id),
       ...(isMerged(node) ? { selectable: false } : {}),
       connectable: module.nodeKinds[node.artifactType]?.connectable ?? false,
