@@ -81,6 +81,10 @@ Entre los ejemplos hay uno de ingeniería, el control PID de un motor, que junta
 
 ![Control PID de un motor de corriente continua](docs/capturas/control-pid.png)
 
+Y otro de inteligencia artificial, una red neuronal con sus capas, una neurona calculada con números y el ciclo con el que aprende:
+
+![Red neuronal con dos capas ocultas](docs/capturas/red-neuronal.png)
+
 ### <img src="docs/calcomanias/ecuaciones.svg" alt="" width="44" align="absmiddle" /> Texto, ecuaciones y colores
 
 El texto admite negrita, cursiva, subrayado, tachado y alineación. También puedes meter una ecuación en medio de una frase; hay un editor con los símbolos, así que no hace falta saber LaTeX.

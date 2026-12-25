@@ -7,8 +7,8 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | falla | 0 |
 | por repetir | 0 |
 | sin probar | 2 |
-| aprobado | 93 |
-| **Total** | 95 |
+| aprobado | 94 |
+| **Total** | 96 |
 
 ## Qué toca probar
 
@@ -26,7 +26,7 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | EDI-03 | Hoja de atajos | Se abre con ? y se cierra con Escape. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
 | EDI-04 | Menú del lienzo | Cada miniatura se queda en su sitio. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | EDI-05 | Bienvenida y lienzo rápido | Deja ir directo al lienzo, que no se guarda hasta que se pide. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
-| EDI-06 | Diagrama libre | Junta formas, ecuaciones y piezas de otros diagramas. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
+| EDI-06 | Diagrama libre | Junta formas, ecuaciones y piezas de otros diagramas. | Automática | aprobado | 2026-12-25 16:44 en `c6d5a7f+` |
 | EDI-07 | Herramientas generales | En un diagrama con notación salen aparte y no cuentan como parte del modelo. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | EDI-08 | Colores a mano | Relleno y borde admiten un color hex o rgba. | Automática | aprobado | 2026-12-24 20:38 en `a525c12` |
 
@@ -88,9 +88,10 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | TIP-15 | Entidad-relación | Un ejemplo se abre sin avisos, se narra, se exporta a PlantUML, Mermaid y JSON, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
 | TIP-15.1 | Entidad-relación a PNG y SVG | El ejemplo se exporta a PNG y a SVG y la imagen se ve completa. | A mano | aprobado | 2026-12-25 16:34 en `62f3655` |
 | TIP-15.2 | Entidad-relación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
-| TIP-16 | Libre | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-16.1 | Libre desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
-| TIP-16.2 | Ejemplo «Control PID de un motor» | Se abre sin avisos y se lee completo en tema claro y oscuro: lazo con sus flechas, ecuaciones, matrices y curva de respuesta. | A mano | aprobado | 2026-12-25 16:34 en `62f3655+` |
+| TIP-16 | Libre | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-25 16:46 en `c6d5a7f+` |
+| TIP-16.1 | Libre desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:44 en `c6d5a7f+` |
+| TIP-16.2 | Ejemplo «Control PID de un motor» | Se abre sin avisos y se lee completo en tema claro y oscuro: lazo con sus flechas, ecuaciones, matrices y curva de respuesta. | A mano | aprobado | 2026-12-25 16:46 en `c6d5a7f+` |
+| TIP-16.3 | Ejemplo «Red neuronal» | Se abre sin avisos y se lee completo en tema claro y oscuro: las capas con todas sus uniones, la neurona con sus números, la curva de activación y el ciclo de aprendizaje. | A mano | aprobado | 2026-12-25 16:46 en `c6d5a7f+` |
 
 ## Probar un diagrama
 

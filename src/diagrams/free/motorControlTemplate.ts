@@ -1,6 +1,6 @@
 import type { Position, Template } from '@/core/model';
 import { FreeArtifact as F } from './artifactTypes';
-import { createFreeBuilder, type FreeTools } from './templateBuilder';
+import { AREA_TINT, createFreeBuilder, type FreeBuilder, type FreeTools } from './templateBuilder';
 
 const tex = String.raw;
 
@@ -40,13 +40,8 @@ export function motorControl(tools: FreeTools): Template {
   });
 }
 
-/** Fondo de cada área: apenas un tinte, para que lo de encima se lea en tema claro y oscuro. */
-const AREA_TINT = { gray: 'rgba(125, 125, 140, 0.08)', orange: 'rgba(235, 130, 40, 0.09)', blue: 'rgba(50, 120, 235, 0.08)' };
-
-type Builder = ReturnType<typeof createFreeBuilder>;
-
 /** Arriba: la señal recorre el lazo de izquierda a derecha y vuelve medida por debajo. */
-function drawLoop({ node, rich, connect }: Builder): void {
+function drawLoop({ node, rich, connect }: FreeBuilder): void {
   const block = { fontSize: 15 };
   const junction = { width: 60, height: 60 };
   const branch = { width: 48, height: 48 };
@@ -86,7 +81,7 @@ function drawLoop({ node, rich, connect }: Builder): void {
 }
 
 /** Abajo a la izquierda: de las leyes físicas a la función de transferencia y al espacio de estados. */
-function drawModel({ node, rich }: Builder): void {
+function drawModel({ node, rich }: FreeBuilder): void {
   node(F.highlight, '2. Modelo del motor', { x: 0, y: 690 }, { size: { width: 780, height: 560 }, props: { fill: AREA_TINT.orange, stroke: 'orange' } });
   node(F.equation, tex`V(t)=R\,i+L\frac{di}{dt}+K_e\,\omega`, { x: 30, y: 740 }, { size: { width: 370, height: 70 }, props: { fontSize: 19 } });
   node(F.equation, tex`J\frac{d\omega}{dt}=K_t\,i-b\,\omega-T_L`, { x: 30, y: 845 }, { size: { width: 370, height: 70 }, props: { fontSize: 19 } });
@@ -110,7 +105,7 @@ function drawModel({ node, rich }: Builder): void {
 }
 
 /** Abajo a la derecha: la gráfica, dibujada con flechas y una curva que pasa por los puntos simulados. */
-function drawResponse({ node, connect }: Builder): void {
+function drawResponse({ node, connect }: FreeBuilder): void {
   const dot = (at: Position, fill = 'plain') => node(F.circle, '', dotAt(at), { size: { width: DOT, height: DOT }, props: { fill } });
   const lastTime = 1.08;
 
