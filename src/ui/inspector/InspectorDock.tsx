@@ -3,7 +3,7 @@ import { faArrowUpRightFromSquare, faChevronRight, faLink, faListCheck, faLock, 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useCallback, useMemo, useRef } from 'react';
 import { useActiveModule } from '@/canvas/useActiveModule';
-import { createDiagramFromTemplate, linkedTemplateId, validateDiagram, type DiagramNode } from '@/core/model';
+import { createDiagramFromTemplate, hasEdgeLock, linkedTemplateId, setLocked, validateDiagram, type DiagramNode } from '@/core/model';
 import { diagramRegistry } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { EdgeProperties, NodeProperties } from '@/ui/explanation/ElementProperties';
@@ -185,6 +185,13 @@ function PropertiesContent() {
             )}
           </div>
           {node && <NodeHeaderActions node={node} />}
+          {edge && (
+            <LockSwitch
+              locked={hasEdgeLock(edge)}
+              label="flecha"
+              onChange={(locked) => useDiagramStore.getState().applyChange((current) => setLocked(current, { nodeIds: [], edgeIds: [edge.id] }, locked))}
+            />
+          )}
         </div>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto p-4">
@@ -203,7 +210,6 @@ function NodeHeaderActions({ node }: { node: DiagramNode }) {
   const template = templateId
     ? diagramRegistry.list().flatMap((entry) => entry.templates).find((candidate) => candidate.id === templateId)
     : undefined;
-  const lockLabel = node.locked ? 'Desbloquear elemento' : 'Bloquear elemento';
   return (
     <div className="flex items-center gap-1">
       {template && (
@@ -217,18 +223,25 @@ function NodeHeaderActions({ node }: { node: DiagramNode }) {
           <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
         </button>
       )}
-      <button
-        type="button"
-        role="switch"
-        aria-checked={node.locked}
-        onClick={() => useDiagramStore.getState().updateNode(node.id, { locked: !node.locked })}
-        title={lockLabel}
-        aria-label={lockLabel}
-        className={`flex size-8 items-center justify-center rounded-lg text-xs ${node.locked ? 'bg-brand text-white' : 'text-ink-400 hover:bg-raised hover:text-ink-900'}`}
-      >
-        <FontAwesomeIcon icon={node.locked ? faLock : faLockOpen} />
-      </button>
+      <LockSwitch locked={node.locked} label="elemento" onChange={(locked) => useDiagramStore.getState().updateNode(node.id, { locked })} />
     </div>
+  );
+}
+
+function LockSwitch({ locked, label, onChange }: { locked: boolean; label: string; onChange: (locked: boolean) => void }) {
+  const title = `${locked ? 'Desbloquear' : 'Bloquear'} ${label}`;
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={locked}
+      onClick={() => onChange(!locked)}
+      title={title}
+      aria-label={title}
+      className={`flex size-8 shrink-0 items-center justify-center rounded-lg text-xs ${locked ? 'bg-brand text-white' : 'text-ink-400 hover:bg-raised hover:text-ink-900'}`}
+    >
+      <FontAwesomeIcon icon={locked ? faLock : faLockOpen} />
+    </button>
   );
 }
 

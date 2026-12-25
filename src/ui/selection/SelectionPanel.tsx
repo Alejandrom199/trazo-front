@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { keepingAlignment } from '@/canvas/attachmentActions';
 import { edgeTypeChangePatch } from '@/canvas/applyEdgeType';
 import { useActiveModule } from '@/canvas/useActiveModule';
-import { EDGE_OFFSET_KEY, LOOSE_END_TYPE, readEdgeOffset, type DiagramEdge, type DiagramNode, type EdgePatch, type NodePatch } from '@/core/model';
+import { EDGE_OFFSET_KEY, hasEdgeLock, isEdgeFixed, LOOSE_END_TYPE, readEdgeOffset, setLocked, type DiagramEdge, type DiagramNode, type EdgePatch, type NodePatch } from '@/core/model';
 import { attachNodes, attachPlan, detachNodes, displayName, type DiagramModule, type PropertyDefinition } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { ArtifactFigure } from '@/ui/artifacts/ArtifactFigure';
@@ -48,7 +48,7 @@ export function SelectionPanel() {
           onClick={() => store().removeElements(store().selection)}
           aria-label="Eliminar lo seleccionado"
           title={
-            summary.nodes.some((node) => node.locked)
+            summary.nodes.some((node) => node.locked) || summary.edges.some(hasEdgeLock)
               ? 'Eliminar lo seleccionado (Supr). Lo bloqueado y los carriles que lo contienen se conservan'
               : 'Eliminar lo seleccionado (Supr)'
           }
@@ -78,7 +78,7 @@ export function SelectionPanel() {
 
         <AttachToggle nodes={summary.nodes} module={module} />
 
-        {summary.nodes.length > 0 && <LockAll nodes={summary.nodes} />}
+        <LockAll nodes={summary.nodes} edges={summary.edges} />
 
         <ArrangeTools nodes={summary.nodes} module={module} />
 
@@ -186,16 +186,20 @@ function AttachToggle({ nodes, module }: { nodes: DiagramNode[]; module: Diagram
   );
 }
 
-/** Bloquea o desbloquea todos los nodos seleccionados (las flechas no se bloquean). */
-function LockAll({ nodes }: { nodes: DiagramNode[] }) {
-  const allLocked = nodes.every((node) => node.locked);
-  const count = nodes.length === 1 ? '1 nodo' : `${nodes.length} nodos`;
+/** Bloquea o desbloquea todo lo seleccionado, figuras y flechas, en un solo paso de deshacer. */
+function LockAll({ nodes, edges }: { nodes: DiagramNode[]; edges: DiagramEdge[] }) {
+  const allLocked = nodes.every((node) => node.locked) && edges.every(hasEdgeLock);
+  const total = nodes.length + edges.length;
+  const [one, many] = edges.length === 0 ? ['nodo', 'nodos'] : nodes.length === 0 ? ['flecha', 'flechas'] : ['elemento', 'elementos'];
+  const count = `${total} ${total === 1 ? one : many}`;
+  const toggle = () =>
+    store().applyChange((current) => setLocked(current, { nodeIds: nodes.map((node) => node.id), edgeIds: edges.map((edge) => edge.id) }, !allLocked));
   return (
     <button
       type="button"
       role="switch"
       aria-checked={allLocked}
-      onClick={() => store().updateNodes(nodes.map((node) => ({ id: node.id, patch: { locked: !allLocked } })))}
+      onClick={toggle}
       className={`flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
         allLocked ? 'bg-brand text-white' : 'border border-line text-ink-900 hover:border-accent/50 hover:text-accent'
       }`}
@@ -243,6 +247,7 @@ function SharedNodeProperties({ nodes, module }: { nodes: DiagramNode[]; module:
 /** Propiedades comunes de varias flechas del mismo tipo. */
 function SharedEdgeProperties({ edges, module }: { edges: DiagramEdge[]; module: DiagramModule }) {
   const kind = module.edgeKinds[edges[0]!.artifactType];
+  const anyFixed = useDiagramStore((state) => state.diagram !== null && edges.some((edge) => isEdgeFixed(state.diagram!, edge)));
   const update = (patchFor: (edge: DiagramEdge) => EdgePatch) => store().updateEdges(edges.map((edge) => ({ id: edge.id, patch: patchFor(edge) })));
   const options = edgeTypeOptions(module, edges[0]!.artifactType);
   const current = module.artifacts.find((artifact) => artifact.type === edges[0]!.artifactType);
@@ -264,18 +269,19 @@ function SharedEdgeProperties({ edges, module }: { edges: DiagramEdge[]; module:
         </FieldGroup>
       )}
       {kind?.layout === 'horizontal' ? (
-        <Field label="Altura" hint="Pone todos los mensajes a la misma altura">
+        <Field label="Altura" hint={anyFixed ? 'Hay flechas bloqueadas: desbloquéalas para cambiar su altura' : 'Pone todos los mensajes a la misma altura'}>
           <NumberInput
             prefix="Y"
             value={commonValue(edges.map(readEdgeOffset))}
             placeholder={MIXED}
             min={0}
+            disabled={anyFixed}
             onCommit={(offset) => update((edge) => ({ props: { ...edge.props, [EDGE_OFFSET_KEY]: offset } }))}
           />
         </Field>
       ) : (
-        <FieldGroup label="Trazado">
-          <Segmented value={commonValue(edges.map((edge) => edge.routing))} options={ROUTING_OPTIONS} onChange={(routing) => update(() => ({ routing }))} />
+        <FieldGroup label="Trazado" hint={anyFixed ? 'Hay flechas bloqueadas: desbloquéalas para cambiar su trazado' : undefined}>
+          <Segmented value={commonValue(edges.map((edge) => edge.routing))} options={ROUTING_OPTIONS.map((option) => ({ ...option, disabled: anyFixed }))} onChange={(routing) => update(() => ({ routing }))} />
         </FieldGroup>
       )}
       <EdgeColorField edges={edges} />

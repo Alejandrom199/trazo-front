@@ -6,40 +6,35 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 |---|---|
 | falla | 0 |
 | por repetir | 0 |
-| sin probar | 7 |
-| aprobado | 82 |
-| **Total** | 89 |
+| sin probar | 2 |
+| aprobado | 93 |
+| **Total** | 95 |
 
 ## Qué toca probar
 
 | Caso | Qué es | Estado | Detalle |
 |---|---|---|---|
-| TIP-15.1 | Entidad-relación a PNG y SVG | sin probar | No se llegó a probar en la auditoría |
-| HER-05.1 | Ajustes de la cuadrícula | sin probar | En la auditoría solo se abrió el menú |
-| ARC-03 | Abrir en PlantUML | sin probar | Solo se comprobó que el archivo se genera |
-| ARC-04 | Abrir en Mermaid | sin probar | Solo se comprobó que el archivo se genera |
 | CEL-04 | En un teléfono real | sin probar | Solo se ha probado en un navegador que simula un teléfono |
-| NAV-01 | Firefox | sin probar | Solo se ha probado en Edge |
 | NAV-02 | Safari | sin probar | Solo se ha probado en Edge |
 
 ## Editor
 
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
-| EDI-01 | Crear un diagrama | Se crea un diagrama y se le agrega una figura desde el menú del lienzo. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
-| EDI-02 | Inspector | El inspector muestra sus pestañas ordenadas por alcance. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
+| EDI-01 | Crear un diagrama | Se crea un diagrama y se le agrega una figura desde el menú del lienzo. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
+| EDI-02 | Inspector | El inspector muestra sus pestañas ordenadas por alcance. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | EDI-03 | Hoja de atajos | Se abre con ? y se cierra con Escape. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
-| EDI-04 | Menú del lienzo | Cada miniatura se queda en su sitio. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| EDI-04 | Menú del lienzo | Cada miniatura se queda en su sitio. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | EDI-05 | Bienvenida y lienzo rápido | Deja ir directo al lienzo, que no se guarda hasta que se pide. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
-| EDI-06 | Diagrama libre | Junta formas, ecuaciones y piezas de otros diagramas. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
-| EDI-07 | Herramientas generales | En un diagrama con notación salen aparte y no cuentan como parte del modelo. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| EDI-06 | Diagrama libre | Junta formas, ecuaciones y piezas de otros diagramas. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
+| EDI-07 | Herramientas generales | En un diagrama con notación salen aparte y no cuentan como parte del modelo. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | EDI-08 | Colores a mano | Relleno y borde admiten un color hex o rgba. | Automática | aprobado | 2026-12-24 20:38 en `a525c12` |
 
 ## Texto y ecuaciones
 
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
-| TXT-01 | Texto con formato | Admite formato, saltos de línea con Enter y ecuaciones intercaladas. | Automática | aprobado | 2026-12-24 20:38 en `a525c12` |
+| TXT-01 | Texto con formato | Admite formato, saltos de línea con Enter y ecuaciones intercaladas. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TXT-02 | Ecuación sobre una forma | Al soltarla queda como una sola pieza con la forma. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
 | TXT-03 | Ecuación desde las propiedades | Se agrega a una forma, se alinea y se le da color. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
 | TXT-04 | Espaciado entre letras | Se ajusta en vivo y se deshace en un solo paso. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
@@ -48,52 +43,54 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
-| FLE-01 | Texto de una flecha | El doble clic en una flecha escribe su texto. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
+| FLE-01 | Texto de una flecha | El doble clic en una flecha escribe su texto. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | FLE-02 | Punta suelta | Una flecha puede quedar con la punta suelta y unirse después a otra forma. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
-| FLE-03 | Punto de conexión | La flecha queda en el punto elegido, se invierte y muestra la forma de su tipo. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
+| FLE-03 | Punto de conexión | La flecha queda en el punto elegido, se invierte y muestra la forma de su tipo. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | FLE-04 | Punta suelta con cuadrícula | Queda donde se deja y se alinea con el centro de la forma. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | FLE-05 | Ecuación en una flecha | El texto de una flecha puede ser una ecuación. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
-| FLE-06 | Dividir una flecha | El doble clic la divide en dos tramos, cada uno con lo suyo, y se vuelven a unir. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
-| FLE-07 | Flechas sobre un área resaltada | El área queda detrás: las flechas que pasan por ella se ven y se pueden tocar. | Automática | aprobado | 2026-12-25 14:11 en `e810f26` |
+| FLE-06 | Dividir una flecha | El doble clic la divide en dos tramos, cada uno con lo suyo, y se vuelven a unir. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
+| FLE-07 | Flechas sobre un área resaltada | El área queda detrás: las flechas que pasan por ella se ven y se pueden tocar. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
+| FLE-08 | Bloquear una flecha | Con candado no se mueven su texto ni su recorrido y no se borra, pero se puede escribir. Al quitarlo vuelve a moverse. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
+| FLE-08.1 | Flecha de un grupo bloqueado | Al bloquear un grupo, el texto de la flecha que une sus figuras no se puede mover. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 
 ## Tipos de diagrama
 
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
 | TIP-01 | Clases | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-01.1 | Clases desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-01.1 | Clases desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-02 | Componentes | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| TIP-02.1 | Componentes desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-02.1 | Componentes desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-03 | Despliegue | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| TIP-03.1 | Despliegue desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-03.1 | Despliegue desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-04 | Objetos | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-04.1 | Objetos desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-04.1 | Objetos desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-05 | Paquetes | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-05.1 | Paquetes desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-05.1 | Paquetes desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-06 | Estructura compuesta | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-06.1 | Estructura compuesta desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-06.1 | Estructura compuesta desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-07 | Perfiles | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:10 en `cf914db+` |
-| TIP-07.1 | Perfiles desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-07.1 | Perfiles desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-08 | Casos de uso | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| TIP-08.1 | Casos de uso desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-08.1 | Casos de uso desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-09 | Actividades | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-09.1 | Actividades desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-09.1 | Actividades desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-10 | Máquina de estados | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| TIP-10.1 | Máquina de estados desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-10.1 | Máquina de estados desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-11 | Secuencia | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-11.1 | Secuencia desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-11.1 | Secuencia desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-12 | Comunicación | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-12.1 | Comunicación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-12.1 | Comunicación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-13 | Descripción general de la interacción | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-13.1 | Descripción general de la interacción desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-13.1 | Descripción general de la interacción desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-14 | Tiempos | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-14.1 | Tiempos desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-14.1 | Tiempos desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-15 | Entidad-relación | Un ejemplo se abre sin avisos, se narra, se exporta a PlantUML, Mermaid y JSON, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| TIP-15.1 | Entidad-relación a PNG y SVG | El ejemplo se exporta a PNG y a SVG y la imagen se ve completa. | A mano | sin probar | Nunca |
-| TIP-15.2 | Entidad-relación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| TIP-15.1 | Entidad-relación a PNG y SVG | El ejemplo se exporta a PNG y a SVG y la imagen se ve completa. | A mano | aprobado | 2026-12-25 16:34 en `62f3655` |
+| TIP-15.2 | Entidad-relación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | TIP-16 | Libre | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| TIP-16.1 | Libre desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
-| TIP-16.2 | Ejemplo «Control PID de un motor» | Se abre sin avisos y se lee completo en tema claro y oscuro: lazo con sus flechas, ecuaciones, matrices y curva de respuesta. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
+| TIP-16.1 | Libre desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
+| TIP-16.2 | Ejemplo «Control PID de un motor» | Se abre sin avisos y se lee completo en tema claro y oscuro: lazo con sus flechas, ecuaciones, matrices y curva de respuesta. | A mano | aprobado | 2026-12-25 16:34 en `62f3655+` |
 
 ## Probar un diagrama
 
@@ -112,10 +109,11 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | HER-03 | Capas | El panel muestra las figuras en su orden. | A mano | aprobado | 2026-12-25 14:08 en `e810f26+` |
 | HER-04 | Enfocar la selección | Con una figura seleccionada, lo que no tiene que ver se atenúa. | A mano | aprobado | 2026-12-24 en `255c9f9` |
 | HER-05 | Menú de la cuadrícula | El menú se abre y muestra sus opciones. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| HER-05.1 | Ajustes de la cuadrícula | Cambiar el tamaño y el ajuste de la cuadrícula se nota en el lienzo. | A mano | sin probar | Nunca |
+| HER-05.1 | Ajustes de la cuadrícula | Cambiar el tamaño y el ajuste de la cuadrícula se nota en el lienzo. | A mano | aprobado | 2026-12-25 16:34 en `62f3655` |
 | HER-06 | Agrupar figuras | Un grupo lleva nombre y un código aleatorio, se mueve entero, un segundo clic toma una sola figura y se puede deshacer. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
 | HER-06.1 | Seleccionar, duplicar y buscar grupos | Un recuadro no parte un grupo, la copia tiene otro código, no sale en la imagen y Ctrl+K lo encuentra por su código. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
 | HER-06.2 | Agrupar en el celular | Con el lápiz se eligen varias figuras y en Propiedades se agrupan y se les pone nombre. | A mano | aprobado | 2026-12-25 14:08 en `e810f26+` |
+| HER-07 | Barra de formato en los bordes | Al escribir en una figura cerca de un borde del lienzo o de la paleta, la barra de formato se ve entera. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 
 ## Guardar, abrir y exportar
 
@@ -123,9 +121,11 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 |---|---|---|---|---|---|
 | ARC-01 | Exportar e importar JSON | Un diagrama exportado a JSON se importa igual. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
 | ARC-02 | Versiones | Se guarda una versión, se compara y se restaura. | A mano | aprobado | 2026-12-25 14:08 en `e810f26+` |
-| ARC-03 | Abrir en PlantUML | Los archivos .puml se abren y se dibujan en PlantUML. | A mano | sin probar | Nunca |
-| ARC-04 | Abrir en Mermaid | Los archivos .mmd se abren y se dibujan en Mermaid. | A mano | sin probar | Nunca |
-| ARC-05 | Puntas de flecha en la imagen | Las imágenes PNG y SVG muestran las mismas puntas de flecha que el lienzo, también las huecas. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| ARC-03 | Abrir en PlantUML | Los archivos .puml se abren y se dibujan en PlantUML. | A mano | aprobado | 2026-12-25 16:34 en `62f3655+` |
+| ARC-04 | Abrir en Mermaid | Los archivos .mmd se abren y se dibujan en Mermaid. | A mano | aprobado | 2026-12-25 16:34 en `62f3655+` |
+| ARC-05 | Puntas de flecha en la imagen | Las imágenes PNG y SVG muestran las mismas puntas de flecha que el lienzo, también las huecas. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
+| ARC-06 | Fondo del SVG | El fondo de un SVG cubre toda la imagen, esté donde esté el diagrama en el lienzo. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
+| ARC-07 | Primera imagen de la sesión | Un PNG exportado apenas se abre la app sale igual que los siguientes, sin palabras partidas. | A mano | aprobado | 2026-12-25 16:34 en `62f3655+` |
 
 ## Proyecto
 
@@ -134,7 +134,7 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | PRY-01 | Direcciones de las pantallas | Cada pantalla del proyecto tiene dirección y «Atrás» la cierra. | Automática | aprobado | 2026-12-25 14:11 en `e810f26` |
 | PRY-02 | Mapa del proyecto | Abre el proyecto de ejemplo y el mapa muestra sus 8 diagramas. | A mano | aprobado | 2026-12-24 en `255c9f9` |
 | PRY-03 | Requisitos y matriz | Se ven los requisitos y su matriz. | A mano | aprobado | 2026-12-24 en `255c9f9` |
-| PRY-04 | Documento ERS | Se genera completo, y con las imágenes de los 8 diagramas si se piden. | A mano | aprobado | 2026-12-24 en `255c9f9` |
+| PRY-04 | Documento ERS | Se genera completo, y con las imágenes de los 8 diagramas si se piden. | A mano | aprobado | 2026-12-25 16:34 en `62f3655+` |
 | PRY-05 | Exportar e importar el proyecto | El archivo .trazo-project se importa en otro navegador con todo. | A mano | aprobado | 2026-12-25 14:08 en `e810f26+` |
 | PRY-05.1 | Importar un proyecto desde Proyectos | El archivo .trazo-project se importa en otro navegador con todos sus diagramas. Si el archivo no sirve, dice por qué. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
 | PRY-06 | Quitar un diagrama del proyecto | Pide confirmación y dice qué vínculos se pierden. El diagrama sigue en «Tus diagramas». | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
@@ -151,9 +151,9 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
 | CEL-01 | Encabezado | Nada se encima ni se sale en ningún ancho, con lienzo rápido o con proyecto. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
-| CEL-02 | Barra de formato | Se ve completa, no tapa la figura, no abre el inspector, y el doble toque edita el texto. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
-| CEL-03 | Agregar una figura tocando | Se agrega con el dedo y la página no se desborda de ancho. | A mano | aprobado | 2026-12-24 21:06 en `f028319+` |
-| CEL-03.1 | Menú de figuras en el celular | Se ve entero entre 320 y 430 px, sin tapar la barra de abajo, y tiene un botón para volver a las categorías. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
+| CEL-02 | Barra de formato | Se ve completa, no tapa la figura, no abre el inspector, y el doble toque edita el texto. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
+| CEL-03 | Agregar una figura tocando | Se agrega con el dedo y la página no se desborda de ancho. | A mano | aprobado | 2026-12-25 16:34 en `62f3655+` |
+| CEL-03.1 | Menú de figuras en el celular | Se ve entero entre 320 y 430 px, sin tapar la barra de abajo, y tiene un botón para volver a las categorías. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 | CEL-04 | En un teléfono real | Se puede dibujar, escribir y guardar en un Android y en un iPhone. | A mano | sin probar | Nunca |
 
 ## Sin conexión
@@ -162,11 +162,12 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 |---|---|---|---|---|---|
 | SIN-01 | Todas las pantallas sin internet | Tras la primera visita se abren todas y se dibujan ecuaciones. | Automática | aprobado | 2026-12-25 14:11 en `e810f26+` |
 | SIN-02 | Aviso con «Reintentar» | Si una pantalla no carga, avisa, deja reintentar y no se pierde el lienzo. | Automática | aprobado | 2026-12-24 20:37 en `a525c12` |
-| SIN-03 | Internet lento | La app se dibuja sin esperar a que llegue la fuente. | Automática | aprobado | 2026-12-25 13:37 en `e810f26+` |
+| SIN-03 | Internet lento | La app se dibuja sin esperar a que llegue la fuente. | Automática | aprobado | 2026-12-25 16:28 en `62f3655+` |
 
 ## Otros navegadores
 
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
-| NAV-01 | Firefox | Se puede crear, escribir, conectar, guardar y exportar a PNG en Firefox. | A mano | sin probar | Nunca |
+| NAV-01 | Firefox | Se puede crear, escribir, conectar, guardar y exportar a PNG en Firefox. | A mano | aprobado | 2026-12-25 16:34 en `62f3655+` |
 | NAV-02 | Safari | Se puede crear, escribir, conectar, guardar y exportar a PNG en Safari. | A mano | sin probar | Nunca |
+| NAV-02.1 | Motor de Safari (WebKit) | Se puede crear, escribir, conectar, guardar y exportar a PNG en WebKit, el motor de Safari. | A mano | aprobado | 2026-12-25 16:34 en `62f3655+` |

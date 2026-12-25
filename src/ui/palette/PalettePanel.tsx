@@ -246,7 +246,7 @@ export function PalettePanel() {
 
   return (
     // glass-panel desenfoca en una capa propia: los desplegables (position: fixed) siguen ubicándose respecto a la pantalla.
-    <aside aria-label="Artefactos" className="glass-panel relative flex w-40 flex-col gap-0.5 rounded-xl p-1">
+    <aside aria-label="Artefactos" data-canvas-panel className="glass-panel relative flex w-40 flex-col gap-0.5 rounded-xl p-1">
       {sections.map((section) => (
         <div key={section.id} role="group" aria-label={section.id === 'general' ? 'Herramientas generales' : 'Herramientas del diagrama'} className="flex flex-col gap-0.5">
           {section.id === 'general' && (

@@ -1,3 +1,4 @@
+import { hasEdgeLock } from './edgeLock';
 import { withoutUnusedLooseEnds } from './looseEnds';
 import type { Diagram, DiagramEdge, DiagramNode, Position } from './diagram';
 
@@ -102,7 +103,7 @@ export function protectedNodeIds(diagram: Diagram): Set<string> {
  * Borra nodos y conexiones. Al borrar un contenedor se borra su contenido,
  * y al borrar un nodo se borran las conexiones que lo tocan: nunca quedan
  * hijos huérfanos ni flechas que apunten a la nada. Los nodos protegidos
- * (ver protectedNodeIds) se ignoran aunque se pidan.
+ * (ver protectedNodeIds) y las flechas con candado se ignoran aunque se pidan.
  */
 export function removeElements(diagram: Diagram, ids: ElementIds): Diagram {
   const protectedIds = protectedNodeIds(diagram);
@@ -110,7 +111,8 @@ export function removeElements(diagram: Diagram, ids: ElementIds): Diagram {
     diagram,
     ids.nodeIds.filter((id) => !protectedIds.has(id)),
   );
-  const removedEdgeIds = new Set(ids.edgeIds);
+  const lockedEdgeIds = new Set(diagram.edges.filter(hasEdgeLock).map((edge) => edge.id));
+  const removedEdgeIds = new Set(ids.edgeIds.filter((id) => !lockedEdgeIds.has(id)));
 
   return withoutUnusedLooseEnds({
     ...diagram,

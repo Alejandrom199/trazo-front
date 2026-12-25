@@ -26,12 +26,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "666fb0813c",
           "archivos": {
-            "src/ui/canvasMenu": "d1def99043",
+            "src/ui/canvasMenu": "c366444f71",
             "src/ui/templates/TemplateGallery.tsx": "e0fc7a5c78",
             "src/canvas/placeArtifact.ts": "080b0d1112"
           }
@@ -48,12 +48,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "bbb0394d86",
           "archivos": {
-            "src/ui/inspector": "e72215ba75"
+            "src/ui/inspector": "182288181c"
           }
         }
       }
@@ -89,12 +89,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "494dfcdc6b",
           "archivos": {
-            "src/ui/canvasMenu": "d1def99043",
+            "src/ui/canvasMenu": "c366444f71",
             "src/ui/artifacts": "81aa3b9f84"
           }
         }
@@ -134,14 +134,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "f123ed4025",
           "archivos": {
             "src/diagrams/free": "54864ce434",
             "src/core/registry/borrowedTools.ts": "c38c888b51",
-            "src/ui/palette": "6414ef7d3e"
+            "src/ui/palette": "71c59b40d1"
           }
         }
       }
@@ -157,13 +157,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "fec9e2f08a",
           "archivos": {
             "src/core/registry/borrowedTools.ts": "c38c888b51",
-            "src/ui/palette": "6414ef7d3e"
+            "src/ui/palette": "71c59b40d1"
           }
         }
       }
@@ -204,12 +204,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:38",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "022044d65e",
           "archivos": {
-            "src/canvas/RichTextEditor.tsx": "affc4db2c8",
+            "src/canvas/RichTextEditor.tsx": "06d027b96f",
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
             "src/canvas/richTextDom.ts": "e04f8ddc0a",
             "src/core/model/richText.ts": "b2589a46a0",
@@ -301,12 +301,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "e9c00eeac1",
           "archivos": {
-            "src/canvas/FlowEdgeView.tsx": "95249472d6",
+            "src/canvas/FlowEdgeView.tsx": "270203da44",
             "src/canvas/editEdgeAt.ts": "8eca5473fb"
           }
         }
@@ -347,12 +347,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "22e7734638",
           "archivos": {
-            "src/canvas/edgeActions.ts": "e30615cc66",
+            "src/canvas/edgeActions.ts": "816eda1a92",
             "src/canvas/edgeGeometry.ts": "0e02f11b11",
             "src/canvas/edgeMarkers.ts": "74c8f912eb",
             "src/ui/explanation/EdgeTypePicker.tsx": "6488979a47"
@@ -419,13 +419,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "3bbd2041ed",
           "archivos": {
             "src/canvas/splitEdge.ts": "ac2819e638",
-            "src/canvas/FlowEdgeView.tsx": "95249472d6"
+            "src/canvas/FlowEdgeView.tsx": "270203da44"
           }
         }
       }
@@ -441,13 +441,59 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 14:11",
-        "commit": "e810f26",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "7fdeb299ae",
           "archivos": {
-            "src/canvas/adapters.ts": "d2a5016f4d",
+            "src/canvas/adapters.ts": "0fde48454e",
             "src/diagrams/free/nodeKinds.ts": "1ec6dbdada"
+          }
+        }
+      }
+    },
+    {
+      "id": "FLE-08",
+      "titulo": "Bloquear una flecha",
+      "debe": "Con candado no se mueven su texto ni su recorrido y no se borra, pero se puede escribir. Al quitarlo vuelve a moverse.",
+      "prueba": "e2e/candado.spec.ts > con candado, ni el texto ni la flecha se mueven o se borran, y al quitarlo vuelven a moverse",
+      "archivos": [
+        "src/core/model/edgeLock.ts",
+        "src/canvas/FlowEdgeView.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
+        "huellas": {
+          "debe": "8ed6fffa1a",
+          "archivos": {
+            "src/core/model/edgeLock.ts": "4512640722",
+            "src/canvas/FlowEdgeView.tsx": "270203da44"
+          }
+        }
+      }
+    },
+    {
+      "id": "FLE-08.1",
+      "titulo": "Flecha de un grupo bloqueado",
+      "debe": "Al bloquear un grupo, el texto de la flecha que une sus figuras no se puede mover.",
+      "prueba": "e2e/candado.spec.ts > al bloquear un grupo, el texto de la flecha que une sus figuras queda fijo",
+      "archivos": [
+        "src/core/model/edgeLock.ts",
+        "src/canvas/FlowEdgeView.tsx",
+        "src/ui/selection/SelectionPanel.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
+        "huellas": {
+          "debe": "3216e738b3",
+          "archivos": {
+            "src/core/model/edgeLock.ts": "4512640722",
+            "src/canvas/FlowEdgeView.tsx": "270203da44",
+            "src/ui/selection/SelectionPanel.tsx": "2f24bbe197"
           }
         }
       }
@@ -490,13 +536,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/class": "455291a737",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -538,13 +584,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/component": "1a3e8255ba",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -586,13 +632,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/deployment": "846f9d8b4f",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -638,14 +684,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/object": "96d2c825a2",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -688,13 +734,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/package": "3e0a47059e",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -740,14 +786,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/composite": "d3292e20be",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -793,14 +839,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/profile": "149e4416af",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -842,13 +888,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/usecase": "adccd6f843",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -891,13 +937,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/activity": "61dc7c0784",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -939,13 +985,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/state": "0321769f70",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -988,13 +1034,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/sequence": "779cc19e03",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -1040,14 +1086,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/communication": "5c40530cd8",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -1093,14 +1139,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/interactionOverview": "2bb475bec4",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -1146,14 +1192,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/timing": "7b599d1eb4",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -1196,7 +1242,19 @@
       "archivos": [
         "src/diagrams/er"
       ],
-      "pendiente": "No se llegó a probar en la auditoría"
+      "pendiente": "No se llegó a probar en la auditoría",
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:34",
+        "commit": "62f3655",
+        "nota": "Los 6 ejemplos, en Edge. Antes de corregirlo, el fondo del SVG salía corrido.",
+        "huellas": {
+          "debe": "a0fec54ff3",
+          "archivos": {
+            "src/diagrams/er": "1ffb54f587"
+          }
+        }
+      }
     },
     {
       "id": "TIP-15.2",
@@ -1209,13 +1267,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/er": "1ffb54f587",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -1258,13 +1316,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/free": "54864ce434",
-            "src/canvas": "a0f9e7151a"
+            "src/canvas": "24b4bf2f33"
           }
         }
       }
@@ -1286,15 +1344,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Visto en PNG, SVG y tema oscuro, sin avisos",
+        "fecha": "2026-12-25 16:34",
+        "commit": "62f3655+",
+        "nota": "Claro y oscuro, sin avisos, PNG y SVG.",
         "huellas": {
           "debe": "8db8af8359",
           "archivos": {
             "src/diagrams/free/motorControlTemplate.ts": "591d61b732",
             "src/diagrams/free/nodes": "301f2a5f85",
-            "src/canvas/adapters.ts": "d2a5016f4d"
+            "src/canvas/adapters.ts": "0fde48454e"
           }
         }
       }
@@ -1516,7 +1574,20 @@
         "src/ui/toolbar/GridControl.tsx",
         "src/canvas/gridStore.ts"
       ],
-      "pendiente": "En la auditoría solo se abrió el menú"
+      "pendiente": "En la auditoría solo se abrió el menú",
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:34",
+        "commit": "62f3655",
+        "nota": "Tamaños 10, 20, 40 y 35, límites de 5 y 100, y la cuadrícula apagada.",
+        "huellas": {
+          "debe": "83c6be875b",
+          "archivos": {
+            "src/ui/toolbar/GridControl.tsx": "c5d61104b0",
+            "src/canvas/gridStore.ts": "f1c3fcd9de"
+          }
+        }
+      }
     },
     {
       "id": "HER-06",
@@ -1599,6 +1670,26 @@
       }
     },
     {
+      "id": "HER-07",
+      "titulo": "Barra de formato en los bordes",
+      "debe": "Al escribir en una figura cerca de un borde del lienzo o de la paleta, la barra de formato se ve entera.",
+      "prueba": "e2e/candado.spec.ts > la barra de formato se ve entera aunque la figura esté en un borde del lienzo",
+      "archivos": [
+        "src/canvas/RichTextEditor.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
+        "huellas": {
+          "debe": "297af9dc0f",
+          "archivos": {
+            "src/canvas/RichTextEditor.tsx": "06d027b96f"
+          }
+        }
+      }
+    },
+    {
       "id": "ARC-01",
       "titulo": "Exportar e importar JSON",
       "debe": "Un diagrama exportado a JSON se importa igual.",
@@ -1659,7 +1750,19 @@
       "archivos": [
         "src/diagrams/shared/textExport.ts"
       ],
-      "pendiente": "Solo se comprobó que el archivo se genera"
+      "pendiente": "Solo se comprobó que el archivo se genera",
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:34",
+        "commit": "62f3655+",
+        "nota": "Los 101 ejemplos de los 16 tipos, en el servidor de plantuml.com.",
+        "huellas": {
+          "debe": "897d179746",
+          "archivos": {
+            "src/diagrams/shared/textExport.ts": "c710faafe3"
+          }
+        }
+      }
     },
     {
       "id": "ARC-04",
@@ -1672,7 +1775,19 @@
       "archivos": [
         "src/diagrams/shared/textExport.ts"
       ],
-      "pendiente": "Solo se comprobó que el archivo se genera"
+      "pendiente": "Solo se comprobó que el archivo se genera",
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:34",
+        "commit": "62f3655+",
+        "nota": "Los 101 ejemplos de los 16 tipos, con Mermaid 11. Antes fallaban 5 por los dos puntos del título.",
+        "huellas": {
+          "debe": "d7c475dcbd",
+          "archivos": {
+            "src/diagrams/shared/textExport.ts": "c710faafe3"
+          }
+        }
+      }
     },
     {
       "id": "ARC-05",
@@ -1686,14 +1801,60 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "bac0a1daf1",
           "archivos": {
-            "src/canvas/exportImage.ts": "8836092093",
-            "src/canvas/adapters.ts": "d2a5016f4d",
+            "src/canvas/exportImage.ts": "589d9cf893",
+            "src/canvas/adapters.ts": "0fde48454e",
             "src/canvas/DiagramCanvas.tsx": "9915959bec"
+          }
+        }
+      }
+    },
+    {
+      "id": "ARC-06",
+      "titulo": "Fondo del SVG",
+      "debe": "El fondo de un SVG cubre toda la imagen, esté donde esté el diagrama en el lienzo.",
+      "prueba": "e2e/candado.spec.ts > el fondo de un SVG cubre toda la imagen",
+      "archivos": [
+        "src/canvas/exportImage.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
+        "huellas": {
+          "debe": "58949ac748",
+          "archivos": {
+            "src/canvas/exportImage.ts": "589d9cf893"
+          }
+        }
+      }
+    },
+    {
+      "id": "ARC-07",
+      "titulo": "Primera imagen de la sesión",
+      "debe": "Un PNG exportado apenas se abre la app sale igual que los siguientes, sin palabras partidas.",
+      "pasos": [
+        "Abrir la app en una ventana privada y abrir enseguida un ejemplo de entidad-relación.",
+        "Exportarlo a PNG dos veces seguidas y comparar las imágenes."
+      ],
+      "archivos": [
+        "src/canvas/exportImage.ts",
+        "index.html"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:34",
+        "commit": "62f3655+",
+        "nota": "Edge y WebKit: tres exportaciones seguidas idénticas desde la primera.",
+        "huellas": {
+          "debe": "e53b6ef54e",
+          "archivos": {
+            "src/canvas/exportImage.ts": "589d9cf893",
+            "index.html": "f7534285d6"
           }
         }
       }
@@ -1787,13 +1948,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-25 16:34",
+        "commit": "62f3655+",
+        "nota": "8 imágenes.",
         "huellas": {
           "debe": "f46e4036d4",
           "archivos": {
             "src/ui/documents": "50a301d44b",
-            "src/canvas/exportImage.ts": "8836092093"
+            "src/canvas/exportImage.ts": "589d9cf893"
           }
         }
       }
@@ -1951,13 +2113,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "ab2a0214f2",
           "archivos": {
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
-            "src/canvas/RichTextEditor.tsx": "affc4db2c8",
+            "src/canvas/RichTextEditor.tsx": "06d027b96f",
             "src/canvas/DiagramCanvas.tsx": "9915959bec",
             "src/ui/useMediaQuery.ts": "c90e16f540"
           }
@@ -1978,13 +2140,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "A 390 px con pantalla táctil simulada",
+        "fecha": "2026-12-25 16:34",
+        "commit": "62f3655+",
+        "nota": "Navegador emulando un Pixel 7 a 390 px.",
         "huellas": {
           "debe": "ee90a0b40e",
           "archivos": {
-            "src/ui/palette": "6414ef7d3e",
+            "src/ui/palette": "71c59b40d1",
             "src/canvas/placeArtifact.ts": "080b0d1112",
             "src/ui/layout/AppShell.tsx": "19f1e56897"
           }
@@ -2001,12 +2163,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "8e0960c3b0",
           "archivos": {
-            "src/ui/palette": "6414ef7d3e"
+            "src/ui/palette": "71c59b40d1"
           }
         }
       }
@@ -2083,12 +2245,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-25 16:28",
+        "commit": "62f3655+",
         "huellas": {
           "debe": "4021a0cd02",
           "archivos": {
-            "index.html": "a358f5c3ec"
+            "index.html": "f7534285d6"
           }
         }
       }
@@ -2107,7 +2269,21 @@
         "src/canvas/DiagramCanvas.tsx",
         "src/canvas/exportImage.ts"
       ],
-      "pendiente": "Solo se ha probado en Edge"
+      "pendiente": "Solo se ha probado en Edge",
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:34",
+        "commit": "62f3655+",
+        "nota": "Firefox 152 instalado en Windows, manejado con un guion.",
+        "huellas": {
+          "debe": "44bccea2b3",
+          "archivos": {
+            "src/main.tsx": "677f0eab4e",
+            "src/canvas/DiagramCanvas.tsx": "9915959bec",
+            "src/canvas/exportImage.ts": "589d9cf893"
+          }
+        }
+      }
     },
     {
       "id": "NAV-02",
@@ -2124,6 +2300,35 @@
         "src/canvas/exportImage.ts"
       ],
       "pendiente": "Solo se ha probado en Edge"
+    },
+    {
+      "id": "NAV-02.1",
+      "titulo": "Motor de Safari (WebKit)",
+      "debe": "Se puede crear, escribir, conectar, guardar y exportar a PNG en WebKit, el motor de Safari.",
+      "pasos": [
+        "Abrir la app en el WebKit de Playwright.",
+        "Crear un diagrama con dos figuras, una flecha y un texto con formato.",
+        "Exportarlo a PNG y recargar."
+      ],
+      "archivos": [
+        "src/main.tsx",
+        "src/canvas/DiagramCanvas.tsx",
+        "src/canvas/exportImage.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 16:34",
+        "commit": "62f3655+",
+        "nota": "WebKit de Playwright en Windows. Ese motor no dibuja los grosores de letra, tampoco en los títulos de la app: la negrita se ve en el SVG abierto en Edge, no en su PNG.",
+        "huellas": {
+          "debe": "cbfcd2023b",
+          "archivos": {
+            "src/main.tsx": "677f0eab4e",
+            "src/canvas/DiagramCanvas.tsx": "9915959bec",
+            "src/canvas/exportImage.ts": "589d9cf893"
+          }
+        }
+      }
     }
   ]
 }

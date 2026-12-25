@@ -1,6 +1,8 @@
 import { BaseEdge, EdgeLabelRenderer, useInternalNode, useReactFlow, type EdgeProps, type InternalNode } from '@xyflow/react';
+import { faLock } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { absolutePosition, EDGE_OFFSET_KEY, isEquationLabel, isLooseEnd, LABEL_OFFSET_KEY, LOOSE_END_SIZE, readLabelOffset, type DiagramEdge, type EdgeEnd, type Position } from '@/core/model';
+import { absolutePosition, EDGE_OFFSET_KEY, hasEdgeLock, isEdgeFixed, isEquationLabel, isLooseEnd, LABEL_OFFSET_KEY, LOOSE_END_SIZE, readLabelOffset, type DiagramEdge, type EdgeEnd, type Position } from '@/core/model';
 import type { EdgeTextKind } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { Equation } from '@/diagrams/shared/Equation';
@@ -35,6 +37,7 @@ function rectOf(node: InternalNode): Rect {
  *     y con doble clic se quita.
  *   - doble clic sobre la línea escribe su texto o, donde se puede dividir, pregunta qué hacer.
  *   - horizontal (mensaje): un tirador en su origen que la sube o la baja.
+ * Bloqueada (core/model/edgeLock) no se mueve nada de esto; su texto se puede seguir escribiendo.
  */
 export function FlowEdgeView({ id, source, target, data, style, markerEnd, selected }: EdgeProps<FlowEdge>) {
   const module = useActiveModule();
@@ -57,6 +60,7 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
   const kind = module.edgeKinds[edge.artifactType];
   const path = connectionPath(diagram, module, edge, rectOf(sourceNode), rectOf(targetNode));
   const isHorizontal = kind?.layout === 'horizontal';
+  const isFixed = isEdgeFixed(diagram, edge);
   const isLooseAt = (end: EdgeEnd) => diagram.nodes.some((node) => node.id === (end === 'source' ? source : target) && isLooseEnd(node));
   const labelOffset = readLabelOffset(edge);
   const start = path.controlPoints[0];
@@ -78,8 +82,8 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
         <path
           d={path.d}
           className="nodrag nopan"
-          style={{ fill: 'none', stroke: 'transparent', strokeWidth: 16, cursor: 'move', pointerEvents: 'stroke' }}
-          onPointerDown={(event) => startLineDrag(event, edge, path)}
+          style={{ fill: 'none', stroke: 'transparent', strokeWidth: 16, cursor: isFixed ? 'default' : 'move', pointerEvents: 'stroke' }}
+          onPointerDown={isFixed ? undefined : (event) => startLineDrag(event, edge, path)}
           onDoubleClick={(event) => {
             event.stopPropagation();
             editEdgeAt(module, id, event, exactPointer);
@@ -118,11 +122,13 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
             at={{ x: path.label.x + labelOffset.x, y: path.label.y + labelOffset.y }}
             above={isHorizontal}
             isEditing={isEditing && !isEquationLabel(edge)}
+            isFixed={isFixed}
             onDragStart={(event) => startLabelDrag(event, edge)}
           />
         )}
+        {hasEdgeLock(edge) && <EdgeLockBadge at={{ x: path.label.x + labelOffset.x, y: path.label.y + labelOffset.y }} hasText={Boolean(kind?.text === 'guard' ? edge.guard : edge.label)} />}
 
-        {selected && isHorizontal && (
+        {selected && isHorizontal && !isFixed && (
           <Handle
             point={path.controlPoints[0]!}
             kind="height"
@@ -135,6 +141,7 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
             Una punta suelta se agarra igual sin seleccionar su flecha, con un tirador que aparece
             al pasar el ratón; también el punto que une dos tramos, que los mueve a los dos. */}
         {pointerTool &&
+          !isFixed &&
           (['source', 'target'] as const)
             .filter((end) => (selected ? !(isHorizontal && end === 'source') : isLooseAt(end)))
             .map((end) => {
@@ -142,6 +149,8 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
               const fixed = end === 'source' ? path.controlPoints.at(-1)! : path.controlPoints[0]!;
               const jointId = jointAt(diagram, edge, end);
               if (jointId) {
+                // El punto de unión mueve los dos tramos: si el otro está fijo, no se puede.
+                if (segmentsAt(diagram, jointId)?.some((segment) => isEdgeFixed(diagram, segment))) return null;
                 return (
                   <Handle
                     key={end}
@@ -165,6 +174,7 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
             })}
         {selected &&
           !isHorizontal &&
+          !isFixed &&
           edge.waypoints.map((point, index) => (
             <Handle
               key={`vertex-${index}`}
@@ -182,6 +192,21 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
   );
 }
 
+/** Candado de una flecha: junto a su texto o, sin él, en su punto medio. No sale al exportar. */
+function EdgeLockBadge({ at, hasText }: { at: Position; hasText: boolean }) {
+  return (
+    <span
+      data-export-ignore
+      data-edge-lock
+      title="Bloqueada: no se puede mover ni borrar"
+      className="pointer-events-none absolute flex size-[18px] items-center justify-center rounded-full border border-line bg-surface text-[9px] text-ink-600 shadow-panel"
+      style={{ transform: `translate(-50%, -50%) translate(${at.x}px, ${at.y - (hasText ? 20 : 0)}px)`, zIndex: 1000 }}
+    >
+      <FontAwesomeIcon icon={faLock} />
+    </span>
+  );
+}
+
 interface EdgeTextProps {
   edge: DiagramEdge;
   textKind: EdgeTextKind;
@@ -189,6 +214,8 @@ interface EdgeTextProps {
   /** Encima de la línea (mensajes) en vez de centrado sobre ella. */
   above: boolean;
   isEditing: boolean;
+  /** Flecha bloqueada: el texto se puede escribir, pero no mover. */
+  isFixed: boolean;
   /** Empieza a arrastrar el texto a otra posición. */
   onDragStart: (event: ReactPointerEvent) => void;
 }
@@ -199,7 +226,7 @@ const store = () => useDiagramStore.getState();
  * Texto de la conexión: la guarda entre corchetes, la ecuación dibujada o la etiqueta tal cual.
  * Doble clic para escribirlo; la ecuación, en su propio editor (EquationEditorHost).
  */
-function EdgeText({ edge, textKind, at, above, isEditing, onDragStart }: EdgeTextProps) {
+function EdgeText({ edge, textKind, at, above, isEditing, isFixed, onDragStart }: EdgeTextProps) {
   const isGuard = textKind === 'guard';
   const isEquation = !isGuard && isEquationLabel(edge);
   const value = isGuard ? (edge.guard ?? '') : edge.label;
@@ -213,10 +240,10 @@ function EdgeText({ edge, textKind, at, above, isEditing, onDragStart }: EdgeTex
 
   return (
     <div
-      title={isEditing ? undefined : 'Arrastra para mover el texto. Doble clic para editarlo'}
-      onPointerDown={isEditing ? undefined : onDragStart}
+      title={isEditing ? undefined : isFixed ? 'Está bloqueado: no se puede mover. Doble clic para editarlo' : 'Arrastra para mover el texto. Doble clic para editarlo'}
+      onPointerDown={isEditing || isFixed ? undefined : onDragStart}
       className={`trazo-edge-label nodrag nopan pointer-events-auto absolute rounded-md px-1.5 py-0.5 whitespace-nowrap ${isEquation ? 'text-[17px]' : 'text-xs'} ${
-        isEditing ? '' : 'cursor-move '
+        isEditing ? '' : isFixed ? 'cursor-default ' : 'cursor-move '
       }${
         above ? 'text-ink-900' : 'bg-board text-ink-600'
       }`}

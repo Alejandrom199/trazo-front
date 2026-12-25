@@ -28,7 +28,7 @@ import { LAYER_SHORTCUTS, moveLayers } from '@/canvas/layerActions';
 import { canSplitEdge, joinAt, segmentJoints, splitAt } from '@/canvas/splitEdge';
 import { placeArtifact, useAddArtifactAtCenter } from '@/canvas/placeArtifact';
 import { useActiveModule } from '@/canvas/useActiveModule';
-import { ARTIFACT_CATEGORIES, groupOfNode, protectedNodeIds, ungroup, type ArtifactDefinition, type Diagram, isEquationLabel } from '@/core/model';
+import { ARTIFACT_CATEGORIES, groupOfNode, hasEdgeLock, isEdgeFixed, protectedNodeIds, setLocked, ungroup, type ArtifactDefinition, type Diagram, isEquationLabel } from '@/core/model';
 import { attachmentHost, attachmentsOf, attachNodes, attachPlan, detachNodes, displayName, groupByOrigin, originOf, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { ArtifactFigure } from '@/ui/artifacts/ArtifactFigure';
@@ -402,20 +402,36 @@ function buildActions(menu: MenuState, module: DiagramModule, diagram: Diagram):
     const editLabel = isEquation ? 'Editar ecuación' : edgeKind?.text === 'guard' ? 'Escribir guarda' : `Escribir ${(edgeKind?.textCaption ?? 'texto').toLowerCase()}`;
     // Solo con clic derecho sobre la línea: sin ese punto no hay dónde ponerlo.
     const clicked = menu.flow;
-    const splittable = canSplitEdge(module, edge);
+    const isFixed = isEdgeFixed(diagram, edge);
+    const isLocked = hasEdgeLock(edge);
+    const splittable = canSplitEdge(module, edge) && !isFixed;
     return [
       explain,
       ...(edgeKind?.text ? [{ id: 'edit', label: editLabel, icon: faPen, shortcut: splittable ? undefined : 'Doble clic', run: () => store.startEditingEdge(id) }] : []),
       ...(edgeKind?.richText && !isEquation ? [{ id: 'equation', label: 'Escribir ecuación', icon: faSquareRootVariable, run: () => editEdgeEquation(id) }] : []),
       ...(clicked && splittable ? [{ id: 'split', label: 'Dividir aquí', icon: faScissors, run: () => splitAt(module, id, clicked) }] : []),
-      ...segmentJoints(diagram, edge).map(({ jointId, label }) => ({ id: `join-${jointId}`, label, icon: faLink, run: () => joinAt(module, jointId) })),
-      ...(clicked && acceptsWaypoints(module, edge.artifactType)
+      ...(isFixed ? [] : segmentJoints(diagram, edge)).map(({ jointId, label }) => ({ id: `join-${jointId}`, label, icon: faLink, run: () => joinAt(module, jointId) })),
+      ...(clicked && !isFixed && acceptsWaypoints(module, edge.artifactType)
         ? [{ id: 'add-vertex', label: 'Agregar vértice aquí', icon: faBezierCurve, run: () => addWaypointAt(module, id, clicked) }]
         : []),
       ...(hasDirection(module, edge.artifactType) && canReverseEdge(module, diagram, edge)
         ? [{ id: 'reverse', label: 'Invertir sentido', icon: faRightLeft, run: () => reverseEdge(module, id) }]
         : []),
-      { id: 'delete', label: 'Eliminar', icon: faTrashCan, shortcut: 'Supr', danger: true, run: () => store.removeElements({ nodeIds: [], edgeIds: [id] }) },
+      {
+        id: 'lock',
+        label: isLocked ? 'Desbloquear' : 'Bloquear',
+        icon: isLocked ? faLockOpen : faLock,
+        run: () => store.applyChange((current) => setLocked(current, { nodeIds: [], edgeIds: [id] }, !isLocked)),
+      },
+      {
+        id: 'delete',
+        label: 'Eliminar',
+        icon: faTrashCan,
+        shortcut: 'Supr',
+        danger: true,
+        disabledReason: isLocked ? 'Está bloqueada: desbloquéala para eliminarla' : undefined,
+        run: () => store.removeElements({ nodeIds: [], edgeIds: [id] }),
+      },
     ];
   }
 

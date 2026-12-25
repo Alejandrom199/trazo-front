@@ -1,6 +1,6 @@
 import { faLink, faRightLeft } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { absolutePosition, EDGE_OFFSET_KEY, LABEL_OFFSET_KEY, readEdgeOffset, readLabelOffset, type Diagram, type DiagramEdge, type DiagramNode, type EdgePatch, type NodePatch, type Size } from '@/core/model';
+import { absolutePosition, EDGE_OFFSET_KEY, hasEdgeLock, isEdgeFixed, LABEL_OFFSET_KEY, readEdgeOffset, readLabelOffset, type Diagram, type DiagramEdge, type DiagramNode, type EdgePatch, type NodePatch, type Size } from '@/core/model';
 import { attachmentHost, displayName, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { keepingAlignment } from '@/canvas/attachmentActions';
@@ -90,10 +90,18 @@ export function EdgeProperties({
   const kind = module.edgeKinds[edge.artifactType];
   const isHorizontal = kind?.layout === 'horizontal';
   const labelOffset = readLabelOffset(edge);
+  const isFixed = isEdgeFixed(diagram, edge);
   const update = (patch: EdgePatch) => useDiagramStore.getState().updateEdge(edge.id, patch);
 
   return (
     <div className="space-y-4">
+      {isFixed && (
+        <p className="rounded-lg bg-canvas px-3 py-2 text-xs leading-relaxed text-ink-600">
+          {hasEdgeLock(edge)
+            ? 'Está bloqueada: no se mueven su texto ni su recorrido. Quita el candado de arriba para cambiarlos.'
+            : 'Las dos figuras que une están bloqueadas: no se mueven su texto ni su recorrido. Desbloquea una para cambiarlos.'}
+        </p>
+      )}
       <FieldGroup label="Conecta">
         <p className="text-sm text-ink-900">
           «{nameOf(edge.sourceId)}» → «{nameOf(edge.targetId)}»
@@ -109,7 +117,7 @@ export function EdgeProperties({
             Invertir sentido
           </button>
         )}
-        {segmentJoints(diagram, edge).map(({ jointId, label }) => (
+        {(isFixed ? [] : segmentJoints(diagram, edge)).map(({ jointId, label }) => (
           <button
             key={jointId}
             type="button"
@@ -145,7 +153,7 @@ export function EdgeProperties({
         </Field>
       )}
       {kind?.text === 'label' && <EdgeLabelField edge={edge} kind={kind} />}
-      {(labelOffset.x !== 0 || labelOffset.y !== 0) && (
+      {!isFixed && (labelOffset.x !== 0 || labelOffset.y !== 0) && (
         <button
           type="button"
           onClick={() => {
@@ -164,17 +172,18 @@ export function EdgeProperties({
             prefix="Y"
             value={readEdgeOffset(edge)}
             min={0}
+            disabled={isFixed}
             onCommit={(offset) => update({ props: { ...edge.props, [EDGE_OFFSET_KEY]: offset } })}
           />
         </Field>
       ) : (
-      <FieldGroup label="Trazado" hint="Con la flecha seleccionada, arrastra un tramo para moverlo. Clic derecho → Agregar vértice crea uno donde haces clic; doble clic en un vértice ● lo quita.">
+      <FieldGroup label="Trazado" hint={isFixed ? undefined : 'Con la flecha seleccionada, arrastra un tramo para moverlo. Clic derecho → Agregar vértice crea uno donde haces clic; doble clic en un vértice ● lo quita.'}>
         <Segmented
           value={edge.routing}
-          options={ROUTING_OPTIONS}
+          options={ROUTING_OPTIONS.map((option) => ({ ...option, disabled: isFixed }))}
           onChange={(routing) => update({ routing })}
         />
-        {edge.waypoints.length > 0 && (
+        {edge.waypoints.length > 0 && !isFixed && (
           <button
             type="button"
             onClick={() => update({ waypoints: [] })}

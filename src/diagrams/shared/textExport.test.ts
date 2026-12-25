@@ -18,6 +18,11 @@ describe('exportar como PlantUML y Mermaid', () => {
     expect(plant).not.toContain('undefined');
   });
 
+  it('Dado un nombre con dos puntos, Entonces el título de Mermaid va entre comillas', () => {
+    const { diagram } = diagramRegistry.get('er').templates[0]!;
+    expect(diagramToText({ ...diagram, name: 'Biblioteca: "préstamos"' }, 'mermaid')).toContain(`title: "Biblioteca: 'préstamos'"\n`);
+  });
+
   it('las clases usan la notación de clases, con sus miembros', () => {
     const template = diagramRegistry.get('class').templates[0]!;
     expect(hasNativeText(template.diagram, 'plantuml')).toBe(true);
