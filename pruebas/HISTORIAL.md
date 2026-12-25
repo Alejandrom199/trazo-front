@@ -157,3 +157,47 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-25 14:11 | FLE-07 | aprobado | e810f26 | Fallaba desde e810f26 |  |
 | 2026-12-25 14:11 | SIN-01 | aprobado | e810f26+ | Fallaba desde e810f26 |  |
 | 2026-12-25 14:11 | PRY-01 | aprobado | e810f26 | Fallaba desde e810f26 |  |
+| 2026-12-25 16:28 | FLE-08 | aprobado | 62f3655+ | Primera prueba |  |
+| 2026-12-25 16:28 | FLE-08.1 | aprobado | 62f3655+ | Primera prueba |  |
+| 2026-12-25 16:28 | ARC-06 | aprobado | 62f3655+ | Primera prueba |  |
+| 2026-12-25 16:28 | HER-07 | aprobado | 62f3655+ | Primera prueba |  |
+| 2026-12-25 16:28 | TIP-16.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-01.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-02.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-03.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-04.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-05.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-06.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-07.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-08.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-09.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-10.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-11.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-12.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-13.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-14.1 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | TIP-15.2 | aprobado | 62f3655+ | Cambió: src/canvas |  |
+| 2026-12-25 16:28 | ARC-05 | aprobado | 62f3655+ | Cambió: src/canvas/exportImage.ts, src/canvas/adapters.ts |  |
+| 2026-12-25 16:28 | FLE-07 | aprobado | 62f3655+ | Cambió: src/canvas/adapters.ts |  |
+| 2026-12-25 16:28 | SIN-03 | aprobado | 62f3655+ | Cambió: index.html |  |
+| 2026-12-25 16:28 | CEL-02 | aprobado | 62f3655+ | Cambió: src/canvas/RichTextEditor.tsx |  |
+| 2026-12-25 16:28 | CEL-03.1 | aprobado | 62f3655+ | Cambió: src/ui/palette |  |
+| 2026-12-25 16:28 | EDI-01 | aprobado | 62f3655+ | Cambió: src/ui/canvasMenu |  |
+| 2026-12-25 16:28 | EDI-02 | aprobado | 62f3655+ | Cambió: src/ui/inspector |  |
+| 2026-12-25 16:28 | EDI-06 | aprobado | 62f3655+ | Cambió: src/ui/palette |  |
+| 2026-12-25 16:28 | FLE-01 | aprobado | 62f3655+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-25 16:28 | FLE-03 | aprobado | 62f3655+ | Cambió: src/canvas/edgeActions.ts |  |
+| 2026-12-25 16:28 | EDI-04 | aprobado | 62f3655+ | Cambió: src/ui/canvasMenu |  |
+| 2026-12-25 16:28 | FLE-06 | aprobado | 62f3655+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-25 16:28 | EDI-07 | aprobado | 62f3655+ | Cambió: src/ui/palette |  |
+| 2026-12-25 16:28 | TXT-01 | aprobado | 62f3655+ | Cambió: src/canvas/RichTextEditor.tsx |  |
+| 2026-12-25 16:34 | TIP-15.1 | aprobado | 62f3655 | Primera prueba | Los 6 ejemplos, en Edge. Antes de corregirlo, el fondo del SVG salía corrido. |
+| 2026-12-25 16:34 | HER-05.1 | aprobado | 62f3655 | Primera prueba | Tamaños 10, 20, 40 y 35, límites de 5 y 100, y la cuadrícula apagada. |
+| 2026-12-25 16:34 | ARC-03 | aprobado | 62f3655+ | Primera prueba | Los 101 ejemplos de los 16 tipos, en el servidor de plantuml.com. |
+| 2026-12-25 16:34 | ARC-04 | aprobado | 62f3655+ | Primera prueba | Los 101 ejemplos de los 16 tipos, con Mermaid 11. Antes fallaban 5 por los dos puntos del título. |
+| 2026-12-25 16:34 | ARC-07 | aprobado | 62f3655+ | Primera prueba | Edge y WebKit: tres exportaciones seguidas idénticas desde la primera. |
+| 2026-12-25 16:34 | NAV-01 | aprobado | 62f3655+ | Primera prueba | Firefox 152 instalado en Windows, manejado con un guion. |
+| 2026-12-25 16:34 | NAV-02.1 | aprobado | 62f3655+ | Primera prueba | WebKit de Playwright en Windows. Ese motor no dibuja los grosores de letra, tampoco en los títulos de la app: la negrita se ve en el SVG abierto en Edge, no en su PNG. |
+| 2026-12-25 16:34 | TIP-16.2 | aprobado | 62f3655+ | Cambió: src/canvas/adapters.ts | Claro y oscuro, sin avisos, PNG y SVG. |
+| 2026-12-25 16:34 | PRY-04 | aprobado | 62f3655+ | Cambió: src/canvas/exportImage.ts | 8 imágenes. |
+| 2026-12-25 16:34 | CEL-03 | aprobado | 62f3655+ | Cambió: src/ui/palette | Navegador emulando un Pixel 7 a 390 px. |
