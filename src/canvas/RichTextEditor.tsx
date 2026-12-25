@@ -18,6 +18,9 @@ const DOCKED_GAP = 12;
 /** Sitio que necesita la barra encima de la figura; si no lo hay, va debajo. */
 const TOOLBAR_ROOM = 130;
 
+/** Aire entre la barra y los bordes del lienzo o la paleta. */
+const TOOLBAR_MARGIN = 8;
+
 /**
  * Escribe el texto de una figura en su sitio, con formato y ecuaciones intercaladas.
  * Enter salta de línea; Ctrl+Enter, «Listo» o un clic fuera guardan; Escape descarta.
@@ -29,6 +32,7 @@ export function RichTextEditor({ node, kind }: { node: DiagramNode; kind: NodeKi
   const toolbar = useRef<HTMLDivElement>(null);
   const finished = useRef(false);
   const [toolbarSide, setToolbarSide] = useState(Position.Top);
+  const [toolbarShift, setToolbarShift] = useState(0);
   const base = kind.richText?.base ?? {};
   const isPhone = useMediaQuery(PHONE_QUERY);
   const canvasTop = useStore((state) => state.domNode?.getBoundingClientRect().top ?? 0);
@@ -54,6 +58,12 @@ export function RichTextEditor({ node, kind }: { node: DiagramNode; kind: NodeKi
     const viewport = getViewport();
     void setViewport({ ...viewport, y: viewport.y + covered });
   }, [isPhone, getViewport, setViewport]);
+
+  // La barra es más ancha que la figura: cerca de un lado del lienzo se corre para verse entera.
+  useLayoutEffect(() => {
+    if (isPhone || !toolbar.current) return;
+    setToolbarShift(shiftIntoCanvas(toolbar.current));
+  }, [isPhone, toolbarSide]);
 
   function finish(save: boolean) {
     if (finished.current) return;
@@ -173,10 +183,29 @@ export function RichTextEditor({ node, kind }: { node: DiagramNode; kind: NodeKi
         // Es más ancha que la pantalla: anclada al borde del lienzo se parte en filas y se ve entera.
         createPortal(<div className="pointer-events-none fixed inset-x-2 z-30 flex justify-center *:pointer-events-auto" style={{ top: canvasTop + 8 }}>{formatBar}</div>, document.body)
       ) : (
-        <NodeToolbar nodeId={node.id} isVisible position={toolbarSide} offset={14}>{formatBar}</NodeToolbar>
+        <NodeToolbar nodeId={node.id} isVisible position={toolbarSide} offset={14}>
+          <div style={{ transform: `translateX(${toolbarShift}px)` }}>{formatBar}</div>
+        </NodeToolbar>
       )}
     </>
   );
+}
+
+/** Cuánto correr la barra, desde donde nace, para que no la corten el borde del lienzo ni la paleta. */
+function shiftIntoCanvas(toolbar: HTMLElement): number {
+  const canvas = toolbar.closest('.react-flow')?.getBoundingClientRect();
+  if (!canvas) return 0;
+  const bar = toolbar.getBoundingClientRect();
+  const moved = new DOMMatrixReadOnly(getComputedStyle(toolbar.parentElement!).transform).e;
+  const panel = document.querySelector('[data-canvas-panel]')?.getBoundingClientRect();
+  const besidePanel = panel !== undefined && panel.width > 0 && bar.top < panel.bottom && bar.bottom > panel.top;
+  const min = (besidePanel ? panel.right : canvas.left) + TOOLBAR_MARGIN;
+  // Entra creciendo desde su centro: su ancho final no es el que se ve en este momento.
+  const width = toolbar.offsetWidth;
+  const max = canvas.right - TOOLBAR_MARGIN - width;
+  const left = bar.left + (bar.width - width) / 2 - moved;
+  // Si no cabe entera, manda el lado izquierdo: ahí empiezan los botones.
+  return Math.max(min, Math.min(left, max)) - left;
 }
 
 /** Lo seleccionado dentro del campo, o su final si el cursor está en otra parte. */
