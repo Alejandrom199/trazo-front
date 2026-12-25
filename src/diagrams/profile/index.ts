@@ -120,7 +120,7 @@ export const profileModule = createSimpleModule({
     { type: P.metaclass, name: 'Metaclase', umlName: 'Metaclass', category: 'clasificador', visual: 'box', defaultLabel: 'Metaclase', size: { width: 170, height: 70 }, notation: 'Clase del metamodelo UML.', whatIs: 'El tipo UML que puede recibir un estereotipo.', whatFor: 'Indicar qué elementos UML extiende el perfil.', example: 'Component', labelCaption: 'Metaclase UML' },
   ],
   edges: [
-    { type: P.extension, name: 'Extensión', umlName: 'Extension', notation: 'Flecha de extensión desde el estereotipo a la metaclase.', whatIs: 'Relaciona un estereotipo con la metaclase que amplía.', whatFor: 'Restringir dónde puede aplicarse el estereotipo.', example: '«service» extiende Component', dashed: true, arrow: 'hollow' },
+    { type: P.extension, name: 'Extensión', umlName: 'Extension', notation: 'Línea continua con triángulo relleno, del estereotipo a la metaclase.', whatIs: 'Relaciona un estereotipo con la metaclase que amplía.', whatFor: 'Restringir dónde puede aplicarse el estereotipo.', example: '«service» extiende Component', arrow: 'filled' },
     { type: P.reference, name: 'Referencia', umlName: 'Dependency', notation: 'Dependencia discontinua.', whatIs: 'Relaciona elementos del perfil.', whatFor: 'Mostrar dependencias entre conceptos del perfil.', example: '«endpoint» depende de «service»', dashed: true, textCaption: 'Relación' },
   ],
   guide: {

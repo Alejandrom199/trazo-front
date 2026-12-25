@@ -769,13 +769,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Recorrido completo con script y revisión de la imagen",
+        "fecha": "2026-12-24 21:10",
+        "commit": "cf914db+",
+        "nota": "La extensión sale continua con punta rellena; vistos los seis ejemplos exportados",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/profile": "7e4e2c9971",
+            "src/diagrams/profile": "149e4416af",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
           }
         }
@@ -793,12 +793,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-24 21:09",
+        "commit": "cf914db+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/profile": "7e4e2c9971",
+            "src/diagrams/profile": "149e4416af",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
             "src/canvas": "940349f383"
           }

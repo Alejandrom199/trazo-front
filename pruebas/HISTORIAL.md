@@ -113,3 +113,5 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-24 21:06 | TIP-16 | aprobado | f028319+ | Cambió: src/diagrams/free | Recorrido completo con script y revisión de la imagen |
 | 2026-12-24 21:06 | TIP-16.2 | aprobado | f028319+ | Primera prueba | Visto en PNG, SVG y tema oscuro, sin avisos |
 | 2026-12-24 21:06 | CEL-03 | aprobado | f028319+ | Cambió: src/ui/palette | A 390 px con pantalla táctil simulada |
+| 2026-12-24 21:09 | TIP-07.1 | aprobado | cf914db+ | Cambió: src/diagrams/profile |  |
+| 2026-12-24 21:10 | TIP-07 | aprobado | cf914db+ | Cambió: src/diagrams/profile | La extensión sale continua con punta rellena; vistos los seis ejemplos exportados |
