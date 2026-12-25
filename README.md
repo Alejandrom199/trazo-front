@@ -34,6 +34,7 @@ Los demás comandos:
 | `npm run typecheck` | Revisa solo los tipos |
 | `npm test` | Pruebas unitarias |
 | `npm run test:e2e` | Pruebas en el navegador |
+| `npm run pruebas` | Qué está probado, qué falla y qué falta |
 
 ## Qué se puede hacer
 
@@ -75,6 +76,10 @@ Estos son los tipos que hay:
 Aquí no hay reglas. Tiene figuras geométricas, símbolos de diagrama de flujo, globos, notas adhesivas, cotas, llaves y señales, y además puedes traer piezas de los otros diagramas.
 
 ![Diagrama de flujo de un pedido](docs/capturas/diagrama-de-flujo.png)
+
+Entre los ejemplos hay uno de ingeniería, el control PID de un motor, que junta figuras, ecuaciones, matrices y una gráfica:
+
+![Control PID de un motor de corriente continua](docs/capturas/control-pid.png)
 
 ### <img src="docs/calcomanias/ecuaciones.svg" alt="" width="44" align="absmiddle" /> Texto, ecuaciones y colores
 
@@ -288,6 +293,8 @@ Las unitarias usan Vitest y las de navegador, Playwright con Edge. Si prefieres 
 ```bash
 npm run test:e2e -- --workers=3
 ```
+
+En la carpeta `pruebas/` está la lista de todo lo que se prueba, también lo que se revisa a mano, con su último resultado y la fecha. Cuando cambia un archivo, los casos que dependen de él quedan por repetir. El [registro](pruebas/REGISTRO.md) muestra cómo va cada uno y en [pruebas/README.md](pruebas/README.md) se explica cómo se usa.
 
 ## <img src="docs/calcomanias/publicar.svg" alt="" width="52" align="absmiddle" /> Publicarlo
 
