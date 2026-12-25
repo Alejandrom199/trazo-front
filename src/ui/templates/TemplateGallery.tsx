@@ -21,6 +21,12 @@ import { TemplatePreview } from './TemplatePreview';
 
 const PREVIEW = { width: 300, height: 150 };
 
+/** El libre va primero, porque sirve para cualquier cosa; los demás, agrupados como UML. */
+function blankGroups(modules: DiagramModule[]) {
+  const groups = groupByUmlFamily(modules, (module) => module.diagramType);
+  return [...groups.filter((group) => group.family === 'free'), ...groups.filter((group) => group.family !== 'free')];
+}
+
 const FAMILY_SHORT: Record<UmlFamily, string> = { structure: 'Estructura', behavior: 'Comportamiento', data: 'Datos', free: 'Libre' };
 
 const DIFFICULTY_STYLE: Record<Difficulty, string> = {
@@ -58,8 +64,7 @@ export function TemplateGallery() {
   const dialogRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setGalleryOpen(false), [setGalleryOpen]);
   useDialogBehavior(isOpen, dialogRef, close);
-  // Agrupados como UML: estructura y comportamiento.
-  const groups = groupByUmlFamily(diagramRegistry.list(), (module) => module.diagramType);
+  const groups = blankGroups(diagramRegistry.list());
   const modules = groups.flatMap((group) => group.items);
 
   useEffect(() => {
@@ -307,7 +312,7 @@ function StartView({
           Crear en blanco
         </h3>
         <p className="mt-1 text-xs text-ink-600">Abre un lienzo vacío del tipo que elijas.</p>
-        {groupByUmlFamily(modules, (module) => module.diagramType).map((group) => (
+        {blankGroups(modules).map((group) => (
           <div key={group.family} className="mt-4">
             <p className="mb-2 text-xs text-ink-400">{FAMILY_SHORT[group.family]}</p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">

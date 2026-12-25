@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from 'react';
+import { parseColor } from '@/core/model';
 import type {
   ArtifactDefinition,
   ConnectionResult,
@@ -12,6 +13,7 @@ import type {
   Narration,
   Size,
   Template,
+  TextMarks,
   ValidationRule,
   WalkthroughEngine,
 } from '@/core/model';
@@ -83,6 +85,8 @@ export interface SelectPropertyDefinition {
   defaultValue: string;
   /** Con `swatch` (un color CSS), la opción se elige por su muestra de color. */
   options: { value: string; label: string; swatch?: string }[];
+  /** Además de las opciones, admite un color escrito a mano (hex, rgb o rgba). */
+  allowsCustomColor?: boolean;
   hint?: string;
 }
 
@@ -101,10 +105,11 @@ export function readTextProperty(node: DiagramNode, definition: TextPropertyDefi
   return typeof value === 'string' ? value : (definition.defaultValue ?? '');
 }
 
-/** Lee una opción; si el valor guardado no está entre las opciones, usa el de por defecto. */
+/** Lee una opción, o el color escrito a mano si los admite; con cualquier otro valor guardado, usa la de por defecto. */
 export function readSelectProperty(node: DiagramNode, definition: SelectPropertyDefinition): string {
   const value = node.props[definition.key];
   if (typeof value === 'string' && definition.options.some((option) => option.value === value)) return value;
+  if (definition.allowsCustomColor) return parseColor(value) ?? definition.defaultValue;
   return definition.defaultValue;
 }
 
@@ -118,6 +123,12 @@ export interface NodeKind {
   hasLabel: boolean;
   /** 'equation': el texto es LaTeX y se edita en el editor de ecuaciones, no escribiendo sobre la figura. */
   labelEditor?: 'equation';
+  /**
+   * El texto admite formato y ecuaciones intercaladas (ver core/model/richText). `base` es el
+   * formato con que nace. Con `growthPadding`, la figura crece hacia abajo para que quepa el
+   * texto más ese aire.
+   */
+  richText?: { base: TextMarks; growthPadding?: number };
   /** Cómo se llama ese texto en el panel de propiedades (por defecto "Nombre"). */
   labelCaption?: string;
   resizable: boolean;

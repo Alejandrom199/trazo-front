@@ -18,7 +18,7 @@ import {
   type OnDelete,
   type OnNodeDrag,
 } from '@xyflow/react';
-import { absolutePosition, findContainerAt, isLooseEnd, PALETTE, snapContainerPosition, toEdgeSide, type Diagram, type DiagramNode, type EdgeSide, type EdgeSides, type NodeMove } from '@/core/model';
+import { absolutePosition, findContainerAt, isLooseEnd, PALETTE, readEdgeColor, snapContainerPosition, toEdgeSide, type Diagram, type DiagramNode, type EdgeSide, type EdgeSides, type NodeMove, type PaletteColor } from '@/core/model';
 import { attachmentHost, attachTarget, displayName, isMagnetic, mergedHost, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { isTypingTarget } from '@/core/utils/typingTarget';
@@ -53,6 +53,12 @@ import { boundingBox, revealViewport, type Margins } from './revealViewport';
 // Fuera del componente: React Flow pide que estos objetos no cambien entre renders.
 const nodeTypes = { artifact: ArtifactNodeView };
 const edgeTypes = { flow: FlowEdgeView };
+
+/** Los colores escritos a mano que usan las flechas del diagrama: cada uno necesita su propia punta hueca. */
+function customEdgeColors(diagram: Diagram | null): PaletteColor[] {
+  const colors = (diagram?.edges ?? []).map(readEdgeColor).filter((color) => color !== null && !PALETTE.includes(color)) as PaletteColor[];
+  return [...new Map(colors.map((color) => [color.id, color])).values()];
+}
 
 const NOTICE_DURATION_MS = 3500;
 
@@ -324,7 +330,7 @@ export function DiagramCanvas() {
       >
         <svg className="pointer-events-none absolute size-0" aria-hidden>
           <defs>
-            {[null, ...PALETTE].map((color) => (
+            {[null, ...PALETTE, ...customEdgeColors(diagram)].map((color) => (
               <marker key={hollowMarkerId(color?.id)} id={hollowMarkerId(color?.id)} markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
                 <path d="M1 1 11 6 1 11Z" style={{ fill: 'var(--color-board)', stroke: color?.css ?? 'var(--color-edge)' }} strokeWidth="1.3" strokeLinejoin="round" />
               </marker>

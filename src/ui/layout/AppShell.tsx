@@ -22,6 +22,8 @@ import { EditorTutorial } from '@/ui/tutorial/EditorTutorial';
 import { useUiStore } from '@/ui/uiStore';
 import { ProjectPanel } from '@/ui/projects/ProjectPanel';
 import { BackupReminder } from '@/ui/projects/BackupReminder';
+import { ScratchRescue } from '@/ui/welcome/ScratchRescue';
+import { WelcomeDialog } from '@/ui/welcome/WelcomeDialog';
 import { AppHeader } from './AppHeader';
 
 /*
@@ -104,6 +106,7 @@ export function AppShell() {
               </div>
               <EditorTutorial />
               <BackupReminder />
+              <ScratchRescue />
 
               {notice && (
                 <div
@@ -129,6 +132,7 @@ export function AppShell() {
             <EquationEditorHost />
             <TemplateGallery />
             <ProjectPanel />
+            <WelcomeDialog />
           </>
         )}
         <CommandPalette />

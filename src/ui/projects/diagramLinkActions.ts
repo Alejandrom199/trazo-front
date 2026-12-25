@@ -1,9 +1,10 @@
 import { createDiagramFromTemplate, createEmptyDiagram, linkedTemplateId, withLinkedDiagram, type Diagram, type DiagramType, type Template } from '@/core/model';
 import { diagramRegistry } from '@/core/registry';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
+import { keepOpenDiagram } from '@/core/persistence/scratchCanvas';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
-import { openSavedDiagram, saveCurrentNow } from './projectActions';
+import { openSavedDiagram } from './projectActions';
 
 /**
  * Enlaza un nodo del diagrama abierto con `diagram` y le pone su nombre: el
@@ -31,7 +32,7 @@ export function createLinkedDiagram(nodeId: string, name: string, diagramType: D
   const diagram = createEmptyDiagram({ name: name.trim() || 'Subproceso', diagramType });
   linkNodeToDiagram(nodeId, diagram);
   repository.save(diagram);
-  saveCurrentNow();
+  keepOpenDiagram();
   useProjectStore.getState().addDiagram(diagram.id);
   if (open) openSavedDiagram(diagram.id);
   return diagram;
@@ -59,7 +60,7 @@ export function createFromLinkedTemplate(nodeId: string): Diagram | null {
   const child = createDiagramFromTemplate(template);
   repository.save(child);
   useDiagramStore.getState().updateNode(nodeId, { props: withLinkedDiagram(node.props, child.id) });
-  saveCurrentNow();
+  keepOpenDiagram();
   const project = useProjectStore.getState().project;
   if (project?.diagramIds.includes(current.id)) useProjectStore.getState().addDiagram(child.id);
   return child;

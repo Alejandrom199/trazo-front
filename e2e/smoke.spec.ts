@@ -1,10 +1,36 @@
 import { expect, test, type Page } from '@playwright/test';
 
-/** Abre la app en un diagrama de actividades en blanco, sin el tutorial encima. */
-async function openBlankActivity(page: Page) {
+/** Abre la app sin el tutorial encima; la bienvenida queda a la vista. */
+async function openWelcome(page: Page) {
   await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
   await page.goto('/');
-  const gallery = page.getByRole('dialog', { name: 'Nuevo o abrir' });
+  return page.getByRole('dialog', { name: '¿Qué quieres crear?' });
+}
+
+/** De la bienvenida a la galería de tipos, guardados y ejemplos. */
+async function openGallery(page: Page) {
+  const welcome = await openWelcome(page);
+  await welcome.getByRole('button', { name: /Elegir un tipo de diagrama/ }).click();
+  return page.getByRole('dialog', { name: 'Nuevo o abrir' });
+}
+
+/** Abre la app directamente en un lienzo que no se guarda. */
+async function openScratch(page: Page) {
+  const welcome = await openWelcome(page);
+  await welcome.getByRole('button', { name: /Ir directo al lienzo/ }).click();
+  await expect(welcome).toBeHidden();
+}
+
+const palette = (page: Page) => page.getByRole('complementary', { name: 'Artefactos' });
+
+async function addTool(page: Page, category: string, tool: string) {
+  await palette(page).getByRole('button', { name: category, exact: true }).click();
+  await page.getByRole('button', { name: `Agregar ${tool} al lienzo` }).click();
+}
+
+/** Abre la app en un diagrama de actividades en blanco, sin el tutorial encima. */
+async function openBlankActivity(page: Page) {
+  const gallery = await openGallery(page);
   await gallery.getByRole('button', { name: 'Actividades', exact: true }).click();
   await expect(gallery).toBeHidden();
 }
@@ -41,9 +67,7 @@ test('la hoja de atajos se abre con ? y se cierra con Escape', async ({ page }) 
 });
 
 test('las pantallas del proyecto tienen dirección y Atrás las cierra', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: /Proyecto de ejemplo/ }).click();
+  await (await openGallery(page)).getByRole('button', { name: /Proyecto de ejemplo/ }).click();
 
   await page.getByRole('button', { name: 'Proyecto', exact: true }).click();
   await page.getByRole('menuitem', { name: /^Requisitos/ }).click();
@@ -79,9 +103,7 @@ test('exportar un diagrama a JSON e importarlo de vuelta', async ({ page }, test
 });
 
 test('el diagrama libre junta formas, ecuaciones y piezas de otros diagramas', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
-  const gallery = page.getByRole('dialog', { name: 'Nuevo o abrir' });
+  const gallery = await openGallery(page);
   await gallery.getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   const palette = page.getByRole('complementary', { name: 'Artefactos' });
 
@@ -110,9 +132,7 @@ test('el diagrama libre junta formas, ecuaciones y piezas de otros diagramas', a
 });
 
 test('una ecuación soltada sobre una forma queda como una sola pieza con ella', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
+  await (await openGallery(page)).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   const palette = page.getByRole('complementary', { name: 'Artefactos' });
   await palette.getByRole('button', { name: 'Formas', exact: true }).click();
   await page.getByRole('button', { name: 'Agregar Círculo al lienzo' }).click();
@@ -176,9 +196,7 @@ test('una ecuación soltada sobre una forma queda como una sola pieza con ella',
 });
 
 test('desde las propiedades de una forma se le agrega una ecuación, se alinea y se le da color', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
+  await (await openGallery(page)).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   await page.getByRole('complementary', { name: 'Artefactos' }).getByRole('button', { name: 'Formas', exact: true }).click();
   await page.getByRole('button', { name: 'Agregar Rectángulo al lienzo' }).click();
   await page.keyboard.press('Escape');
@@ -243,9 +261,7 @@ test('desde las propiedades de una forma se le agrega una ecuación, se alinea y
 });
 
 test('doble clic en una flecha escribe su texto', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
+  await (await openGallery(page)).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   const palette = page.getByRole('complementary', { name: 'Artefactos' });
   for (const figure of ['Círculo', 'Estrella']) {
     await palette.getByRole('button', { name: 'Formas', exact: true }).click();
@@ -288,9 +304,7 @@ test('doble clic en una flecha escribe su texto', async ({ page }) => {
 });
 
 test('una flecha puede quedar con la punta suelta y unirse después a otra forma', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
+  await (await openGallery(page)).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   const palette = page.getByRole('complementary', { name: 'Artefactos' });
   const add = async (figure: string) => {
     await palette.getByRole('button', { name: 'Formas', exact: true }).click();
@@ -342,9 +356,7 @@ test('una flecha puede quedar con la punta suelta y unirse después a otra forma
 });
 
 test('una flecha queda en el punto de conexión elegido, se invierte y muestra la forma de su tipo', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
+  await (await openGallery(page)).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   await page.getByRole('complementary', { name: 'Artefactos' }).getByRole('button', { name: 'Formas', exact: true }).click();
   await page.getByRole('button', { name: 'Agregar Círculo al lienzo' }).click();
   await page.keyboard.press('Escape');
@@ -394,8 +406,7 @@ test('con la cuadrícula visible, la punta suelta queda donde se deja y se aline
     localStorage.setItem('trazo.theme', 'dark');
     localStorage.setItem('trazo.grid', JSON.stringify({ visible: true, size: 100 }));
   });
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
+  await (await openGallery(page)).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   await page.getByRole('complementary', { name: 'Artefactos' }).getByRole('button', { name: 'Formas', exact: true }).click();
   await page.getByRole('button', { name: 'Agregar Círculo al lienzo' }).click();
   await page.keyboard.press('Escape');
@@ -434,8 +445,7 @@ test('el texto de una flecha puede ser una ecuación', async ({ page }) => {
     localStorage.setItem('trazo.tutorial', 'dismissed');
     localStorage.setItem('trazo.theme', 'dark');
   });
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
+  await (await openGallery(page)).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   await page.getByRole('complementary', { name: 'Artefactos' }).getByRole('button', { name: 'Formas', exact: true }).click();
   await page.getByRole('button', { name: 'Agregar Círculo al lienzo' }).click();
   await page.keyboard.press('Escape');
@@ -493,8 +503,7 @@ test('el espaciado entre letras se ajusta con una barra, en vivo y en un solo pa
     localStorage.setItem('trazo.tutorial', 'dismissed');
     localStorage.setItem('trazo.theme', 'dark');
   });
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
+  await (await openGallery(page)).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   await page.getByRole('complementary', { name: 'Artefactos' }).getByRole('button', { name: 'Ecuaciones', exact: true }).click();
   await page.getByRole('button', { name: 'Nueva ecuación' }).click();
   const editor = page.getByRole('dialog', { name: 'Editor de ecuaciones' });
@@ -527,9 +536,7 @@ test('el espaciado entre letras se ajusta con una barra, en vivo y en un solo pa
 });
 
 test('en el menú del lienzo cada miniatura se queda en su sitio', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('trazo.tutorial', 'dismissed'));
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
+  await (await openGallery(page)).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   await page.locator('.react-flow__pane').click({ button: 'right', position: { x: 500, y: 300 } });
   const menu = page.getByRole('menu', { name: 'Agregar artefacto' });
   // El rombo de «Decisión» salía del tamaño de toda la lista.
@@ -548,8 +555,7 @@ test('doble clic divide una flecha en dos tramos, cada uno con lo suyo, y se vue
     localStorage.setItem('trazo.tutorial', 'dismissed');
     localStorage.setItem('trazo.theme', 'dark');
   });
-  await page.goto('/');
-  await page.getByRole('dialog', { name: 'Nuevo o abrir' }).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
+  await (await openGallery(page)).getByRole('button', { name: 'Diagrama libre', exact: true }).click();
   await page.getByRole('complementary', { name: 'Artefactos' }).getByRole('button', { name: 'Formas', exact: true }).click();
   await page.getByRole('button', { name: 'Agregar Círculo al lienzo' }).click();
   await page.keyboard.press('Escape');
@@ -611,4 +617,93 @@ test('doble clic divide una flecha en dos tramos, cada uno con lo suyo, y se vue
   // También con doble clic en la unión.
   await page.mouse.dblclick(circle.x + 200, y);
   await expect(lines).toHaveCount(1);
+});
+
+test('la bienvenida deja ir directo al lienzo, que no se guarda hasta que se pide', async ({ page }) => {
+  await openScratch(page);
+  await addTool(page, 'Formas', 'Círculo');
+  await page.keyboard.press('Escape');
+  // Al recargar, el navegador pregunta si se quiere perder lo dibujado: se acepta.
+  page.on('dialog', (dialog) => dialog.accept());
+  const welcome = page.getByRole('dialog', { name: '¿Qué quieres crear?' });
+  const continueSaved = welcome.getByRole('button', { name: /Continuar con «Lienzo rápido»/ });
+  // Más que lo que tarda el guardado automático.
+  await page.waitForTimeout(1500);
+  await page.reload();
+  await expect(welcome).toBeVisible();
+  await expect(continueSaved).toHaveCount(0);
+
+  await welcome.getByRole('button', { name: /Ir directo al lienzo/ }).click();
+  await expect(nodes(page)).toHaveCount(0);
+  await addTool(page, 'Formas', 'Círculo');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /Sin guardar/ }).click();
+  await expect(page.getByRole('button', { name: /Sin guardar/ })).toHaveCount(0);
+  await page.waitForTimeout(500);
+  await page.reload();
+  await continueSaved.click();
+  await expect(nodes(page)).toHaveCount(1);
+});
+
+test('un diagrama con notación trae las herramientas generales aparte, y no cuentan como parte del modelo', async ({ page }) => {
+  await openBlankActivity(page);
+  const general = palette(page).getByRole('group', { name: 'Herramientas generales' });
+  await expect(general.getByRole('button')).toHaveText(['Formas', 'Texto', 'Ecuaciones', 'Anotación', 'Líneas y flechas'], { useInnerText: true });
+  const problems = page.getByRole('tab', { name: 'Problemas' });
+  const before = await problems.innerText();
+  await general.getByRole('button', { name: 'Formas' }).click();
+  await page.getByRole('button', { name: 'Agregar Círculo al lienzo' }).click();
+  await page.keyboard.press('Escape');
+  await expect(nodes(page)).toHaveCount(1);
+  expect(await problems.innerText()).toBe(before);
+});
+
+test('relleno y borde admiten un color hex o rgba escrito a mano', async ({ page }) => {
+  await openScratch(page);
+  await addTool(page, 'Formas', 'Rectángulo');
+  await page.keyboard.press('Escape');
+  const shape = nodes(page).locator('svg').first();
+
+  const fill = page.getByRole('textbox', { name: 'Relleno en hex o rgba' });
+  await fill.fill('#112233');
+  await fill.press('Enter');
+  await expect(shape).toHaveCSS('fill', 'rgb(17, 34, 51)');
+  const stroke = page.getByRole('textbox', { name: 'Borde en hex o rgba' });
+  await stroke.fill('rgba(255, 0, 0, 0.5)');
+  await stroke.press('Enter');
+  await expect(shape).toHaveCSS('stroke', 'rgba(255, 0, 0, 0.5)');
+
+  await fill.fill('morado');
+  await fill.press('Enter');
+  await expect(page.getByText('Ese color no es válido', { exact: false })).toBeVisible();
+  await expect(shape).toHaveCSS('fill', 'rgb(17, 34, 51)');
+});
+
+test('un texto lleva formato, saltos de línea con Enter y ecuaciones intercaladas', async ({ page }) => {
+  await openScratch(page);
+  await addTool(page, 'Texto', 'Texto');
+  const field = nodes(page).getByRole('textbox');
+  await expect(field).toBeFocused();
+  await page.keyboard.type('El total ');
+  await page.keyboard.press('Control+b');
+  await page.keyboard.type('sube');
+  await page.keyboard.press('Control+b');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('cuando ');
+  await page.getByRole('button', { name: 'Ecuación', exact: true }).click();
+  const editor = page.getByRole('dialog', { name: 'Editor de ecuaciones' });
+  await expect(editor).toBeVisible();
+  await page.keyboard.type('x=2');
+  await page.keyboard.press('Enter');
+  await expect(editor).toHaveCount(0);
+  await page.keyboard.type('es par');
+  await page.getByRole('button', { name: 'Alineación: derecha' }).click();
+  await page.getByRole('button', { name: 'Listo' }).click();
+
+  await expect(field).toHaveCount(0);
+  const node = nodes(page).first();
+  await expect(node.locator('.font-semibold')).toHaveText('sube');
+  await expect(node.locator('.katex')).toHaveCount(1);
+  expect(await node.locator('.whitespace-pre-wrap').first().evaluate((element) => element.textContent)).toMatch(/^El total sube\ncuando .* es par$/s);
+  await expect(node.locator('.trazo-node-body > div').first()).toHaveCSS('text-align', 'right');
 });

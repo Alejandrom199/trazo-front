@@ -37,7 +37,8 @@ const EDGE_COLOR_SELECTED = 'var(--color-accent)';
 const ARROW_MARKERS: Record<Exclude<ArrowHead, 'hollow'>, MarkerType> = { filled: MarkerType.ArrowClosed, open: MarkerType.Arrow };
 export const HOLLOW_TRIANGLE_MARKER = 'trazo-triangle-hollow';
 /** La punta hueca de cada color: un marcador no puede tomar el color de su línea en todos los navegadores. */
-export const hollowMarkerId = (colorId?: string) => (colorId ? `${HOLLOW_TRIANGLE_MARKER}-${colorId}` : HOLLOW_TRIANGLE_MARKER);
+/** El id del <marker> de ese color. Un color escrito a mano trae símbolos (#, paréntesis) que no caben en una referencia url(#…). */
+export const hollowMarkerId = (colorId?: string) => (colorId ? `${HOLLOW_TRIANGLE_MARKER}-${colorId.replace(/[^a-z0-9]+/g, '_')}` : HOLLOW_TRIANGLE_MARKER);
 
 export function toFlowNodes(
   diagram: Diagram,

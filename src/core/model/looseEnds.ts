@@ -4,7 +4,7 @@ import type { Diagram, DiagramNode, Position } from './diagram';
  * Puntas sueltas: una flecha puede empezar o terminar en un punto vacío del lienzo.
  * Como toda flecha une dos nodos, ese punto es un nodo mínimo y casi invisible, que
  * solo existe mientras alguna flecha lo use. Lo admiten los módulos que lo declaran
- * entre sus nodos (hoy, el diagrama libre).
+ * entre sus nodos: todos menos los que ponen sus mensajes a una altura fija (secuencia).
  */
 export const LOOSE_END_TYPE = 'looseEnd';
 

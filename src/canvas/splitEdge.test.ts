@@ -68,12 +68,13 @@ describe('dividir una flecha en dos tramos', () => {
     expect(segmentsAt(left, joint.id)).toBeNull();
   });
 
-  it('solo se dividen las flechas del diagrama libre, y no los mensajes horizontales', () => {
+  it('se dividen las flechas del diagrama libre y las generales, pero no los mensajes horizontales ni las de una notación', () => {
     const edge = joined().edges[0]!;
     expect(canSplitEdge(free, edge)).toBe(true);
     const horizontal = Object.entries(free.edgeKinds).find(([, kind]) => kind.layout === 'horizontal')![0];
     expect(canSplitEdge(free, { ...edge, artifactType: horizontal })).toBe(false);
-    expect(canSplitEdge(registry.get('class'), edge)).toBe(false);
+    expect(canSplitEdge(registry.get('class'), edge)).toBe(true);
+    expect(canSplitEdge(registry.get('class'), { ...edge, artifactType: 'association' })).toBe(false);
   });
 });
 

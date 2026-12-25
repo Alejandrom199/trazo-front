@@ -66,7 +66,7 @@ describe('plantillas legibles', () => {
     const rects = rectsOf(diagram);
     const solid = diagram.nodes.filter((node) => {
       const kind = module.nodeKinds[node.artifactType];
-      return kind && !kind.isContainer && !kind.gripOnly && !kind.centerInContainer;
+      return kind && kind.layer !== 'back' && !kind.isContainer && !kind.gripOnly && !kind.centerInContainer;
     });
     const clashes = solid.flatMap((a, i) =>
       solid.slice(i + 1).filter((b) => overlaps(inflate(rects.get(a.id)!), inflate(rects.get(b.id)!))).map((b) => `${a.label || a.artifactType} / ${b.label || b.artifactType}`),

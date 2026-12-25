@@ -25,7 +25,10 @@ interface UiState {
   /** Tema visual; se aplica como data-theme en <html> y lo leen las variables de index.css. */
   theme: Theme;
   setTheme: (theme: Theme) => void;
-  /** Selector para crear, reabrir o explorar ejemplos: se muestra al abrir la app y con "Nuevo". */
+  /** Bienvenida al cargar la app: un proyecto o directo al lienzo. */
+  welcomeOpen: boolean;
+  setWelcomeOpen: (open: boolean) => void;
+  /** Selector para crear, reabrir o explorar ejemplos: se abre desde la bienvenida o con «Nuevo o abrir». */
   galleryOpen: boolean;
   /** La galería se abrió desde el proyecto: lo que se cree o abra se agrega a él. */
   galleryForProject: boolean;
@@ -166,7 +169,9 @@ export const useUiStore = create<UiState>()((set) => ({
     }
     set({ theme });
   },
-  galleryOpen: true,
+  welcomeOpen: false,
+  setWelcomeOpen: (open) => set({ welcomeOpen: open }),
+  galleryOpen: false,
   galleryForProject: false,
   setGalleryOpen: (open, options) => set({ galleryOpen: open, galleryForProject: open && (options?.forProject ?? false) }),
   projectOpen: false,
@@ -227,7 +232,7 @@ export const useUiStore = create<UiState>()((set) => ({
   tutorialExportOnStep: null,
   startTutorial: () => {
     rememberTutorial('active');
-    set({ tutorialStatus: 'active', tutorialStep: 0, tutorialExportOnStep: null, galleryOpen: false });
+    set({ tutorialStatus: 'active', tutorialStep: 0, tutorialExportOnStep: null, galleryOpen: false, welcomeOpen: false });
   },
   skipTutorial: () => {
     rememberTutorial('dismissed');

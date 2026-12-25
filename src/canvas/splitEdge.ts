@@ -2,7 +2,7 @@ import {
   addEdge, addNode, createLooseEnd, isEquationLabel, isLooseEnd, LABEL_OFFSET_KEY, readEdgeSide, updateEdge, withEdgeSide, withEdgeSides, withLabelFormat, withoutUnusedLooseEnds,
   type Diagram, type DiagramEdge, type EdgeEnd, type Position,
 } from '@/core/model';
-import type { DiagramModule } from '@/core/registry';
+import { originOf, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { createId } from '@/core/utils/id';
 import { connectionPath, endAnchor, nodeRect } from './connectionPath';
@@ -16,7 +16,12 @@ import { allowsLooseEnds } from './looseEndActions';
  * dos: si se borra un tramo, el otro queda con su punta suelta.
  */
 
-export const canSplitEdge = (module: DiagramModule, edge: DiagramEdge): boolean => allowsLooseEnds(module) && acceptsWaypoints(module, edge.artifactType);
+/** Una conexión con significado en su notación no se divide: serían dos a medias y el modelo perdería la relación. */
+export const canSplitEdge = (module: DiagramModule, edge: DiagramEdge): boolean =>
+  allowsLooseEnds(module) && !isNotationEdge(module, edge) && acceptsWaypoints(module, edge.artifactType);
+
+/** En el diagrama libre ninguna lo es; en los demás, todas menos las generales. */
+const isNotationEdge = (module: DiagramModule, edge: DiagramEdge): boolean => module.diagramType !== 'free' && originOf(module, edge.artifactType).title === null;
 
 /** El clic cae a pocos píxeles de la línea; más lejos es que el recorrido solo se conoce aproximado (una curva). */
 const NEAR_LINE = 12;

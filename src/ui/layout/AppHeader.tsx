@@ -1,6 +1,7 @@
-import { faGraduationCap, faMagnifyingGlass, faMoon, faPenRuler, faRotateLeft, faRotateRight, faSun, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { faFloppyDisk, faGraduationCap, faMagnifyingGlass, faMoon, faPenRuler, faRotateLeft, faRotateRight, faSun, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { usePersistenceStore, type SaveStatus } from '@/core/persistence/persistenceStore';
+import { keepOpenDiagram } from '@/core/persistence/scratchCanvas';
 import { diagramRegistry } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { Logo } from '@/ui/brand/Logo';
@@ -65,9 +66,7 @@ function DocumentTitle() {
       <span className="hidden rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-accent xl:inline">
         {diagramRegistry.get(diagram.diagramType).displayName}
       </span>
-      <span className="hidden lg:inline">
-        <SaveIndicator />
-      </span>
+      <SaveIndicator />
     </div>
   );
 }
@@ -140,12 +139,32 @@ const SAVE_TEXT: Record<SaveStatus, { text: string; className: string; title: st
 
 function SaveIndicator() {
   const status = usePersistenceStore((state) => state.status);
+  const diagramId = useDiagramStore((state) => state.diagram?.id);
+  const isUnsaved = usePersistenceStore((state) => state.repository !== null && diagramId !== undefined && state.scratchIds.has(diagramId));
+  if (isUnsaved) return <KeepScratchButton />;
   const { text, className, title } = SAVE_TEXT[status];
   if (!text) return null;
   return (
-    <span className={`text-xs whitespace-nowrap ${className}`} title={title} role="status">
+    <span className={`hidden text-xs whitespace-nowrap lg:inline ${className}`} title={title} role="status">
       {text}
     </span>
+  );
+}
+
+/** Un lienzo rápido no se guarda solo: lo dice y ofrece guardarlo. */
+function KeepScratchButton() {
+  const keep = () =>
+    useUiStore.getState().showNotice(keepOpenDiagram() ? 'Guardado. Desde ahora se guarda solo y lo encuentras en «Nuevo o abrir».' : 'No se pudo guardar: el almacenamiento del navegador está lleno o bloqueado.');
+  return (
+    <button
+      type="button"
+      onClick={keep}
+      title="Este lienzo no se guarda en ninguna parte. Haz clic para conservarlo en este navegador."
+      className="flex h-7 shrink-0 items-center gap-1.5 rounded-md bg-warning-soft px-2 text-xs font-medium whitespace-nowrap text-ink-900 hover:ring-1 hover:ring-warning/50"
+    >
+      <FontAwesomeIcon icon={faFloppyDisk} className="text-[11px] text-warning" />
+      <span className="hidden md:inline">Sin guardar ·</span> Guardar
+    </button>
   );
 }
 

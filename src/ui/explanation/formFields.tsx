@@ -98,7 +98,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 export const inputClass =
   'w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm text-ink-900 outline-none placeholder:text-ink-400 focus:border-accent/50 focus:ring-2 focus:ring-accent/15 disabled:bg-canvas disabled:text-ink-400';
 
-/** Enter confirma (en multilínea, Mayús+Enter salta de línea); Escape descarta lo escrito. */
+/** Enter confirma (en multilínea, Mayús+Enter salta de línea; con `enterBreaks` salta siempre y se guarda al salir); Escape descarta lo escrito. */
 function useDraft<T>(value: T, onCommit: (value: T) => void, equals: (a: T, b: T) => boolean = Object.is) {
   const [draft, setDraft] = useState<{ base: T; text: T } | null>(null);
   // El borrador solo vale mientras el valor externo no cambie (p. ej. al deshacer).
@@ -117,12 +117,17 @@ function useDraft<T>(value: T, onCommit: (value: T) => void, equals: (a: T, b: T
 export function TextInput({
   value,
   multiline = false,
+  enterBreaks = false,
   placeholder,
+  label,
   onCommit,
 }: {
   value: string;
   multiline?: boolean;
+  enterBreaks?: boolean;
   placeholder?: string;
+  /** Nombre accesible, si no va dentro de un <Field>. */
+  label?: string;
   onCommit: (value: string) => void;
 }) {
   const draft = useDraft(value, (text) => onCommit(text.trim()));
@@ -131,7 +136,7 @@ export function TextInput({
       event.stopPropagation();
       draft.discard();
     }
-    if (event.key === 'Enter' && !(multiline && event.shiftKey)) {
+    if (event.key === 'Enter' && !(multiline && (event.shiftKey || (enterBreaks && !event.ctrlKey)))) {
       event.preventDefault();
       draft.commit();
     }
@@ -139,6 +144,7 @@ export function TextInput({
   const shared = {
     value: draft.current,
     placeholder,
+    'aria-label': label,
     onChange: (event: { target: { value: string } }) => draft.change(event.target.value),
     onBlur: draft.commit,
     onKeyDown,

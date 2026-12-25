@@ -72,7 +72,7 @@ function PropertyField({ nodes, property, onCommit, onSlide }: PropertyFieldProp
   }
   const shared = commonValue(nodes.map((node) => readSelectProperty(node, property)));
   if (property.options.some((option) => option.swatch)) {
-    return <ColorSwatches label={property.label} hint={property.hint} value={shared} options={property.options} onChange={onCommit} />;
+    return <ColorSwatches label={property.label} hint={property.hint} value={shared} options={property.options} allowsCustom={property.allowsCustomColor} onChange={onCommit} />;
   }
   return (
     <Field label={property.label} hint={property.hint}>

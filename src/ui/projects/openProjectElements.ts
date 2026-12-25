@@ -1,6 +1,6 @@
 import type { Diagram, TraceEndpoint } from '@/core/model';
-import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { useDiagramStore } from '@/core/store/diagramStore';
+import { saveCurrentNow } from './projectActions';
 
 /**
  * Abre el diagrama de `elements[0]` (guardando antes el que está abierto, si es
@@ -12,8 +12,7 @@ export function openProjectElements(elements: readonly TraceEndpoint[], diagrams
   if (!target) return null;
   const store = useDiagramStore.getState();
   if (store.diagram?.id !== target.id) {
-    const repository = usePersistenceStore.getState().repository;
-    if (store.diagram && repository) repository.save(store.diagram);
+    saveCurrentNow();
     store.openDiagram(target);
   }
   const own = elements.filter((element) => element.diagramId === target.id);

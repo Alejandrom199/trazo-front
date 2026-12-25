@@ -22,7 +22,7 @@ const connect = (...types: string[]) => free.resolveConnection(diagramWith(...ty
 
 describe('herramientas de otros diagramas', () => {
   it('ofrece las figuras y conexiones de todos los demás, salvo notas y anclajes', () => {
-    for (const module of registry.list().filter((entry) => entry !== free)) {
+    for (const module of registry.list().filter((entry) => entry !== free).map(withOwnArtifacts)) {
       const expected = module.artifacts.filter((artifact) => !(module.nodeKinds[artifact.type] ?? module.edgeKinds[artifact.type])?.secondaryDetail);
       const group = free.borrowedTools!.find((entry) => entry.diagramType === module.diagramType)!;
       expect(group.tools.map((tool) => tool.originalType)).toEqual(expected.map((artifact) => artifact.type));

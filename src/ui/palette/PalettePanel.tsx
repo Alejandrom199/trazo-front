@@ -68,21 +68,37 @@ const TIP_SEEN_KEY = 'trazo.contextMenuTipSeen';
 const CONNECTORS = 'conexiones';
 /** Clave del desplegable con las herramientas de otros diagramas (diagrama libre). */
 const BORROWED = 'otros diagramas';
-type FlyoutKey = ArtifactCategory | typeof CONNECTORS | typeof BORROWED;
+/** Origen de las herramientas generales: van en su propia sección, separadas de las del diagrama. */
+const GENERAL_ORIGIN = 'free';
+
+/** Qué despliega un botón: una sección (las herramientas del diagrama o las generales) y una de sus categorías. */
+interface FlyoutTarget {
+  section: 'own' | 'general';
+  key: ArtifactCategory | typeof CONNECTORS | typeof BORROWED;
+}
+
+/** Herramientas de una sección, separadas en categorías de nodos y conexiones. */
+interface ToolSection {
+  id: FlyoutTarget['section'];
+  nodes: ArtifactDefinition[];
+  connectors: ArtifactDefinition[];
+  categories: (typeof ARTIFACT_CATEGORIES)[number][];
+}
 
 /**
  * Herramientas de dibujo del módulo activo: una tira vertical que flota sobre el
  * lienzo, con un icono por categoría y otro para las conexiones. Cada uno
  * despliega sus artefactos con su figura, su nombre y la (i) que los explica;
- * clic o arrastrar agrega el artefacto. En el diagrama libre, otro botón reúne las
- * herramientas de los demás diagramas, agrupadas por su origen. La lupa abre el buscador del lienzo, el
+ * clic o arrastrar agrega el artefacto. Tras una línea van las herramientas generales,
+ * iguales en todos los diagramas. En el diagrama libre, otro botón reúne las herramientas
+ * de los demás diagramas, agrupadas por su origen. La lupa abre el buscador del lienzo, el
  * mismo del clic derecho. Así el lienzo conserva todo el ancho.
  */
 export function PalettePanel() {
   const module = useActiveModule();
   const addAtCenter = useAddArtifactAtCenter();
   const [opened, setOpened] = useState<HintState | null>(null);
-  const [flyout, setFlyout] = useState<{ key: FlyoutKey; anchor: DOMRect } | null>(null);
+  const [flyout, setFlyout] = useState<(FlyoutTarget & { anchor: DOMRect }) | null>(null);
   const rememberArtifact = useUiStore((state) => state.rememberArtifact);
   const nextEdgeType = useCanvasInteractionStore((state) => state.nextEdgeType);
   const setNextEdgeType = useCanvasInteractionStore((state) => state.setNextEdgeType);
@@ -93,12 +109,22 @@ export function PalettePanel() {
     setOpened(opened?.artifact.type === artifact.type ? null : { artifact, anchor });
   }
 
+  const sectionOf = (id: ToolSection['id'], artifacts: readonly ArtifactDefinition[]): ToolSection => {
+    const nodes = artifacts.filter((artifact) => module.nodeKinds[artifact.type]);
+    return {
+      id,
+      nodes,
+      connectors: artifacts.filter((artifact) => module.edgeKinds[artifact.type]),
+      categories: ARTIFACT_CATEGORIES.filter(({ category }) => nodes.some((artifact) => artifact.category === category)),
+    };
+  };
   const { own, borrowed } = groupByOrigin(module, module.artifacts);
-  const draggable = own.filter((artifact) => module.nodeKinds[artifact.type]);
-  const connectors = own.filter((artifact) => module.edgeKinds[artifact.type]);
-  const categories = ARTIFACT_CATEGORIES.filter(({ category }) => draggable.some((artifact) => artifact.category === category));
-  // El conector elegido puede venir de otro diagrama: se busca en todo el catálogo.
-  const chosenConnector = module.artifacts.find((artifact) => artifact.type === nextEdgeType);
+  const general = borrowed.find((group) => group.diagramType === GENERAL_ORIGIN);
+  const fromOtherDiagrams = borrowed.filter((group) => group !== general);
+  const sections = [sectionOf('own', own), ...(general ? [sectionOf('general', general.artifacts)] : [])];
+  const openSection = sections.find((section) => section.id === flyout?.section);
+  // Un conector de otro diagrama no está en ninguna sección: se muestra en el botón de las propias.
+  const borrowedConnector = fromOtherDiagrams.flatMap((group) => group.artifacts).find((artifact) => artifact.type === nextEdgeType);
 
   function add(artifactType: string) {
     addAtCenter(artifactType);
@@ -132,8 +158,8 @@ export function PalettePanel() {
   };
 
   /** Artefactos de una categoría: primero los botones destacados, luego los sueltos y al final los grupos, si los tiene. */
-  const categoryContent = (category: ArtifactCategory) => {
-    const artifacts = draggable.filter((artifact) => artifact.category === category);
+  const categoryContent = (section: ToolSection, category: ArtifactCategory) => {
+    const artifacts = section.nodes.filter((artifact) => artifact.category === category);
     const quick = (module.quickTools ?? []).filter((tool) => artifacts.some((artifact) => artifact.type === tool.artifactType));
     const listed = artifacts.filter((artifact) => !quick.some((tool) => tool.artifactType === artifact.type));
     const subgroups = [...new Set(listed.flatMap((artifact) => artifact.subgroup ?? []))];
@@ -190,14 +216,14 @@ export function PalettePanel() {
     />
   );
 
-  const toolButton = (key: FlyoutKey, title: string, icon: IconDefinition, active = false) => {
-    const isOpen = flyout?.key === key;
+  const toolButton = ({ section, key }: FlyoutTarget, title: string, icon: IconDefinition, active = false) => {
+    const isOpen = flyout?.section === section && flyout.key === key;
     return (
       <button
-        key={key}
+        key={`${section}:${key}`}
         type="button"
         data-palette-category
-        onClick={(event) => setFlyout(isOpen ? null : { key, anchor: event.currentTarget.closest('aside')!.getBoundingClientRect() })}
+        onClick={(event) => setFlyout(isOpen ? null : { section, key, anchor: event.currentTarget.closest('aside')!.getBoundingClientRect() })}
         aria-expanded={isOpen}
         className={`flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13px] transition-colors ${
           isOpen || active ? 'bg-accent-soft font-medium text-accent' : 'text-ink-600 hover:bg-raised hover:text-ink-900'
@@ -211,14 +237,28 @@ export function PalettePanel() {
     );
   };
 
+  const connectorsButton = ({ id, connectors }: ToolSection) => {
+    const chosen = connectors.find((artifact) => artifact.type === nextEdgeType) ?? (id === 'own' ? borrowedConnector : undefined);
+    return toolButton({ section: id, key: CONNECTORS }, chosen?.name ?? CONNECTORS_TITLE[id], faArrowRightLong, chosen !== undefined);
+  };
+
   return (
     // glass-panel desenfoca en una capa propia: los desplegables (position: fixed) siguen ubicándose respecto a la pantalla.
     <aside aria-label="Artefactos" className="glass-panel relative flex w-40 flex-col gap-0.5 rounded-xl p-1">
-      {categories.map(({ category, shortTitle }) => toolButton(category, shortTitle, CATEGORY_ICONS[category] ?? faShapes))}
-      {connectors.length > 0 &&
-        toolButton(CONNECTORS, chosenConnector ? chosenConnector.name : 'Conexiones', faArrowRightLong, chosenConnector !== undefined)}
-      {borrowed.length > 0 && toolButton(BORROWED, 'Otros diagramas', faLayerGroup)}
-      <span className="mx-2 my-0.5 h-px bg-line" aria-hidden />
+      {sections.map((section) => (
+        <div key={section.id} role="group" aria-label={section.id === 'general' ? 'Herramientas generales' : 'Herramientas del diagrama'} className="flex flex-col gap-0.5">
+          {section.id === 'general' && (
+            <>
+              <Separator />
+              <span className="px-2.5 pt-0.5 text-[10px] font-semibold tracking-wider text-ink-400 uppercase">Generales</span>
+            </>
+          )}
+          {section.categories.map(({ category, shortTitle }) => toolButton({ section: section.id, key: category }, shortTitle, CATEGORY_ICONS[category] ?? faShapes))}
+          {section.connectors.length > 0 && connectorsButton(section)}
+        </div>
+      ))}
+      {fromOtherDiagrams.length > 0 && toolButton({ section: 'own', key: BORROWED }, 'Otros diagramas', faLayerGroup)}
+      <Separator />
       <button
         type="button"
         onClick={(event) => openSearch(event.currentTarget.closest('aside')!.getBoundingClientRect())}
@@ -231,22 +271,22 @@ export function PalettePanel() {
         Buscar
       </button>
 
-      {flyout && flyout.key !== CONNECTORS && flyout.key !== BORROWED && (
-        <CategoryFlyout title={categories.find((entry) => entry.category === flyout.key)?.shortTitle ?? ''} anchor={flyout.anchor} onClose={() => setFlyout(null)}>
-          {categoryContent(flyout.key)}
+      {flyout && openSection && flyout.key !== CONNECTORS && flyout.key !== BORROWED && (
+        <CategoryFlyout title={openSection.categories.find((entry) => entry.category === flyout.key)?.shortTitle ?? ''} anchor={flyout.anchor} onClose={() => setFlyout(null)}>
+          {categoryContent(openSection, flyout.key)}
         </CategoryFlyout>
       )}
-      {flyout?.key === CONNECTORS && (
-        <CategoryFlyout title="Conexiones" anchor={flyout.anchor} onClose={() => setFlyout(null)}>
+      {flyout?.key === CONNECTORS && openSection && (
+        <CategoryFlyout title={CONNECTORS_TITLE[openSection.id]} anchor={flyout.anchor} onClose={() => setFlyout(null)}>
           <p className="px-2 pb-2 text-xs leading-relaxed text-ink-400">
             Arrastra desde un punto de un nodo hasta otro. Elige aquí el tipo para la flecha seleccionada o para las próximas; si no eliges, se deduce solo.
           </p>
-          {connectors.map(connectorItem)}
+          {openSection.connectors.map(connectorItem)}
         </CategoryFlyout>
       )}
       {flyout?.key === BORROWED && (
         <CategoryFlyout title="De otros diagramas" anchor={flyout.anchor} onClose={() => setFlyout(null)}>
-          {borrowed.map((group) => (
+          {fromOtherDiagrams.map((group) => (
             <FlyoutGroup key={group.diagramType} title={group.title} name="borrowed-tools">
               {group.artifacts.map((artifact) => (module.nodeKinds[artifact.type] ? nodeItem(artifact) : connectorItem(artifact)))}
             </FlyoutGroup>
@@ -265,6 +305,10 @@ export function PalettePanel() {
     </aside>
   );
 }
+
+const CONNECTORS_TITLE: Record<ToolSection['id'], string> = { own: 'Conexiones', general: 'Líneas y flechas' };
+
+const Separator = () => <span className="mx-2 my-0.5 h-px shrink-0 bg-line" aria-hidden />;
 
 /** Un clic en otra (i) de la paleta cambia de explicación (o la cierra) en vez de cerrarla desde fuera. */
 const isPaletteInfo = (target: HTMLElement) => target.closest('[data-palette-info]') !== null;
