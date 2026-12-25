@@ -1,4 +1,4 @@
-import { CURRENT_SCHEMA_VERSION, DEFAULT_EDGE_SHAPE, type Diagram, type DiagramEdge, type DiagramNode, type EdgeRouting, type LineStyle } from '@/core/model';
+import { CURRENT_SCHEMA_VERSION, DEFAULT_EDGE_SHAPE, withoutBrokenGroups, type Diagram, type DiagramEdge, type DiagramNode, type EdgeRouting, type LineStyle, type NodeGroup } from '@/core/model';
 
 /**
  * Lectura segura de diagramas que vienen de fuera del programa (localStorage o
@@ -34,6 +34,8 @@ const MIGRATIONS: Record<number, (raw: Record<string, unknown>) => Record<string
     ...raw,
     edges: Array.isArray(raw.edges) ? raw.edges.map((edge: unknown) => (isRecord(edge) ? { ...edge, props: {} } : edge)) : raw.edges,
   }),
+  // v4 → v5: aparecen los grupos de figuras; los anteriores no tienen ninguno.
+  4: (raw) => ({ ...raw, groups: [] }),
 };
 
 export function parseDiagram(raw: unknown): ParseResult {
@@ -87,19 +89,34 @@ function validateShape(raw: Record<string, unknown>): ParseResult {
 
   return {
     ok: true,
-    diagram: {
+    diagram: withoutBrokenGroups({
       id: raw.id as string,
       name: raw.name as string,
       diagramType: raw.diagramType as Diagram['diagramType'],
       description: raw.description as string,
       nodes: validNodes,
       edges: validEdges,
+      groups: toGroups(raw.groups),
       templateId: typeof raw.templateId === 'string' ? raw.templateId : null,
       schemaVersion: CURRENT_SCHEMA_VERSION,
       createdAt: raw.createdAt as string,
       updatedAt: raw.updatedAt as string,
-    },
+    }),
   };
+}
+
+/** Un grupo mal formado o repetido se descarta: solo organiza, no es motivo para no abrir el diagrama. */
+function toGroups(raw: unknown): NodeGroup[] {
+  if (!Array.isArray(raw)) return [];
+  const ids = new Set<string>();
+  const grouped = new Set<string>();
+  return raw.flatMap((entry: unknown): NodeGroup[] => {
+    if (!isRecord(entry) || typeof entry.id !== 'string' || typeof entry.name !== 'string' || !Array.isArray(entry.nodeIds) || ids.has(entry.id)) return [];
+    ids.add(entry.id);
+    // Una figura está como mucho en un grupo: cuenta el primero que la nombra.
+    const nodeIds = entry.nodeIds.filter((id): id is string => typeof id === 'string' && !grouped.has(id) && Boolean(grouped.add(id)));
+    return [{ id: entry.id, name: entry.name, nodeIds }];
+  });
 }
 
 function toNode(raw: unknown): DiagramNode | null {

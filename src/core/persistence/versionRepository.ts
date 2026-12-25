@@ -27,7 +27,7 @@ export const MAX_AUTO_VERSIONS = 20;
 
 /** Lo que define el contenido (sin fechas): dos fotos iguales no hacen falta dos veces. */
 export function contentSignature(diagram: Diagram): string {
-  return JSON.stringify({ nodes: diagram.nodes, edges: diagram.edges, name: diagram.name, description: diagram.description });
+  return JSON.stringify({ nodes: diagram.nodes, edges: diagram.edges, groups: diagram.groups, name: diagram.name, description: diagram.description });
 }
 
 export function createVersionRepository(storage: KeyValueStorage, now: () => Date = () => new Date(), newId: () => string = () => crypto.randomUUID()) {

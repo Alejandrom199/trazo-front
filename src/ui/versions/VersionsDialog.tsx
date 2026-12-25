@@ -187,8 +187,8 @@ function DiffDetails({ diff, before, after }: { diff: DiagramDiff; before: Diagr
     return `${name(edge.sourceId)} → ${name(edge.targetId)}${text ? ` (${text})` : ''}`;
   };
   const groups: Array<{ title: string; tone: string; items: string[] }> = [
-    { title: 'Se agregó', tone: 'text-emerald-600', items: [...diff.addedNodes.map((node) => nodeName(node)), ...diff.addedEdges.map((edge) => describeEdge(edge, after))] },
-    { title: 'Se quitó', tone: 'text-red-600', items: [...diff.removedNodes.map((node) => nodeName(node)), ...diff.removedEdges.map((edge) => describeEdge(edge, before))] },
+    { title: 'Se agregó', tone: 'text-emerald-600', items: [...diff.addedNodes.map((node) => nodeName(node)), ...diff.addedEdges.map((edge) => describeEdge(edge, after)), ...diff.addedGroups.map((group) => `Grupo «${group.name}»`)] },
+    { title: 'Se quitó', tone: 'text-red-600', items: [...diff.removedNodes.map((node) => nodeName(node)), ...diff.removedEdges.map((edge) => describeEdge(edge, before)), ...diff.removedGroups.map((group) => `Grupo «${group.name}»`)] },
     {
       title: 'Cambió',
       tone: 'text-amber-600',
@@ -196,6 +196,7 @@ function DiffDetails({ diff, before, after }: { diff: DiagramDiff; before: Diagr
         ...(diff.renamed ? [`Nombre del diagrama: «${before.name}» → «${after.name}»`] : []),
         ...diff.changedNodes.map(({ before: old, after: now, fields }) => (old.label !== now.label ? `«${nodeName(old)}» → «${nodeName(now)}»` : `${nodeName(now)}: ${fields.join(', ')}`)),
         ...diff.changedEdges.map(({ after: now, fields }) => `${describeEdge(now, after)}: ${fields.join(', ')}`),
+        ...diff.changedGroups.map(({ before: old, after: now }) => (old.name !== now.name ? `Grupo «${old.name}» → «${now.name}»` : `Grupo «${now.name}»: figuras`)),
       ],
     },
     { title: 'Se movió', tone: 'text-ink-400', items: diff.movedNodes.map((node) => nodeName(node)) },

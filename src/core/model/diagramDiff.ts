@@ -1,9 +1,10 @@
-import type { Diagram, DiagramEdge, DiagramNode } from './diagram';
+import type { Diagram, DiagramEdge, DiagramNode, NodeGroup } from './diagram';
 
 /**
  * Qué cambió entre dos versiones de un diagrama, por id de cada elemento:
  * agregados, quitados, con cambios de contenido (nombre, propiedades, notas,
- * guarda…) y movidos (solo posición o tamaño).
+ * guarda…) y movidos (solo posición o tamaño). También los grupos, que se
+ * reconocen por su código.
  */
 export interface DiagramDiff {
   addedNodes: DiagramNode[];
@@ -13,6 +14,9 @@ export interface DiagramDiff {
   addedEdges: DiagramEdge[];
   removedEdges: DiagramEdge[];
   changedEdges: Array<{ before: DiagramEdge; after: DiagramEdge; fields: string[] }>;
+  addedGroups: NodeGroup[];
+  removedGroups: NodeGroup[];
+  changedGroups: Array<{ before: NodeGroup; after: NodeGroup }>;
   renamed: boolean;
 }
 
@@ -49,6 +53,12 @@ export function diffDiagrams(before: Diagram, after: Diagram): DiagramDiff {
     addedEdges: after.edges.filter((edge) => !oldEdges.has(edge.id)),
     removedEdges: before.edges.filter((edge) => !newEdges.has(edge.id)),
     changedEdges: [],
+    addedGroups: after.groups.filter((group) => !before.groups.some((old) => old.id === group.id)),
+    removedGroups: before.groups.filter((old) => !after.groups.some((group) => group.id === old.id)),
+    changedGroups: after.groups.flatMap((group) => {
+      const old = before.groups.find((candidate) => candidate.id === group.id);
+      return old && !same(old, group) ? [{ before: old, after: group }] : [];
+    }),
     renamed: before.name !== after.name,
   };
   for (const node of after.nodes) {
@@ -77,6 +87,9 @@ export function diffSize(diff: DiagramDiff): number {
     diff.addedEdges.length +
     diff.removedEdges.length +
     diff.changedEdges.length +
+    diff.addedGroups.length +
+    diff.removedGroups.length +
+    diff.changedGroups.length +
     (diff.renamed ? 1 : 0)
   );
 }

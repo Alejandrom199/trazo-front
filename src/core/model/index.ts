@@ -21,6 +21,7 @@ export * from './diagramDiff';
 export * from './projectSearch';
 export * from './clipboard';
 export * from './layers';
+export * from './groups';
 export * from './umlTaxonomy';
 export * from './fixes';
 export * from './project';

@@ -12,6 +12,8 @@ import {
   faLock,
   faLockOpen,
   faMagnifyingGlass,
+  faObjectGroup,
+  faObjectUngroup,
   faPen, faRightLeft, faScissors, faSquareRootVariable,
   faTrashCan,
   type IconDefinition,
@@ -21,11 +23,12 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEve
 import { useContextMenuStore, type CanvasContextMenu as MenuState } from '@/canvas/contextMenuStore';
 import { duplicate } from '@/canvas/clipboardActions';
 import { acceptsWaypoints, addWaypointAt, canReverseEdge, editEdgeEquation, hasDirection, reverseEdge } from '@/canvas/edgeActions';
+import { canGroup, GROUP_SHORTCUT, groupSelection, UNGROUP_SHORTCUT } from '@/canvas/groupActions';
 import { LAYER_SHORTCUTS, moveLayers } from '@/canvas/layerActions';
 import { canSplitEdge, joinAt, segmentJoints, splitAt } from '@/canvas/splitEdge';
 import { placeArtifact, useAddArtifactAtCenter } from '@/canvas/placeArtifact';
 import { useActiveModule } from '@/canvas/useActiveModule';
-import { ARTIFACT_CATEGORIES, protectedNodeIds, type ArtifactDefinition, type Diagram, isEquationLabel } from '@/core/model';
+import { ARTIFACT_CATEGORIES, groupOfNode, protectedNodeIds, ungroup, type ArtifactDefinition, type Diagram, isEquationLabel } from '@/core/model';
 import { attachmentHost, attachmentsOf, attachNodes, attachPlan, detachNodes, displayName, groupByOrigin, originOf, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { ArtifactFigure } from '@/ui/artifacts/ArtifactFigure';
@@ -425,6 +428,8 @@ function buildActions(menu: MenuState, module: DiagramModule, diagram: Diagram):
   const selectedIds = store.selection.nodeIds;
   const plan = selectedIds.includes(id) ? attachPlan(module, diagram.nodes.filter((candidate) => selectedIds.includes(candidate.id))) : null;
 
+  const group = groupOfNode(diagram, id);
+
   return [
     explain,
     ...(kind.hasLabel
@@ -445,6 +450,12 @@ function buildActions(menu: MenuState, module: DiagramModule, diagram: Diagram):
       icon: faLinkSlash,
       run: () => store.applyChange((current) => detachNodes(module, current, [item.id])),
     })),
+    ...(selectedIds.includes(id) && canGroup(diagram, store.selection)
+      ? [{ id: 'group', label: 'Agrupar lo seleccionado', icon: faObjectGroup, shortcut: GROUP_SHORTCUT, run: groupSelection }]
+      : []),
+    ...(group
+      ? [{ id: 'ungroup', label: `Desagrupar «${group.name}»`, icon: faObjectUngroup, shortcut: UNGROUP_SHORTCUT, run: () => store.applyChange((current) => ungroup(current, [group.id])) }]
+      : []),
     {
       id: 'lock',
       label: node.locked ? 'Desbloquear' : 'Bloquear',

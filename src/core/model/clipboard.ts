@@ -1,4 +1,5 @@
-import type { Diagram, DiagramEdge, DiagramNode, DiagramType, Position } from './diagram';
+import type { Diagram, DiagramEdge, DiagramNode, DiagramType, NodeGroup, Position } from './diagram';
+import { createGroupId } from './groups';
 import { isLooseEnd } from './looseEnds';
 import type { ElementIds } from './operations';
 
@@ -12,6 +13,8 @@ export interface Clipboard {
   diagramType: DiagramType;
   nodes: DiagramNode[];
   edges: DiagramEdge[];
+  /** Grupos que van completos en la copia. */
+  groups: NodeGroup[];
 }
 
 export function copySelection(diagram: Diagram, selection: ElementIds): Clipboard | null {
@@ -35,7 +38,8 @@ export function copySelection(diagram: Diagram, selection: ElementIds): Clipboar
   const nodes = diagram.nodes.filter((node) => ids.has(node.id));
   if (nodes.length === 0) return null;
   const edges = diagram.edges.filter((edge) => ids.has(edge.sourceId) && ids.has(edge.targetId));
-  return { diagramType: diagram.diagramType, nodes: structuredClone(nodes), edges: structuredClone(edges) };
+  const groups = diagram.groups.filter((group) => group.nodeIds.every((id) => ids.has(id)));
+  return { diagramType: diagram.diagramType, nodes: structuredClone(nodes), edges: structuredClone(edges), groups: structuredClone(groups) };
 }
 
 export interface PasteOptions {
@@ -52,8 +56,9 @@ export interface PasteOptions {
  * Un nodo cuyo contenedor también se pegó queda dentro de la copia del
  * contenedor; si su contenedor no vino en la copia pero sigue en el diagrama,
  * vuelve a ese contenedor; si no existe, queda suelto. Todo se pega desbloqueado.
+ * Un grupo copiado entero es otro grupo: mismo nombre, código nuevo.
  */
-export function pasteClipboard(diagram: Diagram, clipboard: Clipboard, options: PasteOptions): { nodes: DiagramNode[]; edges: DiagramEdge[] } {
+export function pasteClipboard(diagram: Diagram, clipboard: Clipboard, options: PasteOptions): Pick<Clipboard, 'nodes' | 'edges' | 'groups'> {
   const newIds = new Map(clipboard.nodes.map((node) => [node.id, options.createId()]));
   const existing = new Set(diagram.nodes.map((node) => node.id));
 
@@ -80,5 +85,11 @@ export function pasteClipboard(diagram: Diagram, clipboard: Clipboard, options: 
       waypoints: edge.waypoints.map((point) => ({ x: point.x + options.offset.x, y: point.y + options.offset.y })),
     }),
   );
-  return { nodes, edges };
+  const taken = diagram.groups.map((group) => group.id);
+  const groups = clipboard.groups.map((group): NodeGroup => {
+    const id = createGroupId(taken);
+    taken.push(id);
+    return { id, name: group.name, nodeIds: group.nodeIds.map((nodeId) => newIds.get(nodeId)!) };
+  });
+  return { nodes, edges, groups };
 }

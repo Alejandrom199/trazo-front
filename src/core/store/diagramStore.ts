@@ -8,11 +8,13 @@ import {
   reparentNode,
   updateEdge,
   updateNode,
+  withoutBrokenGroups,
   type Diagram,
   type DiagramEdge,
   type DiagramNode,
   type ElementIds,
   type NewDiagramInput,
+  type NodeGroup,
   type NodeMove,
   type NodePatch,
   type EdgePatch,
@@ -60,7 +62,7 @@ interface DiagramState {
   addNode: (node: DiagramNode) => void;
   connect: (edge: DiagramEdge) => void;
   /** Agrega varios nodos y flechas (pegar, duplicar) en un solo paso de deshacer, y los deja seleccionados. */
-  addElements: (nodes: DiagramNode[], edges: DiagramEdge[]) => void;
+  addElements: (nodes: DiagramNode[], edges: DiagramEdge[], groups?: NodeGroup[]) => void;
   setNodeLabel: (nodeId: string, label: string) => void;
   /** Cambia propiedades de un nodo desde el panel de propiedades (un paso de deshacer). */
   updateNode: (nodeId: string, patch: NodePatch) => void;
@@ -114,7 +116,8 @@ export const useDiagramStore = create<DiagramState>()((set, get) => {
   function apply(operation: (diagram: Diagram) => Diagram, record: boolean): void {
     const { diagram, past } = get();
     if (!diagram) return;
-    const next = operation(diagram);
+    // Aquí y no en cada operación: cualquiera puede borrar figuras de un grupo.
+    const next = withoutBrokenGroups(operation(diagram));
     if (next === diagram) return;
     set(
       record
@@ -160,10 +163,13 @@ export const useDiagramStore = create<DiagramState>()((set, get) => {
 
     addNode: (node) => apply((diagram) => addNode(diagram, node), true),
     connect: (edge) => apply((diagram) => addEdge(diagram, edge), true),
-    addElements: (nodes, edges) => {
+    addElements: (nodes, edges, groups = []) => {
       if (nodes.length === 0) return;
       // Los contenedores van antes que sus hijos (React Flow lo exige al dibujar).
-      apply((diagram) => edges.reduce(addEdge, nodes.reduce(addNode, diagram)), true);
+      apply((diagram) => {
+        const added = edges.reduce(addEdge, nodes.reduce(addNode, diagram));
+        return { ...added, groups: [...added.groups, ...groups] };
+      }, true);
       set({ selection: { nodeIds: nodes.map((node) => node.id), edgeIds: edges.map((edge) => edge.id) } });
     },
     setNodeLabel: (nodeId, label) =>

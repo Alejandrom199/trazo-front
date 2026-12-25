@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type MouseEvent as ReactMouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import {
   Background,
   BackgroundVariant,
@@ -19,7 +19,7 @@ import {
   type OnDelete,
   type OnNodeDrag,
 } from '@xyflow/react';
-import { absolutePosition, findContainerAt, isLooseEnd, PALETTE, readEdgeColor, snapContainerPosition, toEdgeSide, type Diagram, type DiagramNode, type EdgeSide, type EdgeSides, type NodeMove, type PaletteColor } from '@/core/model';
+import { absolutePosition, clickedNodeIds, findContainerAt, groupOfNode, withWholeGroups, isLooseEnd, PALETTE, readEdgeColor, snapContainerPosition, toEdgeSide, type Diagram, type DiagramNode, type EdgeSide, type EdgeSides, type NodeMove, type PaletteColor } from '@/core/model';
 import { attachmentHost, attachTarget, displayName, isMagnetic, mergedHost, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { isTypingTarget } from '@/core/utils/typingTarget';
@@ -36,6 +36,8 @@ import { useContextMenuStore, type ContextMenuTarget } from './contextMenuStore'
 import { adoptLanes, containersFor, magneticContainers, repackLaneFrames } from './laneFrames';
 import { useGridStore, visibleGridStep } from './gridStore';
 import { useHighlightStore, type Highlight } from './highlightStore';
+import { useGroupShortcuts } from './groupActions';
+import { GroupMarks } from './GroupMarks';
 import { GuideLines, useGuidesStore } from './GuideLines';
 import { snapToGuides, type Guide } from './alignmentGuides';
 import { useClipboardShortcuts } from './clipboardActions';
@@ -92,6 +94,7 @@ export function DiagramCanvas() {
   useUndoRedoShortcuts();
   useClipboardShortcuts(module);
   useLayerShortcuts(module);
+  useGroupShortcuts();
   // El conector elegido en la paleta es de este tipo de diagrama: al cambiar de tipo se olvida.
   useEffect(() => useCanvasInteractionStore.getState().setNextEdgeType(null), [module?.diagramType]);
   useFitViewOnOpen(diagram?.id);
@@ -271,6 +274,7 @@ export function DiagramCanvas() {
       style={{ '--trazo-zoom': zoom } as CSSProperties}
       onDragOver={onDragOver}
       onDrop={onDrop}
+      onPointerDownCapture={(event) => canvasTool === 'pointer' && pickGroupOnPress(event)}
     >
       <ReactFlow<ArtifactFlowNode, FlowEdge>
         nodes={nodes}
@@ -290,6 +294,11 @@ export function DiagramCanvas() {
         // Con la mano solo se navega: un clic no abre el popup de nada.
         onNodeClick={(event, node) => canvasTool !== 'hand' && publishNodeClick(event, node.id)}
         onEdgeClick={(event, edge) => canvasTool !== 'hand' && publishEdgeClick(event, edge.id)}
+        // Un recuadro no parte un grupo: si toca una de sus figuras, lo toma entero.
+        onSelectionEnd={() => {
+          const { diagram: current, selection: chosen } = store();
+          if (current) store().setSelection({ ...chosen, nodeIds: withWholeGroups(current, chosen.nodeIds) });
+        }}
         onMoveStart={(event) => {
           if (!event) return;
           useContextMenuStore.getState().close();
@@ -351,6 +360,7 @@ export function DiagramCanvas() {
         {/* Con Alt presionado el lápiz se aparta para dejar desplazar la vista. */}
         {canvasTool === 'lasso' && !panKeyHeld && module && <LassoLayer module={module} />}
         <AttachmentMarks />
+        <GroupMarks />
         <LockBadges />
         <GuideLines />
       </ReactFlow>
@@ -393,18 +403,50 @@ function openContextMenu(
   useContextMenuStore.getState().open({ target, screen, flow: screenToFlowPosition(screen) });
 }
 
+/** Si el toque en curso acaba de tomar un grupo: su clic no debe pasar ya a una sola figura. */
+let pickedGroupOnPress = false;
+
 /**
- * Un clic simple deja solo ese elemento seleccionado y abre sus propiedades.
+ * Toma el grupo entero al apretar sobre una de sus figuras, sin esperar al clic: así,
+ * si lo que sigue es un arrastre, ya se mueve todo el grupo.
+ */
+function pickGroupOnPress(event: ReactPointerEvent): void {
+  pickedGroupOnPress = false;
+  if (event.button !== 0 || event.shiftKey || event.altKey) return;
+  const target = event.target as Element;
+  if (target.closest('.react-flow__handle, .react-flow__resize-control')) return;
+  const nodeId = target.closest<HTMLElement>('.react-flow__node')?.dataset.id;
+  const { diagram, selection } = store();
+  if (!diagram || !nodeId || selection.nodeIds.includes(nodeId)) return;
+  const nodeIds = clickedNodeIds(diagram, selection.nodeIds, nodeId);
+  if (nodeIds.length === 1) return;
+  store().setSelection({ nodeIds, edgeIds: [] });
+  pickedGroupOnPress = true;
+}
+
+/** Con Shift, el grupo entero entra o sale de la selección junto con la figura en la que se hizo clic. */
+function followGroup(nodeId: string): void {
+  const { diagram, selection } = store();
+  const group = diagram && groupOfNode(diagram, nodeId);
+  if (!group) return;
+  const others = selection.nodeIds.filter((id) => !group.nodeIds.includes(id));
+  store().setSelection({ ...selection, nodeIds: selection.nodeIds.includes(nodeId) ? [...others, ...group.nodeIds] : others });
+}
+
+/**
+ * Un clic simple deja solo ese elemento seleccionado (o su grupo, ver clickedNodeIds) y abre sus propiedades.
  * Sin esto, nodos y flechas pueden quedar juntos en la selección y el inspector
  * entra en modo múltiple sin el cambio de tipo de la conexión.
  * Shift conserva la selección múltiple de React Flow.
  */
 function publishNodeClick(event: ReactMouseEvent, nodeId: string): void {
   // La barra de formato se dibuja fuera de la figura, pero React le hace llegar sus clics igual.
-  if (event.shiftKey || !event.currentTarget.contains(event.target as Node)) return;
+  if (!event.currentTarget.contains(event.target as Node)) return;
+  if (event.shiftKey) return followGroup(nodeId);
   const edgeId = edgeOfLooseEnd(nodeId);
   if (edgeId) return publishEdgeClick(event, edgeId);
-  store().setSelection({ nodeIds: [nodeId], edgeIds: [] });
+  const { diagram, selection } = store();
+  if (diagram && !pickedGroupOnPress) store().setSelection({ nodeIds: clickedNodeIds(diagram, selection.nodeIds, nodeId), edgeIds: [] });
   showProperties(nodeId, event);
 }
 

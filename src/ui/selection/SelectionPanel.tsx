@@ -15,6 +15,7 @@ import { PropertyFields } from '@/ui/explanation/PropertyFields';
 import { EdgeFigure } from '@/ui/artifacts/EdgeFigure';
 import { edgeTypeOptions } from '@/canvas/edgeTypeChoice';
 import { ArrangeTools } from './ArrangeTools';
+import { GroupField } from './GroupField';
 import { commonValue, summarizeSelection, type SelectionGroup } from './selectionSummary';
 
 const MIXED = 'Varios';
@@ -32,7 +33,7 @@ export function SelectionPanel() {
   const diagram = useDiagramStore((state) => state.diagram);
   const selection = useDiagramStore((state) => state.selection);
   const summary = useMemo(() => (diagram ? summarizeSelection(diagram, selection) : null), [diagram, selection]);
-  if (!module || !summary) return null;
+  if (!module || !diagram || !summary) return null;
 
   const total = summary.nodes.length + summary.edges.length;
   const nameOf = (type: string) => module.artifacts.find((artifact) => artifact.type === type)?.name ?? (type === LOOSE_END_TYPE ? 'Punta suelta' : type);
@@ -67,6 +68,8 @@ export function SelectionPanel() {
       </header>
 
       <div className="flex-1 space-y-5 overflow-y-auto p-4">
+        <GroupField diagram={diagram} selection={selection} />
+
         <section aria-label="Elementos seleccionados" className="space-y-3">
           {summary.groups.map((group) => (
             <GroupRow key={`${group.kind}-${group.artifactType}`} group={group} module={module} name={nameOf(group.artifactType)} />

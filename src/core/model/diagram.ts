@@ -28,8 +28,9 @@ export type DiagramType =
  * v2: los nodos tienen `locked`.
  * v3: las conexiones tienen trazado, vértices y estilo de línea.
  * v4: las conexiones tienen propiedades propias de su tipo (`props`).
+ * v5: el diagrama tiene grupos de figuras (`groups`).
  */
-export const CURRENT_SCHEMA_VERSION = 4;
+export const CURRENT_SCHEMA_VERSION = 5;
 
 export interface Position {
   x: number;
@@ -100,6 +101,14 @@ export const DEFAULT_EDGE_SHAPE = { routing: 'orthogonal', waypoints: [], lineSt
   'routing' | 'waypoints' | 'lineStyle'
 >;
 
+/** Varias figuras que se eligen y se mueven como una sola pieza (ver groups.ts). */
+export interface NodeGroup {
+  /** Código corto y aleatorio que lo identifica, p. ej. «G-7K3F». */
+  id: string;
+  name: string;
+  nodeIds: string[];
+}
+
 export interface Diagram {
   id: string;
   name: string;
@@ -107,6 +116,7 @@ export interface Diagram {
   description: string;
   nodes: DiagramNode[];
   edges: DiagramEdge[];
+  groups: NodeGroup[];
   /** Plantilla de origen, si el diagrama se creó desde una. */
   templateId: string | null;
   schemaVersion: number;
