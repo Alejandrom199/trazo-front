@@ -15,21 +15,25 @@ prepareIndexedDbStorage(localBrowserStorage())
     setPreparedBrowserStorage(local);
     setActiveStorageKind(local ? 'localStorage' : 'none');
   })
-  .then(() => import('./start'));
+  .then(() => import('./start'))
+  .then(keepOfflineCopy);
 
-// Instalable y sin conexión: solo en producción (en desarrollo la caché taparía los cambios).
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    const { serviceWorker } = navigator;
-    // Con la app ya en pantalla, el worker guarda el resto para usarlo sin conexión.
-    const precache = () => serviceWorker.controller?.postMessage({ type: 'precache' });
-    // En la primera visita y al actualizarse, el worker nuevo toma el control un poco después.
-    serviceWorker.addEventListener('controllerchange', precache);
-    serviceWorker
-      .register('/sw.js')
-      .then(precache)
-      .catch(() => {
-        // Sin service worker la app funciona igual; solo no abre sin conexión.
-      });
-  });
+/**
+ * Instalable y sin conexión: solo en producción (en desarrollo la caché taparía los
+ * cambios). Empieza con la app ya abierta y no con el evento «load», que espera
+ * también a la fuente de Google: con internet lento la copia no se guardaría.
+ */
+function keepOfflineCopy(): void {
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  const { serviceWorker } = navigator;
+  // El worker guarda el resto de la app para usarlo sin conexión.
+  const precache = () => serviceWorker.controller?.postMessage({ type: 'precache' });
+  // En la primera visita y al actualizarse, el worker nuevo toma el control un poco después.
+  serviceWorker.addEventListener('controllerchange', precache);
+  serviceWorker
+    .register('/sw.js')
+    .then(precache)
+    .catch(() => {
+      // Sin service worker la app funciona igual; solo no abre sin conexión.
+    });
 }
