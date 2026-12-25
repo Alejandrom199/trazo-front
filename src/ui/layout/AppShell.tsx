@@ -1,10 +1,9 @@
 import { ReactFlowProvider } from '@xyflow/react';
-import { lazy, Suspense, type ReactNode } from 'react';
 import { DiagramCanvas } from '@/canvas/DiagramCanvas';
 import { CanvasContextMenu } from '@/ui/canvasMenu/CanvasContextMenu';
 import { EquationEditorHost } from '@/ui/equations/EquationEditorHost';
 import { InspectorDock, InspectorToggle } from '@/ui/inspector/InspectorDock';
-import { useRoute } from '@/ui/navigation/route';
+import { closeScreen, navigate, useRoute } from '@/ui/navigation/route';
 import { PalettePanel } from '@/ui/palette/PalettePanel';
 import { ProjectSidebar, ProjectSidebarToggle } from '@/ui/projects/ProjectSidebar';
 import { TemplateGallery } from '@/ui/templates/TemplateGallery';
@@ -25,23 +24,19 @@ import { BackupReminder } from '@/ui/projects/BackupReminder';
 import { ScratchRescue } from '@/ui/welcome/ScratchRescue';
 import { WelcomeDialog } from '@/ui/welcome/WelcomeDialog';
 import { AppHeader } from './AppHeader';
+import { onDemand } from './onDemand';
 
 /*
  * Pantallas grandes que no hacen falta al abrir la app: se descargan la primera
  * vez que se abren (cada una en su propio archivo), así el editor arranca antes.
- * Siguen montándose igual que antes; solo cambia cuándo se carga su código.
+ * Si la descarga falla, se avisa en su lugar y el editor sigue debajo.
  */
-const LearnPage = lazy(() => import('@/ui/learn/LearnPage').then((m) => ({ default: m.LearnPage })));
-const ProjectMap = lazy(() => import('@/ui/projects/ProjectMap').then((m) => ({ default: m.ProjectMap })));
-const RequirementsScreen = lazy(() => import('@/ui/requirements/RequirementsScreen').then((m) => ({ default: m.RequirementsScreen })));
-const UseCaseSheetDialog = lazy(() => import('@/ui/usecase/UseCaseSheetDialog').then((m) => ({ default: m.UseCaseSheetDialog })));
-const VersionsDialog = lazy(() => import('@/ui/versions/VersionsDialog').then((m) => ({ default: m.VersionsDialog })));
-const ErsDialog = lazy(() => import('@/ui/documents/ErsDialog').then((m) => ({ default: m.ErsDialog })));
-
-/** Monta su contenido (y descarga su código) solo cuando `when` es verdadero. */
-function OnDemand({ when, children }: { when: boolean; children: ReactNode }) {
-  return when ? <Suspense fallback={null}>{children}</Suspense> : null;
-}
+const LearnPage = onDemand(() => import('@/ui/learn/LearnPage').then((m) => m.LearnPage), { onClose: () => navigate({ page: 'editor' }), loading: <LoadingLearn /> });
+const ProjectMap = onDemand(() => import('@/ui/projects/ProjectMap').then((m) => m.ProjectMap), { onClose: closeScreen });
+const RequirementsScreen = onDemand(() => import('@/ui/requirements/RequirementsScreen').then((m) => m.RequirementsScreen), { onClose: closeScreen });
+const UseCaseSheetDialog = onDemand(() => import('@/ui/usecase/UseCaseSheetDialog').then((m) => m.UseCaseSheetDialog), { onClose: closeScreen });
+const VersionsDialog = onDemand(() => import('@/ui/versions/VersionsDialog').then((m) => m.VersionsDialog), { onClose: closeScreen });
+const ErsDialog = onDemand(() => import('@/ui/documents/ErsDialog').then((m) => m.ErsDialog), { onClose: closeScreen });
 
 function LoadingLearn() {
   return (
@@ -117,11 +112,7 @@ export function AppShell() {
                 </div>
               )}
             </main>
-            {route.page !== 'editor' && (
-              <Suspense fallback={<LoadingLearn />}>
-                <LearnPage route={route} />
-              </Suspense>
-            )}
+            {route.page !== 'editor' && <LearnPage route={route} />}
           </div>
           {inEditor && <InspectorDock />}
         </div>
@@ -138,11 +129,11 @@ export function AppShell() {
         <CommandPalette />
         <ShortcutsDialog />
         <DiagramLinkPicker />
-        <OnDemand when={screen === 'map'}><ProjectMap /></OnDemand>
-        <OnDemand when={screen === 'requirements'}><RequirementsScreen /></OnDemand>
-        <OnDemand when={screen === 'useCase'}><UseCaseSheetDialog /></OnDemand>
-        <OnDemand when={screen === 'ers'}><ErsDialog /></OnDemand>
-        <OnDemand when={screen === 'versions'}><VersionsDialog /></OnDemand>
+        {screen === 'map' && <ProjectMap />}
+        {screen === 'requirements' && <RequirementsScreen />}
+        {screen === 'useCase' && <UseCaseSheetDialog />}
+        {screen === 'ers' && <ErsDialog />}
+        {screen === 'versions' && <VersionsDialog />}
         <TooltipLayer />
       </div>
     </ReactFlowProvider>

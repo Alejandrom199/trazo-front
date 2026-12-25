@@ -9,6 +9,8 @@ import { defineConfig } from '@playwright/test';
  * prueba arranca con el almacenamiento vacío (un contexto nuevo).
  */
 const PORT = 5199;
+/** La app compilada: solo ahí hay service worker (e2e/offline.spec.ts). */
+export const BUILT_APP_URL = 'http://localhost:5198';
 
 export default defineConfig({
   testDir: 'e2e',
@@ -21,10 +23,18 @@ export default defineConfig({
     viewport: { width: 1440, height: 900 },
     trace: 'retain-on-failure',
   },
-  webServer: {
-    command: `npm run dev -- --port ${PORT} --strictPort`,
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: false,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      command: `npm run dev -- --port ${PORT} --strictPort`,
+      url: `http://localhost:${PORT}`,
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+    {
+      command: 'npx vite build && npm run preview -- --port 5198 --strictPort',
+      url: BUILT_APP_URL,
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+  ],
 });

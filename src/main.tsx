@@ -20,14 +20,14 @@ prepareIndexedDbStorage(localBrowserStorage())
 // Instalable y sin conexión: solo en producción (en desarrollo la caché taparía los cambios).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker
+    const { serviceWorker } = navigator;
+    // Con la app ya en pantalla, el worker guarda el resto para usarlo sin conexión.
+    const precache = () => serviceWorker.controller?.postMessage({ type: 'precache' });
+    // En la primera visita y al actualizarse, el worker nuevo toma el control un poco después.
+    serviceWorker.addEventListener('controllerchange', precache);
+    serviceWorker
       .register('/sw.js')
-      .then(() => navigator.serviceWorker.ready)
-      .then((registration) => {
-        // Lo que ya se cargó antes de que el worker existiera (la primera visita) también se guarda.
-        const urls = performance.getEntriesByType('resource').map((entry) => entry.name);
-        registration.active?.postMessage({ type: 'cache', urls });
-      })
+      .then(precache)
       .catch(() => {
         // Sin service worker la app funciona igual; solo no abre sin conexión.
       });
