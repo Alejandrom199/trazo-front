@@ -26,12 +26,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "666fb0813c",
           "archivos": {
-            "src/ui/canvasMenu": "3acedd8f16",
+            "src/ui/canvasMenu": "d1def99043",
             "src/ui/templates/TemplateGallery.tsx": "e0fc7a5c78",
             "src/canvas/placeArtifact.ts": "080b0d1112"
           }
@@ -68,12 +68,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "e6ddf9348b",
           "archivos": {
-            "src/ui/shortcuts": "ac4cba379d"
+            "src/ui/shortcuts": "b079666bb2"
           }
         }
       }
@@ -89,12 +89,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "494dfcdc6b",
           "archivos": {
-            "src/ui/canvasMenu": "3acedd8f16",
+            "src/ui/canvasMenu": "d1def99043",
             "src/ui/artifacts": "81aa3b9f84"
           }
         }
@@ -111,12 +111,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "e09b036662",
           "archivos": {
-            "src/ui/welcome": "e793a3bc10",
+            "src/ui/welcome": "538b5edd0a",
             "src/core/persistence/scratchCanvas.ts": "b27a181431"
           }
         }
@@ -278,14 +278,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "650ee15d12",
           "archivos": {
             "src/ui/explanation/PropertyFields.tsx": "804c4bb381",
             "src/diagrams/shared/letterSpacing.ts": "eafdbe43ff",
-            "src/core/store/diagramStore.ts": "d46e13c4be"
+            "src/core/store/diagramStore.ts": "00aafcf112"
           }
         }
       }
@@ -441,8 +441,8 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 14:11",
+        "commit": "e810f26",
         "huellas": {
           "debe": "7fdeb299ae",
           "archivos": {
@@ -490,13 +490,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/class": "455291a737",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -538,13 +538,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/component": "1a3e8255ba",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -586,13 +586,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/deployment": "846f9d8b4f",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -638,14 +638,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/object": "96d2c825a2",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -688,13 +688,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/package": "3e0a47059e",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -740,14 +740,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/composite": "d3292e20be",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -793,14 +793,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:09",
-        "commit": "cf914db+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/profile": "149e4416af",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -842,13 +842,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/usecase": "adccd6f843",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -891,13 +891,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/activity": "61dc7c0784",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -939,13 +939,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/state": "0321769f70",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -988,13 +988,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/sequence": "779cc19e03",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -1040,14 +1040,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:03",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/communication": "5c40530cd8",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -1093,14 +1093,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/interactionOverview": "2bb475bec4",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -1146,14 +1146,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/timing": "7b599d1eb4",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -1209,13 +1209,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/er": "1ffb54f587",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -1258,13 +1258,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/free": "54864ce434",
-            "src/canvas": "940349f383"
+            "src/canvas": "a0f9e7151a"
           }
         }
       }
@@ -1389,12 +1389,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-25 14:08",
+        "commit": "e810f26+",
+        "nota": "También sale «Importar un proyecto o un diagrama».",
         "huellas": {
           "debe": "8232495c60",
           "archivos": {
-            "src/ui/commands": "62703da31a"
+            "src/ui/commands": "796d382e07"
           }
         }
       }
@@ -1440,12 +1441,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-25 14:08",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "732b294ef9",
           "archivos": {
-            "src/ui/layers": "7682a12a37",
+            "src/ui/layers": "31bbb7a369",
             "src/core/model/layers.ts": "d8e1e3d0a2",
             "src/canvas/layerActions.ts": "0a452555a1"
           }
@@ -1518,6 +1519,86 @@
       "pendiente": "En la auditoría solo se abrió el menú"
     },
     {
+      "id": "HER-06",
+      "titulo": "Agrupar figuras",
+      "debe": "Un grupo lleva nombre y un código aleatorio, se mueve entero, un segundo clic toma una sola figura y se puede deshacer.",
+      "prueba": "e2e/grupos.spec.ts > un grupo lleva nombre y código, se mueve entero y el segundo clic toma una sola figura",
+      "archivos": [
+        "src/core/model/groups.ts",
+        "src/canvas/groupActions.ts",
+        "src/canvas/GroupMarks.tsx",
+        "src/ui/selection/GroupField.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
+        "huellas": {
+          "debe": "a4c56b361d",
+          "archivos": {
+            "src/core/model/groups.ts": "ac0ca80705",
+            "src/canvas/groupActions.ts": "cad1337693",
+            "src/canvas/GroupMarks.tsx": "97f500fd5d",
+            "src/ui/selection/GroupField.tsx": "4dbc72856c"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-06.1",
+      "titulo": "Seleccionar, duplicar y buscar grupos",
+      "debe": "Un recuadro no parte un grupo, la copia tiene otro código, no sale en la imagen y Ctrl+K lo encuentra por su código.",
+      "prueba": "e2e/grupos.spec.ts > un recuadro que toca un grupo lo toma entero, y duplicarlo da otro grupo con su propio código",
+      "archivos": [
+        "src/core/model/groups.ts",
+        "src/canvas/groupActions.ts",
+        "src/canvas/GroupMarks.tsx",
+        "src/ui/selection/GroupField.tsx",
+        "src/ui/layers"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
+        "huellas": {
+          "debe": "2fdb62a286",
+          "archivos": {
+            "src/core/model/groups.ts": "ac0ca80705",
+            "src/canvas/groupActions.ts": "cad1337693",
+            "src/canvas/GroupMarks.tsx": "97f500fd5d",
+            "src/ui/selection/GroupField.tsx": "4dbc72856c",
+            "src/ui/layers": "31bbb7a369"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-06.2",
+      "titulo": "Agrupar en el celular",
+      "debe": "Con el lápiz se eligen varias figuras y en Propiedades se agrupan y se les pone nombre.",
+      "pasos": [
+        "A 412 px, agregar dos figuras y ocultar «Artefactos».",
+        "Encerrarlas con el lápiz, abrir Propiedades y pulsar «Agrupar»."
+      ],
+      "archivos": [
+        "src/ui/selection/GroupField.tsx",
+        "src/canvas/LassoLayer.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 14:08",
+        "commit": "e810f26+",
+        "nota": "Navegador emulando un Pixel 7.",
+        "huellas": {
+          "debe": "2193f1507d",
+          "archivos": {
+            "src/ui/selection/GroupField.tsx": "4dbc72856c",
+            "src/canvas/LassoLayer.tsx": "79e627b466"
+          }
+        }
+      }
+    },
+    {
       "id": "ARC-01",
       "titulo": "Exportar e importar JSON",
       "debe": "Un diagrama exportado a JSON se importa igual.",
@@ -1528,13 +1609,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "aa32e86403",
           "archivos": {
-            "src/ui/files": "63a4d261f6",
-            "src/core/persistence/diagramFormat.ts": "4968b9b1ab"
+            "src/ui/files": "5343ba3476",
+            "src/core/persistence/diagramFormat.ts": "8a9c0b7bf3"
           }
         }
       }
@@ -1554,14 +1635,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-25 14:08",
+        "commit": "e810f26+",
+        "nota": "La comparación también muestra los grupos.",
         "huellas": {
           "debe": "b855602fe3",
           "archivos": {
-            "src/ui/versions": "e1181d0397",
-            "src/core/persistence/versionRepository.ts": "0871d63540",
-            "src/core/model/diagramDiff.ts": "fcca465cad"
+            "src/ui/versions": "c428e01708",
+            "src/core/persistence/versionRepository.ts": "15a35fc977",
+            "src/core/model/diagramDiff.ts": "c3d4b5320f"
           }
         }
       }
@@ -1604,14 +1686,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "bac0a1daf1",
           "archivos": {
             "src/canvas/exportImage.ts": "8836092093",
             "src/canvas/adapters.ts": "d2a5016f4d",
-            "src/canvas/DiagramCanvas.tsx": "1e222972b5"
+            "src/canvas/DiagramCanvas.tsx": "9915959bec"
           }
         }
       }
@@ -1627,8 +1709,8 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 14:11",
+        "commit": "e810f26",
         "huellas": {
           "debe": "92c26b916c",
           "archivos": {
@@ -1731,14 +1813,83 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-25 14:08",
+        "commit": "e810f26+",
+        "nota": "Importado desde Proyectos: mismos 8 diagramas y carpetas.",
         "huellas": {
           "debe": "00fdaaf246",
           "archivos": {
-            "src/ui/projects/projectTransfer.ts": "d5aaa7e5ba",
-            "src/ui/files/importTrazoFile.ts": "78dd2fc429",
+            "src/ui/projects/projectTransfer.ts": "cb62973779",
+            "src/ui/files/importTrazoFile.ts": "213c0141f4",
             "src/core/persistence/projectFormat.ts": "c5acafa5c0"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRY-05.1",
+      "titulo": "Importar un proyecto desde Proyectos",
+      "debe": "El archivo .trazo-project se importa en otro navegador con todos sus diagramas. Si el archivo no sirve, dice por qué.",
+      "prueba": "e2e/proyectos.spec.ts > un proyecto exportado se importa en otro navegador desde Proyectos",
+      "archivos": [
+        "src/ui/files/pickTrazoFile.ts",
+        "src/ui/files/importTrazoFile.ts",
+        "src/ui/projects/projectTransfer.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
+        "huellas": {
+          "debe": "f7b0486eb0",
+          "archivos": {
+            "src/ui/files/pickTrazoFile.ts": "bd89f5c308",
+            "src/ui/files/importTrazoFile.ts": "213c0141f4",
+            "src/ui/projects/projectTransfer.ts": "cb62973779"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRY-06",
+      "titulo": "Quitar un diagrama del proyecto",
+      "debe": "Pide confirmación y dice qué vínculos se pierden. El diagrama sigue en «Tus diagramas».",
+      "prueba": "e2e/proyectos.spec.ts > un diagrama se quita del proyecto con confirmación y sigue guardado",
+      "archivos": [
+        "src/ui/projects/RemoveDiagram.tsx",
+        "src/core/model/project.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
+        "huellas": {
+          "debe": "45266a8ffd",
+          "archivos": {
+            "src/ui/projects/RemoveDiagram.tsx": "8992ece8d3",
+            "src/core/model/project.ts": "77c189c253"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRY-06.1",
+      "titulo": "Quitar un diagrama en el celular",
+      "debe": "El botón se ve sin pasar el ratón.",
+      "prueba": "e2e/proyectos.spec.ts > en el celular el botón de quitar un diagrama se ve sin pasar el ratón",
+      "archivos": [
+        "src/ui/projects/RemoveDiagram.tsx",
+        "src/core/model/project.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
+        "huellas": {
+          "debe": "a347368003",
+          "archivos": {
+            "src/ui/projects/RemoveDiagram.tsx": "8992ece8d3",
+            "src/core/model/project.ts": "77c189c253"
           }
         }
       }
@@ -1776,13 +1927,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "e69ee581a7",
           "archivos": {
             "src/ui/layout/AppHeader.tsx": "0f154301ab",
-            "src/ui/projects/ProjectMenu.tsx": "d7a9ff0e15"
+            "src/ui/projects/ProjectMenu.tsx": "4496bac1d6"
           }
         }
       }
@@ -1800,14 +1951,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:58",
-        "commit": "f028319+",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "ab2a0214f2",
           "archivos": {
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
             "src/canvas/RichTextEditor.tsx": "affc4db2c8",
-            "src/canvas/DiagramCanvas.tsx": "1e222972b5",
+            "src/canvas/DiagramCanvas.tsx": "9915959bec",
             "src/ui/useMediaQuery.ts": "c90e16f540"
           }
         }
@@ -1888,13 +2039,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-25 14:11",
+        "commit": "e810f26+",
         "huellas": {
           "debe": "2caa42f390",
           "archivos": {
             "public/sw.js": "496a81363a",
-            "src/main.tsx": "2f14aa7a9c",
+            "src/main.tsx": "677f0eab4e",
             "vite.config.ts": "b261e84742"
           }
         }
@@ -1918,6 +2069,26 @@
           "archivos": {
             "src/ui/layout/onDemand.tsx": "216a000d32",
             "src/ui/layout/AppShell.tsx": "19f1e56897"
+          }
+        }
+      }
+    },
+    {
+      "id": "SIN-03",
+      "titulo": "Internet lento",
+      "debe": "La app se dibuja sin esperar a que llegue la fuente.",
+      "prueba": "e2e/offline.spec.ts > con la fuente sin llegar, la app se dibuja igual",
+      "archivos": [
+        "index.html"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-25 13:37",
+        "commit": "e810f26+",
+        "huellas": {
+          "debe": "4021a0cd02",
+          "archivos": {
+            "index.html": "a358f5c3ec"
           }
         }
       }

@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { addTool, drag, exportImage, nodes, openGallery, openScratch, type Point } from './helpers';
+import { addTool, boxOf, centerOf, drag, exportImage, nodes, openGallery, openScratch, place } from './helpers';
 
 /**
  * Diagramas armados desde cero, con las manos: agregar figuras, separarlas, unirlas
@@ -8,27 +8,6 @@ import { addTool, drag, exportImage, nodes, openGallery, openScratch, type Point
 
 const edges = (page: Page) => page.locator('.react-flow__edge');
 const inspector = (page: Page) => page.getByRole('complementary').last();
-
-const boxOf = async (locator: Locator) => (await locator.boundingBox())!;
-const centerOf = async (locator: Locator): Promise<Point> => {
-  const box = await boxOf(locator);
-  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-};
-
-/** Agrega una figura (nace en el centro del lienzo) y la lleva a su sitio tomándola de cerca de su borde de arriba. */
-async function place(page: Page, category: string, tool: string, by: Point): Promise<Locator> {
-  const known = await nodes(page).evaluateAll((elements) => elements.map((element) => element.getAttribute('data-id')));
-  await addTool(page, category, tool);
-  await page.keyboard.press('Escape');
-  await expect(nodes(page)).toHaveCount(known.length + 1);
-  const ids = await nodes(page).evaluateAll((elements) => elements.map((element) => element.getAttribute('data-id')));
-  const node = page.locator(`.react-flow__node[data-id="${ids.find((id) => !known.includes(id))}"]`);
-  const before = await boxOf(node);
-  const grip = { x: before.x + before.width / 2, y: before.y + Math.min(before.height / 2, 24) };
-  await drag(page, grip, { x: grip.x + by.x, y: grip.y + by.y });
-  expect((await boxOf(node)).x, `${tool} se movió`).not.toBeCloseTo(before.x, 0);
-  return node;
-}
 
 /** Une dos figuras arrastrando desde el punto derecho de la primera hasta la segunda. */
 async function connect(page: Page, source: Locator, target: Locator) {
