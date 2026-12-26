@@ -63,6 +63,17 @@ export const shapeStroke = colorProperty('stroke', 'Borde', [strokeOptions[0]!, 
 /** Una línea suelta es solo trazo: sin él no se vería. */
 export const lineStroke = colorProperty('stroke', 'Color', strokeOptions);
 
+export const drawingTip: SelectPropertyDefinition = {
+  kind: 'select', key: 'tip', label: 'Punta', defaultValue: 'pen',
+  options: [
+    { value: 'pen', label: 'Pluma' },
+    { value: 'marker', label: 'Marcador (translúcido)' },
+  ],
+};
+export const drawingWidth: NumberPropertyDefinition = {
+  kind: 'number', key: 'strokeWidth', label: 'Grosor', min: 1, max: 60, defaultValue: 3, unit: 'px', slider: true, sliderEnds: ['Más fino', 'Más grueso'],
+};
+
 /** Relleno pleno, sin mezclar, de los números y las señales. */
 export const solidFill = (defaultValue: string) => colorProperty('fill', 'Color', solidOptions('var(--color-accent)'), defaultValue);
 

@@ -1,4 +1,4 @@
-import { faArrowPointer, faCompress, faHand, faMagnifyingGlassMinus, faMagnifyingGlassPlus, faPencil, faShapes } from '@fortawesome/free-solid-svg-icons';
+import { faArrowPointer, faCompress, faDrawPolygon, faHand, faMagnifyingGlassMinus, faMagnifyingGlassPlus, faPen, faShapes } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useReactFlow } from '@xyflow/react';
 import { useEffect } from 'react';
@@ -10,11 +10,12 @@ import { useUiStore } from '@/ui/uiStore';
 const TOOLS: { id: CanvasTool; label: string; key: string; help: string; icon: typeof faArrowPointer }[] = [
   { id: 'hand', label: 'Mano', key: 'H', help: 'Mano (H): solo para moverte por el lienzo, sin seleccionar nada', icon: faHand },
   { id: 'pointer', label: 'Puntero', key: 'V', help: 'Puntero (V): clic para seleccionar, arrastra para mover; sobre el fondo, un recuadro selecciona. Alt + arrastrar desplaza el lienzo', icon: faArrowPointer },
-  { id: 'lasso', label: 'Lápiz', key: 'L', help: 'Lápiz (L): dibuja a mano alzada el área que quieres seleccionar (Shift suma)', icon: faPencil },
+  { id: 'lasso', label: 'Lazo', key: 'L', help: 'Lazo (L): encierra a mano alzada lo que quieres seleccionar (Shift suma)', icon: faDrawPolygon },
+  { id: 'pen', label: 'Pluma', key: 'P', help: 'Pluma (P): dibuja a mano alzada, con pluma o marcador', icon: faPen },
 ];
 
 /**
- * Herramientas del lienzo: mano, puntero y lápiz de selección (también con H, V y L).
+ * Herramientas del lienzo: mano, puntero, lazo de selección y pluma (también con H, V, L y P).
  * La tecla A muestra u oculta los artefactos (ver ArtifactsToggle). Alt + arrastrar
  * desplaza el lienzo con cualquiera.
  */
@@ -93,7 +94,7 @@ function toggleArtifacts() {
   setArtifactToolsVisible(!artifactToolsVisible);
 }
 
-/** H, V y L cambian de herramienta y A muestra u oculta los artefactos, salvo mientras se escribe en un campo. */
+/** H, V, L y P cambian de herramienta y A muestra u oculta los artefactos, salvo mientras se escribe en un campo. */
 function useToolShortcuts(setTool: (tool: CanvasTool) => void, toggleArtifacts: () => void) {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
