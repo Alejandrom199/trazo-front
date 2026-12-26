@@ -68,12 +68,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 01:59",
-        "commit": "e49b895+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "e6ddf9348b",
           "archivos": {
-            "src/ui/shortcuts": "e9c55a17ca"
+            "src/ui/shortcuts": "65bedb492c"
           }
         }
       }
@@ -536,13 +536,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/class": "455291a737",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -585,13 +585,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/component": "e93e189d57",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -634,13 +634,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/deployment": "17c6d99f5c",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -686,14 +686,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/object": "5263024afb",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -736,13 +736,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:45",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/package": "d33d8b4eec",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -788,14 +788,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/composite": "3d2a4a8766",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -841,14 +841,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/profile": "2f9e669174",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -891,13 +891,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/usecase": "bdc16d3c7f",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -918,13 +918,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:51",
-        "commit": "7083c93+",
-        "nota": "«Inicio de sesión con 3 intentos», que ahora reinicia el contador al bloquear: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar",
+        "fecha": "2026-12-26 13:26",
+        "commit": "86b1fea+",
+        "nota": "«Inicio de sesión con 3 intentos», ya con sus dos decisiones por variables: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/activity": "e0921c4485"
+            "src/diagrams/activity": "78448385ef"
           }
         }
       }
@@ -940,13 +940,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:53",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/activity": "e0921c4485",
-            "src/canvas": "c92ad7b230"
+            "src/diagrams/activity": "78448385ef",
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -989,13 +989,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/state": "171aa34cd1",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -1038,13 +1038,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/sequence": "486ccdb377",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -1090,14 +1090,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/communication": "756318045f",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -1143,14 +1143,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/interactionOverview": "80292e7ce9",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -1196,14 +1196,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/timing": "7b599d1eb4",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -1272,13 +1272,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/er": "3a0b83962e",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -1321,13 +1321,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:42",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/free": "166dbc8d27",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -1434,13 +1434,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "665ec31f52",
           "archivos": {
             "src/diagrams/neural": "ebc136432f",
-            "src/canvas": "c92ad7b230"
+            "src/canvas": "c59981563c"
           }
         }
       }
@@ -1509,14 +1509,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:43",
-        "commit": "7083c93+",
-        "nota": "«Procesar pago» hasta «Recorrido terminado» y una máquina de estados que empieza",
+        "fecha": "2026-12-26 13:10",
+        "commit": "86b1fea+",
+        "nota": "«Procesar pago» hasta «Recorrido terminado», una máquina de estados que empieza y «Pedido en línea» 3 vueltas: con stock 0 no se puede tomar [stock > 0]",
         "huellas": {
           "debe": "7c67c80243",
           "archivos": {
-            "src/ui/narration": "d66369b801",
-            "src/core/model/walkthrough.ts": "70aa55a6c0"
+            "src/ui/narration": "9936465e00",
+            "src/core/model/walkthrough.ts": "79f43038e6"
           }
         }
       }
@@ -1524,7 +1524,7 @@
     {
       "id": "PRO-01.1",
       "titulo": "Variables en el recorrido",
-      "debe": "En «Inicio de sesión con 3 intentos», salir por «no» suma un intento, el panel muestra los valores y cuál cambió, «Atrás» los devuelve, la decisión sigue sola por la salida que se cumple y al tercer fallo la cuenta se bloquea. «Escenarios» encuentra sus 4 caminos.",
+      "debe": "En «Inicio de sesión con 3 intentos», salir por «no» suma un intento, el panel muestra los valores y cuál cambió, «Atrás» los devuelve, las decisiones siguen por la salida que se cumple y al tercer fallo la cuenta se bloquea. «Escenarios» encuentra sus 2 caminos: el que bloquea y, en la otra vuelta, el que abre la sesión.",
       "prueba": "e2e/variables.spec.ts > el recorrido cuenta los intentos, muestra los valores y bloquea la cuenta al tercero",
       "archivos": [
         "src/ui/variables",
@@ -1538,19 +1538,19 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:53",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
-          "debe": "cf97300f60",
+          "debe": "2fd3a2878f",
           "archivos": {
             "src/ui/variables": "ded28d6b16",
-            "src/ui/narration": "d66369b801",
-            "src/diagrams/activity/walkthrough.ts": "340925c9aa",
+            "src/ui/narration": "9936465e00",
+            "src/diagrams/activity/walkthrough.ts": "5766b2496c",
             "src/core/model/expression.ts": "06b5ea9eea",
-            "src/core/model/variables.ts": "4be795e77c",
+            "src/core/model/variables.ts": "4a6b3c21db",
             "src/core/model/variableChanges.ts": "0056a5edbc",
             "src/core/model/decisionLinks.ts": "5d7c3e3675",
-            "src/diagrams/activity/templates/loginAttemptsTemplate.ts": "3857e0e306"
+            "src/diagrams/activity/templates/loginAttemptsTemplate.ts": "a66ff83c2a"
           }
         }
       }
@@ -1570,15 +1570,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:04",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "c8aa5b5045",
           "archivos": {
             "src/ui/variables": "ded28d6b16",
             "src/diagrams/activity/rules/variableRules.ts": "2cd846fcf2",
             "src/core/model/expression.ts": "06b5ea9eea",
-            "src/core/model/variables.ts": "4be795e77c",
+            "src/core/model/variables.ts": "4a6b3c21db",
             "src/canvas/ArtifactNodeView.tsx": "2ba886e659",
             "src/core/model/variableChanges.ts": "0056a5edbc"
           }
@@ -1619,14 +1619,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:42",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:12",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "465568f6c8",
           "archivos": {
             "src/diagrams/neural": "ebc136432f",
-            "src/ui/narration": "d66369b801",
-            "src/core/model/walkthrough.ts": "70aa55a6c0"
+            "src/ui/narration": "9936465e00",
+            "src/core/model/walkthrough.ts": "79f43038e6"
           }
         }
       }
@@ -1644,15 +1644,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:57",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "e611ff98ae",
           "archivos": {
             "src/ui/variables": "ded28d6b16",
             "src/ui/narration/walkthroughStore.ts": "10894b2692",
-            "src/core/model/variables.ts": "4be795e77c",
-            "src/core/model/variableUses.ts": "223a036330"
+            "src/core/model/variables.ts": "4a6b3c21db",
+            "src/core/model/variableUses.ts": "8100fd83d1"
           }
         }
       }
@@ -1735,34 +1735,87 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:42",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "dfd559ce6d",
           "archivos": {
-            "src/ui/narration": "d66369b801",
-            "src/diagrams/activity/walkthrough.ts": "340925c9aa",
-            "src/diagrams/activity/templates/onlineOrderTemplate.ts": "dc56a1d6bc"
+            "src/ui/narration": "9936465e00",
+            "src/diagrams/activity/walkthrough.ts": "5766b2496c",
+            "src/diagrams/activity/templates/onlineOrderTemplate.ts": "0bfaab3d8a"
           }
         }
       }
     },
     {
       "id": "PRO-01.10",
-      "titulo": "Otra vuelta en un diagrama que ya existía",
-      "debe": "Un diagrama sin variables no ofrece «Otra vuelta»; en cuanto se le agrega una, sí. Solo la primera vuelta se puede guardar como caso de prueba.",
-      "prueba": "e2e/variables.spec.ts > un diagrama que ya existía ofrece otra vuelta en cuanto tiene una variable",
+      "titulo": "Quitar la variable y volver a tenerla",
+      "debe": "Al quitar «disponible» de «Pedir un préstamo», la decisión pasa a responderse a mano y no se ofrece «Otra vuelta»; en cuanto se le agrega una variable, sí. Solo la primera vuelta se puede guardar como caso de prueba.",
+      "prueba": "e2e/variables.spec.ts > sin sus variables, un ejemplo se responde a mano y no ofrece otra vuelta hasta que tiene una",
       "archivos": [
         "src/ui/narration"
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:42",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
-          "debe": "50612dba4b",
+          "debe": "599a5b4687",
           "archivos": {
-            "src/ui/narration": "d66369b801"
+            "src/ui/narration": "9936465e00"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.11",
+      "titulo": "Las variables mandan en la decisión",
+      "debe": "En una decisión que resuelven las variables solo se puede seguir por la salida que se cumple. Las demás se ven, apagadas y con «No se cumple». En «Pedido en línea» con stock 0 no se puede tomar [stock > 0], y el stock nunca baja de 0.",
+      "prueba": "e2e/variables.spec.ts > sin stock no se puede seguir por «stock > 0», y el stock nunca baja de 0",
+      "archivos": [
+        "src/ui/narration/WalkthroughView.tsx",
+        "src/diagrams/activity/walkthrough.ts",
+        "src/core/model/decisionLinks.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 13:12",
+        "commit": "86b1fea+",
+        "huellas": {
+          "debe": "b2f776da66",
+          "archivos": {
+            "src/ui/narration/WalkthroughView.tsx": "d6aabe305b",
+            "src/diagrams/activity/walkthrough.ts": "5766b2496c",
+            "src/core/model/decisionLinks.ts": "5d7c3e3675"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.12",
+      "titulo": "Todos los ejemplos empiezan con variables",
+      "debe": "Cada ejemplo de Actividades, también los del proyecto de ejemplo, trae variables; sus decisiones se responden solas, sin avisos en rojo, y entre la primera vuelta y las siguientes se recorren todas sus flechas. Al quitar una variable, su decisión pasa a «elijo yo».",
+      "pasos": [
+        "Abrir cada ejemplo de Actividades y, en Probar, recorrerlo hasta el final y darle dos vueltas más.",
+        "Crear el proyecto de ejemplo y recorrer «Pedir un préstamo» y «Validar disponibilidad».",
+        "Comprobar que nunca pregunta por dónde sigue y que no hay avisos en rojo."
+      ],
+      "archivos": [
+        "src/diagrams/activity/templates",
+        "src/diagrams/sampleProject.ts",
+        "src/core/model/variableUses.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 13:26",
+        "commit": "86b1fea+",
+        "nota": "Guion en Edge sobre 5173: los 9 ejemplos y los 2 del proyecto, tres vueltas cada uno, sin preguntar ni avisos en rojo",
+        "huellas": {
+          "debe": "d2a80d1f4d",
+          "archivos": {
+            "src/diagrams/activity/templates": "d584b3d14f",
+            "src/diagrams/sampleProject.ts": "34dc337e4e",
+            "src/core/model/variableUses.ts": "8100fd83d1"
           }
         }
       }
@@ -1781,13 +1834,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:51",
-        "commit": "7083c93+",
-        "nota": "«Pedido en línea» dentro de un proyecto: 3 caminos; los 2 de la primera vuelta se pueden guardar como caso y el de la vuelta 3 no",
+        "fecha": "2026-12-26 13:26",
+        "commit": "86b1fea+",
+        "nota": "«Procesar pago»: 2 caminos posibles y 1 al dar otra vuelta",
         "huellas": {
           "debe": "2803bb05a7",
           "archivos": {
-            "src/ui/scenarios": "ad6c8dbea9",
+            "src/ui/scenarios": "2722aaf0aa",
             "src/core/model/scenarios.ts": "c6cb1661e4"
           }
         }
@@ -1804,12 +1857,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:53",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "c063f112c3",
           "archivos": {
-            "src/ui/scenarios": "ad6c8dbea9",
+            "src/ui/scenarios": "2722aaf0aa",
             "src/core/model/scenarios.ts": "c6cb1661e4"
           }
         }
@@ -2112,17 +2165,17 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 01:59",
-        "commit": "e49b895+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "d4a8118198",
           "archivos": {
             "src/canvas/PenLayer.tsx": "d8f2491b46",
             "src/canvas/penStore.ts": "2916215359",
-            "src/canvas/drawingActions.ts": "045386b7c2",
+            "src/canvas/drawingActions.ts": "8f5a28edd6",
             "src/core/model/drawing.ts": "7c9f0e8782",
             "src/diagrams/free/nodes/DrawingShape.tsx": "74b6af2f60",
-            "src/ui/toolbar/PenOptions.tsx": "c445132264"
+            "src/ui/toolbar/PenOptions.tsx": "cda7fb766a"
           }
         }
       }
@@ -2138,13 +2191,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 01:59",
-        "commit": "e49b895+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "c5f20f206a",
           "archivos": {
             "src/canvas/placeArtifact.ts": "607b9165b6",
-            "src/ui/toolbar/PenOptions.tsx": "c445132264"
+            "src/ui/toolbar/PenOptions.tsx": "cda7fb766a"
           }
         }
       }
@@ -2160,6 +2213,54 @@
       "archivos": [
         "src/canvas/PenLayer.tsx"
       ]
+    },
+    {
+      "id": "HER-08.3",
+      "titulo": "Borrador de trazos",
+      "debe": "El borrador (E, o en las opciones de la pluma) quita enteros los trazos de pluma y marcador por los que pasa, y las figuras se quedan. Una pasada se deshace de una vez. «Borrar todos los trazos» los quita todos.",
+      "prueba": "e2e/dibujo.spec.ts > el borrador quita los trazos por los que pasa y deja las figuras",
+      "archivos": [
+        "src/canvas/EraserLayer.tsx",
+        "src/canvas/drawingActions.ts",
+        "src/ui/toolbar/PenOptions.tsx",
+        "src/ui/toolbar/CanvasSelectionToolbar.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
+        "huellas": {
+          "debe": "de9663f2ea",
+          "archivos": {
+            "src/canvas/EraserLayer.tsx": "9b49961f62",
+            "src/canvas/drawingActions.ts": "8f5a28edd6",
+            "src/ui/toolbar/PenOptions.tsx": "cda7fb766a",
+            "src/ui/toolbar/CanvasSelectionToolbar.tsx": "e6cd83f655"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-08.4",
+      "titulo": "El primer trazo no se mueve",
+      "debe": "En un lienzo vacío, lo primero que se dibuja se queda donde se dibujó: la vista no salta para centrarlo.",
+      "prueba": "e2e/dibujo.spec.ts > en un lienzo vacío, el primer trazo se queda donde se dibujó",
+      "archivos": [
+        "src/canvas/DiagramCanvas.tsx",
+        "src/canvas/PenLayer.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
+        "huellas": {
+          "debe": "0ea08d9e7c",
+          "archivos": {
+            "src/canvas/DiagramCanvas.tsx": "bb22119aab",
+            "src/canvas/PenLayer.tsx": "d8f2491b46"
+          }
+        }
+      }
     },
     {
       "id": "HER-09",
@@ -2317,14 +2418,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "bac0a1daf1",
           "archivos": {
             "src/canvas/exportImage.ts": "c833d4c847",
             "src/canvas/adapters.ts": "18dde26088",
-            "src/canvas/DiagramCanvas.tsx": "5a4de2f0ec"
+            "src/canvas/DiagramCanvas.tsx": "bb22119aab"
           }
         }
       }
@@ -2413,16 +2514,16 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:58",
-        "commit": "a28f704+",
-        "nota": "«Biblioteca Digital»: 8 diagramas y 8 relaciones",
+        "fecha": "2026-12-26 13:26",
+        "commit": "86b1fea+",
+        "nota": "El mapa muestra los 8 diagramas y sus relaciones",
         "huellas": {
           "debe": "0d0c39acc7",
           "archivos": {
             "src/ui/projects/ProjectMap.tsx": "7da7e41749",
             "src/ui/projects/mapLayout.ts": "ed2433e74c",
             "src/core/model/projectMap.ts": "87c6de4d2b",
-            "src/diagrams/sampleProject.ts": "d7b3013d0d"
+            "src/diagrams/sampleProject.ts": "34dc337e4e"
           }
         }
       }
@@ -2631,14 +2732,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:24",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:43",
+        "commit": "86b1fea+",
         "huellas": {
           "debe": "ab2a0214f2",
           "archivos": {
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
             "src/canvas/RichTextEditor.tsx": "06d027b96f",
-            "src/canvas/DiagramCanvas.tsx": "5a4de2f0ec",
+            "src/canvas/DiagramCanvas.tsx": "bb22119aab",
             "src/ui/useMediaQuery.ts": "c90e16f540"
           }
         }
@@ -2705,14 +2806,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:43",
-        "commit": "7083c93+",
-        "nota": "A 390 px: lista, reglas, valores y opciones, sin desbordar",
+        "fecha": "2026-12-26 13:10",
+        "commit": "86b1fea+",
+        "nota": "390 px en el navegador del PC: la lista, los valores y las dos salidas, la que no se cumple apagada, sin desbordar",
         "huellas": {
           "debe": "a4d8183671",
           "archivos": {
             "src/ui/variables": "ded28d6b16",
-            "src/ui/narration": "d66369b801"
+            "src/ui/narration": "9936465e00"
           }
         }
       }
@@ -2838,14 +2939,14 @@
       "pendiente": "Solo se ha probado en Edge",
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:57",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:26",
+        "commit": "86b1fea+",
         "nota": "Firefox 152 instalado en Windows, manejado con un guion",
         "huellas": {
           "debe": "44bccea2b3",
           "archivos": {
             "src/main.tsx": "677f0eab4e",
-            "src/canvas/DiagramCanvas.tsx": "5a4de2f0ec",
+            "src/canvas/DiagramCanvas.tsx": "bb22119aab",
             "src/canvas/exportImage.ts": "c833d4c847"
           }
         }
@@ -2883,14 +2984,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:57",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 13:26",
+        "commit": "86b1fea+",
         "nota": "WebKit de Playwright en Windows",
         "huellas": {
           "debe": "cbfcd2023b",
           "archivos": {
             "src/main.tsx": "677f0eab4e",
-            "src/canvas/DiagramCanvas.tsx": "5a4de2f0ec",
+            "src/canvas/DiagramCanvas.tsx": "bb22119aab",
             "src/canvas/exportImage.ts": "c833d4c847"
           }
         }
