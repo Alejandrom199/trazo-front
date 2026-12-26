@@ -1,5 +1,6 @@
 import type { DiagramModule } from '@/core/registry';
 import { activityArtifacts } from './artifacts';
+import { ActivityArtifact as A, FLOW_EDGE_TYPES } from './artifactTypes';
 import { resolveActivityConnection } from './connections';
 import { activityGuide } from './guide';
 import { narrateActivity } from './narrator';
@@ -19,6 +20,11 @@ export const activityModule: DiagramModule = {
   rules: activityRules,
   narrate: narrateActivity,
   walkthrough: activityWalkthrough,
+  variables: {
+    stops: [A.action, A.callBehavior, A.objectNode, A.sendSignal, A.acceptEvent, A.decision, A.merge, A.fork, A.join, A.activityFinal, A.flowFinal],
+    decisions: [A.decision],
+    exits: [...FLOW_EDGE_TYPES],
+  },
   templates: activityTemplates,
   guide: activityGuide,
 };

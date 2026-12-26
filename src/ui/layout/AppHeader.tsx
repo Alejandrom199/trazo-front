@@ -23,8 +23,8 @@ export function AppHeader() {
 
   return (
     <header className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-1 border-b border-line bg-surface px-2 sm:gap-x-3 sm:px-3 lg:flex-nowrap">
-      <div className="size-8 shrink-0 overflow-hidden rounded-lg max-[359px]:hidden" title="Trazo Diagram">
-        <Logo size={32} />
+      <div className="size-9 shrink-0 max-[359px]:hidden" title="Trazo Diagram">
+        <Logo size={36} />
       </div>
       {inEditor && <FileMenu />}
       {inEditor && <ProjectMenu />}

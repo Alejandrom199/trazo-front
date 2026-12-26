@@ -154,7 +154,7 @@ export const LAYERS: Record<string, LayerSpec> = {
     backward: () => 'No tiene pesos: junta el error de los valores que había repetido',
   },
   [N.embedding]: {
-    summary: (node) => `${formatCount(readNumberProperty(node, P.vocabulary))} palabras → ${formatCount(readNumberProperty(node, P.dimensions))}`,
+    summary: (node) => `${formatCount(readNumberProperty(node, P.vocabulary))} palabras · vector de ${formatCount(readNumberProperty(node, P.dimensions))}`,
     compute: (node, [input]) => {
       if (input!.length !== 1) return problem(`La incrustación espera una lista de palabras, pero recibe ${formatShape(input!)}.`, 'Escribe en la entrada un solo número: cuántas palabras tiene el texto.');
       const [words] = input as [number];

@@ -75,8 +75,8 @@ export const useCaseWorkshop: LearningWorkshop = {
       title: 'Dos modelos plausibles',
       context: 'Ambos equipos dicen haber modelado el acceso de un cliente. Elige el que sobreviviría a un cambio completo de interfaz.',
       options: [
-        { id: 'screens', label: 'Abrir formulario → escribir correo → pulsar Entrar', explanation: 'Describe una interfaz concreta. Si cambia la pantalla, el modelo deja de servir.', correct: false },
-        { id: 'goal', label: 'Cliente → Iniciar sesión; incluye Validar identidad', explanation: 'Correcto. Conserva la intención y la regla obligatoria sin imponer una interfaz.', correct: true },
+        { id: 'screens', label: 'Abrir formulario, escribir correo y pulsar Entrar', explanation: 'Describe una interfaz concreta. Si cambia la pantalla, el modelo deja de servir.', correct: false },
+        { id: 'goal', label: 'Cliente unido a Iniciar sesión, que incluye Validar identidad', explanation: 'Correcto. Conserva la intención y la regla obligatoria sin imponer una interfaz.', correct: true },
       ],
     },
   ],

@@ -1,20 +1,10 @@
 import { devices, expect, test, type Page } from '@playwright/test';
-import { openWelcome } from './helpers';
+import { openSampleProject, openWelcome, projectManager as manager } from './helpers';
 
 /** Llevar un proyecto a otro navegador y quitarle diagramas. */
 
-const manager = (page: Page) => page.getByRole('dialog', { name: 'Proyectos' });
 const sidebar = (page: Page) => page.getByRole('complementary', { name: 'Diagramas del proyecto' });
 const listed = (page: Page) => sidebar(page).locator('[data-project-diagram]');
-
-/** Crea el proyecto de ejemplo desde el gestor y lo deja abierto. */
-async function openSample(page: Page) {
-  const welcome = await openWelcome(page);
-  await welcome.getByRole('button', { name: /Un proyecto Varios/ }).click();
-  await manager(page).getByText('Desde el ejemplo').click();
-  await manager(page).getByRole('button', { name: 'Crear proyecto' }).click();
-  await expect(manager(page)).toBeHidden();
-}
 
 async function chooseFile(page: Page, file: Parameters<import('@playwright/test').FileChooser['setFiles']>[0]) {
   const [chooser] = await Promise.all([page.waitForEvent('filechooser'), manager(page).getByRole('button', { name: 'Importar proyecto' }).click()]);
@@ -22,7 +12,7 @@ async function chooseFile(page: Page, file: Parameters<import('@playwright/test'
 }
 
 test('un proyecto exportado se importa en otro navegador desde Proyectos', async ({ page, browser }, testInfo) => {
-  await openSample(page);
+  await openSampleProject(page);
   await page.getByRole('button', { name: 'Proyecto', exact: true }).click();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('menuitem', { name: /Exportar proyecto/ }).click()]);
   const file = testInfo.outputPath('biblioteca.trazo-project');
@@ -47,7 +37,7 @@ test('un proyecto exportado se importa en otro navegador desde Proyectos', async
 });
 
 test('un diagrama se quita del proyecto con confirmación y sigue guardado', async ({ page }) => {
-  await openSample(page);
+  await openSampleProject(page);
   await expect(listed(page)).toHaveCount(8);
   const item = sidebar(page).getByRole('listitem').filter({ has: page.locator('[data-project-diagram]') }).first();
   const name = (await item.locator('[data-project-diagram] span span').first().innerText()).trim();
@@ -82,7 +72,7 @@ test('en el celular el botón de quitar un diagrama se ve sin pasar el ratón', 
   const { defaultBrowserType: _browser, ...phone } = devices['Pixel 7'];
   const context = await browser.newContext(phone);
   const page = await context.newPage();
-  await openSample(page);
+  await openSampleProject(page);
   const button = sidebar(page).getByRole('button', { name: /^Quitar «/ }).first();
   await expect(button).toHaveCSS('opacity', '1');
   await button.tap();

@@ -17,6 +17,7 @@ import { AutoLayoutControl } from '@/ui/toolbar/AutoLayoutControl';
 import { PenOptions } from '@/ui/toolbar/PenOptions';
 import { GridControl } from '@/ui/toolbar/GridControl';
 import { LayersControl } from '@/ui/layers/LayersControl';
+import { VariablesControl } from '@/ui/variables/VariablesControl';
 import { SubprocessBreadcrumb } from '@/ui/projects/SubprocessBreadcrumb';
 import { DiagramLinkPicker } from '@/ui/projects/DiagramLinkPicker';
 import { EditorTutorial } from '@/ui/tutorial/EditorTutorial';
@@ -90,7 +91,8 @@ export function AppShell() {
                 <LayersControl />
                 <SubprocessBreadcrumb />
               </div>
-              <div className="absolute top-3 right-3 z-10">
+              <div className="absolute top-3 right-3 z-10 flex items-start gap-2">
+                <VariablesControl />
                 <InspectorToggle />
               </div>
               <div className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex flex-col items-center gap-2 px-3">

@@ -122,7 +122,7 @@ const altFragment: ArtifactDefinition = {
   whenNotToUse: ['Si una de las ramas está vacía: usa opt.', 'Para repetir mensajes: usa loop.'],
   rules: [...fragmentRules, 'La guarda va entre corchetes: [stock disponible]; la última región suele ser [else].'],
   commonMistakes: ['Guardas que se solapan (las dos pueden cumplirse a la vez).', 'Olvidar la guarda.'],
-  example: 'alt [credenciales válidas] → abrir sesión; [else] → mostrar error.',
+  example: 'alt [credenciales válidas]: abrir sesión; [else]: mostrar error.',
   relatedArtifacts: [S.optFragment, S.loopFragment, S.parFragment],
   connectionRules: NO_CONNECTIONS,
 };
@@ -141,7 +141,7 @@ const optFragment: ArtifactDefinition = {
   whenNotToUse: ['Si hay algo distinto que hacer cuando no se cumple: usa alt.'],
   rules: [...fragmentRules, 'Lleva una guarda entre corchetes: [tiene cupón].'],
   commonMistakes: ['Usarlo sin guarda: no se sabe cuándo ocurre.'],
-  example: 'opt [el cliente quiere factura] → generarFactura().',
+  example: 'opt [el cliente quiere factura]: generarFactura().',
   relatedArtifacts: [S.altFragment, S.loopFragment],
   connectionRules: NO_CONNECTIONS,
 };
@@ -160,7 +160,7 @@ const loopFragment: ArtifactDefinition = {
   whenNotToUse: ['Para un paso que ocurre una sola vez de forma opcional: usa opt.'],
   rules: [...fragmentRules, 'La guarda dice cuándo repetir: [para cada producto], [intentos < 3].'],
   commonMistakes: ['No indicar cuándo termina el bucle.'],
-  example: 'loop [para cada producto] → reservar(producto).',
+  example: 'loop [para cada producto]: reservar(producto).',
   relatedArtifacts: [S.optFragment, S.altFragment],
   connectionRules: NO_CONNECTIONS,
 };
@@ -179,7 +179,7 @@ const parFragment: ArtifactDefinition = {
   whenNotToUse: ['Si una región necesita el resultado de la otra: entonces no son paralelas.'],
   rules: [...fragmentRules, 'Cada región es independiente; dentro de una región el orden sí cuenta.'],
   commonMistakes: ['Poner en paralelo pasos que dependen uno del otro.'],
-  example: 'par → notificarCliente() | actualizarInventario().',
+  example: 'par: notificarCliente() | actualizarInventario().',
   relatedArtifacts: [S.altFragment, S.asyncMessage],
   connectionRules: NO_CONNECTIONS,
 };
@@ -219,7 +219,7 @@ const syncMessage: ArtifactDefinition = {
   whenNotToUse: ['Si el emisor no espera (una notificación, un evento): usa un mensaje asíncrono.'],
   rules: [...messageRules, 'Normalmente tiene un mensaje de respuesta más abajo, en sentido contrario.', 'Puede ir del participante a sí mismo (una llamada interna).'],
   commonMistakes: ['Usar punta abierta: eso significa asíncrono.', 'Olvidar la respuesta cuando el resultado importa.'],
-  example: '«:Pantalla» → «:ServicioAuth»: validar(usuario, clave).',
+  example: 'De «:Pantalla» a «:ServicioAuth»: validar(usuario, clave).',
   relatedArtifacts: [S.replyMessage, S.asyncMessage, S.activation],
   connectionRules: NO_CONNECTIONS,
 };
@@ -238,7 +238,7 @@ const asyncMessage: ArtifactDefinition = {
   whenNotToUse: ['Si el emisor necesita el resultado para seguir: usa un mensaje síncrono.'],
   rules: [...messageRules, 'No lleva respuesta directa.'],
   commonMistakes: ['Dibujar una respuesta a un mensaje asíncrono como si el emisor esperara.'],
-  example: '«:Pedido» → «:Notificador»: enviarConfirmación(correo).',
+  example: 'De «:Pedido» a «:Notificador»: enviarConfirmación(correo).',
   relatedArtifacts: [S.syncMessage, S.parFragment],
   connectionRules: NO_CONNECTIONS,
 };

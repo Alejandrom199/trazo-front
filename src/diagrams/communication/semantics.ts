@@ -67,7 +67,7 @@ export const communicationSemantics: SimpleModuleSemantics = {
     for (const edge of messages) {
       const depth = (edge.label.match(/\./g) ?? []).length;
       lines.push({
-        text: `${edge.label || 'Mensaje'}: «${label(node(diagram, edge.sourceId))}» → «${label(node(diagram, edge.targetId))}».`,
+        text: `${edge.label || 'Mensaje'}: de «${label(node(diagram, edge.sourceId))}» a «${label(node(diagram, edge.targetId))}».`,
         kind: 'step',
         depth,
         nodeIds: [edge.sourceId, edge.targetId],

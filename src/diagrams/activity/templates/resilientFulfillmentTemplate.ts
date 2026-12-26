@@ -2,8 +2,12 @@ import { LINKED_TEMPLATE_ID_KEY } from '@/core/model';
 import { ActivityArtifact as A } from '../artifactTypes';
 import { createTemplateBuilder } from './templateBuilder';
 
-
+/**
+ * Avanzado: compensación. Reservar resta 1 al inventario y, si el pago se rechaza,
+ * liberar lo devuelve: la variable deja ver que el camino fallido no pierde unidades.
+ */
 const t = createTemplateBuilder();
+t.variable('inventario', 'number', 10);
 const HEIGHT = 1270;
 t.frame('Preparación resiliente de un pedido');
 t.lane('Cliente', 0, 220, HEIGHT);
@@ -46,10 +50,15 @@ t.flow(dispatch, confirmation, null);
 t.flow(confirmation, close, null);
 t.flow(close, end, null);
 
+t.changes('inventario', [
+  { when: { on: 'node', nodeId: reserve }, then: { do: 'subtract', value: '1' } },
+  { when: { on: 'node', nodeId: release }, then: { do: 'add', value: '1' } },
+]);
+
 export const resilientFulfillmentTemplate = t.build({
   id: 'activity.resilient-fulfillment',
   name: 'Preparación resiliente de un pedido',
-  description: 'Dentro del marco de la actividad, reserva inventario y autoriza el pago en paralelo; separa el camino aprobado de la compensación, prepara el envío como subproceso y coordina la entrega mediante señales externas.',
+  description: 'Dentro del marco de la actividad, reserva inventario y autoriza el pago en paralelo; separa el camino aprobado de la compensación, prepara el envío como subproceso y coordina la entrega mediante señales externas. La variable «inventario» baja al reservar y se recupera si el pago se rechaza.',
   difficulty: 'avanzado',
   learningGoals: [A.fork, A.join, A.decision, A.sendSignal, A.acceptEvent, A.objectNode, A.flowFinal, A.partition, A.activityFrame, A.callBehavior],
 });

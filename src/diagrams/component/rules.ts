@@ -48,7 +48,7 @@ const dependencyCycle = rule(
     componentsInCycles(model).map((cycle) => {
       const names = cycle.map((id) => nameOf(diagram.nodes.find((node) => node.id === id)));
       return {
-        message: `Hay un ciclo de dependencias: ${[...names, names[0]].join(' → ')}.`,
+        message: `Hay un ciclo de dependencias: ${names.join(', ')} y de vuelta a ${names[0]}.`,
         suggestion: 'Rompe el ciclo: extrae lo común a un componente nuevo o invierte una dependencia con una interfaz.',
         nodeIds: cycle,
       };

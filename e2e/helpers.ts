@@ -22,6 +22,17 @@ export async function openScratch(page: Page) {
   await expect(welcome).toBeHidden();
 }
 
+export const projectManager = (page: Page) => page.getByRole('dialog', { name: 'Proyectos' });
+
+/** Crea el proyecto de ejemplo «Biblioteca Digital» desde el gestor y lo deja abierto. */
+export async function openSampleProject(page: Page) {
+  const welcome = await openWelcome(page);
+  await welcome.getByRole('button', { name: /Un proyecto Varios/ }).click();
+  await projectManager(page).getByText('Desde el ejemplo').click();
+  await projectManager(page).getByRole('button', { name: 'Crear proyecto' }).click();
+  await expect(projectManager(page)).toBeHidden();
+}
+
 export const palette = (page: Page) => page.getByRole('complementary', { name: 'Artefactos' });
 
 export async function addTool(page: Page, category: string, tool: string) {
@@ -71,6 +82,17 @@ export async function place(page: Page, category: string, tool: string, by: Poin
   await drag(page, grip, { x: grip.x + by.x, y: grip.y + by.y });
   expect((await boxOf(node)).x, `${tool} se movió`).not.toBeCloseTo(before.x, 0);
   return node;
+}
+
+export const edges = (page: Page) => page.locator('.react-flow__edge');
+
+/** Une dos figuras arrastrando desde el punto derecho de la primera hasta la segunda. */
+export async function connect(page: Page, source: Locator, target: Locator) {
+  const count = await edges(page).count();
+  const from = await boxOf(source);
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await drag(page, { x: from.x + from.width, y: from.y + from.height / 2 }, await centerOf(target));
+  await expect(edges(page)).toHaveCount(count + 1);
 }
 
 /** Descarga el diagrama en ese formato y devuelve el contenido del archivo. */

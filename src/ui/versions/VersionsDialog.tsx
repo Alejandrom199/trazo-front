@@ -184,7 +184,7 @@ function DiffDetails({ diff, before, after }: { diff: DiagramDiff; before: Diagr
   const describeEdge = (edge: DiagramEdge, diagram: Diagram) => {
     const name = (id: string) => nodeName(diagram.nodes.find((node) => node.id === id));
     const text = [edge.guard ? `[${edge.guard}]` : '', edge.label].filter(Boolean).join(' ');
-    return `${name(edge.sourceId)} → ${name(edge.targetId)}${text ? ` (${text})` : ''}`;
+    return `De ${name(edge.sourceId)} a ${name(edge.targetId)}${text ? ` (${text})` : ''}`;
   };
   const groups: Array<{ title: string; tone: string; items: string[] }> = [
     { title: 'Se agregó', tone: 'text-emerald-600', items: [...diff.addedNodes.map((node) => nodeName(node)), ...diff.addedEdges.map((edge) => describeEdge(edge, after)), ...diff.addedGroups.map((group) => `Grupo «${group.name}»`)] },
@@ -193,11 +193,11 @@ function DiffDetails({ diff, before, after }: { diff: DiagramDiff; before: Diagr
       title: 'Cambió',
       tone: 'text-amber-600',
       items: [
-        ...(diff.renamed ? [`Nombre del diagrama: «${before.name}» → «${after.name}»`] : []),
+        ...(diff.renamed ? [`Nombre del diagrama: de «${before.name}» a «${after.name}»`] : []),
         ...(diff.variablesChanged ? ['Variables del diagrama'] : []),
-        ...diff.changedNodes.map(({ before: old, after: now, fields }) => (old.label !== now.label ? `«${nodeName(old)}» → «${nodeName(now)}»` : `${nodeName(now)}: ${fields.join(', ')}`)),
+        ...diff.changedNodes.map(({ before: old, after: now, fields }) => (old.label !== now.label ? `«${nodeName(old)}» ahora es «${nodeName(now)}»` : `${nodeName(now)}: ${fields.join(', ')}`)),
         ...diff.changedEdges.map(({ after: now, fields }) => `${describeEdge(now, after)}: ${fields.join(', ')}`),
-        ...diff.changedGroups.map(({ before: old, after: now }) => (old.name !== now.name ? `Grupo «${old.name}» → «${now.name}»` : `Grupo «${now.name}»: figuras`)),
+        ...diff.changedGroups.map(({ before: old, after: now }) => (old.name !== now.name ? `Grupo «${old.name}» ahora es «${now.name}»` : `Grupo «${now.name}»: figuras`)),
       ],
     },
     { title: 'Se movió', tone: 'text-ink-400', items: diff.movedNodes.map((node) => nodeName(node)) },

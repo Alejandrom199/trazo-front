@@ -1,4 +1,5 @@
-import { CURRENT_SCHEMA_VERSION, DEFAULT_EDGE_SHAPE, matchesType, variableNameProblem, withoutBrokenGroups, type Diagram, type DiagramEdge, type DiagramNode, type DiagramVariable, type EdgeRouting, type LineStyle, type NodeGroup } from '@/core/model';
+import { assignmentsToChanges } from './assignmentsToChanges';
+import { CURRENT_SCHEMA_VERSION, DEFAULT_EDGE_SHAPE, matchesType, variableNameProblem, withoutBrokenGroups, type Diagram, type DiagramEdge, type DiagramNode, type DiagramVariable, type EdgeRouting, type LineStyle, type NodeGroup, type VariableChange } from '@/core/model';
 
 /**
  * Lectura segura de diagramas que vienen de fuera del programa (localStorage o
@@ -38,6 +39,8 @@ const MIGRATIONS: Record<number, (raw: Record<string, unknown>) => Record<string
   4: (raw) => ({ ...raw, groups: [] }),
   // v5 → v6: aparecen las variables; los anteriores no tienen ninguna y sus guardas siguen siendo texto.
   5: (raw) => ({ ...raw, variables: [] }),
+  // v6 → v7: lo que asignaba cada acción pasa a ser un cambio de su variable.
+  6: assignmentsToChanges,
 };
 
 export function parseDiagram(raw: unknown): ParseResult {
@@ -129,8 +132,23 @@ function toVariables(raw: unknown): DiagramVariable[] {
     if (!isRecord(entry) || typeof entry.name !== 'string' || variableNameProblem(entry.name, variables) !== null) return variables;
     const type = VARIABLE_TYPES.find((candidate) => candidate === entry.type);
     if (!type) return variables;
-    return [...variables, { name: entry.name, type, initial: matchesType(entry.initial, type) ? entry.initial : null }];
+    return [...variables, { name: entry.name, type, initial: matchesType(entry.initial, type) ? entry.initial : null, changes: Array.isArray(entry.changes) ? entry.changes.flatMap(toChange) : [] }];
   }, []);
+}
+
+/** Un cambio mal formado se descarta; uno que señala algo que ya no existe se conserva y sale en Problemas. */
+function toChange(raw: unknown): VariableChange[] {
+  if (!isRecord(raw) || !isRecord(raw.when) || !isRecord(raw.then)) return [];
+  const { on, nodeId, edgeId, outcome } = raw.when;
+  const { do: effect, value } = raw.then;
+  const when = on === 'node' && typeof nodeId === 'string' ? { on, nodeId } as const
+    : on === 'edge' && typeof edgeId === 'string' ? { on, edgeId } as const
+    : on === 'outcome' && typeof nodeId === 'string' && typeof outcome === 'string' ? { on, nodeId, outcome } as const
+    : null;
+  const then = (effect === 'set' || effect === 'add' || effect === 'subtract') && typeof value === 'string' ? { do: effect, value } as const
+    : effect === 'toggle' || effect === 'reset' ? { do: effect } as const
+    : null;
+  return when && then ? [{ when, then }] : [];
 }
 
 function toNode(raw: unknown): DiagramNode | null {

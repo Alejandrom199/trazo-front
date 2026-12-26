@@ -96,7 +96,7 @@ const attribute: ArtifactDefinition = {
   whatIs: 'Un dato que se guarda de una entidad o de una relación.',
   whatFor: 'Cada atributo será una columna de la tabla.',
   whyExists: 'Las entidades se describen por sus datos: nombre, precio, fecha.',
-  whenToUse: ['Para cada dato simple que se guarda: nombre, correo, precio.', 'Unido a otro atributo, forma uno compuesto (dirección → calle, ciudad).'],
+  whenToUse: ['Para cada dato simple que se guarda: nombre, correo, precio.', 'Unido a otro atributo, forma uno compuesto (dirección: calle y ciudad).'],
   whenNotToUse: ['Si el dato tiene datos propios y se relaciona con otras cosas: probablemente es una entidad.'],
   rules: ['Pertenece a una sola entidad o relación.', 'Se nombra con un sustantivo: «nombre», «fecha_alta».'],
   commonMistakes: ['Dejarlo suelto.', 'Repetir el mismo dato en dos entidades.'],

@@ -171,7 +171,7 @@ const dependency = relation({
   whenToUse: ['Cuando una pieza usa a otra y el contrato no es importante en el diagrama.'],
   whenNotToUse: ['Si quieres poder reemplazar la pieza usada: modela su interfaz.'],
   rules: ['Va del componente que usa al usado.', 'Evita los ciclos: hacen imposible separar las piezas.'],
-  commonMistakes: ['Crear ciclos A → B → A.'],
+  commonMistakes: ['Crear ciclos: A depende de B y B depende de A.'],
   example: '«Pagos» «use» «Banco externo».',
   relatedArtifacts: [C.component],
 });

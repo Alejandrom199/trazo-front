@@ -83,7 +83,7 @@ export const stateWorkshop: LearningWorkshop = {
       title: 'Estados o pasos',
       context: 'Dos modelos del semáforo de un cruce:',
       options: [
-        { id: 'steps', label: 'Encender verde → Esperar → Encender ámbar → Esperar → Encender rojo', explanation: 'Describe pasos de un proceso: es un diagrama de actividades disfrazado.', correct: false },
+        { id: 'steps', label: 'Encender verde, esperar, encender ámbar, esperar y encender rojo', explanation: 'Describe pasos de un proceso: es un diagrama de actividades disfrazado.', correct: false },
         { id: 'states', label: 'Verde, Ámbar y Rojo, con transiciones por «tiempo cumplido»', explanation: 'Correcto. El semáforo permanece en cada color hasta que un evento lo cambia: eso es una máquina de estados.', correct: true },
       ],
     },

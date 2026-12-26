@@ -106,7 +106,7 @@ export const interactionOverviewModule = createSimpleModule({
     { type: I.start, name: 'Inicio', umlName: 'InitialNode', category: 'nodo de control', visual: 'initial', defaultLabel: 'Inicio', size: { width: 30, height: 30 }, notation: 'Círculo negro relleno.', whatIs: 'El comienzo del flujo de interacciones.', whatFor: 'Indicar dónde empieza la lectura.', example: 'Inicio', hasLabel: false },
     { type: I.end, name: 'Fin', umlName: 'ActivityFinalNode', category: 'nodo de control', visual: 'final', defaultLabel: 'Fin', size: { width: 30, height: 30 }, notation: 'Círculo relleno dentro de un anillo.', whatIs: 'El final del flujo.', whatFor: 'Indicar cuándo termina el escenario.', example: 'Fin', hasLabel: false },
   ],
-  edges: [{ type: I.flow, name: 'Flujo de interacción', umlName: 'ActivityEdge', notation: 'Flecha continua entre pasos.', whatIs: 'Indica el orden entre interacciones y decisiones.', whatFor: 'Construir el recorrido de alto nivel.', example: 'Validar → Registrar', textCaption: 'Guarda o etiqueta' }],
+  edges: [{ type: I.flow, name: 'Flujo de interacción', umlName: 'ActivityEdge', notation: 'Flecha continua entre pasos.', whatIs: 'Indica el orden entre interacciones y decisiones.', whatFor: 'Construir el recorrido de alto nivel.', example: 'De Validar a Registrar', textCaption: 'Guarda o etiqueta' }],
   guide: {
     summary: 'Este diagrama combina la lógica de actividades con referencias a interacciones completas.',
     purposes: ['Dar una vista panorámica de escenarios complejos.', 'Conectar varias secuencias sin repetir sus mensajes.'],

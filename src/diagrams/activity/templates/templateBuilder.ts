@@ -1,6 +1,6 @@
-import { absolutePosition, DEFAULT_EDGE_SHAPE, findContainerAt, type DiagramVariable, type Position, type Size, type Template } from '@/core/model';
+import { absolutePosition, DEFAULT_EDGE_SHAPE, findContainerAt, linkDecision, updateVariable, type DiagramVariable, type Position, type Size, type Template } from '@/core/model';
 import { createTemplateDraft, type TemplateInfo } from '@/diagrams/shared/templateDraft';
-import { ActivityArtifact as A } from '../artifactTypes';
+import { ActivityArtifact as A, FLOW_EDGE_TYPES } from '../artifactTypes';
 import { resolveActivityConnection } from '../connections';
 import { activityNodeKinds } from '../nodeKinds';
 import { ACTIVITY_FRAME_HEADER } from '../nodes/GroupingNodes';
@@ -34,7 +34,17 @@ export function createTemplateBuilder() {
 
     /** Variable del diagrama con su valor inicial. */
     variable(name: string, type: DiagramVariable['type'], initial: DiagramVariable['initial']): void {
-      draft.update((diagram) => ({ ...diagram, variables: [...diagram.variables, { name, type, initial }] }));
+      draft.update((diagram) => ({ ...diagram, variables: [...diagram.variables, { name, type, initial, changes: [] }] }));
+    },
+
+    /** Cuándo cambia una variable; las figuras y flechas que señala ya tienen que estar. */
+    changes(name: string, changes: DiagramVariable['changes']): void {
+      draft.update((diagram) => updateVariable(diagram, name, { changes }));
+    },
+
+    /** Enlaza una decisión a la variable con la que elige el camino. */
+    decide(decisionId: string, name: string): void {
+      draft.update((diagram) => linkDecision(diagram, decisionId, name, [...FLOW_EDGE_TYPES]));
     },
 
     /** Carril vertical con su esquina superior izquierda en (x, 0) (bajo el título, si hay marco). */
@@ -51,10 +61,11 @@ export function createTemplateBuilder() {
       return draft.node(artifactType, label, { x: topLeft.x - origin.x, y: topLeft.y - origin.y }, { size: finalSize, parentId: lane?.id ?? null, props });
     },
 
-    flow(sourceId: string, targetId: string, guard: string | null = null, props: Record<string, unknown> = {}): void {
+    flow(sourceId: string, targetId: string, guard: string | null = null, props: Record<string, unknown> = {}): string {
       const edgeType = draft.resolve(resolveActivityConnection, sourceId, targetId);
+      const id = `${sourceId}-${targetId}`;
       draft.edge({
-        id: `${sourceId}-${targetId}`,
+        id,
         artifactType: edgeType,
         sourceId,
         targetId,
@@ -64,6 +75,7 @@ export function createTemplateBuilder() {
         waypoints: [],
         props,
       });
+      return id;
     },
 
     build(info: TemplateInfo): Template {

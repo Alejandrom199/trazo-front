@@ -112,7 +112,7 @@ export function searchProject(sources: SearchSources, query: string, limit = MAX
         ...propTexts(edge.props).map(([key, text]): [string, string] => [PROP_NAMES[key] ?? key, text]),
       ]);
       if (found) {
-        const title = `${nameOf.get(edge.sourceId) ?? '?'} → ${nameOf.get(edge.targetId) ?? '?'}`;
+        const title = `De ${nameOf.get(edge.sourceId) ?? '?'} a ${nameOf.get(edge.targetId) ?? '?'}`;
         hits.push({ kind: 'edge', diagramId: diagram.id, diagramName: diagram.name, elementId: edge.id, title, ...found });
       }
     }

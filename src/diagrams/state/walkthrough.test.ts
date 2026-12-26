@@ -16,7 +16,7 @@ describe('simulador de máquinas de estados', () => {
     const state = engine.start(loan);
     expect(state.status).toBe('choice');
     expect(state.choice?.nodeId).toBe(byName('Solicitado'));
-    expect(state.choice?.options.map((option) => option.label)).toEqual(['aprobar → «Activo»', 'rechazar → el final']);
+    expect(state.choice?.options.map((option) => option.label)).toEqual(['aprobar: «Activo»', 'rechazar: el final']);
   });
 
   it('Dados los eventos aprobar y devolver, Entonces pasa por Activo y Devuelto y termina solo', () => {

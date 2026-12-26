@@ -1,4 +1,4 @@
-import { DEFAULT_EDGE_SHAPE, withEdgeSides, withRichText, type Diagram, type DiagramEdge, type EdgeSides, type Position, type RichRun, type Size } from '@/core/model';
+import { DEFAULT_EDGE_SHAPE, DRAWING_TYPE, drawingBox, withEdgeSides, withRichText, type Diagram, type DiagramEdge, type EdgeSides, type Position, type RichRun, type Size } from '@/core/model';
 import type { DiagramModule } from '@/core/registry';
 import { createTemplateDraft } from '@/diagrams/shared/templateDraft';
 
@@ -24,6 +24,11 @@ export function createFreeBuilder(tools: FreeTools) {
     rich(type: string, runs: readonly RichRun[], position: Position, size: Size, props: Record<string, unknown> = {}): string {
       const text = withRichText({ label: '', props }, runs);
       return draft.node(type, text.label, position, { size, props: text.props });
+    },
+    /** Un trazo de la pluma o del marcador que pasa por esos puntos. */
+    draw(points: readonly (readonly [number, number])[], style: { tip: 'pen' | 'marker'; stroke: string; strokeWidth: number }): string {
+      const box = drawingBox(points.map(([x, y]) => ({ x, y })), style.strokeWidth);
+      return draft.node(DRAWING_TYPE, '', box.position, { size: box.size, props: { ...style, points: box.points } });
     },
     connect(sourceId: string, targetId: string, label?: string, { sides, ...overrides }: EdgeOverrides = {}): void {
       const edgeType = overrides.artifactType ?? draft.resolve(tools.resolveConnection, sourceId, targetId);

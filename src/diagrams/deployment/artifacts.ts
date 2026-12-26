@@ -140,7 +140,7 @@ const deployment = relation({
   whenNotToUse: ['Si ya está dibujado dentro del nodo: sería redundante.'],
   rules: ['Va del artefacto al nodo, dispositivo o entorno.'],
   commonMistakes: ['Dibujarla al revés.'],
-  example: 'esquema.sql «deploy» → «Base de datos».',
+  example: 'esquema.sql se despliega («deploy») en «Base de datos».',
   relatedArtifacts: [D.artifact, D.node],
 });
 

@@ -76,7 +76,7 @@ export function createTemplateDraft(diagramType: DiagramType, nodeKinds: Record<
     /** Pregunta a la regla del editor qué conector va entre dos elementos; si no se permite, la plantilla falla. */
     resolve(resolver: (diagram: Diagram, sourceId: string, targetId: string) => ConnectionResult, sourceId: string, targetId: string): string {
       const result = resolver(diagram, sourceId, targetId);
-      if (!result.allowed) throw new Error(`Plantilla inválida (${sourceId} → ${targetId}): ${result.reason}`);
+      if (!result.allowed) throw new Error(`Plantilla inválida (de ${sourceId} a ${targetId}): ${result.reason}`);
       return result.edgeType;
     },
 

@@ -118,7 +118,7 @@ function withEdges(bounds: Bounds, viewportElement: HTMLElement): Bounds {
   let top = bounds.y;
   let right = bounds.x + bounds.width;
   let bottom = bounds.y + bounds.height;
-  for (const element of viewportElement.querySelectorAll('.react-flow__edge-path, .trazo-edge-label')) {
+  for (const element of viewportElement.querySelectorAll('.react-flow__edge-path, .trazo-edge-label, [data-variable-chip]')) {
     const rect = element.getBoundingClientRect();
     if (rect.width === 0 && rect.height === 0) continue;
     left = Math.min(left, (rect.left - origin.left) / zoom);

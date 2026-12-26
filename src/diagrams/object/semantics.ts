@@ -87,7 +87,7 @@ export const objectSemantics: SimpleModuleSemantics = {
           });
         } else if (other) {
           lines.push({
-            text: `«${label(instance)}» ${edge.label ? `—${edge.label}→` : 'se enlaza con'} «${label(other)}».`,
+            text: `«${label(instance)}» se enlaza con «${label(other)}»${edge.label ? ` (${edge.label})` : ''}.`,
             kind: 'step',
             depth: 0,
             nodeIds: [instance.id, other.id],

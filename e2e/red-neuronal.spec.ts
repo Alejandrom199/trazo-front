@@ -45,7 +45,7 @@ test('el recorrido entrena la red: ida, vuelta por las mismas capas y correcció
   await button(page, 'Empezar recorrido').click();
   await button(page, /^Entrenar la red/).click();
   await button(page, 'Siguiente').click();
-  await expect(readings(page)).toContainText('28 × 28 × 1 → 26 × 26 × 32');
+  await expect(readings(page)).toContainText('de 28 × 28 × 1 a 26 × 26 × 32');
   await button(page, 'Hasta decidir').click();
   await expect(page.getByText(/^Vuelta por «Conv 1»/)).toBeVisible();
   await expect(page.getByText(/^Adam mueve un poco los 34.826 parámetros/)).toBeVisible();

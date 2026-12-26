@@ -1,7 +1,7 @@
 import { faArrowTurnUp, faBackwardStep, faChevronRight, faCircleCheck, faForwardFast, faForwardStep, faListCheck, faRightToBracket, faRotateLeft, faRoute, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useRef } from 'react';
-import { nodeName, type Diagram, type WalkEntry, type WalkFact, type WalkReading, type WalkState, type WalkthroughEngine } from '@/core/model';
+import { asPrompt, nodeName, type Diagram, type WalkEntry, type WalkFact, type WalkReading, type WalkState, type WalkthroughEngine } from '@/core/model';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { diagramRegistry } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
@@ -10,6 +10,7 @@ import { createFromLinkedTemplate, findTemplate } from '@/ui/projects/diagramLin
 import { openSavedDiagram } from '@/ui/projects/projectActions';
 import { SaveWalkAsTestCase } from '@/ui/scenarios/ScenariosView';
 import { VariableValuesPanel } from '@/ui/variables/VariableValuesPanel';
+import { AnotherRound } from './AnotherRound';
 import { ValueRows } from './ValueRows';
 import { useWalkthroughStore, type WalkFrame } from './walkthroughStore';
 
@@ -45,6 +46,7 @@ const engineFor = (diagram: Diagram) => (diagramRegistry.has(diagram.diagramType
  * abre— o sigue sin entrar; al terminar el subproceso vuelve al proceso que lo
  * invocó y continúa después del ⋔, llevando su resultado y lo decidido: la
  * decisión que sigue sugiere la salida coherente (y avisa si se elige otra).
+ * Con variables, al terminar se puede dar otra vuelta que conserva sus valores.
  * Si el diagrama se edita, el recorrido queda desactualizado hasta reiniciarlo.
  */
 export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine; diagram: Diagram }) {
@@ -139,6 +141,8 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
   const running = live && current.status === 'running';
   const suggested = live ? (current.choice?.suggested ?? null) : null;
   const inSubprocess = frames.length > 1;
+  const round = current.round ?? 1;
+  const stepsInRound = top!.history.filter((step) => (step.round ?? 1) === round).length;
   const button = 'flex h-9 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium disabled:opacity-40';
   const callNode = current.call ? diagram.nodes.find((node) => node.id === current.call!.nodeId) : undefined;
   const callSaved = current.call?.diagramId ? usePersistenceStore.getState().summaries.find((summary) => summary.id === current.call!.diagramId) : undefined;
@@ -157,7 +161,7 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
         <button type="button" onClick={untilDecision} disabled={!running} className={`${button} text-ink-600 hover:bg-canvas`} title="Avanza solo hasta la próxima decisión, subproceso o final">
           <FontAwesomeIcon icon={faForwardFast} /> Hasta decidir
         </button>
-        <button type="button" onClick={restart} className={`${button} ml-auto text-ink-600 hover:bg-canvas`} title="Volver a empezar en este diagrama">
+        <button type="button" onClick={restart} className={`${button} ml-auto text-ink-600 hover:bg-canvas`} title={diagram.variables.length > 0 ? 'Volver a empezar en este diagrama, con los valores iniciales' : 'Volver a empezar en este diagrama'}>
           <FontAwesomeIcon icon={faRotateLeft} /> Reiniciar
         </button>
       </div>
@@ -176,7 +180,8 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
         <p className="shrink-0 border-b border-line bg-warning-soft px-4 py-2 text-xs text-warning">El diagrama cambió: reinicia el recorrido para seguir con la versión actual.</p>
       ) : (
         <p className="shrink-0 border-b border-line px-4 py-2 text-[11px] text-ink-400">
-          <span className="font-medium text-ink-900">{STATUS_TEXT[current.status]}</span> · paso {top!.history.length} · {current.visitedNodeIds.length} nodos recorridos
+          {round > 1 && <><span className="font-semibold text-accent">Vuelta {round}</span> · </>}
+          <span className="font-medium text-ink-900">{STATUS_TEXT[current.status]}</span> · paso {stepsInRound} · {current.visitedNodeIds.length} nodos recorridos
         </p>
       )}
 
@@ -244,7 +249,13 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
           </li>
         )}
 
-        {live && !inSubprocess && (current.status === 'finished' || current.status === 'stuck') && <SaveWalkAsTestCase diagram={diagram} state={current} />}
+        {/* Sin variables, otra vuelta sería idéntica a reiniciar. */}
+        {live && !inSubprocess && engine.again && current.status === 'finished' && diagram.variables.length > 0 && (
+          <AnotherRound variables={diagram.variables} finished={current} onStart={() => store().push(engine.again!(diagram, current))} />
+        )}
+
+        {/* Un caso de prueba se repite desde los valores iniciales: solo la primera vuelta se puede guardar. */}
+        {live && !inSubprocess && round === 1 && (current.status === 'finished' || current.status === 'stuck') && <SaveWalkAsTestCase diagram={diagram} state={current} />}
 
         {live && inSubprocess && (current.status === 'finished' || current.status === 'stuck') && (
           <li className="rounded-lg border border-success/40 bg-success-soft/40 p-2.5">
@@ -278,7 +289,7 @@ function DecidedFacts({ facts }: { facts: WalkFact[] }) {
       <ul className="mt-1.5 space-y-1 pb-1">
         {facts.map((fact) => (
           <li key={fact.nodeId} className="leading-snug text-ink-900">
-            {fact.question || 'Decisión sin pregunta'} → <span className="font-semibold">[{fact.answer}]</span>
+            {asPrompt(fact.question || 'Decisión sin pregunta')}<span className="font-semibold">[{fact.answer}]</span>
             <span className="text-ink-400"> · {fact.diagramName}</span>
           </li>
         ))}

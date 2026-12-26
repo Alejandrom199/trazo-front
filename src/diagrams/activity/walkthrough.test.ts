@@ -52,7 +52,7 @@ describe('recorrido paso a paso de actividades', () => {
 
     const paused = run(diagram);
     expect(paused.status).toBe('choice');
-    expect(paused.choice!.options.map((option) => option.label)).toEqual(['[sí] → «Despachar»', '[no] → «Avisar falta»']);
+    expect(paused.choice!.options.map((option) => option.label)).toEqual(['[sí]: «Despachar»', '[no]: «Avisar falta»']);
 
     const chosen = walk.step(diagram, paused, paused.choice!.options[1]!.edgeId);
     expect(chosen.log.at(-1)!.text).toBe('[no] se ejecuta «Avisar falta».');

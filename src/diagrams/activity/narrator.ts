@@ -1,4 +1,4 @@
-import { assignmentLines, type Diagram, type DiagramEdge, type DiagramNode, type Narration, type NarrationKind } from '@/core/model';
+import { effectsAt, type Diagram, type DiagramEdge, type DiagramNode, type Narration, type NarrationKind } from '@/core/model';
 import { ActivityArtifact as A } from './artifactTypes';
 import { buildFlowGraph, outgoingOf, startNodeIds, type FlowGraph } from './rules/flowGraph';
 
@@ -101,7 +101,7 @@ class ActivityNarrator {
     const innerStop = withMeeting(stopAt, meeting);
 
     const ends = orderBranches(exits).map((exit) => {
-      this.say(depth + 1, exit.guard?.trim() ? `Si [${exit.guard.trim()}]:` : 'Por el camino sin guarda:', [], [exit], 'branch');
+      this.say(depth + 1, exit.guard?.trim() ? `Si [${exit.guard.trim()}]${this.changesText(exit)}:` : `Por el camino sin guarda${this.changesText(exit)}:`, [], [exit], 'branch');
       this.startBranch(lane);
       return this.walk(exit, depth + 2, innerStop);
     });
@@ -178,10 +178,8 @@ class ActivityNarrator {
     const label = node.label.trim();
     const named = label ? `«${label}»` : 'una acción sin nombre';
     switch (node.artifactType) {
-      case A.action: {
-        const assignments = assignmentLines(node).join('; ');
-        return this.sayStep(depth, `se ejecuta ${named}${assignments ? ` (${assignments})` : ''}.`, node, edge);
-      }
+      case A.action:
+        return this.sayStep(depth, `se ejecuta ${named}.`, node, edge);
       case A.callBehavior:
         return this.sayStep(depth, `se ejecuta el subproceso ${label ? `«${label}»` : 'sin nombre'}, detallado en su propio diagrama.`, node, edge);
       case A.sendSignal:
@@ -196,17 +194,23 @@ class ActivityNarrator {
         return this.sayStep(depth, 'este flujo termina; el resto del proceso sigue su curso.', node, edge, 'end');
       default:
         // Nodos de control (fusión, join, decisión, fork) no se narran como pasos:
-        // su efecto se cuenta en la estructura (decisiones, ramas, reuniones).
-        return;
+        // su efecto se cuenta en la estructura (decisiones, ramas, reuniones), salvo que cambien una variable.
+        if (this.changesText(node)) this.sayStep(depth, 'cambian las variables.', node, edge);
     }
   }
 
-  /** Frase de un paso: conector + carril (si cambió) + texto. */
+  /** Lo que cambia en las variables al pasar por una figura o salir por un camino: « (intentos suma 1)». */
+  private changesText(element: DiagramNode | DiagramEdge): string {
+    const effects = effectsAt(this.diagram.variables, element.id);
+    return effects.length > 0 ? ` (${effects.join('; ')})` : '';
+  }
+
+  /** Frase de un paso: conector + carril (si cambió) + texto + lo que cambia en las variables. */
   private sayStep(depth: number, text: string, node: DiagramNode, edge: DiagramEdge, kind: 'step' | 'end' = 'step'): void {
     const lane = node.parentId ? (this.laneNameById.get(node.parentId) ?? null) : null;
     const laneText = lane && lane !== this.currentLane ? `en «${lane}», ` : '';
     if (lane) this.currentLane = lane;
-    this.say(depth, `${this.connector()}${laneText}${text}`, [node], [edge], kind);
+    this.say(depth, `${this.connector()}${laneText}${text.replace(/\.$/, `${this.changesText(node)}.`)}`, [node], [edge], kind);
   }
 
   /**

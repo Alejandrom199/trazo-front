@@ -9,7 +9,7 @@ import { joinAt, segmentJoints, segmentsAt } from '@/canvas/splitEdge';
 import { DiagramLinkField } from '@/ui/projects/DiagramLinkField';
 import { GroupMembership } from '@/ui/selection/GroupField';
 import { UseCaseSheetField } from '@/ui/usecase/UseCaseSheetField';
-import { AssignmentsField, GuardReadingNote } from '@/ui/variables/VariableFields';
+import { GuardReadingNote, NodeVariablesField } from '@/ui/variables/VariableFields';
 import { usesVariables } from '@/ui/variables/variablesAccess';
 import { AttachmentField } from './AttachmentField';
 import { ComputedFacts } from './ComputedFacts';
@@ -47,7 +47,7 @@ export function NodeProperties({ node, diagram, module }: { node: DiagramNode; d
 
       {kind?.propertiesFirst && <PropertyFields nodes={[node]} properties={kind.properties} module={module} />}
 
-      {kind?.assignsVariables && usesVariables(module) && <AssignmentsField node={node} diagram={diagram} />}
+      {module.variables?.stops.includes(node.artifactType) && <NodeVariablesField node={node} diagram={diagram} module={module} />}
 
       <AttachmentField node={node} diagram={diagram} module={module} />
 
@@ -113,7 +113,7 @@ export function EdgeProperties({
       )}
       <FieldGroup label="Conecta">
         <p className="text-sm text-ink-900">
-          «{nameOf(edge.sourceId)}» → «{nameOf(edge.targetId)}»
+          De «{nameOf(edge.sourceId)}» a «{nameOf(edge.targetId)}»
         </p>
         {hasDirection(module, edge.artifactType) && !kind?.sourceMarker && (
           <button
@@ -161,7 +161,7 @@ export function EdgeProperties({
               onCommit={(guard) => useDiagramStore.getState().setEdgeGuard(edge.id, guard === '' ? null : guard)}
             />
           </Field>
-          {usesVariables(module) && <GuardReadingNote guard={edge.guard ?? ''} diagram={diagram} />}
+          {usesVariables(module) && <GuardReadingNote edge={edge} diagram={diagram} />}
         </div>
       )}
       {kind?.text === 'label' && <EdgeLabelField edge={edge} kind={kind} />}
@@ -189,7 +189,7 @@ export function EdgeProperties({
           />
         </Field>
       ) : (
-      <FieldGroup label="Trazado" hint={isFixed ? undefined : 'Con la flecha seleccionada, arrastra un tramo para moverlo. Clic derecho → Agregar vértice crea uno donde haces clic; doble clic en un vértice ● lo quita.'}>
+      <FieldGroup label="Trazado" hint={isFixed ? undefined : 'Con la flecha seleccionada, arrastra un tramo para moverlo. Con clic derecho, «Agregar vértice» crea uno donde haces clic; doble clic en un vértice ● lo quita.'}>
         <Segmented
           value={edge.routing}
           options={ROUTING_OPTIONS.map((option) => ({ ...option, disabled: isFixed }))}
