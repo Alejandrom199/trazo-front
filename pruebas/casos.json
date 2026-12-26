@@ -48,12 +48,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:33",
-        "commit": "3fda7a0+",
+        "fecha": "2026-12-26 12:16",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "bbb0394d86",
           "archivos": {
-            "src/ui/inspector": "9c3f2459c3"
+            "src/ui/inspector": "862a264a30"
           }
         }
       }
@@ -111,12 +111,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-26 12:25",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "e09b036662",
           "archivos": {
-            "src/ui/welcome": "538b5edd0a",
+            "src/ui/welcome": "3412414b40",
             "src/core/persistence/scratchCanvas.ts": "b27a181431"
           }
         }
@@ -134,12 +134,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 12:42",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "f123ed4025",
           "archivos": {
-            "src/diagrams/free": "9a5704b82b",
+            "src/diagrams/free": "166dbc8d27",
             "src/core/registry/borrowedTools.ts": "c38c888b51",
             "src/ui/palette": "71c59b40d1"
           }
@@ -204,8 +204,8 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 11:24",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "022044d65e",
           "archivos": {
@@ -213,7 +213,7 @@
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
             "src/canvas/richTextDom.ts": "e04f8ddc0a",
             "src/core/model/richText.ts": "b2589a46a0",
-            "src/ui/equations": "276fbc1407"
+            "src/ui/equations": "c58588878b"
           }
         }
       }
@@ -230,14 +230,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-26 11:24",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "ffa600af4e",
           "archivos": {
             "src/core/registry/attachments.ts": "e7f921d389",
             "src/canvas/attachmentActions.ts": "4541a02373",
-            "src/ui/equations": "276fbc1407"
+            "src/ui/equations": "c58588878b"
           }
         }
       }
@@ -301,12 +301,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "e9c00eeac1",
           "archivos": {
-            "src/canvas/FlowEdgeView.tsx": "270203da44",
+            "src/canvas/FlowEdgeView.tsx": "5feed1c99c",
             "src/canvas/editEdgeAt.ts": "8eca5473fb"
           }
         }
@@ -396,14 +396,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:37",
-        "commit": "a525c12",
+        "fecha": "2026-12-26 11:24",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "644b69710c",
           "archivos": {
             "src/ui/explanation/EdgeLabelField.tsx": "6e07805c57",
             "src/core/model/edgeLabel.ts": "cceb0a554a",
-            "src/ui/equations": "276fbc1407"
+            "src/ui/equations": "c58588878b"
           }
         }
       }
@@ -419,13 +419,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "3bbd2041ed",
           "archivos": {
             "src/canvas/splitEdge.ts": "ac2819e638",
-            "src/canvas/FlowEdgeView.tsx": "270203da44"
+            "src/canvas/FlowEdgeView.tsx": "5feed1c99c"
           }
         }
       }
@@ -463,13 +463,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "8ed6fffa1a",
           "archivos": {
             "src/core/model/edgeLock.ts": "4512640722",
-            "src/canvas/FlowEdgeView.tsx": "270203da44"
+            "src/canvas/FlowEdgeView.tsx": "5feed1c99c"
           }
         }
       }
@@ -486,13 +486,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "3216e738b3",
           "archivos": {
             "src/core/model/edgeLock.ts": "4512640722",
-            "src/canvas/FlowEdgeView.tsx": "270203da44",
+            "src/canvas/FlowEdgeView.tsx": "5feed1c99c",
             "src/ui/selection/SelectionPanel.tsx": "2f24bbe197"
           }
         }
@@ -536,13 +536,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/class": "455291a737",
-            "src/canvas": "6c43efaba3"
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -563,12 +563,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/component": "1a3e8255ba"
+            "src/diagrams/component": "e93e189d57"
           }
         }
       }
@@ -584,13 +585,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/component": "1a3e8255ba",
-            "src/canvas": "6c43efaba3"
+            "src/diagrams/component": "e93e189d57",
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -611,12 +612,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/deployment": "846f9d8b4f"
+            "src/diagrams/deployment": "17c6d99f5c"
           }
         }
       }
@@ -632,13 +634,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/deployment": "846f9d8b4f",
-            "src/canvas": "6c43efaba3"
+            "src/diagrams/deployment": "17c6d99f5c",
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -660,13 +662,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Recorrido completo con script y revisión de la imagen",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/object": "96d2c825a2",
+            "src/diagrams/object": "5263024afb",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
           }
         }
@@ -684,14 +686,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/object": "96d2c825a2",
+            "src/diagrams/object": "5263024afb",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6c43efaba3"
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -712,13 +714,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Recorrido completo con script y revisión de la imagen; «Arquitectura limpia» ya no encima flechas",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/package": "3e0a47059e"
+            "src/diagrams/package": "d33d8b4eec"
           }
         }
       }
@@ -734,13 +736,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 12:45",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/package": "3e0a47059e",
-            "src/canvas": "6c43efaba3"
+            "src/diagrams/package": "d33d8b4eec",
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -762,13 +764,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Recorrido completo con script y revisión de la imagen",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/composite": "d3292e20be",
+            "src/diagrams/composite": "3d2a4a8766",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
           }
         }
@@ -786,14 +788,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/composite": "d3292e20be",
+            "src/diagrams/composite": "3d2a4a8766",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6c43efaba3"
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -815,13 +817,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:10",
-        "commit": "cf914db+",
-        "nota": "La extensión sale continua con punta rellena; vistos los seis ejemplos exportados",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/profile": "149e4416af",
+            "src/diagrams/profile": "2f9e669174",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
           }
         }
@@ -839,14 +841,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/profile": "149e4416af",
+            "src/diagrams/profile": "2f9e669174",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6c43efaba3"
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -867,12 +869,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/usecase": "adccd6f843"
+            "src/diagrams/usecase": "bdc16d3c7f"
           }
         }
       }
@@ -888,13 +891,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/usecase": "adccd6f843",
-            "src/canvas": "6c43efaba3"
+            "src/diagrams/usecase": "bdc16d3c7f",
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -915,13 +918,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:34",
-        "commit": "3fda7a0+",
-        "nota": "«Inicio de sesión con 3 intentos», en Edge: sin avisos, narración con asignaciones, PlantUML, Mermaid, JSON, PNG y SVG, y recarga",
+        "fecha": "2026-12-26 12:51",
+        "commit": "7083c93+",
+        "nota": "«Inicio de sesión con 3 intentos», que ahora reinicia el contador al bloquear: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/activity": "e1975ee585"
+            "src/diagrams/activity": "e0921c4485"
           }
         }
       }
@@ -937,13 +940,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 12:53",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/activity": "e1975ee585",
-            "src/canvas": "6c43efaba3"
+            "src/diagrams/activity": "e0921c4485",
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -964,13 +967,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:34",
-        "commit": "3fda7a0+",
-        "nota": "«Cajero automático», en Edge: sin avisos, narración, cinco exportaciones y recarga",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/state": "fd75c8381d"
+            "src/diagrams/state": "171aa34cd1"
           }
         }
       }
@@ -986,13 +989,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/state": "fd75c8381d",
-            "src/canvas": "6c43efaba3"
+            "src/diagrams/state": "171aa34cd1",
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -1013,13 +1016,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Recorrido completo con script y revisión de la imagen; la nota de «Cierre de sesión» ya no tapa la barra ni la destrucción",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/sequence": "779cc19e03"
+            "src/diagrams/sequence": "486ccdb377"
           }
         }
       }
@@ -1035,13 +1038,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/sequence": "779cc19e03",
-            "src/canvas": "6c43efaba3"
+            "src/diagrams/sequence": "486ccdb377",
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -1063,13 +1066,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Vistos los seis ejemplos: el mensaje de vuelta ya no va encima de otro",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/communication": "5c40530cd8",
+            "src/diagrams/communication": "756318045f",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
           }
         }
@@ -1087,14 +1090,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/communication": "5c40530cd8",
+            "src/diagrams/communication": "756318045f",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6c43efaba3"
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -1116,13 +1119,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Inicio y fin son círculos, la pregunta va fuera del rombo; vistos los seis ejemplos",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/interactionOverview": "2bb475bec4",
+            "src/diagrams/interactionOverview": "80292e7ce9",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
           }
         }
@@ -1140,14 +1143,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/interactionOverview": "2bb475bec4",
+            "src/diagrams/interactionOverview": "80292e7ce9",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6c43efaba3"
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -1193,14 +1196,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/timing": "7b599d1eb4",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6c43efaba3"
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -1221,12 +1224,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "af0793d633",
           "archivos": {
-            "src/diagrams/er": "1ffb54f587"
+            "src/diagrams/er": "3a0b83962e"
           }
         }
       }
@@ -1246,13 +1250,13 @@
       "pendiente": "No se llegó a probar en la auditoría",
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:34",
-        "commit": "62f3655",
-        "nota": "Los 6 ejemplos, en Edge. Antes de corregirlo, el fondo del SVG salía corrido.",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "PNG y SVG de un ejemplo de entidad-relación, exportados con un guion en Edge",
         "huellas": {
           "debe": "a0fec54ff3",
           "archivos": {
-            "src/diagrams/er": "1ffb54f587"
+            "src/diagrams/er": "3a0b83962e"
           }
         }
       }
@@ -1268,13 +1272,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/er": "1ffb54f587",
-            "src/canvas": "6c43efaba3"
+            "src/diagrams/er": "3a0b83962e",
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -1295,13 +1299,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:09",
-        "commit": "6146eb9+",
-        "nota": "«Control PID de un motor», en Edge: sin avisos, narración, cinco exportaciones y recarga",
+        "fecha": "2026-12-26 12:43",
+        "commit": "7083c93+",
+        "nota": "«Pantalla comentada» con trazos de pluma y marcador, en tema oscuro y claro: sin avisos, exporta a los cinco formatos y sigue al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/free": "9a5704b82b"
+            "src/diagrams/free": "166dbc8d27"
           }
         }
       }
@@ -1317,13 +1321,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 12:42",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/free": "9a5704b82b",
-            "src/canvas": "6c43efaba3"
+            "src/diagrams/free": "166dbc8d27",
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -1377,14 +1381,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:09",
-        "commit": "6146eb9+",
-        "nota": "Claro y oscuro, sin avisos; PNG y SVG exportados. z = 0,7 y a = 0,67",
+        "fecha": "2026-12-26 12:43",
+        "commit": "7083c93+",
+        "nota": "53 figuras en claro y oscuro, sin avisos, PNG y SVG; 0,48 + 0,27 + 0,35 - 0,4 = 0,7 y su sigmoide da 0,67",
         "huellas": {
           "debe": "92846a98d7",
           "archivos": {
             "src/diagrams/free/neuralNetworkTemplate.ts": "5fdebf7361",
-            "src/diagrams/free/templateBuilder.ts": "371d122c1e",
+            "src/diagrams/free/templateBuilder.ts": "975f80d835",
             "src/diagrams/free/nodes": "464f9d4e4d",
             "src/canvas/adapters.ts": "18dde26088"
           }
@@ -1408,13 +1412,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:58",
-        "commit": "a28f704+",
-        "nota": "Los ocho ejemplos sin avisos y legibles; Transformer y U-Net exportados a los cinco formatos y recargados; guía, taller y tema oscuro. En Edge",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
         "huellas": {
           "debe": "011d583936",
           "archivos": {
-            "src/diagrams/neural": "d8b4fc032b"
+            "src/diagrams/neural": "ebc136432f"
           }
         }
       }
@@ -1430,13 +1434,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "665ec31f52",
           "archivos": {
-            "src/diagrams/neural": "d8b4fc032b",
-            "src/canvas": "6c43efaba3"
+            "src/diagrams/neural": "ebc136432f",
+            "src/canvas": "c92ad7b230"
           }
         }
       }
@@ -1453,14 +1457,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "eb966445cb",
           "archivos": {
-            "src/diagrams/neural": "d8b4fc032b",
+            "src/diagrams/neural": "ebc136432f",
             "src/canvas/adapters.ts": "18dde26088",
-            "src/ui/explanation": "d77bc991a0"
+            "src/ui/explanation": "a1b91a4589"
           }
         }
       }
@@ -1479,13 +1483,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:58",
-        "commit": "a28f704+",
-        "nota": "Convolución en un lienzo libre: símbolo, configuración y propiedades, sin errores",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Convolución y capa densa en un lienzo libre: símbolo y configuración, sin errores",
         "huellas": {
           "debe": "0dfde8854f",
           "archivos": {
-            "src/diagrams/neural": "d8b4fc032b",
+            "src/diagrams/neural": "ebc136432f",
             "src/diagrams/free/borrowedTools.tsx": "119c8eedbb"
           }
         }
@@ -1505,14 +1509,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:58",
-        "commit": "a28f704+",
-        "nota": "«Inicio de sesión con 3 intentos» y arranque de «Cajero automático». El final lo comprueba PRO-01.1",
+        "fecha": "2026-12-26 12:43",
+        "commit": "7083c93+",
+        "nota": "«Procesar pago» hasta «Recorrido terminado» y una máquina de estados que empieza",
         "huellas": {
           "debe": "7c67c80243",
           "archivos": {
-            "src/ui/narration": "c596e70db3",
-            "src/core/model/walkthrough.ts": "ce9c0d2451"
+            "src/ui/narration": "d66369b801",
+            "src/core/model/walkthrough.ts": "70aa55a6c0"
           }
         }
       }
@@ -1520,53 +1524,63 @@
     {
       "id": "PRO-01.1",
       "titulo": "Variables en el recorrido",
-      "debe": "En «Inicio de sesión con 3 intentos», cada fallo suma un intento, el panel muestra los valores y cuál cambió, «Atrás» los devuelve, la decisión sigue sola por la salida que se cumple y al tercer fallo la cuenta se bloquea. «Escenarios» encuentra sus 4 caminos.",
+      "debe": "En «Inicio de sesión con 3 intentos», salir por «no» suma un intento, el panel muestra los valores y cuál cambió, «Atrás» los devuelve, la decisión sigue sola por la salida que se cumple y al tercer fallo la cuenta se bloquea. «Escenarios» encuentra sus 4 caminos.",
       "prueba": "e2e/variables.spec.ts > el recorrido cuenta los intentos, muestra los valores y bloquea la cuenta al tercero",
       "archivos": [
         "src/ui/variables",
         "src/ui/narration",
         "src/diagrams/activity/walkthrough.ts",
         "src/core/model/expression.ts",
-        "src/core/model/variables.ts"
+        "src/core/model/variables.ts",
+        "src/core/model/variableChanges.ts",
+        "src/core/model/decisionLinks.ts",
+        "src/diagrams/activity/templates/loginAttemptsTemplate.ts"
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:54",
-        "commit": "a28f704+",
+        "fecha": "2026-12-26 12:53",
+        "commit": "7083c93+",
         "huellas": {
-          "debe": "c8606baaf4",
+          "debe": "cf97300f60",
           "archivos": {
-            "src/ui/variables": "1ae20502e0",
-            "src/ui/narration": "c596e70db3",
-            "src/diagrams/activity/walkthrough.ts": "4f65eac704",
-            "src/core/model/expression.ts": "b74d1ae78c",
-            "src/core/model/variables.ts": "c63312457a"
+            "src/ui/variables": "ded28d6b16",
+            "src/ui/narration": "d66369b801",
+            "src/diagrams/activity/walkthrough.ts": "340925c9aa",
+            "src/core/model/expression.ts": "06b5ea9eea",
+            "src/core/model/variables.ts": "4be795e77c",
+            "src/core/model/variableChanges.ts": "0056a5edbc",
+            "src/core/model/decisionLinks.ts": "5d7c3e3675",
+            "src/diagrams/activity/templates/loginAttemptsTemplate.ts": "3857e0e306"
           }
         }
       }
     },
     {
       "id": "PRO-01.2",
-      "titulo": "Crear y usar variables",
-      "debe": "Se crea una variable con su valor inicial, un nombre inválido se explica, una acción muestra lo que asigna, renombrarla cambia sus usos, quitarla deja un aviso en «Problemas» y todo sigue ahí al recargar.",
-      "prueba": "e2e/variables.spec.ts > crear una variable, asignarla en una acción, renombrarla y conservarla al recargar",
+      "titulo": "Crear una variable y decir cuándo cambia",
+      "debe": "Con el botón «Variables» se crea una con su tipo y su valor inicial, y un nombre inválido se explica. «Cuándo cambia» se elige de una lista de lo que hay en el diagrama, sin tocar la figura; un valor imposible se avisa. La figura lleva un botón que abre la variable y en la imagen exportada se lee el cambio completo. Renombrarla cambia sus usos, borrar la figura deja un aviso y todo sigue ahí al recargar.",
+      "prueba": "e2e/variables.spec.ts > crear una variable, decir cuándo cambia, renombrarla y conservarla al recargar",
       "archivos": [
         "src/ui/variables",
         "src/diagrams/activity/rules/variableRules.ts",
         "src/core/model/expression.ts",
-        "src/core/model/variables.ts"
+        "src/core/model/variables.ts",
+        "src/canvas/ArtifactNodeView.tsx",
+        "src/core/model/variableChanges.ts"
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:54",
-        "commit": "a28f704+",
+        "fecha": "2026-12-26 12:04",
+        "commit": "7083c93+",
         "huellas": {
-          "debe": "cc405777f8",
+          "debe": "c8aa5b5045",
           "archivos": {
-            "src/ui/variables": "1ae20502e0",
-            "src/diagrams/activity/rules/variableRules.ts": "fcfcf3cb16",
-            "src/core/model/expression.ts": "b74d1ae78c",
-            "src/core/model/variables.ts": "c63312457a"
+            "src/ui/variables": "ded28d6b16",
+            "src/diagrams/activity/rules/variableRules.ts": "2cd846fcf2",
+            "src/core/model/expression.ts": "06b5ea9eea",
+            "src/core/model/variables.ts": "4be795e77c",
+            "src/canvas/ArtifactNodeView.tsx": "2ba886e659",
+            "src/core/model/variableChanges.ts": "0056a5edbc"
           }
         }
       }
@@ -1574,7 +1588,7 @@
     {
       "id": "PRO-01.3",
       "titulo": "Variables solo donde hay recorrido con ellas",
-      "debe": "En un lienzo libre, sin nada seleccionado, no aparece la lista de variables.",
+      "debe": "En un lienzo libre no aparece el botón «Variables».",
       "prueba": "e2e/variables.spec.ts > un lienzo libre no ofrece variables",
       "archivos": [
         "src/ui/variables/variablesAccess.ts",
@@ -1582,13 +1596,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:33",
-        "commit": "3fda7a0+",
+        "fecha": "2026-12-26 12:16",
+        "commit": "7083c93+",
         "huellas": {
-          "debe": "f492fe04cf",
+          "debe": "02fde0fb0c",
           "archivos": {
-            "src/ui/variables/variablesAccess.ts": "d4ca76b51c",
-            "src/ui/inspector": "9c3f2459c3"
+            "src/ui/variables/variablesAccess.ts": "fac3b4fc61",
+            "src/ui/inspector": "862a264a30"
           }
         }
       }
@@ -1605,14 +1619,150 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:57",
-        "commit": "a28f704+",
+        "fecha": "2026-12-26 12:42",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "465568f6c8",
           "archivos": {
-            "src/diagrams/neural": "d8b4fc032b",
-            "src/ui/narration": "c596e70db3",
-            "src/core/model/walkthrough.ts": "ce9c0d2451"
+            "src/diagrams/neural": "ebc136432f",
+            "src/ui/narration": "d66369b801",
+            "src/core/model/walkthrough.ts": "70aa55a6c0"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.5",
+      "titulo": "Una variable desplegada, en el panel y en el lienzo",
+      "debe": "Al desplegar una variable, el lienzo señala lo que la cambia y lo que decide con ella. Durante el recorrido dice cuánto vale y por qué valores pasó, y desde «Dónde decide» se llega a los casos de su decisión.",
+      "prueba": "e2e/variables.spec.ts > en el recorrido, el panel dice cuánto vale cada variable y por qué valores pasó",
+      "archivos": [
+        "src/ui/variables",
+        "src/ui/narration/walkthroughStore.ts",
+        "src/core/model/variables.ts",
+        "src/core/model/variableUses.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 12:57",
+        "commit": "7083c93+",
+        "huellas": {
+          "debe": "e611ff98ae",
+          "archivos": {
+            "src/ui/variables": "ded28d6b16",
+            "src/ui/narration/walkthroughStore.ts": "10894b2692",
+            "src/core/model/variables.ts": "4be795e77c",
+            "src/core/model/variableUses.ts": "223a036330"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.6",
+      "titulo": "Enlazar una decisión a una variable",
+      "debe": "Al enlazarla desde la variable, la decisión queda seleccionada y sus dos caminos se arman solos: «sí» y «no», o una comparación y «cualquier otro caso». Cada caso se cambia desde una lista y se ve en su flecha. Con «Ninguna, elijo yo» vuelve a preguntar.",
+      "prueba": "e2e/variables.spec.ts > enlazar una decisión arma sus caminos, que se pueden cambiar o volver a elegir a mano",
+      "archivos": [
+        "src/ui/variables/DecisionEditor.tsx",
+        "src/core/model/decisionLinks.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 11:59",
+        "commit": "7083c93+",
+        "huellas": {
+          "debe": "f2778f3f3c",
+          "archivos": {
+            "src/ui/variables/DecisionEditor.tsx": "a0e1e84634",
+            "src/core/model/decisionLinks.ts": "5d7c3e3675"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.7",
+      "titulo": "Diagramas anteriores con variables",
+      "debe": "Un diagrama guardado cuando cada acción asignaba sus variables se abre convertido: el cambio aparece en la variable, junto a su acción, y el recorrido da los mismos valores.",
+      "prueba": "e2e/variables.spec.ts > un diagrama con el formato anterior se abre con sus asignaciones convertidas en cambios",
+      "archivos": [
+        "src/core/persistence/assignmentsToChanges.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
+        "huellas": {
+          "debe": "6e8f3880f0",
+          "archivos": {
+            "src/core/persistence/assignmentsToChanges.ts": "5b63971df7"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.8",
+      "titulo": "Variables en un diagrama de antes",
+      "debe": "Un diagrama creado antes de que existieran las variables tiene el botón «Variables» y todo lo demás igual que uno nuevo: se crea una, se enlaza su decisión (lo que decían las flechas pasa a ser el valor) y el recorrido sigue solo.",
+      "prueba": "e2e/variables.spec.ts > un diagrama creado antes de que existieran las variables las usa como uno nuevo",
+      "archivos": [
+        "src/core/persistence/diagramFormat.ts",
+        "src/core/model/decisionLinks.ts",
+        "src/ui/variables"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 12:04",
+        "commit": "7083c93+",
+        "huellas": {
+          "debe": "9198ed07be",
+          "archivos": {
+            "src/core/persistence/diagramFormat.ts": "f7272baae5",
+            "src/core/model/decisionLinks.ts": "5d7c3e3675",
+            "src/ui/variables": "ded28d6b16"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.9",
+      "titulo": "Otra vuelta con los valores que quedaron",
+      "debe": "Al terminar el recorrido de «Pedido en línea», «Otra vuelta» repite el proceso con el stock que quedó y dice en qué vuelta va. El stock baja de 2 a 0 y la tercera vuelta se va sola al aviso de falta de stock. «Atrás» deshace la vuelta y «Reiniciar» vuelve al valor inicial.",
+      "prueba": "e2e/variables.spec.ts > otra vuelta repite el proceso con los valores que quedaron, hasta agotar el stock",
+      "archivos": [
+        "src/ui/narration",
+        "src/diagrams/activity/walkthrough.ts",
+        "src/diagrams/activity/templates/onlineOrderTemplate.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 12:42",
+        "commit": "7083c93+",
+        "huellas": {
+          "debe": "dfd559ce6d",
+          "archivos": {
+            "src/ui/narration": "d66369b801",
+            "src/diagrams/activity/walkthrough.ts": "340925c9aa",
+            "src/diagrams/activity/templates/onlineOrderTemplate.ts": "dc56a1d6bc"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.10",
+      "titulo": "Otra vuelta en un diagrama que ya existía",
+      "debe": "Un diagrama sin variables no ofrece «Otra vuelta»; en cuanto se le agrega una, sí. Solo la primera vuelta se puede guardar como caso de prueba.",
+      "prueba": "e2e/variables.spec.ts > un diagrama que ya existía ofrece otra vuelta en cuanto tiene una variable",
+      "archivos": [
+        "src/ui/narration"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 12:42",
+        "commit": "7083c93+",
+        "huellas": {
+          "debe": "50612dba4b",
+          "archivos": {
+            "src/ui/narration": "d66369b801"
           }
         }
       }
@@ -1631,14 +1781,36 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:34",
-        "commit": "3fda7a0+",
-        "nota": "«Inicio de sesión con 3 intentos»: 4 caminos y 4 ramas",
+        "fecha": "2026-12-26 12:51",
+        "commit": "7083c93+",
+        "nota": "«Pedido en línea» dentro de un proyecto: 3 caminos; los 2 de la primera vuelta se pueden guardar como caso y el de la vuelta 3 no",
         "huellas": {
           "debe": "2803bb05a7",
           "archivos": {
-            "src/ui/scenarios": "efee0be4ec",
-            "src/core/model/scenarios.ts": "b8c660ac96"
+            "src/ui/scenarios": "ad6c8dbea9",
+            "src/core/model/scenarios.ts": "c6cb1661e4"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-02.1",
+      "titulo": "Caminos que aparecen al dar otra vuelta",
+      "debe": "En «Pedido en línea», Escenarios lista aparte el camino «sin stock» y dice que aparece en la vuelta 3, cuando stock vale 0. «Recorrer» lo abre en esa vuelta. No se puede guardar como caso de prueba, y las ramas cubiertas siguen contando solo la primera vuelta.",
+      "prueba": "e2e/variables.spec.ts > Escenarios lista también los caminos que aparecen al dar otra vuelta, y se recorren desde ella",
+      "archivos": [
+        "src/ui/scenarios",
+        "src/core/model/scenarios.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 12:53",
+        "commit": "7083c93+",
+        "huellas": {
+          "debe": "c063f112c3",
+          "archivos": {
+            "src/ui/scenarios": "ad6c8dbea9",
+            "src/core/model/scenarios.ts": "c6cb1661e4"
           }
         }
       }
@@ -1990,6 +2162,50 @@
       ]
     },
     {
+      "id": "HER-09",
+      "titulo": "Ancho de los paneles",
+      "debe": "El borde del proyecto y el del inspector se arrastran con el cursor de ajustar ventana. El lienzo cede ese espacio, el ancho se recuerda al recargar y el doble clic lo devuelve al inicial.",
+      "prueba": "e2e/paneles.spec.ts > el borde de los paneles se arrastra, su ancho se recuerda y el doble clic lo devuelve",
+      "archivos": [
+        "src/ui/layout/SidePanel.tsx",
+        "src/ui/layout/panelWidths.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 12:16",
+        "commit": "7083c93+",
+        "huellas": {
+          "debe": "037f2a3739",
+          "archivos": {
+            "src/ui/layout/SidePanel.tsx": "93ff6f36fa",
+            "src/ui/layout/panelWidths.ts": "102a391f95"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-09.1",
+      "titulo": "Límites del ancho de los paneles",
+      "debe": "Un panel no se puede cerrar ni tapar el lienzo al arrastrarlo, se ajusta también con las flechas del teclado, y en pantallas chicas no hay borde que arrastrar.",
+      "prueba": "e2e/paneles.spec.ts > un panel no se puede cerrar ni tapar el lienzo al arrastrarlo, y también se ajusta con las flechas",
+      "archivos": [
+        "src/ui/layout/SidePanel.tsx",
+        "src/ui/layout/panelWidths.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 12:16",
+        "commit": "7083c93+",
+        "huellas": {
+          "debe": "33409520ea",
+          "archivos": {
+            "src/ui/layout/SidePanel.tsx": "93ff6f36fa",
+            "src/ui/layout/panelWidths.ts": "102a391f95"
+          }
+        }
+      }
+    },
+    {
       "id": "ARC-01",
       "titulo": "Exportar e importar JSON",
       "debe": "Un diagrama exportado a JSON se importa igual.",
@@ -2000,13 +2216,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:33",
-        "commit": "3fda7a0+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "aa32e86403",
           "archivos": {
             "src/ui/files": "5343ba3476",
-            "src/core/persistence/diagramFormat.ts": "3f676058d6"
+            "src/core/persistence/diagramFormat.ts": "f7272baae5"
           }
         }
       }
@@ -2026,13 +2242,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:34",
-        "commit": "3fda7a0+",
-        "nota": "Guardar, borrar una figura y cambiar una variable, comparar (muestra ambos) y restaurar",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Guardar, comparar, borrar una figura y restaurar (14, 13 y otra vez 14 figuras), en Edge",
         "huellas": {
           "debe": "b855602fe3",
           "archivos": {
-            "src/ui/versions": "7685bb14d4",
+            "src/ui/versions": "ae6f15b47d",
             "src/core/persistence/versionRepository.ts": "15a35fc977",
             "src/core/model/diagramDiff.ts": "1f942df2c5"
           }
@@ -2101,14 +2317,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "bac0a1daf1",
           "archivos": {
-            "src/canvas/exportImage.ts": "589d9cf893",
+            "src/canvas/exportImage.ts": "c833d4c847",
             "src/canvas/adapters.ts": "18dde26088",
-            "src/canvas/DiagramCanvas.tsx": "2989d28c4d"
+            "src/canvas/DiagramCanvas.tsx": "5a4de2f0ec"
           }
         }
       }
@@ -2123,12 +2339,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 11:50",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "58949ac748",
           "archivos": {
-            "src/canvas/exportImage.ts": "589d9cf893"
+            "src/canvas/exportImage.ts": "c833d4c847"
           }
         }
       }
@@ -2147,13 +2363,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:34",
-        "commit": "62f3655+",
-        "nota": "Edge y WebKit: tres exportaciones seguidas idénticas desde la primera.",
+        "fecha": "2026-12-26 11:56",
+        "commit": "7083c93+",
+        "nota": "Dos PNG seguidos en una sesión nueva: idénticos byte a byte",
         "huellas": {
           "debe": "e53b6ef54e",
           "archivos": {
-            "src/canvas/exportImage.ts": "589d9cf893",
+            "src/canvas/exportImage.ts": "c833d4c847",
             "index.html": "f7534285d6"
           }
         }
@@ -2170,13 +2386,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 01:59",
-        "commit": "e49b895+",
+        "fecha": "2026-12-26 11:24",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "92c26b916c",
           "archivos": {
             "src/ui/navigation/route.ts": "dfe4aeadb4",
-            "src/ui/layout/AppShell.tsx": "e922117616"
+            "src/ui/layout/AppShell.tsx": "4ccdbeed03"
           }
         }
       }
@@ -2249,14 +2465,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:34",
-        "commit": "62f3655+",
-        "nota": "8 imágenes.",
+        "fecha": "2026-12-26 11:57",
+        "commit": "7083c93+",
+        "nota": "Proyecto de ejemplo con sus 8 imágenes, en Edge",
         "huellas": {
           "debe": "f46e4036d4",
           "archivos": {
-            "src/ui/documents": "50a301d44b",
-            "src/canvas/exportImage.ts": "589d9cf893"
+            "src/ui/documents": "22f948560d",
+            "src/canvas/exportImage.ts": "c833d4c847"
           }
         }
       }
@@ -2301,8 +2517,8 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-26 12:25",
+        "commit": "7083c93",
         "huellas": {
           "debe": "f7b0486eb0",
           "archivos": {
@@ -2369,12 +2585,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-26 11:57",
+        "commit": "7083c93+",
+        "nota": "19 guías con contenido y sin «→», con un guion en Edge",
         "huellas": {
           "debe": "7eedafcd57",
           "archivos": {
-            "src/ui/learn": "fa37f977ce"
+            "src/ui/learn": "75dbaa61f5"
           }
         }
       }
@@ -2390,12 +2607,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-26 12:25",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "e69ee581a7",
           "archivos": {
-            "src/ui/layout/AppHeader.tsx": "0f154301ab",
+            "src/ui/layout/AppHeader.tsx": "763c972f0d",
             "src/ui/projects/ProjectMenu.tsx": "4496bac1d6"
           }
         }
@@ -2414,14 +2631,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 01:59",
-        "commit": "e49b895+",
+        "fecha": "2026-12-26 11:24",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "ab2a0214f2",
           "archivos": {
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
             "src/canvas/RichTextEditor.tsx": "06d027b96f",
-            "src/canvas/DiagramCanvas.tsx": "2989d28c4d",
+            "src/canvas/DiagramCanvas.tsx": "5a4de2f0ec",
             "src/ui/useMediaQuery.ts": "c90e16f540"
           }
         }
@@ -2441,15 +2658,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:00",
-        "commit": "e49b895+",
-        "nota": "Edge emulando un Pixel 7 a 390 px.",
+        "fecha": "2026-12-26 11:57",
+        "commit": "7083c93+",
+        "nota": "Edge emulando un Pixel 7 a 390 px: un rectángulo, sin desbordar",
         "huellas": {
           "debe": "ee90a0b40e",
           "archivos": {
             "src/ui/palette": "71c59b40d1",
             "src/canvas/placeArtifact.ts": "607b9165b6",
-            "src/ui/layout/AppShell.tsx": "e922117616"
+            "src/ui/layout/AppShell.tsx": "4ccdbeed03"
           }
         }
       }
@@ -2479,7 +2696,7 @@
       "titulo": "Variables en el celular",
       "debe": "A 390 px se ve la lista de variables y, en el recorrido, sus valores y las opciones de la decisión, sin desbordar.",
       "pasos": [
-        "Abrir «Inicio de sesión con 3 intentos» a 390 px y tocar el inspector: se ve la lista de variables.",
+        "Abrir «Inicio de sesión con 3 intentos» a 390 px y tocar «Variables»: se ve la lista, y al tocar una se despliega.",
         "En «Probar», recorrer hasta la segunda decisión: se ven los valores y las opciones."
       ],
       "archivos": [
@@ -2488,14 +2705,36 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 02:58",
-        "commit": "a28f704+",
-        "nota": "390 px en Edge con emulación de teléfono: lista, valores y opciones a la vista, sin desbordar",
+        "fecha": "2026-12-26 12:43",
+        "commit": "7083c93+",
+        "nota": "A 390 px: lista, reglas, valores y opciones, sin desbordar",
         "huellas": {
           "debe": "a4d8183671",
           "archivos": {
-            "src/ui/variables": "1ae20502e0",
-            "src/ui/narration": "c596e70db3"
+            "src/ui/variables": "ded28d6b16",
+            "src/ui/narration": "d66369b801"
+          }
+        }
+      }
+    },
+    {
+      "id": "CEL-03.3",
+      "titulo": "Panel de variables en el celular",
+      "debe": "A 360 px el panel cabe entero y, al abrirlo desde el inspector, este se aparta.",
+      "prueba": "e2e/variables.spec.ts > en el celular, el panel de variables cabe entero y el inspector no lo tapa",
+      "archivos": [
+        "src/ui/variables",
+        "src/ui/layout/AppShell.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 12:04",
+        "commit": "7083c93+",
+        "huellas": {
+          "debe": "a09b85b04c",
+          "archivos": {
+            "src/ui/variables": "ded28d6b16",
+            "src/ui/layout/AppShell.tsx": "4ccdbeed03"
           }
         }
       }
@@ -2551,13 +2790,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 01:59",
-        "commit": "e49b895+",
+        "fecha": "2026-12-26 11:24",
+        "commit": "7083c93+",
         "huellas": {
           "debe": "6956085817",
           "archivos": {
             "src/ui/layout/onDemand.tsx": "216a000d32",
-            "src/ui/layout/AppShell.tsx": "e922117616"
+            "src/ui/layout/AppShell.tsx": "4ccdbeed03"
           }
         }
       }
@@ -2599,15 +2838,15 @@
       "pendiente": "Solo se ha probado en Edge",
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:10",
-        "commit": "6146eb9+",
-        "nota": "Firefox 152 instalado en Windows, manejado con un guion. También dibuja con la pluma y el marcador, y los trazos siguen ahí al recargar",
+        "fecha": "2026-12-26 11:57",
+        "commit": "7083c93+",
+        "nota": "Firefox 152 instalado en Windows, manejado con un guion",
         "huellas": {
           "debe": "44bccea2b3",
           "archivos": {
             "src/main.tsx": "677f0eab4e",
-            "src/canvas/DiagramCanvas.tsx": "2989d28c4d",
-            "src/canvas/exportImage.ts": "589d9cf893"
+            "src/canvas/DiagramCanvas.tsx": "5a4de2f0ec",
+            "src/canvas/exportImage.ts": "c833d4c847"
           }
         }
       }
@@ -2644,15 +2883,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:10",
-        "commit": "6146eb9+",
-        "nota": "WebKit de Playwright en Windows. También dibuja con la pluma y el marcador, y los trazos siguen ahí al recargar",
+        "fecha": "2026-12-26 11:57",
+        "commit": "7083c93+",
+        "nota": "WebKit de Playwright en Windows",
         "huellas": {
           "debe": "cbfcd2023b",
           "archivos": {
             "src/main.tsx": "677f0eab4e",
-            "src/canvas/DiagramCanvas.tsx": "2989d28c4d",
-            "src/canvas/exportImage.ts": "589d9cf893"
+            "src/canvas/DiagramCanvas.tsx": "5a4de2f0ec",
+            "src/canvas/exportImage.ts": "c833d4c847"
           }
         }
       }

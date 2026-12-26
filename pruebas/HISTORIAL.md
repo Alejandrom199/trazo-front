@@ -336,3 +336,134 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-26 11:09 | TIP-16.3 | aprobado | 6146eb9+ | Cambió: src/diagrams/free/nodes, src/canvas/adapters.ts | Claro y oscuro, sin avisos; PNG y SVG exportados. z = 0,7 y a = 0,67 |
 | 2026-12-26 11:10 | NAV-01 | aprobado | 6146eb9+ | Cambió: src/canvas/DiagramCanvas.tsx | Firefox 152 instalado en Windows, manejado con un guion. También dibuja con la pluma y el marcador, y los trazos siguen ahí al recargar |
 | 2026-12-26 11:10 | NAV-02.1 | aprobado | 6146eb9+ | Cambió: src/canvas/DiagramCanvas.tsx | WebKit de Playwright en Windows. También dibuja con la pluma y el marcador, y los trazos siguen ahí al recargar |
+| 2026-12-26 11:24 | TIP-16.1 | aprobado | 7083c93+ | Cambió: src/diagrams/free, src/canvas |  |
+| 2026-12-26 11:24 | TIP-01.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:24 | TIP-02.1 | aprobado | 7083c93+ | Cambió: src/diagrams/component, src/canvas |  |
+| 2026-12-26 11:24 | TIP-03.1 | aprobado | 7083c93+ | Cambió: src/diagrams/deployment, src/canvas |  |
+| 2026-12-26 11:24 | TIP-04.1 | aprobado | 7083c93+ | Cambió: src/diagrams/object, src/canvas |  |
+| 2026-12-26 11:24 | TIP-05.1 | aprobado | 7083c93+ | Cambió: src/diagrams/package, src/canvas |  |
+| 2026-12-26 11:24 | TIP-06.1 | aprobado | 7083c93+ | Cambió: src/diagrams/composite, src/canvas |  |
+| 2026-12-26 11:24 | TIP-07.1 | aprobado | 7083c93+ | Cambió: src/diagrams/profile, src/canvas |  |
+| 2026-12-26 11:24 | TIP-08.1 | aprobado | 7083c93+ | Cambió: src/diagrams/usecase, src/canvas |  |
+| 2026-12-26 11:24 | TIP-09.1 | aprobado | 7083c93+ | Cambió: src/diagrams/activity, src/canvas |  |
+| 2026-12-26 11:24 | TIP-10.1 | aprobado | 7083c93+ | Cambió: src/diagrams/state, src/canvas |  |
+| 2026-12-26 11:24 | TIP-11.1 | aprobado | 7083c93+ | Cambió: src/diagrams/sequence, src/canvas |  |
+| 2026-12-26 11:24 | TIP-12.1 | aprobado | 7083c93+ | Cambió: src/diagrams/communication, src/canvas |  |
+| 2026-12-26 11:24 | TIP-13.1 | aprobado | 7083c93+ | Cambió: src/diagrams/interactionOverview, src/canvas |  |
+| 2026-12-26 11:24 | TIP-14.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:24 | TIP-15.2 | aprobado | 7083c93+ | Cambió: src/diagrams/er, src/canvas |  |
+| 2026-12-26 11:24 | TIP-17.1 | aprobado | 7083c93+ | Cambió: src/diagrams/neural, src/canvas |  |
+| 2026-12-26 11:24 | ARC-05 | aprobado | 7083c93+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 11:24 | SIN-02 | aprobado | 7083c93+ | Cambió: src/ui/layout/AppShell.tsx |  |
+| 2026-12-26 11:24 | CEL-02 | aprobado | 7083c93+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 11:24 | TIP-17.2 | aprobado | 7083c93+ | Cambió: src/diagrams/neural, src/ui/explanation |  |
+| 2026-12-26 11:24 | PRO-01.4 | aprobado | 7083c93+ | Cambió: src/diagrams/neural, src/ui/narration |  |
+| 2026-12-26 11:24 | EDI-02 | aprobado | 7083c93+ | Cambió: src/ui/inspector |  |
+| 2026-12-26 11:24 | PRY-01 | aprobado | 7083c93+ | Cambió: src/ui/layout/AppShell.tsx |  |
+| 2026-12-26 11:24 | EDI-06 | aprobado | 7083c93+ | Cambió: src/diagrams/free |  |
+| 2026-12-26 11:24 | TXT-02 | aprobado | 7083c93+ | Cambió: src/ui/equations |  |
+| 2026-12-26 11:24 | FLE-05 | aprobado | 7083c93+ | Cambió: src/ui/equations |  |
+| 2026-12-26 11:24 | TXT-01 | aprobado | 7083c93+ | Cambió: src/ui/equations |  |
+| 2026-12-26 11:24 | PRO-01.1 | aprobado | 7083c93+ | Cambió: src/ui/variables, src/ui/narration, src/diagrams/activity/walkthrough.ts, src/core/model/variables.ts |  |
+| 2026-12-26 11:24 | PRO-01.2 | aprobado | 7083c93+ | Cambió: lo que debe pasar, src/ui/variables, src/diagrams/activity/rules/variableRules.ts, src/core/model/variables.ts, src/canvas/ArtifactNodeView.tsx, src/diagrams/activity/nodes |  |
+| 2026-12-26 11:24 | PRO-01.5 | aprobado | 7083c93+ | Primera prueba |  |
+| 2026-12-26 11:24 | CEL-03.3 | aprobado | 7083c93+ | Primera prueba |  |
+| 2026-12-26 11:24 | PRO-01.3 | aprobado | 7083c93+ | Cambió: lo que debe pasar, src/ui/variables/variablesAccess.ts, src/ui/inspector |  |
+| 2026-12-26 11:50 | FLE-08 | aprobado | 7083c93+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-26 11:50 | FLE-08.1 | aprobado | 7083c93+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-26 11:50 | ARC-06 | aprobado | 7083c93+ | Cambió: src/canvas/exportImage.ts |  |
+| 2026-12-26 11:50 | TIP-16.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-01.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-02.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-03.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-04.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-05.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-06.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-07.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-08.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-09.1 | aprobado | 7083c93+ | Cambió: src/diagrams/activity, src/canvas |  |
+| 2026-12-26 11:50 | TIP-10.1 | aprobado | 7083c93+ | Cambió: src/diagrams/state, src/canvas |  |
+| 2026-12-26 11:50 | TIP-11.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-12.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-13.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-14.1 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-15.2 | aprobado | 7083c93+ | Cambió: src/canvas |  |
+| 2026-12-26 11:50 | TIP-17.1 | aprobado | 7083c93+ | Cambió: src/diagrams/neural, src/canvas |  |
+| 2026-12-26 11:50 | ARC-05 | aprobado | 7083c93+ | Cambió: src/canvas/exportImage.ts |  |
+| 2026-12-26 11:50 | TIP-17.2 | aprobado | 7083c93+ | Cambió: src/diagrams/neural, src/ui/explanation |  |
+| 2026-12-26 11:50 | PRO-01.4 | aprobado | 7083c93+ | Cambió: src/diagrams/neural, src/core/model/walkthrough.ts |  |
+| 2026-12-26 11:50 | ARC-01 | aprobado | 7083c93+ | Cambió: src/core/persistence/diagramFormat.ts |  |
+| 2026-12-26 11:50 | FLE-01 | aprobado | 7083c93+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-26 11:50 | FLE-06 | aprobado | 7083c93+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-26 11:50 | PRO-01.1 | aprobado | 7083c93+ | Cambió: lo que debe pasar, src/ui/variables, src/diagrams/activity/walkthrough.ts, src/core/model/expression.ts, src/core/model/variables.ts, src/core/model/variableChanges.ts, src/core/model/decisionLinks.ts, src/diagrams/activity/templates/loginAttemptsTemplate.ts |  |
+| 2026-12-26 11:50 | PRO-01.2 | aprobado | 7083c93+ | Cambió: lo que debe pasar, src/ui/variables, src/diagrams/activity/rules/variableRules.ts, src/core/model/expression.ts, src/core/model/variables.ts, src/canvas/ArtifactNodeView.tsx, src/core/model/variableChanges.ts |  |
+| 2026-12-26 11:50 | PRO-01.6 | aprobado | 7083c93+ | Primera prueba |  |
+| 2026-12-26 11:50 | PRO-01.5 | aprobado | 7083c93+ | Cambió: lo que debe pasar, src/ui/variables, src/core/model/variables.ts, src/core/model/variableUses.ts |  |
+| 2026-12-26 11:50 | PRO-01.7 | aprobado | 7083c93+ | Primera prueba |  |
+| 2026-12-26 11:50 | CEL-03.3 | aprobado | 7083c93+ | Cambió: src/ui/variables |  |
+| 2026-12-26 11:50 | PRO-01.3 | aprobado | 7083c93+ | Cambió: src/ui/variables/variablesAccess.ts |  |
+| 2026-12-26 11:56 | TIP-02 | aprobado | 7083c93+ | Cambió: src/diagrams/component | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-03 | aprobado | 7083c93+ | Cambió: src/diagrams/deployment | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-04 | aprobado | 7083c93+ | Cambió: src/diagrams/object | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-05 | aprobado | 7083c93+ | Cambió: src/diagrams/package | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-06 | aprobado | 7083c93+ | Cambió: src/diagrams/composite | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-07 | aprobado | 7083c93+ | Cambió: src/diagrams/profile | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-08 | aprobado | 7083c93+ | Cambió: src/diagrams/usecase | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-09 | aprobado | 7083c93+ | Cambió: src/diagrams/activity | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-10 | aprobado | 7083c93+ | Cambió: src/diagrams/state | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-11 | aprobado | 7083c93+ | Cambió: src/diagrams/sequence | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-12 | aprobado | 7083c93+ | Cambió: src/diagrams/communication | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-13 | aprobado | 7083c93+ | Cambió: src/diagrams/interactionOverview | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-15 | aprobado | 7083c93+ | Cambió: src/diagrams/er | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-16 | aprobado | 7083c93+ | Cambió: src/diagrams/free | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-17 | aprobado | 7083c93+ | Cambió: src/diagrams/neural | Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar |
+| 2026-12-26 11:56 | TIP-15.1 | aprobado | 7083c93+ | Cambió: src/diagrams/er | PNG y SVG de un ejemplo de entidad-relación, exportados con un guion en Edge |
+| 2026-12-26 11:56 | TIP-17.3 | aprobado | 7083c93+ | Cambió: src/diagrams/neural | Convolución y capa densa en un lienzo libre: símbolo y configuración, sin errores |
+| 2026-12-26 11:56 | PRO-01 | aprobado | 7083c93+ | Cambió: src/ui/narration, src/core/model/walkthrough.ts | «Procesar pago» hasta «Recorrido terminado» y arranque de un ejemplo de estados, en Edge |
+| 2026-12-26 11:56 | ARC-02 | aprobado | 7083c93+ | Cambió: src/ui/versions | Guardar, comparar, borrar una figura y restaurar (14, 13 y otra vez 14 figuras), en Edge |
+| 2026-12-26 11:56 | ARC-07 | aprobado | 7083c93+ | Cambió: src/canvas/exportImage.ts | Dos PNG seguidos en una sesión nueva: idénticos byte a byte |
+| 2026-12-26 11:57 | PRY-04 | aprobado | 7083c93+ | Cambió: src/ui/documents, src/canvas/exportImage.ts | Proyecto de ejemplo con sus 8 imágenes, en Edge |
+| 2026-12-26 11:57 | APR-01 | aprobado | 7083c93+ | Cambió: src/ui/learn | 19 guías con contenido y sin «→», con un guion en Edge |
+| 2026-12-26 11:57 | CEL-03 | aprobado | 7083c93+ | Cambió: src/ui/layout/AppShell.tsx | Edge emulando un Pixel 7 a 390 px: un rectángulo, sin desbordar |
+| 2026-12-26 11:57 | CEL-03.2 | aprobado | 7083c93+ | Cambió: src/ui/variables, src/ui/narration | Edge emulando un Pixel 7 a 390 px: lista, cambios de la variable, valores y opciones, sin desbordar |
+| 2026-12-26 11:57 | NAV-01 | aprobado | 7083c93+ | Cambió: src/canvas/DiagramCanvas.tsx, src/canvas/exportImage.ts | Firefox 152 instalado en Windows, manejado con un guion |
+| 2026-12-26 11:57 | NAV-02.1 | aprobado | 7083c93+ | Cambió: src/canvas/DiagramCanvas.tsx, src/canvas/exportImage.ts | WebKit de Playwright en Windows |
+| 2026-12-26 11:59 | PRO-01.1 | aprobado | 7083c93+ | Cambió: src/core/model/variableChanges.ts, src/core/model/decisionLinks.ts |  |
+| 2026-12-26 11:59 | PRO-01.2 | aprobado | 7083c93+ | Cambió: src/core/model/variableChanges.ts |  |
+| 2026-12-26 11:59 | PRO-01.6 | aprobado | 7083c93+ | Cambió: src/core/model/decisionLinks.ts |  |
+| 2026-12-26 11:59 | PRO-01.8 | aprobado | 7083c93+ | Primera prueba |  |
+| 2026-12-26 12:04 | PRO-01.1 | aprobado | 7083c93+ | Cambió: src/ui/variables |  |
+| 2026-12-26 12:04 | PRO-01.2 | aprobado | 7083c93+ | Cambió: src/ui/variables |  |
+| 2026-12-26 12:04 | PRO-01.5 | aprobado | 7083c93+ | Cambió: src/ui/variables |  |
+| 2026-12-26 12:04 | PRO-01.8 | aprobado | 7083c93+ | Cambió: src/ui/variables |  |
+| 2026-12-26 12:04 | CEL-03.3 | aprobado | 7083c93+ | Cambió: src/ui/variables |  |
+| 2026-12-26 12:08 | CEL-03.2 | aprobado | 7083c93+ | Cambió: src/ui/variables | Edge emulando un Pixel 7 a 390 px, en el servidor de desarrollo: lista, cambios de la variable, valores y opciones, sin desbordar |
+| 2026-12-26 12:16 | HER-09 | aprobado | 7083c93+ | Primera prueba |  |
+| 2026-12-26 12:16 | HER-09.1 | aprobado | 7083c93+ | Primera prueba |  |
+| 2026-12-26 12:16 | EDI-02 | aprobado | 7083c93+ | Cambió: src/ui/inspector |  |
+| 2026-12-26 12:16 | PRO-01.3 | aprobado | 7083c93+ | Cambió: src/ui/inspector |  |
+| 2026-12-26 12:21 | PRY-05.1 | falla | 7083c93 | Se repitió sin cambios | Test timeout of 30000ms exceeded. |
+| 2026-12-26 12:25 | CEL-01 | aprobado | 7083c93+ | Cambió: src/ui/layout/AppHeader.tsx |  |
+| 2026-12-26 12:25 | PRY-05.1 | aprobado | 7083c93 | Fallaba desde 7083c93 |  |
+| 2026-12-26 12:25 | EDI-05 | aprobado | 7083c93+ | Cambió: src/ui/welcome |  |
+| 2026-12-26 12:42 | TIP-16.1 | aprobado | 7083c93+ | Cambió: src/diagrams/free |  |
+| 2026-12-26 12:42 | TIP-05.1 | falla | 7083c93+ | Se repitió sin cambios | Error: Paquete se movió |
+| 2026-12-26 12:42 | TIP-09.1 | aprobado | 7083c93+ | Cambió: src/diagrams/activity |  |
+| 2026-12-26 12:42 | PRO-01.4 | aprobado | 7083c93+ | Cambió: src/ui/narration, src/core/model/walkthrough.ts |  |
+| 2026-12-26 12:42 | EDI-06 | aprobado | 7083c93+ | Cambió: src/diagrams/free |  |
+| 2026-12-26 12:42 | PRO-01.1 | aprobado | 7083c93+ | Cambió: src/ui/narration, src/diagrams/activity/walkthrough.ts |  |
+| 2026-12-26 12:42 | PRO-01.9 | aprobado | 7083c93+ | Primera prueba |  |
+| 2026-12-26 12:42 | PRO-01.10 | aprobado | 7083c93+ | Primera prueba |  |
+| 2026-12-26 12:43 | TIP-09 | aprobado | 7083c93+ | Cambió: src/diagrams/activity | «Pedido en línea» y «Preparación resiliente de un pedido», ya con variables: sin avisos, se leen bien, se narran, exportan a los cinco formatos y siguen al recargar |
+| 2026-12-26 12:43 | TIP-16 | aprobado | 7083c93+ | Cambió: src/diagrams/free | «Pantalla comentada» con trazos de pluma y marcador, en tema oscuro y claro: sin avisos, exporta a los cinco formatos y sigue al recargar |
+| 2026-12-26 12:43 | TIP-16.3 | aprobado | 7083c93+ | Cambió: src/diagrams/free/templateBuilder.ts | 53 figuras en claro y oscuro, sin avisos, PNG y SVG; 0,48 + 0,27 + 0,35 - 0,4 = 0,7 y su sigmoide da 0,67 |
+| 2026-12-26 12:43 | PRO-01 | aprobado | 7083c93+ | Cambió: src/ui/narration, src/core/model/walkthrough.ts | «Procesar pago» hasta «Recorrido terminado» y una máquina de estados que empieza |
+| 2026-12-26 12:43 | CEL-03.2 | aprobado | 7083c93+ | Cambió: src/ui/narration | A 390 px: lista, reglas, valores y opciones, sin desbordar |
+| 2026-12-26 12:45 | TIP-05.1 | aprobado | 7083c93+ | Fallaba desde 7083c93+ |  |
+| 2026-12-26 12:51 | TIP-09 | aprobado | 7083c93+ | Cambió: src/diagrams/activity | «Inicio de sesión con 3 intentos», que ahora reinicia el contador al bloquear: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar |
+| 2026-12-26 12:51 | PRO-02 | aprobado | 7083c93+ | Cambió: src/ui/scenarios, src/core/model/scenarios.ts | «Pedido en línea» dentro de un proyecto: 3 caminos; los 2 de la primera vuelta se pueden guardar como caso y el de la vuelta 3 no |
+| 2026-12-26 12:53 | TIP-09.1 | aprobado | 7083c93+ | Cambió: src/diagrams/activity |  |
+| 2026-12-26 12:53 | PRO-01.1 | aprobado | 7083c93+ | Cambió: src/diagrams/activity/templates/loginAttemptsTemplate.ts |  |
+| 2026-12-26 12:53 | PRO-01.5 | falla | 7083c93+ | Se repitió sin cambios | Error: expect(locator).toHaveCount(expected) failed |
+| 2026-12-26 12:53 | PRO-02.1 | aprobado | 7083c93+ | Primera prueba |  |
+| 2026-12-26 12:57 | PRO-01.5 | aprobado | 7083c93+ | Fallaba desde 7083c93+ |  |
