@@ -1,4 +1,5 @@
 import type { Diagram } from './diagram';
+import type { VariableValues } from './expression';
 import type { WalkFact, WalkOutcome, WalkSuggestion } from './walkMemory';
 
 /**
@@ -70,6 +71,13 @@ export interface WalkState {
   visitedNodeIds: string[];
   visitedEdgeIds: string[];
   nextTokenId: number;
+  /** Cuánto valen ahora las variables de este diagrama (vacío si no tiene). */
+  variables: VariableValues;
+  /**
+   * Decisiones que las variables tomaron solas desde la última vez que eligió el
+   * usuario, con la situación en que se tomaron. Si una se repite, el bucle no termina.
+   */
+  computedTurns: string[];
   /** Lo decidido en el recorrido (también en los subprocesos recorridos). */
   facts: WalkFact[];
   /** Cómo terminó este diagrama, si terminó en un final de actividad. */
@@ -97,6 +105,11 @@ export interface WalkthroughEngine {
   resumeCall?: (diagram: Diagram, state: WalkState, how: 'skipped' | 'returned', result?: WalkReturn) => WalkState;
   /** Resultados con los que puede terminar un diagrama (p. ej. los nombres de sus finales). */
   outcomes?: (diagram: Diagram) => string[];
+  /**
+   * Situación de la que depende el camino (p. ej. el valor de sus variables). Los
+   * escenarios vuelven a tomar una salida ya usada solo si la situación cambió.
+   */
+  situation?: (diagram: Diagram, state: WalkState) => string;
   /** Cómo simula este diagrama; se muestra al pie del recorrido. Sin él, el texto de los tokens de actividad. */
   note?: string;
   /** Qué cuenta como camino en la pestaña Escenarios. Sin él, el texto de actividad. */

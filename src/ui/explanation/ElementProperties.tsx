@@ -9,6 +9,8 @@ import { joinAt, segmentJoints, segmentsAt } from '@/canvas/splitEdge';
 import { DiagramLinkField } from '@/ui/projects/DiagramLinkField';
 import { GroupMembership } from '@/ui/selection/GroupField';
 import { UseCaseSheetField } from '@/ui/usecase/UseCaseSheetField';
+import { AssignmentsField, GuardReadingNote } from '@/ui/variables/VariableFields';
+import { usesVariables } from '@/ui/variables/variablesAccess';
 import { AttachmentField } from './AttachmentField';
 import { EdgeColorField } from './ColorSwatches';
 import { EdgeLabelField } from './EdgeLabelField';
@@ -39,6 +41,8 @@ export function NodeProperties({ node, diagram, module }: { node: DiagramNode; d
       {kind?.hasLabel && (
         <LabelField node={node} kind={kind} />
       )}
+
+      {kind?.assignsVariables && usesVariables(module) && <AssignmentsField node={node} diagram={diagram} />}
 
       <AttachmentField node={node} diagram={diagram} module={module} />
 
@@ -144,13 +148,16 @@ export function EdgeProperties({
         </Field>
       )}
       {kind?.text === 'guard' && (
-        <Field label={kind.textCaption ?? 'Guarda'} hint="Condición para tomar este camino, sin corchetes">
-          <TextInput
-            value={edge.guard ?? ''}
-            placeholder="p. ej. pago aprobado"
-            onCommit={(guard) => useDiagramStore.getState().setEdgeGuard(edge.id, guard === '' ? null : guard)}
-          />
-        </Field>
+        <div>
+          <Field label={kind.textCaption ?? 'Guarda'} hint="Condición para tomar este camino, sin corchetes">
+            <TextInput
+              value={edge.guard ?? ''}
+              placeholder="p. ej. pago aprobado"
+              onCommit={(guard) => useDiagramStore.getState().setEdgeGuard(edge.id, guard === '' ? null : guard)}
+            />
+          </Field>
+          {usesVariables(module) && <GuardReadingNote guard={edge.guard ?? ''} diagram={diagram} />}
+        </div>
       )}
       {kind?.text === 'label' && <EdgeLabelField edge={edge} kind={kind} />}
       {!isFixed && (labelOffset.x !== 0 || labelOffset.y !== 0) && (

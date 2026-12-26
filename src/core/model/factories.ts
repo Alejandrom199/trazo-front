@@ -27,6 +27,7 @@ export function createDiagramFromTemplate(template: Template, now: Date = new Da
       now,
     ),
     templateId: template.id,
+    variables: template.diagram.variables.map((variable) => ({ ...variable })),
     nodes: template.diagram.nodes.map((node) => ({
       ...node,
       id: translate(node.id),
@@ -56,6 +57,7 @@ export function createEmptyDiagram(input: NewDiagramInput, now: Date = new Date(
     nodes: [],
     edges: [],
     groups: [],
+    variables: [],
     templateId: null,
     schemaVersion: CURRENT_SCHEMA_VERSION,
     createdAt: timestamp,

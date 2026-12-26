@@ -1,4 +1,4 @@
-import type { Diagram, DiagramEdge, DiagramNode, Narration, NarrationKind } from '@/core/model';
+import { assignmentLines, type Diagram, type DiagramEdge, type DiagramNode, type Narration, type NarrationKind } from '@/core/model';
 import { ActivityArtifact as A } from './artifactTypes';
 import { buildFlowGraph, outgoingOf, startNodeIds, type FlowGraph } from './rules/flowGraph';
 
@@ -178,8 +178,10 @@ class ActivityNarrator {
     const label = node.label.trim();
     const named = label ? `«${label}»` : 'una acción sin nombre';
     switch (node.artifactType) {
-      case A.action:
-        return this.sayStep(depth, `se ejecuta ${named}.`, node, edge);
+      case A.action: {
+        const assignments = assignmentLines(node).join('; ');
+        return this.sayStep(depth, `se ejecuta ${named}${assignments ? ` (${assignments})` : ''}.`, node, edge);
+      }
       case A.callBehavior:
         return this.sayStep(depth, `se ejecuta el subproceso ${label ? `«${label}»` : 'sin nombre'}, detallado en su propio diagrama.`, node, edge);
       case A.sendSignal:

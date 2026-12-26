@@ -1,4 +1,4 @@
-import { absolutePosition, type Diagram, type DiagramEdge, type DiagramNode } from '@/core/model';
+import { absolutePosition, assignmentLines, type Diagram, type DiagramEdge, type DiagramNode } from '@/core/model';
 import { ClassArtifact as C, CLASSIFIER_TYPES } from '@/diagrams/class/artifactTypes';
 import { withoutGeneralElements } from '@/diagrams/free/generalElements';
 import { SequenceArtifact as Q } from '@/diagrams/sequence/artifactTypes';
@@ -45,6 +45,8 @@ const oneLine = (text: string) => text.replace(/\s*\n\s*/g, ' ').trim();
 const quote = (text: string) => `"${oneLine(text).replace(/"/g, "'")}"`;
 const nameOf = (node: DiagramNode | undefined, fallback = 'Sin nombre') => firstLine(node?.label ?? '') || fallback;
 const nodeById = (diagram: Diagram) => new Map(diagram.nodes.map((node) => [node.id, node]));
+/** Nombre de una figura con lo que asigna a las variables, si es una acción que las cambia. */
+const nameWithAssignments = (node: DiagramNode) => [nameOf(node), ...assignmentLines(node)].join(' / ');
 const relationText = (edge: DiagramEdge) => oneLine([edge.guard ? `[${edge.guard}]` : '', edge.label].filter(Boolean).join(' '));
 
 /** Compartimentos de un clasificador: nombre, atributos y operaciones, separados por «--». */
@@ -146,7 +148,7 @@ function toPlantUml(diagram: Diagram): string {
       break;
     }
     default: {
-      for (const node of diagram.nodes) if (node.label.trim()) lines.push(`rectangle ${quote(nameOf(node))} as ${ref(node.id)}`);
+      for (const node of diagram.nodes) if (node.label.trim()) lines.push(`rectangle ${quote(nameWithAssignments(node))} as ${ref(node.id)}`);
       const named = new Set(diagram.nodes.filter((node) => node.label.trim()).map((node) => node.id));
       for (const node of diagram.nodes) if (!named.has(node.id)) lines.push(`circle " " as ${ref(node.id)}`);
       for (const edge of diagram.edges) {
@@ -235,7 +237,7 @@ function toMermaid(diagram: Diagram): string {
     default: {
       const lines = [...title, 'flowchart TD'];
       for (const node of diagram.nodes) {
-        const name = mermaidText(node.label);
+        const name = mermaidText([node.label, ...assignmentLines(node)].filter(Boolean).join(' / '));
         lines.push(name ? `  ${ref(node.id)}["${name}"]` : `  ${ref(node.id)}(( ))`);
       }
       for (const edge of diagram.edges) {

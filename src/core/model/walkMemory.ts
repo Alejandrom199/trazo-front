@@ -38,6 +38,8 @@ export interface WalkOutcome {
 export interface WalkSuggestion {
   edgeId: string;
   reason: string;
+  /** La calcularon las variables, no la memoria del recorrido. */
+  computed?: boolean;
 }
 
 const SYNONYMS: Record<string, string> = { si: 'si', yes: 'si', verdadero: 'si', true: 'si', cierto: 'si', no: 'no', falso: 'no', false: 'no' };

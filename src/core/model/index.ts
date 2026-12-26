@@ -29,6 +29,8 @@ export * from './project';
 export * from './nodeName';
 export * from './projectValidation';
 export * from './diagramLink';
+export * from './expression';
+export * from './variables';
 export * from './walkthrough';
 export * from './walkMemory';
 export * from './scenarios';

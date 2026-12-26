@@ -217,7 +217,7 @@ class Machine {
 }
 
 function start(diagram: Diagram, facts: WalkFact[] = []): WalkState {
-  const empty: WalkState = { tokens: [], waiting: {}, choice: null, call: null, status: 'running', log: [], visitedNodeIds: [], visitedEdgeIds: [], nextTokenId: 1, facts: [...facts], outcome: null, choices: [] };
+  const empty: WalkState = { tokens: [], waiting: {}, choice: null, call: null, status: 'running', log: [], visitedNodeIds: [], visitedEdgeIds: [], nextTokenId: 1, variables: {}, computedTurns: [], facts: [...facts], outcome: null, choices: [] };
   const initial = diagram.nodes.find((node) => node.artifactType === S.initial && !node.parentId);
   if (!initial) return { ...empty, status: 'stuck', log: [entry('no hay estado inicial de primer nivel: la máquina no sabe dónde empezar.', 'warning', [])] };
   const title = diagram.name.trim();

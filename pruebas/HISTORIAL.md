@@ -206,3 +206,19 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-25 16:46 | TIP-16 | aprobado | c6d5a7f+ | Cambió: src/diagrams/free | Con el ejemplo «Red neuronal»: sin avisos, narración, PlantUML, Mermaid, JSON, PNG, SVG y recarga. |
 | 2026-12-25 16:46 | TIP-16.2 | aprobado | c6d5a7f+ | Cambió: src/diagrams/free/motorControlTemplate.ts | Claro y oscuro, sin avisos, PNG y SVG. |
 | 2026-12-25 16:46 | TIP-16.3 | aprobado | c6d5a7f+ | Primera prueba | Claro y oscuro, sin avisos, PNG y SVG. Las cuentas cuadran: z = 0,7 y a = 0,67. |
+| 2026-12-26 02:33 | TIP-16.1 | aprobado | 3fda7a0+ | Cambió: src/diagrams/free |  |
+| 2026-12-26 02:33 | TIP-09.1 | aprobado | 3fda7a0+ | Cambió: src/diagrams/activity |  |
+| 2026-12-26 02:33 | TIP-10.1 | aprobado | 3fda7a0+ | Cambió: src/diagrams/state |  |
+| 2026-12-26 02:33 | EDI-02 | aprobado | 3fda7a0+ | Cambió: src/ui/inspector |  |
+| 2026-12-26 02:33 | ARC-01 | aprobado | 3fda7a0+ | Cambió: src/core/persistence/diagramFormat.ts |  |
+| 2026-12-26 02:33 | EDI-06 | aprobado | 3fda7a0+ | Cambió: src/diagrams/free |  |
+| 2026-12-26 02:33 | PRO-01.1 | aprobado | 3fda7a0+ | Primera prueba |  |
+| 2026-12-26 02:33 | PRO-01.2 | aprobado | 3fda7a0+ | Primera prueba |  |
+| 2026-12-26 02:33 | PRO-01.3 | aprobado | 3fda7a0+ | Primera prueba |  |
+| 2026-12-26 02:34 | TIP-09 | aprobado | 3fda7a0+ | Cambió: src/diagrams/activity | «Inicio de sesión con 3 intentos», en Edge: sin avisos, narración con asignaciones, PlantUML, Mermaid, JSON, PNG y SVG, y recarga |
+| 2026-12-26 02:34 | TIP-10 | aprobado | 3fda7a0+ | Cambió: src/diagrams/state | «Cajero automático», en Edge: sin avisos, narración, cinco exportaciones y recarga |
+| 2026-12-26 02:34 | TIP-16 | aprobado | 3fda7a0+ | Cambió: src/diagrams/free | «Control PID de un motor», en Edge: sin avisos, narración, cinco exportaciones y recarga |
+| 2026-12-26 02:34 | PRO-01 | aprobado | 3fda7a0+ | Cambió: src/ui/narration, src/core/model/walkthrough.ts | Actividades con variables, y arranque de «Cajero automático». El final del recorrido lo comprueba PRO-01.1 |
+| 2026-12-26 02:34 | PRO-02 | aprobado | 3fda7a0+ | Cambió: src/ui/scenarios, src/core/model/scenarios.ts | «Inicio de sesión con 3 intentos»: 4 caminos y 4 ramas |
+| 2026-12-26 02:34 | ARC-02 | aprobado | 3fda7a0+ | Cambió: src/ui/versions, src/core/model/diagramDiff.ts | Guardar, borrar una figura y cambiar una variable, comparar (muestra ambos) y restaurar |
+| 2026-12-26 02:34 | CEL-03.2 | aprobado | 3fda7a0+ | Primera prueba | 390 px en Edge con emulación de teléfono: lista, valores y opciones a la vista, sin desbordar |

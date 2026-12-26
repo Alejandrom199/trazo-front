@@ -68,12 +68,13 @@ function generalConnection(module: DiagramModule, diagram: Diagram, sourceId: st
   return { allowed: true, edgeType: touchesNote ? F.dashedLine : F.arrow };
 }
 
-function overOwnElements({ start, step, resumeCall, outcomes, ...notes }: WalkthroughEngine): WalkthroughEngine {
+function overOwnElements({ start, step, resumeCall, outcomes, situation, ...notes }: WalkthroughEngine): WalkthroughEngine {
   return {
     ...notes,
     start: (diagram, facts) => start(withoutGeneralElements(diagram), facts),
     step: (diagram, state, chosenEdgeId) => step(withoutGeneralElements(diagram), state, chosenEdgeId),
     ...(resumeCall ? { resumeCall: (diagram, state, how, result) => resumeCall(withoutGeneralElements(diagram), state, how, result) } : {}),
+    ...(situation ? { situation: (diagram, state) => situation(withoutGeneralElements(diagram), state) } : {}),
     ...(outcomes ? { outcomes: (diagram) => outcomes(withoutGeneralElements(diagram)) } : {}),
   };
 }

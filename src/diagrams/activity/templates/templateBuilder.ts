@@ -1,4 +1,4 @@
-import { absolutePosition, DEFAULT_EDGE_SHAPE, findContainerAt, type Position, type Size, type Template } from '@/core/model';
+import { absolutePosition, DEFAULT_EDGE_SHAPE, findContainerAt, type DiagramVariable, type Position, type Size, type Template } from '@/core/model';
 import { createTemplateDraft, type TemplateInfo } from '@/diagrams/shared/templateDraft';
 import { ActivityArtifact as A } from '../artifactTypes';
 import { resolveActivityConnection } from '../connections';
@@ -30,6 +30,11 @@ export function createTemplateBuilder() {
     frame(label: string): string {
       frameId = draft.node(A.activityFrame, label, { x: 0, y: 0 });
       return frameId;
+    },
+
+    /** Variable del diagrama con su valor inicial. */
+    variable(name: string, type: DiagramVariable['type'], initial: DiagramVariable['initial']): void {
+      draft.update((diagram) => ({ ...diagram, variables: [...diagram.variables, { name, type, initial }] }));
     },
 
     /** Carril vertical con su esquina superior izquierda en (x, 0) (bajo el título, si hay marco). */

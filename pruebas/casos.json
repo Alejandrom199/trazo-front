@@ -48,12 +48,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 02:33",
+        "commit": "3fda7a0+",
         "huellas": {
           "debe": "bbb0394d86",
           "archivos": {
-            "src/ui/inspector": "182288181c"
+            "src/ui/inspector": "9c3f2459c3"
           }
         }
       }
@@ -134,12 +134,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:44",
-        "commit": "c6d5a7f+",
+        "fecha": "2026-12-26 02:33",
+        "commit": "3fda7a0+",
         "huellas": {
           "debe": "f123ed4025",
           "archivos": {
-            "src/diagrams/free": "c1d582cfb1",
+            "src/diagrams/free": "61a1b35c09",
             "src/core/registry/borrowedTools.ts": "c38c888b51",
             "src/ui/palette": "71c59b40d1"
           }
@@ -915,13 +915,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Recorrido completo con script y revisión de la imagen",
+        "fecha": "2026-12-26 02:34",
+        "commit": "3fda7a0+",
+        "nota": "«Inicio de sesión con 3 intentos», en Edge: sin avisos, narración con asignaciones, PlantUML, Mermaid, JSON, PNG y SVG, y recarga",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/activity": "61dc7c0784"
+            "src/diagrams/activity": "e1975ee585"
           }
         }
       }
@@ -937,12 +937,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 02:33",
+        "commit": "3fda7a0+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/activity": "61dc7c0784",
+            "src/diagrams/activity": "e1975ee585",
             "src/canvas": "24b4bf2f33"
           }
         }
@@ -964,12 +964,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-26 02:34",
+        "commit": "3fda7a0+",
+        "nota": "«Cajero automático», en Edge: sin avisos, narración, cinco exportaciones y recarga",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/state": "0321769f70"
+            "src/diagrams/state": "fd75c8381d"
           }
         }
       }
@@ -985,12 +986,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 02:33",
+        "commit": "3fda7a0+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/state": "0321769f70",
+            "src/diagrams/state": "fd75c8381d",
             "src/canvas": "24b4bf2f33"
           }
         }
@@ -1294,13 +1295,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:46",
-        "commit": "c6d5a7f+",
-        "nota": "Con el ejemplo «Red neuronal»: sin avisos, narración, PlantUML, Mermaid, JSON, PNG, SVG y recarga.",
+        "fecha": "2026-12-26 02:34",
+        "commit": "3fda7a0+",
+        "nota": "«Control PID de un motor», en Edge: sin avisos, narración, cinco exportaciones y recarga",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/free": "c1d582cfb1"
+            "src/diagrams/free": "61a1b35c09"
           }
         }
       }
@@ -1316,12 +1317,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:44",
-        "commit": "c6d5a7f+",
+        "fecha": "2026-12-26 02:33",
+        "commit": "3fda7a0+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/free": "c1d582cfb1",
+            "src/diagrams/free": "61a1b35c09",
             "src/canvas": "24b4bf2f33"
           }
         }
@@ -1404,13 +1405,90 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-26 02:34",
+        "commit": "3fda7a0+",
+        "nota": "Actividades con variables, y arranque de «Cajero automático». El final del recorrido lo comprueba PRO-01.1",
         "huellas": {
           "debe": "7c67c80243",
           "archivos": {
-            "src/ui/narration": "dd3a3ffd9c",
-            "src/core/model/walkthrough.ts": "ed1d6606b9"
+            "src/ui/narration": "fa877e0316",
+            "src/core/model/walkthrough.ts": "961a802628"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.1",
+      "titulo": "Variables en el recorrido",
+      "debe": "En «Inicio de sesión con 3 intentos», cada fallo suma un intento, el panel muestra los valores y cuál cambió, «Atrás» los devuelve, la decisión sigue sola por la salida que se cumple y al tercer fallo la cuenta se bloquea. «Escenarios» encuentra sus 4 caminos.",
+      "prueba": "e2e/variables.spec.ts > el recorrido cuenta los intentos, muestra los valores y bloquea la cuenta al tercero",
+      "archivos": [
+        "src/ui/variables",
+        "src/ui/narration",
+        "src/diagrams/activity/walkthrough.ts",
+        "src/core/model/expression.ts",
+        "src/core/model/variables.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 02:33",
+        "commit": "3fda7a0+",
+        "huellas": {
+          "debe": "c8606baaf4",
+          "archivos": {
+            "src/ui/variables": "ec5e987c1c",
+            "src/ui/narration": "fa877e0316",
+            "src/diagrams/activity/walkthrough.ts": "4f65eac704",
+            "src/core/model/expression.ts": "b74d1ae78c",
+            "src/core/model/variables.ts": "c63312457a"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.2",
+      "titulo": "Crear y usar variables",
+      "debe": "Se crea una variable con su valor inicial, un nombre inválido se explica, una acción muestra lo que asigna, renombrarla cambia sus usos, quitarla deja un aviso en «Problemas» y todo sigue ahí al recargar.",
+      "prueba": "e2e/variables.spec.ts > crear una variable, asignarla en una acción, renombrarla y conservarla al recargar",
+      "archivos": [
+        "src/ui/variables",
+        "src/diagrams/activity/rules/variableRules.ts",
+        "src/core/model/expression.ts",
+        "src/core/model/variables.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 02:33",
+        "commit": "3fda7a0+",
+        "huellas": {
+          "debe": "cc405777f8",
+          "archivos": {
+            "src/ui/variables": "ec5e987c1c",
+            "src/diagrams/activity/rules/variableRules.ts": "fcfcf3cb16",
+            "src/core/model/expression.ts": "b74d1ae78c",
+            "src/core/model/variables.ts": "c63312457a"
+          }
+        }
+      }
+    },
+    {
+      "id": "PRO-01.3",
+      "titulo": "Variables solo donde hay recorrido con ellas",
+      "debe": "En un lienzo libre, sin nada seleccionado, no aparece la lista de variables.",
+      "prueba": "e2e/variables.spec.ts > un lienzo libre no ofrece variables",
+      "archivos": [
+        "src/ui/variables/variablesAccess.ts",
+        "src/ui/inspector"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 02:33",
+        "commit": "3fda7a0+",
+        "huellas": {
+          "debe": "f492fe04cf",
+          "archivos": {
+            "src/ui/variables/variablesAccess.ts": "d4ca76b51c",
+            "src/ui/inspector": "9c3f2459c3"
           }
         }
       }
@@ -1429,13 +1507,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-26 02:34",
+        "commit": "3fda7a0+",
+        "nota": "«Inicio de sesión con 3 intentos»: 4 caminos y 4 ramas",
         "huellas": {
           "debe": "2803bb05a7",
           "archivos": {
-            "src/ui/scenarios": "e560bc058e",
-            "src/core/model/scenarios.ts": "8f6a2af7d5"
+            "src/ui/scenarios": "efee0be4ec",
+            "src/core/model/scenarios.ts": "b8c660ac96"
           }
         }
       }
@@ -1733,13 +1812,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-26 02:33",
+        "commit": "3fda7a0+",
         "huellas": {
           "debe": "aa32e86403",
           "archivos": {
             "src/ui/files": "5343ba3476",
-            "src/core/persistence/diagramFormat.ts": "8a9c0b7bf3"
+            "src/core/persistence/diagramFormat.ts": "3f676058d6"
           }
         }
       }
@@ -1759,15 +1838,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 14:08",
-        "commit": "e810f26+",
-        "nota": "La comparación también muestra los grupos.",
+        "fecha": "2026-12-26 02:34",
+        "commit": "3fda7a0+",
+        "nota": "Guardar, borrar una figura y cambiar una variable, comparar (muestra ambos) y restaurar",
         "huellas": {
           "debe": "b855602fe3",
           "archivos": {
-            "src/ui/versions": "c428e01708",
+            "src/ui/versions": "7685bb14d4",
             "src/core/persistence/versionRepository.ts": "15a35fc977",
-            "src/core/model/diagramDiff.ts": "c3d4b5320f"
+            "src/core/model/diagramDiff.ts": "1f942df2c5"
           }
         }
       }
@@ -2202,6 +2281,32 @@
           "debe": "8e0960c3b0",
           "archivos": {
             "src/ui/palette": "71c59b40d1"
+          }
+        }
+      }
+    },
+    {
+      "id": "CEL-03.2",
+      "titulo": "Variables en el celular",
+      "debe": "A 390 px se ve la lista de variables y, en el recorrido, sus valores y las opciones de la decisión, sin desbordar.",
+      "pasos": [
+        "Abrir «Inicio de sesión con 3 intentos» a 390 px y tocar el inspector: se ve la lista de variables.",
+        "En «Probar», recorrer hasta la segunda decisión: se ven los valores y las opciones."
+      ],
+      "archivos": [
+        "src/ui/variables",
+        "src/ui/narration"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 02:34",
+        "commit": "3fda7a0+",
+        "nota": "390 px en Edge con emulación de teléfono: lista, valores y opciones a la vista, sin desbordar",
+        "huellas": {
+          "debe": "a4d8183671",
+          "archivos": {
+            "src/ui/variables": "ec5e987c1c",
+            "src/ui/narration": "fa877e0316"
           }
         }
       }

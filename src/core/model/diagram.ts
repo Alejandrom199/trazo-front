@@ -1,3 +1,5 @@
+import type { VariableType, VariableValue } from './expression';
+
 /**
  * Modelo genérico de un diagrama. No sabe nada de React ni de React Flow:
  * es la "entidad" que se guarda, se valida y se narra.
@@ -29,8 +31,9 @@ export type DiagramType =
  * v3: las conexiones tienen trazado, vértices y estilo de línea.
  * v4: las conexiones tienen propiedades propias de su tipo (`props`).
  * v5: el diagrama tiene grupos de figuras (`groups`).
+ * v6: el diagrama tiene variables (`variables`).
  */
-export const CURRENT_SCHEMA_VERSION = 5;
+export const CURRENT_SCHEMA_VERSION = 6;
 
 export interface Position {
   x: number;
@@ -109,6 +112,14 @@ export interface NodeGroup {
   nodeIds: string[];
 }
 
+/** Un dato del proceso: las acciones lo cambian y las decisiones lo leen (ver variables.ts). */
+export interface DiagramVariable {
+  name: string;
+  type: VariableType;
+  /** Con qué valor empieza; null = sin valor hasta que una acción se lo dé. */
+  initial: VariableValue | null;
+}
+
 export interface Diagram {
   id: string;
   name: string;
@@ -117,6 +128,8 @@ export interface Diagram {
   nodes: DiagramNode[];
   edges: DiagramEdge[];
   groups: NodeGroup[];
+  /** Solo las usan los tipos con recorrido cuyas figuras asignan valores (NodeKind.assignsVariables). */
+  variables: DiagramVariable[];
   /** Plantilla de origen, si el diagrama se creó desde una. */
   templateId: string | null;
   schemaVersion: number;

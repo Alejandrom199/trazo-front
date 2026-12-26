@@ -131,6 +131,8 @@ export interface NodeKind {
   richText?: { base: TextMarks; growthPadding?: number };
   /** Cómo se llama ese texto en el panel de propiedades (por defecto "Nombre"). */
   labelCaption?: string;
+  /** Al ejecutarse puede cambiar variables del diagrama (ver core/model/variables): Propiedades ofrece sus asignaciones. */
+  assignsVariables?: boolean;
   resizable: boolean;
   /** Si puede contener otros nodos (p. ej. un carril). */
   isContainer: boolean;
