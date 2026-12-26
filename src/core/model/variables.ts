@@ -60,9 +60,6 @@ export function updateVariable(diagram: Diagram, name: string, patch: Partial<Pi
   };
 }
 
-/** Quita la variable con sus cambios; las decisiones que la usaban quedan señaladas en Problemas. */
-export const removeVariable = (diagram: Diagram, name: string): Diagram => ({ ...diagram, variables: diagram.variables.filter((variable) => variable.name !== name) });
-
 /** Los valores por los que fue pasando una variable, sin repetir los pasos en los que no cambió. */
 export function valuesOver(history: readonly VariableValues[], name: string): (VariableValue | null)[] {
   const values = history.map((step) => step[variableKey(name)] ?? null);

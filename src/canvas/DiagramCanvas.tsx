@@ -43,6 +43,7 @@ import { snapToGuides, type Guide } from './alignmentGuides';
 import { useClipboardShortcuts } from './clipboardActions';
 import { useLayerShortcuts } from './layerActions';
 import { LassoLayer } from './LassoLayer';
+import { EraserLayer } from './EraserLayer';
 import { PenLayer } from './PenLayer';
 import { addLooseEdge, ALIGN_DISTANCE, allowsLooseEnds, connectableAt, looseEndSpot, newEdge } from './looseEndActions';
 import { editEdgeAt } from './editEdgeAt';
@@ -361,6 +362,7 @@ export function DiagramCanvas() {
         {/* Con Alt presionado estas capas se apartan para dejar desplazar la vista. */}
         {canvasTool === 'lasso' && !panKeyHeld && module && <LassoLayer module={module} />}
         {canvasTool === 'pen' && !panKeyHeld && module && <PenLayer module={module} />}
+        {canvasTool === 'eraser' && !panKeyHeld && <EraserLayer />}
         <AttachmentMarks />
         <GroupMarks />
         <LockBadges />
@@ -635,13 +637,18 @@ function useNotice() {
 
 /** Al abrir otro diagrama (p. ej. desde una plantilla), lo encuadra completo en pantalla. */
 function useFitViewOnOpen(diagramId: string | undefined) {
-  const { fitView } = useReactFlow();
+  const { fitView, setViewport } = useReactFlow();
   useEffect(() => {
     if (!diagramId) return;
+    // Vacío no hay qué encuadrar: React Flow dejaría el pedido pendiente y movería la vista al aparecer la primera figura.
+    if (useDiagramStore.getState().diagram?.nodes.length === 0) {
+      void setViewport({ x: 0, y: 0, zoom: 1 });
+      return;
+    }
     // Se espera un fotograma para que React Flow ya tenga los nodos nuevos.
     const frame = window.requestAnimationFrame(() => void fitView({ padding: fitPadding(), maxZoom: 1 }));
     return () => window.cancelAnimationFrame(frame);
-  }, [diagramId, fitView]);
+  }, [diagramId, fitView, setViewport]);
 }
 
 function useResetViewOnOpen(diagramId: string | undefined) {

@@ -40,7 +40,9 @@ test('el recorrido cuenta los intentos, muestra los valores y bloquea la cuenta 
   await expect(page.getByText('El proceso termina en el final de actividad «cuenta bloqueada».')).toBeVisible();
 
   await page.getByRole('tab', { name: 'Escenarios' }).click();
-  await expect(page.getByRole('heading', { name: /Caminos posibles/ })).toHaveText('Caminos posibles 4');
+  await expect(page.getByRole('heading', { name: /Caminos posibles/ })).toHaveText('Caminos posibles 2');
+  // Recuperada la clave, en la otra vuelta entra a la primera.
+  await expect(page.getByRole('listitem').filter({ hasText: 'credencialesValidas vale sí' })).toContainText('sesión abierta');
 });
 
 /** El panel que despliega el botón «Variables» y, dentro, la tarjeta de la decisión seleccionada. */
@@ -143,7 +145,7 @@ test('en el recorrido, el panel dice cuánto vale cada variable y por qué valor
     await expect(page.getByText(`intentos vale ${attempt}.`, { exact: true })).toBeVisible();
     await button(page, 'Siguiente').click();
   }
-  await button(page, 'Variables (1)').click();
+  await button(page, 'Variables (2)').click();
   await panel(page).getByRole('button', { name: /^intentos.*ahora 2/ }).click();
   await expect(panel(page)).toContainText('Ahora vale 2. Antes: 0, 1');
   // Al desplegarla se señala lo que la cambia y lo que decide con ella.
@@ -214,16 +216,16 @@ test('en el celular, el panel de variables cabe entero y el inspector no lo tapa
   await page.setViewportSize({ width: 360, height: 740 });
   await openLoginExample(page);
   await button(page, 'Mostrar inspector').click();
-  await button(page, 'Ver las variables del diagrama (1)').click();
+  await button(page, 'Ver las variables del diagrama (2)').click();
   const { x, y, width, height } = await boxOf(panel(page));
   expect(x >= 0 && x + width <= 360 && y + height <= 740).toBe(true);
   await panel(page).getByRole('button', { name: 'Agregar variable' }).click();
-  await expect(panel(page).getByLabel('Nombre de variable2')).toBeVisible();
+  await expect(panel(page).getByLabel('Nombre de variable3')).toBeVisible();
 });
 
-/** Sigue el recorrido hasta el final, sin entrar en subprocesos y por el pago aprobado. */
+/** Sigue el recorrido hasta el final, sin entrar en subprocesos y respondiendo que sí a lo que pregunte. */
 async function walkToEnd(page: Page) {
-  const next = button(page, 'Siguiente', true).or(button(page, 'Seguir sin entrar', true)).or(button(page, /^\[(pago aprobado|disponible)\]/));
+  const next = button(page, 'Siguiente', true).or(button(page, 'Seguir sin entrar', true)).or(button(page, /^\[sí\]/));
   for (let step = 0; step < 30 && !(await page.getByText('Recorrido terminado').isVisible()); step += 1) await next.and(page.locator(':enabled')).last().click();
   await expect(page.getByText('Recorrido terminado')).toBeVisible();
 }
@@ -238,7 +240,7 @@ test('otra vuelta repite el proceso con los valores que quedaron, hasta agotar e
     await expect(page.getByText(`La vuelta ${round} empieza con los valores de ahora:`)).toBeVisible();
     await button(page, 'Otra vuelta').click();
     await expect(page.getByText(`Vuelta ${round}`, { exact: true })).toBeVisible();
-    await expect(page.getByText(`Empieza la vuelta ${round} de «Pedido en línea»: stock vale ${left}.`)).toBeVisible();
+    await expect(page.getByText(`Empieza la vuelta ${round} de «Pedido en línea»: stock vale ${left}, pagoAprobado vale sí.`)).toBeVisible();
     await expect(values(page)).toContainText(`stock${left}`);
   }
   await walkToEnd(page);
@@ -263,17 +265,45 @@ test('Escenarios lista también los caminos que aparecen al dar otra vuelta, y s
   const later = page.getByRole('listitem').filter({ hasText: 'Vuelta 3, cuando stock vale 0' });
   await expect(later).toContainText('stock = 0');
   // La cobertura sigue midiendo la primera vuelta, que es lo que un caso de prueba puede repetir.
-  await expect(page.getByRole('region', { name: 'Cobertura de los casos de prueba' })).toContainText('0 de 3');
+  await expect(page.getByRole('region', { name: 'Cobertura de los casos de prueba' })).toContainText('0 de 5');
   await later.getByRole('button', { name: 'Recorrer' }).click();
   await expect(page.getByText('Vuelta 3', { exact: true })).toBeVisible();
   await expect(page.getByText('Recorrido terminado')).toBeVisible();
   await expect(page.getByText(/se ejecuta «Ver aviso de falta de stock»/)).toBeVisible();
 });
 
-test('un diagrama que ya existía ofrece otra vuelta en cuanto tiene una variable', async ({ page }) => {
-  await openSampleProject(page);
+test('sin stock no se puede seguir por «stock > 0», y el stock nunca baja de 0', async ({ page }) => {
+  await openExample(page, /^Pedido en línea/);
   await page.getByRole('tab', { name: 'Probar' }).click();
   await button(page, 'Empezar recorrido').click();
+  for (let round = 1; round < 3; round += 1) {
+    await walkToEnd(page);
+    await button(page, 'Otra vuelta').click();
+  }
+  const soldOut = button(page, /^\[stock = 0\]/);
+  while (!(await soldOut.isVisible())) await button(page, 'Siguiente', true).click();
+  await expect(page.getByText('Deciden las variables')).toBeVisible();
+  await expect(soldOut).toContainText('Se cumple');
+  const inStock = button(page, /^\[stock > 0\]/);
+  await expect(inStock).toContainText('No se cumple');
+  await expect(inStock).toBeDisabled();
+  await button(page, 'Siguiente', true).click();
+  await expect(page.getByText(/se ejecuta «Ver aviso de falta de stock»/)).toBeVisible();
+  await expect(values(page)).toContainText('stock0');
+});
+
+test('sin sus variables, un ejemplo se responde a mano y no ofrece otra vuelta hasta que tiene una', async ({ page }) => {
+  await openSampleProject(page);
+  await button(page, 'Variables (1)').click();
+  await panel(page).getByRole('button', { name: /^disponible/ }).click();
+  await panel(page).getByRole('button', { name: 'Quitar disponible' }).click();
+  await button(page, 'Cerrar variables').click();
+  await page.getByRole('tab', { name: 'Probar' }).click();
+  await button(page, 'Empezar recorrido').click();
+  const next = button(page, 'Siguiente', true).or(button(page, 'Seguir sin entrar', true));
+  while (!(await button(page, /^\[no\]/).isVisible())) await next.and(page.locator(':enabled')).click();
+  await expect(page.getByText('¿Por dónde sigue?')).toBeVisible();
+  await expect(button(page, /^\[no\]/)).toBeEnabled();
   await walkToEnd(page);
   const savedCase = page.getByText(/caso de prueba/);
   await expect(savedCase).toBeVisible();

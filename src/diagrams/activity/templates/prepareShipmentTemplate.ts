@@ -7,6 +7,7 @@ import { createTemplateBuilder } from './templateBuilder';
  */
 function buildPrepareShipmentTemplate() {
   const t = createTemplateBuilder();
+  t.variable('tareasListas', 'number', 0);
   const start = t.node(A.initialNode, '', { x: 300, y: 40 });
   const pick = t.node(A.action, 'Recoger los productos', { x: 300, y: 120 });
   const fork = t.node(A.fork, '', { x: 300, y: 200 });
@@ -25,10 +26,16 @@ function buildPrepareShipmentTemplate() {
   t.flow(join, carrier);
   t.flow(carrier, end);
 
+  t.changes('tareasListas', [
+    { when: { on: 'node', nodeId: pick }, then: { do: 'reset' } },
+    { when: { on: 'node', nodeId: pack }, then: { do: 'add', value: '1' } },
+    { when: { on: 'node', nodeId: label }, then: { do: 'add', value: '1' } },
+  ]);
+
   return t.build({
     id: 'activity.prepare-shipment',
     name: 'Preparar envío',
-    description: 'El detalle del subproceso de la preparación resiliente: se recogen los productos, se embala y etiqueta en paralelo y se coordina el transporte.',
+    description: 'El detalle del subproceso de la preparación resiliente: se recogen los productos, se embala y etiqueta en paralelo y se coordina el transporte. La variable «tareasListas» cuenta lo que termina en paralelo.',
     difficulty: 'intermedio',
     learningGoals: [A.action, A.fork, A.join, A.activityFinal],
   });

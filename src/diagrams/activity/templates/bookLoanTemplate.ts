@@ -4,6 +4,7 @@ import { createTemplateBuilder } from './templateBuilder';
 /** Básico: un proceso lineal con una sola decisión y dos maneras de terminar. */
 function buildBookLoanTemplate() {
   const t = createTemplateBuilder();
+  t.variable('ejemplares', 'number', 1);
 
   const start = t.node(A.initialNode, '', { x: 300, y: 40 });
   const search = t.node(A.action, 'Buscar el libro', { x: 300, y: 130 });
@@ -16,16 +17,19 @@ function buildBookLoanTemplate() {
 
   t.flow(start, search);
   t.flow(search, available);
-  t.flow(available, register, 'hay ejemplares');
-  t.flow(available, reserve, 'no hay ejemplares');
+  t.flow(available, register, 'ejemplares > 0');
+  t.flow(available, reserve, 'ejemplares = 0');
   t.flow(register, deliver);
   t.flow(deliver, end);
   t.flow(reserve, reserved);
 
+  t.changes('ejemplares', [{ when: { on: 'node', nodeId: register }, then: { do: 'subtract', value: '1' } }]);
+  t.decide(available, 'ejemplares');
+
   return t.build({
     id: 'activity.book-loan',
     name: 'Préstamo de un libro',
-    description: 'Se busca el libro; si hay ejemplares se registra el préstamo y se entrega, si no, se reserva. Un proceso corto con una sola decisión.',
+    description: 'Se busca el libro; si hay ejemplares se registra el préstamo y se entrega, si no, se reserva. Un proceso corto con una sola decisión: la toma la variable «ejemplares», que baja con cada préstamo. Da otra vuelta para ver qué pasa cuando se acaban.',
     difficulty: 'básico',
     learningGoals: [A.initialNode, A.action, A.decision, A.controlFlow, A.activityFinal],
   });

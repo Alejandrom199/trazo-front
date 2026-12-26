@@ -4,6 +4,7 @@ import { createTemplateBuilder } from './templateBuilder';
 /** Básico: secuencia, una decisión con guardas y un bucle de reintento con fusión. */
 function buildLoginTemplate() {
   const t = createTemplateBuilder();
+  t.variable('credencialesValidas', 'boolean', false);
 
   const start = t.node(A.initialNode, '', { x: 300, y: 40 });
   const retry = t.node(A.merge, '', { x: 300, y: 110 });
@@ -18,16 +19,20 @@ function buildLoginTemplate() {
   t.flow(retry, enter);
   t.flow(enter, validate);
   t.flow(validate, valid);
-  t.flow(valid, openSession, 'credenciales válidas');
-  t.flow(valid, showError, 'credenciales inválidas');
+  t.flow(valid, openSession, 'sí');
+  t.flow(valid, showError, 'no');
   t.flow(showError, retry);
   t.flow(openSession, end);
+
+  // La primera vez se equivoca; al ver el error, corrige lo que escribió.
+  t.changes('credencialesValidas', [{ when: { on: 'node', nodeId: showError }, then: { do: 'set', value: 'sí' } }]);
+  t.decide(valid, 'credencialesValidas');
 
   return t.build({
     id: 'activity.login',
     name: 'Inicio de sesión',
     description:
-      'El usuario ingresa sus credenciales; si son inválidas ve un error y vuelve a intentarlo, si son válidas entra al sistema.',
+      'El usuario ingresa sus credenciales; si son inválidas ve un error y vuelve a intentarlo, si son válidas entra al sistema. Lo decide la variable «credencialesValidas»: empieza en no y, tras ver el error, el usuario las corrige.',
     difficulty: 'básico',
     learningGoals: [A.initialNode, A.action, A.decision, A.merge, A.controlFlow, A.activityFinal],
   });

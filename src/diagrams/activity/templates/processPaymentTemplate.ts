@@ -8,6 +8,8 @@ import { createTemplateBuilder } from './templateBuilder';
  */
 function buildProcessPaymentTemplate() {
   const t = createTemplateBuilder();
+  t.variable('saldo', 'number', 100);
+  t.variable('total', 'number', 50);
   const system = { x: 150 };
   const gateway = { x: 450 };
   t.frame('Procesar pago');
@@ -29,16 +31,19 @@ function buildProcessPaymentTemplate() {
   t.flow(total, request);
   t.flow(request, check);
   t.flow(check, approved);
-  t.flow(approved, charge, 'aprobado');
-  t.flow(approved, reject, 'rechazado');
+  t.flow(approved, charge, 'saldo >= total');
+  t.flow(approved, reject, 'saldo < total');
   t.flow(charge, record);
   t.flow(record, done);
   t.flow(reject, rejected);
 
+  t.changes('saldo', [{ when: { on: 'node', nodeId: charge }, then: { do: 'subtract', value: 'total' } }]);
+  t.decide(approved, 'saldo');
+
   return t.build({
     id: 'activity.process-payment',
     name: 'Procesar pago',
-    description: 'El detalle del subproceso de «Pedido en línea»: el sistema pide la autorización, la pasarela valida y cobra, o se informa el rechazo.',
+    description: 'El detalle del subproceso de «Pedido en línea»: el sistema pide la autorización, la pasarela valida y cobra, o se informa el rechazo. Se aprueba si «saldo» alcanza para «total», y cada cobro lo baja.',
     difficulty: 'intermedio',
     learningGoals: [A.activityFrame, A.partition, A.action, A.decision, A.activityFinal],
   });

@@ -1,4 +1,4 @@
-import { faArrowTurnUp, faBackwardStep, faChevronRight, faCircleCheck, faForwardFast, faForwardStep, faListCheck, faRightToBracket, faRotateLeft, faRoute, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
+import { faArrowTurnUp, faBackwardStep, faBan, faChevronRight, faCircleCheck, faForwardFast, faForwardStep, faListCheck, faRightToBracket, faRotateLeft, faRoute, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useRef } from 'react';
 import { asPrompt, nodeName, type Diagram, type WalkEntry, type WalkFact, type WalkReading, type WalkState, type WalkthroughEngine } from '@/core/model';
@@ -46,6 +46,7 @@ const engineFor = (diagram: Diagram) => (diagramRegistry.has(diagram.diagramType
  * abre— o sigue sin entrar; al terminar el subproceso vuelve al proceso que lo
  * invocó y continúa después del ⋔, llevando su resultado y lo decidido: la
  * decisión que sigue sugiere la salida coherente (y avisa si se elige otra).
+ * Si deciden las variables, solo se puede seguir por la salida que se cumple.
  * Con variables, al terminar se puede dar otra vuelta que conserva sus valores.
  * Si el diagrama se edita, el recorrido queda desactualizado hasta reiniciarlo.
  */
@@ -155,7 +156,7 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
         <button type="button" onClick={() => store().back()} disabled={!live || top!.history.length < 2} className={`${button} text-ink-600 hover:bg-canvas`} title="Paso anterior">
           <FontAwesomeIcon icon={faBackwardStep} /> Atrás
         </button>
-        <button type="button" onClick={() => next()} disabled={!running && !suggested} className={`${button} bg-brand text-white hover:opacity-90`} title={suggested ? 'Sigue por la salida sugerida' : undefined}>
+        <button type="button" onClick={() => next()} disabled={!running && !suggested} className={`${button} bg-brand text-white hover:opacity-90`} title={suggested ? (suggested.computed ? 'Sigue por la salida que se cumple' : 'Sigue por la salida sugerida') : undefined}>
           <FontAwesomeIcon icon={faForwardStep} /> Siguiente
         </button>
         <button type="button" onClick={untilDecision} disabled={!running} className={`${button} text-ink-600 hover:bg-canvas`} title="Avanza solo hasta la próxima decisión, subproceso o final">
@@ -181,7 +182,7 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
       ) : (
         <p className="shrink-0 border-b border-line px-4 py-2 text-[11px] text-ink-400">
           {round > 1 && <><span className="font-semibold text-accent">Vuelta {round}</span> · </>}
-          <span className="font-medium text-ink-900">{STATUS_TEXT[current.status]}</span> · paso {stepsInRound} · {current.visitedNodeIds.length} nodos recorridos
+          <span className="font-medium text-ink-900">{suggested?.computed ? 'Deciden las variables' : STATUS_TEXT[current.status]}</span> · paso {stepsInRound} · {current.visitedNodeIds.length} nodos recorridos
         </p>
       )}
 
@@ -203,7 +204,7 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
 
         {live && current.choice && (
           <li className="rounded-lg border border-warning/40 bg-warning-soft/40 p-2">
-            <p className="mb-1.5 px-1 text-[11px] font-semibold text-warning">¿Por dónde sigue?</p>
+            <p className="mb-1.5 px-1 text-[11px] font-semibold text-warning">{suggested?.computed ? 'Sigue por la que se cumple' : '¿Por dónde sigue?'}</p>
             <div className="flex flex-col gap-1">
               {current.choice.options.map((option) => {
                 const isSuggested = suggested?.edgeId === option.edgeId;
@@ -217,10 +218,16 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
                   >
                     <span className="min-w-0 flex-1">{option.label}</span>
                     {isSuggested && <span className="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] font-semibold text-success"><FontAwesomeIcon icon={faCircleCheck} /> {suggested?.computed ? 'Se cumple' : 'Coherente'}</span>}
-                    {contradicts && <span className="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] font-semibold text-warning"><FontAwesomeIcon icon={faTriangleExclamation} /> {suggested?.computed ? 'No se cumple' : 'Contradice'}</span>}
+                    {contradicts && <span className="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] font-semibold text-warning"><FontAwesomeIcon icon={faTriangleExclamation} /> Contradice</span>}
                   </button>
                 );
               })}
+              {current.choice.unmet?.map((option) => (
+                <button key={option.edgeId} type="button" disabled className="flex cursor-not-allowed items-start gap-2 rounded-md px-2.5 py-1.5 text-left text-sm text-ink-400">
+                  <span className="min-w-0 flex-1">{option.label}</span>
+                  <span className="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] font-semibold"><FontAwesomeIcon icon={faBan} /> No se cumple</span>
+                </button>
+              ))}
               {suggested && <p className="px-1 pt-0.5 text-[11px] leading-snug text-ink-600">{suggested.reason}</p>}
             </div>
           </li>

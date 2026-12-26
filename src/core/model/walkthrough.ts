@@ -64,7 +64,15 @@ export interface WalkState {
   /** Por nodo que espera a varias entradas: las flechas por las que ya llegó un token. */
   waiting: Record<string, string[]>;
   /** Decisión pendiente: el token detenido y los caminos posibles. */
-  choice: { tokenId: number; nodeId: string; options: WalkOption[]; suggested: WalkSuggestion | null } | null;
+  choice: {
+    tokenId: number;
+    nodeId: string;
+    /** Las salidas que se pueden tomar. */
+    options: WalkOption[];
+    /** Las que las variables descartan: se muestran, pero no se pueden tomar. */
+    unmet?: WalkOption[];
+    suggested: WalkSuggestion | null;
+  } | null;
   /** Subproceso pendiente de decidir (status 'call'). */
   call: WalkCall | null;
   status: WalkStatus;

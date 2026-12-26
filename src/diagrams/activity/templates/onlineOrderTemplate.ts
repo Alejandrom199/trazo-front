@@ -6,9 +6,9 @@ import { createTemplateBuilder } from './templateBuilder';
  * Intermedio: un marco de actividad con tres carriles que muestran quién hace
  * cada paso de un pedido online. El cobro es un subproceso (⋔): su detalle va en
  * otro diagrama; en el proyecto de ejemplo se enlaza con «Procesar pago». La
- * decisión que lo sigue usa su resultado: sus guardas se llaman como los finales
- * del subproceso («pago aprobado», «pago rechazado»). El stock es una variable
- * que baja con cada pedido preparado: con «Otra vuelta» se ve cómo se agota.
+ * decisión que lo sigue usa la variable «pagoAprobado», que cambia según en qué
+ * final termine el subproceso. El stock baja con cada pedido preparado: con
+ * «Otra vuelta» se ve cómo se agota.
  */
 function buildOnlineOrderTemplate() {
   const t = createTemplateBuilder();
@@ -18,6 +18,7 @@ function buildOnlineOrderTemplate() {
   const system = { x: 390 };
   const warehouse = { x: 650 };
   t.variable('stock', 'number', 2);
+  t.variable('pagoAprobado', 'boolean', true);
 
   t.frame('Pedido en línea');
   t.lane('Cliente', 0, laneWidth, laneHeight);
@@ -48,20 +49,25 @@ function buildOnlineOrderTemplate() {
   t.flow(inStock, noStockNotice, 'stock = 0');
   t.flow(noStockNotice, cancelled);
   t.flow(charge, paid);
-  t.flow(paid, pack, 'pago aprobado');
-  t.flow(paid, unpaid, 'pago rechazado');
+  t.flow(paid, pack, 'sí');
+  t.flow(paid, unpaid, 'no');
   t.flow(pack, ship);
   t.flow(ship, receive);
   t.flow(receive, end);
 
   t.changes('stock', [{ when: { on: 'node', nodeId: pack }, then: { do: 'subtract', value: '1' } }]);
+  t.changes('pagoAprobado', [
+    { when: { on: 'outcome', nodeId: charge, outcome: 'pago aprobado' }, then: { do: 'set', value: 'sí' } },
+    { when: { on: 'outcome', nodeId: charge, outcome: 'pago rechazado' }, then: { do: 'set', value: 'no' } },
+  ]);
   t.decide(inStock, 'stock');
+  t.decide(paid, 'pagoAprobado');
 
   return t.build({
     id: 'activity.online-order',
     name: 'Pedido en línea',
     description:
-      'Un pedido recorre tres responsables dentro del marco de la actividad: el cliente compra, el sistema verifica y cobra (un subproceso) y la bodega prepara y despacha. Cada pedido preparado resta 1 al stock: al terminar el recorrido, da otra vuelta hasta agotarlo.',
+      'Un pedido recorre tres responsables dentro del marco de la actividad: el cliente compra, el sistema verifica y cobra (un subproceso) y la bodega prepara y despacha. Cada pedido preparado resta 1 al stock: al terminar el recorrido, da otra vuelta hasta agotarlo. «pagoAprobado» cambia según cómo termine el cobro.',
     difficulty: 'intermedio',
     learningGoals: [A.activityFrame, A.partition, A.action, A.callBehavior, A.decision, A.controlFlow, A.activityFinal],
   });

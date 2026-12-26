@@ -467,3 +467,48 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-26 12:53 | PRO-01.5 | falla | 7083c93+ | Se repitió sin cambios | Error: expect(locator).toHaveCount(expected) failed |
 | 2026-12-26 12:53 | PRO-02.1 | aprobado | 7083c93+ | Primera prueba |  |
 | 2026-12-26 12:57 | PRO-01.5 | aprobado | 7083c93+ | Fallaba desde 7083c93+ |  |
+| 2026-12-26 13:10 | TIP-09 | aprobado | 86b1fea+ | Cambió: src/diagrams/activity | «Inicio de sesión con 3 intentos»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar |
+| 2026-12-26 13:10 | PRO-01 | aprobado | 86b1fea+ | Cambió: src/ui/narration, src/core/model/walkthrough.ts | «Procesar pago» hasta «Recorrido terminado», una máquina de estados que empieza y «Pedido en línea» 3 vueltas: con stock 0 no se puede tomar [stock > 0] |
+| 2026-12-26 13:10 | CEL-03.2 | aprobado | 86b1fea+ | Cambió: src/ui/narration | 390 px en el navegador del PC: la lista, los valores y las dos salidas, la que no se cumple apagada, sin desbordar |
+| 2026-12-26 13:12 | TIP-09.1 | aprobado | 86b1fea+ | Cambió: src/diagrams/activity |  |
+| 2026-12-26 13:12 | PRO-01.4 | aprobado | 86b1fea+ | Cambió: src/ui/narration, src/core/model/walkthrough.ts |  |
+| 2026-12-26 13:12 | PRO-01.1 | aprobado | 86b1fea+ | Cambió: src/ui/narration, src/diagrams/activity/walkthrough.ts |  |
+| 2026-12-26 13:12 | PRO-01.9 | aprobado | 86b1fea+ | Cambió: src/ui/narration, src/diagrams/activity/walkthrough.ts |  |
+| 2026-12-26 13:12 | PRO-01.11 | aprobado | 86b1fea+ | Primera prueba |  |
+| 2026-12-26 13:12 | PRO-01.10 | aprobado | 86b1fea+ | Cambió: src/ui/narration |  |
+| 2026-12-26 13:26 | TIP-09 | aprobado | 86b1fea+ | Cambió: src/diagrams/activity | «Inicio de sesión con 3 intentos», ya con sus dos decisiones por variables: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar |
+| 2026-12-26 13:26 | PRO-01.12 | aprobado | 86b1fea+ | Primera prueba | Guion en Edge sobre 5173: los 9 ejemplos y los 2 del proyecto, tres vueltas cada uno, sin preguntar ni avisos en rojo |
+| 2026-12-26 13:26 | PRO-02 | aprobado | 86b1fea+ | Cambió: src/ui/scenarios | «Procesar pago»: 2 caminos posibles y 1 al dar otra vuelta |
+| 2026-12-26 13:26 | PRY-02 | aprobado | 86b1fea+ | Cambió: src/diagrams/sampleProject.ts | El mapa muestra los 8 diagramas y sus relaciones |
+| 2026-12-26 13:26 | NAV-01 | aprobado | 86b1fea+ | Cambió: src/canvas/DiagramCanvas.tsx | Firefox 152 instalado en Windows, manejado con un guion |
+| 2026-12-26 13:26 | NAV-02.1 | aprobado | 86b1fea+ | Cambió: src/canvas/DiagramCanvas.tsx | WebKit de Playwright en Windows |
+| 2026-12-26 13:43 | TIP-16.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-01.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-02.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-03.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-04.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-05.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-06.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-07.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-08.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-09.1 | aprobado | 86b1fea+ | Cambió: src/diagrams/activity, src/canvas |  |
+| 2026-12-26 13:43 | TIP-10.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-11.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-12.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-13.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-14.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-15.2 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | TIP-17.1 | aprobado | 86b1fea+ | Cambió: src/canvas |  |
+| 2026-12-26 13:43 | ARC-05 | aprobado | 86b1fea+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 13:43 | HER-08 | aprobado | 86b1fea+ | Cambió: src/canvas/drawingActions.ts, src/ui/toolbar/PenOptions.tsx |  |
+| 2026-12-26 13:43 | HER-08.1 | aprobado | 86b1fea+ | Cambió: src/ui/toolbar/PenOptions.tsx |  |
+| 2026-12-26 13:43 | HER-08.3 | aprobado | 86b1fea+ | Primera prueba |  |
+| 2026-12-26 13:43 | HER-08.4 | aprobado | 86b1fea+ | Primera prueba |  |
+| 2026-12-26 13:43 | CEL-02 | aprobado | 86b1fea+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 13:43 | EDI-03 | aprobado | 86b1fea+ | Cambió: src/ui/shortcuts |  |
+| 2026-12-26 13:43 | PRO-01.1 | aprobado | 86b1fea+ | Cambió: lo que debe pasar, src/core/model/variables.ts, src/diagrams/activity/templates/loginAttemptsTemplate.ts |  |
+| 2026-12-26 13:43 | PRO-01.2 | aprobado | 86b1fea+ | Cambió: src/core/model/variables.ts |  |
+| 2026-12-26 13:43 | PRO-01.5 | aprobado | 86b1fea+ | Cambió: src/core/model/variables.ts, src/core/model/variableUses.ts |  |
+| 2026-12-26 13:43 | PRO-01.9 | aprobado | 86b1fea+ | Cambió: src/diagrams/activity/templates/onlineOrderTemplate.ts |  |
+| 2026-12-26 13:43 | PRO-02.1 | aprobado | 86b1fea+ | Cambió: src/ui/scenarios |  |
+| 2026-12-26 13:43 | PRO-01.10 | aprobado | 86b1fea+ | Cambió: lo que debe pasar |  |

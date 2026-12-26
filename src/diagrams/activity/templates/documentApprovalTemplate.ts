@@ -8,6 +8,7 @@ import { createTemplateBuilder } from './templateBuilder';
  */
 function buildDocumentApprovalTemplate() {
   const t = createTemplateBuilder();
+  t.variable('aprobado', 'boolean', false);
   const laneHeight = 950;
   const author = { x: 120 };
   const authorReturn = { x: 320 };
@@ -41,8 +42,8 @@ function buildDocumentApprovalTemplate() {
   t.flow(draft, request);
   t.flow(request, verdictReceived);
   t.flow(verdictReceived, approved);
-  t.flow(approved, publish, 'aprobado');
-  t.flow(approved, fix, 'requiere cambios');
+  t.flow(approved, publish, 'sí');
+  t.flow(approved, fix, 'no');
   t.flow(fix, revise);
   t.flow(publish, end);
 
@@ -50,11 +51,15 @@ function buildDocumentApprovalTemplate() {
   t.flow(review, sendVerdict);
   t.flow(sendVerdict, reviewDone);
 
+  // La primera revisión pide cambios; hechos, el documento se aprueba.
+  t.changes('aprobado', [{ when: { on: 'node', nodeId: fix }, then: { do: 'set', value: 'sí' } }]);
+  t.decide(approved, 'aprobado');
+
   return t.build({
     id: 'activity.document-approval',
     name: 'Aprobación de documento',
     description:
-      'El autor envía su borrador a aprobación con una señal y espera el dictamen; el aprobador reacciona a la solicitud y responde con otra señal.',
+      'El autor envía su borrador a aprobación con una señal y espera el dictamen; el aprobador reacciona a la solicitud y responde con otra señal. La variable «aprobado» empieza en no: tras ajustar el documento, pasa a sí.',
     difficulty: 'avanzado',
     learningGoals: [A.sendSignal, A.acceptEvent, A.objectNode, A.objectFlow, A.merge, A.flowFinal, A.partition, A.activityFrame],
   });
