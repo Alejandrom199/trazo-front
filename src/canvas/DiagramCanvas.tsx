@@ -43,6 +43,7 @@ import { snapToGuides, type Guide } from './alignmentGuides';
 import { useClipboardShortcuts } from './clipboardActions';
 import { useLayerShortcuts } from './layerActions';
 import { LassoLayer } from './LassoLayer';
+import { PenLayer } from './PenLayer';
 import { addLooseEdge, ALIGN_DISTANCE, allowsLooseEnds, connectableAt, looseEndSpot, newEdge } from './looseEndActions';
 import { editEdgeAt } from './editEdgeAt';
 import { LockBadges } from './LockBadges';
@@ -357,8 +358,9 @@ export function DiagramCanvas() {
         ) : (
           <Background variant={BackgroundVariant.Dots} gap={20} size={1.2} color="var(--color-dot)" />
         )}
-        {/* Con Alt presionado el lápiz se aparta para dejar desplazar la vista. */}
+        {/* Con Alt presionado estas capas se apartan para dejar desplazar la vista. */}
         {canvasTool === 'lasso' && !panKeyHeld && module && <LassoLayer module={module} />}
+        {canvasTool === 'pen' && !panKeyHeld && module && <PenLayer module={module} />}
         <AttachmentMarks />
         <GroupMarks />
         <LockBadges />

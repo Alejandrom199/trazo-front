@@ -158,7 +158,7 @@ export function TextInput({
  * gesto (un arrastre, una tecla mantenida) para que entero sea un solo paso de deshacer.
  */
 export function SliderField({
-  property: { label, min, max, defaultValue, unit = '' },
+  property: { label, min, max, defaultValue, unit = '', sliderEnds },
   value,
   onStart,
   onChange,
@@ -209,10 +209,12 @@ export function SliderField({
         onBlur={endGesture}
         className="block w-full accent-[var(--color-accent)]"
       />
-      <div className="flex justify-between text-[11px] text-ink-400" aria-hidden>
-        <span>Más juntas</span>
-        <span>Más separadas</span>
-      </div>
+      {sliderEnds && (
+        <div className="flex justify-between text-[11px] text-ink-400" aria-hidden>
+          <span>{sliderEnds[0]}</span>
+          <span>{sliderEnds[1]}</span>
+        </div>
+      )}
     </div>
   );
 }

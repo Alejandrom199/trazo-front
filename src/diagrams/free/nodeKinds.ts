@@ -4,13 +4,14 @@ import type { EdgeInsets, EdgeKind, NodeKind, PolygonPoints, PropertyDefinition 
 import { letterSpacing } from '@/diagrams/shared/letterSpacing';
 import { NoteShape } from '@/diagrams/shared/NoteShape';
 import { FreeArtifact as F } from './artifactTypes';
+import { DrawingShape } from './nodes/DrawingShape';
 import {
   CloudShape, CubeShape, CylinderShape, DelayShape, DocumentShape, EllipseShape, LineShape, PERSON_HEIGHT, PersonShape, polygonShape, PredefinedProcessShape, RectangleShape, RoundedRectangleShape, WindowShape,
 } from './nodes/FreeShapes';
 import { LooseEndShape } from './nodes/LooseEndShape';
 import { equationShape, textShape } from './nodes/TextShapes';
 import {
-  braceSide, calloutTail, dimensionDirection, equationFontSize, headingFontSize, lineDirection, lineStroke, lineTips, middleAlign, shapeAlign, shapeFill, shapeFontSize, shapeStroke, solidFill, textAlign, textColor,
+  braceSide, calloutTail, dimensionDirection, drawingTip, drawingWidth, equationFontSize, headingFontSize, lineDirection, lineStroke, lineTips, middleAlign, shapeAlign, shapeFill, shapeFontSize, shapeStroke, solidFill, textAlign, textColor,
   textFontSize, topAlign,
 } from './properties';
 
@@ -97,6 +98,9 @@ const paper = (color: string, stroke: string) => {
   return { ...base, ...properties, defaultProps: { ...properties.defaultProps, fill: color, stroke }, richText: { base: {} } } satisfies Partial<NodeKind>;
 };
 
+/** Trazo de muestra para la paleta y Aprender: uno dibujado trae sus propios puntos. */
+const SAMPLE_DRAWING = [[0.03, 0.7], [0.15, 0.2], [0.28, 0.15], [0.36, 0.5], [0.42, 0.85], [0.54, 0.8], [0.62, 0.45], [0.72, 0.15], [0.84, 0.3], [0.97, 0.75]];
+
 /** La flecha llega casi al centro de su punta suelta; el resto de la caja solo sirve para agarrarla. */
 const LOOSE_END_INSET = 0.45;
 
@@ -159,6 +163,20 @@ export const freeNodeKinds: Record<string, NodeKind> = {
     defaultLabel: '1',
     keepAspectRatio: true,
     outline: 'ellipse',
+  },
+  [F.drawing]: {
+    ...base,
+    properties: [drawingTip, lineStroke, drawingWidth],
+    defaultProps: { ...withProperties([drawingTip, lineStroke, drawingWidth]).defaultProps, points: SAMPLE_DRAWING },
+    component: DrawingShape,
+    // Su tamaño real sale de lo dibujado; este solo fija hasta dónde se puede encoger.
+    defaultSize: { width: 8, height: 8 },
+    previewSize: { width: 120, height: 50 },
+    hasLabel: false,
+    connectable: false,
+    gripOnly: true,
+    layer: 'front',
+    drawnByHand: true,
   },
   [F.brace]: brace('brace'),
   [F.bracket]: brace('bracket'),

@@ -14,6 +14,7 @@ import { ShortcutsDialog } from '@/ui/shortcuts/ShortcutsDialog';
 import { ArtifactsToggle, CanvasSelectionToolbar, ZoomControls } from '@/ui/toolbar/CanvasSelectionToolbar';
 import { CanvasViewControl } from '@/ui/toolbar/CanvasViewControl';
 import { AutoLayoutControl } from '@/ui/toolbar/AutoLayoutControl';
+import { PenOptions } from '@/ui/toolbar/PenOptions';
 import { GridControl } from '@/ui/toolbar/GridControl';
 import { LayersControl } from '@/ui/layers/LayersControl';
 import { SubprocessBreadcrumb } from '@/ui/projects/SubprocessBreadcrumb';
@@ -92,8 +93,9 @@ export function AppShell() {
               <div className="absolute top-3 right-3 z-10">
                 <InspectorToggle />
               </div>
-              <div className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex justify-center px-3">
-                <div className="glass-panel pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-1 rounded-xl p-1">
+              <div className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex flex-col items-center gap-2 px-3">
+                <PenOptions />
+                <div className="glass-panel pointer-events-auto relative flex max-w-full flex-wrap items-center justify-center gap-1 rounded-xl p-1">
                   {/* Sin overflow: recortaría los menús «Vista» y «Cuadrícula», que se abren hacia arriba. */}
                   <CanvasSelectionToolbar embedded />
                   <ZoomControls />

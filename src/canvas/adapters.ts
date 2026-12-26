@@ -42,6 +42,12 @@ export const hollowMarkerId = (colorId?: string) => (colorId ? `${HOLLOW_TRIANGL
 
 /** Las flechas van en la capa 0; lo de fondo, justo debajo. */
 const BEHIND_EDGES = -1;
+/** Lo de delante, sobre las figuras de cualquier contenedor; por debajo de la flecha seleccionada (1000 en React Flow). */
+const ABOVE_FIGURES = 500;
+const LAYER_Z_INDEX = { back: BEHIND_EDGES, front: ABOVE_FIGURES };
+
+/** Puesto en el orden de dibujo de lo que va delante, mayor que el de cualquier nivel de anidamiento. */
+const FRONT_ORDER = 1000;
 
 export function toFlowNodes(
   diagram: Diagram,
@@ -59,6 +65,7 @@ export function toFlowNodes(
   // Un texto o ecuación enlazado y encima de su figura es parte de ella: el ratón y el recuadro
   // de selección lo atraviesan. Elegido desde Propiedades o Capas se comporta como cualquier nodo.
   const isMerged = (node: DiagramNode) => !selected.has(node.id) && mergedHost(module, diagram, node) !== null;
+  const layerOf = (node: DiagramNode) => module.nodeKinds[node.artifactType]?.layer;
   return [...diagram.nodes]
     .sort((a, b) => drawOrder(a, module, diagram) - drawOrder(b, module, diagram))
     .map((node) => ({
@@ -81,7 +88,7 @@ export function toFlowNodes(
       measured: { width: node.size.width, height: node.size.height },
       parentId: node.parentId ?? undefined,
       // React Flow dibuja las flechas antes que las figuras: sin esto, un área de color las taparía.
-      ...(module.nodeKinds[node.artifactType]?.layer === 'back' ? { zIndex: BEHIND_EDGES } : {}),
+      ...(layerOf(node) ? { zIndex: LAYER_Z_INDEX[layerOf(node)!] } : {}),
       selected: selected.has(node.id),
       ...(isMerged(node) ? { selectable: false } : {}),
       connectable: module.nodeKinds[node.artifactType]?.connectable ?? false,
@@ -95,10 +102,12 @@ export function toFlowNodes(
 /**
  * React Flow exige que un padre aparezca antes que sus hijos, y lo que va antes
  * se dibuja debajo. Por nivel de anidamiento (los de fuera primero) y, dentro de
- * cada nivel: capa de fondo (marcos) → contenedores → el resto.
+ * cada nivel: capa de fondo (marcos) → contenedores → el resto. Lo de delante (trazos
+ * a mano) va al final de todos los niveles; no es padre de nadie.
  */
 export function drawOrder(node: DiagramNode, module: DiagramModule, diagram?: Diagram): number {
   const kind = module.nodeKinds[node.artifactType];
+  if (kind?.layer === 'front') return FRONT_ORDER;
   const layer = kind?.layer === 'back' ? 0 : kind?.isContainer ? 1 : 2;
   const depth = diagram ? depthOf(diagram, node) : node.parentId ? 1 : 0;
   return depth * 3 + layer;

@@ -16,6 +16,7 @@ export * from './color';
 export * from './palette';
 export * from './richText';
 export * from './looseEnds';
+export * from './drawing';
 export * from './arrange';
 export * from './autoLayout';
 export * from './diagramDiff';

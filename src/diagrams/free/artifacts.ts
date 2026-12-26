@@ -81,6 +81,7 @@ export const freeArtifacts: ArtifactDefinition[] = [
   annotation(F.brace, 'Llave', 'Una llave que abarca lo que tiene a un lado.', 'Agrupar varios elementos bajo una misma explicación.', 'Costos fijos'),
   annotation(F.bracket, 'Corchete', 'Un corchete que abarca lo que tiene a un lado.', 'Delimitar un tramo del dibujo.', 'Fase 1'),
   annotation(F.dimension, 'Cota', 'Una medida entre dos topes, con su valor en medio.', 'Acotar un largo, un plazo o una distancia.', '12 cm'),
+  annotation(F.drawing, 'Trazo a mano', 'Una línea dibujada con la pluma o el marcador (tecla P).', 'Encerrar, subrayar o bocetar algo a mano alzada.', 'Un círculo alrededor del error'),
   ...grouped('Señales', [
     annotation(F.checkSignal, 'Correcto', 'Un visto bueno en un círculo verde.', 'Marcar lo que está bien o terminado.', 'Aprobado'),
     annotation(F.crossSignal, 'Incorrecto', 'Una equis en un círculo rojo.', 'Marcar un error o algo descartado.', 'Descartado'),
