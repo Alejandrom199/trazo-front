@@ -12,6 +12,7 @@ import { UseCaseSheetField } from '@/ui/usecase/UseCaseSheetField';
 import { AssignmentsField, GuardReadingNote } from '@/ui/variables/VariableFields';
 import { usesVariables } from '@/ui/variables/variablesAccess';
 import { AttachmentField } from './AttachmentField';
+import { ComputedFacts } from './ComputedFacts';
 import { EdgeColorField } from './ColorSwatches';
 import { EdgeLabelField } from './EdgeLabelField';
 import { FrameLanes } from './FrameLanes';
@@ -42,6 +43,10 @@ export function NodeProperties({ node, diagram, module }: { node: DiagramNode; d
         <LabelField node={node} kind={kind} />
       )}
 
+      <ComputedFacts detail={module.describeNodes?.(diagram).get(node.id)} />
+
+      {kind?.propertiesFirst && <PropertyFields nodes={[node]} properties={kind.properties} module={module} />}
+
       {kind?.assignsVariables && usesVariables(module) && <AssignmentsField node={node} diagram={diagram} />}
 
       <AttachmentField node={node} diagram={diagram} module={module} />
@@ -62,7 +67,7 @@ export function NodeProperties({ node, diagram, module }: { node: DiagramNode; d
         </Field>
       )}
 
-      {kind && <PropertyFields nodes={[node]} properties={kind.properties} module={module} />}
+      {kind && !kind.propertiesFirst && <PropertyFields nodes={[node]} properties={kind.properties} module={module} />}
 
       {kind?.diagramLink && <DiagramLinkField node={node} link={kind.diagramLink} />}
 

@@ -42,7 +42,7 @@ export function choiceText(diagram: Diagram, choice: WalkChoice): { question: st
   if ('edgeId' in choice) {
     const edge = diagram.edges.find((candidate) => candidate.id === choice.edgeId);
     const target = diagram.nodes.find((candidate) => candidate.id === edge?.targetId);
-    return { question: nodeName(node, 'Decisión'), answer: edge?.guard?.trim() || edge?.label.trim() || `hacia ${nodeName(target, 'el siguiente paso')}` };
+    return { question: nodeName(node, 'Decisión'), answer: edge?.guard?.trim() || edge?.label.trim() || (!edge && choice.label) || `hacia ${nodeName(target, 'el siguiente paso')}` };
   }
   return { question: nodeName(node, 'Subproceso'), answer: choice.outcome ?? 'sin entrar' };
 }

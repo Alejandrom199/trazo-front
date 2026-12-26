@@ -27,7 +27,7 @@ function blankGroups(modules: DiagramModule[]) {
   return [...groups.filter((group) => group.family === 'free'), ...groups.filter((group) => group.family !== 'free')];
 }
 
-const FAMILY_SHORT: Record<UmlFamily, string> = { structure: 'Estructura', behavior: 'Comportamiento', data: 'Datos', free: 'Libre' };
+const FAMILY_SHORT: Record<UmlFamily, string> = { structure: 'Estructura', behavior: 'Comportamiento', data: 'Datos', ai: 'Inteligencia artificial', free: 'Libre' };
 
 const DIFFICULTY_STYLE: Record<Difficulty, string> = {
   básico: 'bg-success-soft text-success',

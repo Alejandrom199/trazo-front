@@ -6,11 +6,12 @@ import type { DiagramType } from './diagram';
  * clasificación: Aprender y «Nuevo diagrama» agrupan con ella. Los que ya tienen
  * módulo en Trazo llevan su `diagramType`.
  *
- * Trazo también ofrece diagramas que NO son UML: el MER (familia `data`) y el
- * diagrama libre (familia `free`). Van aparte para no presentarlos como parte del estándar.
+ * Trazo también ofrece diagramas que NO son UML: el MER (familia `data`), la red
+ * neuronal (familia `ai`) y el diagrama libre (familia `free`). Van aparte para no
+ * presentarlos como parte del estándar.
  */
 
-export type UmlFamily = 'structure' | 'behavior' | 'data' | 'free';
+export type UmlFamily = 'structure' | 'behavior' | 'data' | 'ai' | 'free';
 
 export interface UmlDiagramKind {
   name: string;
@@ -25,6 +26,7 @@ export const UML_FAMILIES: Record<UmlFamily, { name: string; question: string }>
   structure: { name: 'Diagramas de estructura', question: '¿De qué está hecho el sistema? Lo estático: piezas y relaciones.' },
   behavior: { name: 'Diagramas de comportamiento', question: '¿Qué hace el sistema y cómo cambia? Lo dinámico: flujos, estados y mensajes.' },
   data: { name: 'Modelado de datos (no UML)', question: '¿Cómo se guardan los datos? Entidades, atributos y relaciones de la base de datos.' },
+  ai: { name: 'Inteligencia artificial (no UML)', question: '¿Cómo aprende un modelo? Las capas de una red, qué le hacen al dato y cómo se corrige con el error.' },
   free: { name: 'Lienzo libre (no UML)', question: '¿Lo que quieres dibujar no encaja en un solo diagrama? Formas, texto, ecuaciones y piezas de todos los demás.' },
 };
 
@@ -35,6 +37,7 @@ const structure = (name: string, summary: string, diagramType?: DiagramType): Um
 const behavior = (name: string, summary: string, diagramType?: DiagramType): UmlDiagramKind => ({ name, family: 'behavior', interaction: false, summary, diagramType });
 const interaction = (name: string, summary: string, diagramType?: DiagramType): UmlDiagramKind => ({ name, family: 'behavior', interaction: true, summary, diagramType });
 const dataModel = (name: string, summary: string, diagramType?: DiagramType): UmlDiagramKind => ({ name, family: 'data', interaction: false, summary, diagramType });
+const aiModel = (name: string, summary: string, diagramType?: DiagramType): UmlDiagramKind => ({ name, family: 'ai', interaction: false, summary, diagramType });
 const freeform = (name: string, summary: string, diagramType?: DiagramType): UmlDiagramKind => ({ name, family: 'free', interaction: false, summary, diagramType });
 
 /** En el orden en que se presentan: estructura, comportamiento y, dentro de este, interacción. */
@@ -54,6 +57,7 @@ export const UML_DIAGRAMS: UmlDiagramKind[] = [
   interaction('Descripción general de la interacción', 'Un flujo de actividades cuyos pasos son interacciones.', 'interactionOverview'),
   interaction('Tiempos', 'Cómo cambian los estados a lo largo de un eje de tiempo exacto.', 'timing'),
   dataModel('Entidad-relación (MER)', 'Entidades, sus atributos y cómo se relacionan: el diseño de la base de datos.', 'er'),
+  aiModel('Red neuronal (deep learning)', 'Las capas de una red, la forma del dato al pasar por cada una y lo que aprende.', 'neural'),
   freeform('Diagrama libre', 'Formas, texto, ecuaciones y herramientas de cualquier otro diagrama, sin reglas.', 'free'),
 ];
 

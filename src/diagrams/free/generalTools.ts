@@ -38,6 +38,7 @@ export function withGeneralTools(module: DiagramModule): DiagramModule {
       (isGeneralType(edgeType) ? undefined : module.initialEdge?.(withoutGeneralElements(diagram), edgeType, sourceId, targetId)) ?? { label: '', props: {} },
     rules: module.rules.map((rule) => ({ ...rule, check: (diagram) => rule.check(withoutGeneralElements(diagram)) })),
     narrate: (diagram) => module.narrate(withoutGeneralElements(diagram)),
+    ...(module.describeNodes ? { describeNodes: (diagram: Diagram) => module.describeNodes!(withoutGeneralElements(diagram)) } : {}),
     ...(module.walkthrough ? { walkthrough: overOwnElements(module.walkthrough) } : {}),
     borrowedTools: [GENERAL_GROUP],
     quickTools: FREE_QUICK_TOOLS,
@@ -68,13 +69,14 @@ function generalConnection(module: DiagramModule, diagram: Diagram, sourceId: st
   return { allowed: true, edgeType: touchesNote ? F.dashedLine : F.arrow };
 }
 
-function overOwnElements({ start, step, resumeCall, outcomes, situation, ...notes }: WalkthroughEngine): WalkthroughEngine {
+function overOwnElements({ start, step, resumeCall, outcomes, situation, readings, ...notes }: WalkthroughEngine): WalkthroughEngine {
   return {
     ...notes,
     start: (diagram, facts) => start(withoutGeneralElements(diagram), facts),
     step: (diagram, state, chosenEdgeId) => step(withoutGeneralElements(diagram), state, chosenEdgeId),
     ...(resumeCall ? { resumeCall: (diagram, state, how, result) => resumeCall(withoutGeneralElements(diagram), state, how, result) } : {}),
     ...(situation ? { situation: (diagram, state) => situation(withoutGeneralElements(diagram), state) } : {}),
+    ...(readings ? { readings: (diagram, state) => readings(withoutGeneralElements(diagram), state) } : {}),
     ...(outcomes ? { outcomes: (diagram) => outcomes(withoutGeneralElements(diagram)) } : {}),
   };
 }

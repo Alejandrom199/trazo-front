@@ -14,6 +14,7 @@ import { communicationModule } from './communication';
 import { interactionOverviewModule } from './interactionOverview';
 import { timingModule } from './timing';
 import { erModule } from './er';
+import { neuralModule } from './neural';
 import { createFreeModule } from './free';
 import { withGeneralTools } from './free/generalTools';
 
@@ -34,6 +35,7 @@ const NOTATIONS: readonly DiagramModule[] = [
   interactionOverviewModule,
   timingModule,
   erModule,
+  neuralModule,
 ];
 
 /**

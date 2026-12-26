@@ -1,7 +1,7 @@
 import { faArrowTurnUp, faBackwardStep, faChevronRight, faCircleCheck, faForwardFast, faForwardStep, faListCheck, faRightToBracket, faRotateLeft, faRoute, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useRef } from 'react';
-import { nodeName, type Diagram, type WalkEntry, type WalkFact, type WalkState, type WalkthroughEngine } from '@/core/model';
+import { nodeName, type Diagram, type WalkEntry, type WalkFact, type WalkReading, type WalkState, type WalkthroughEngine } from '@/core/model';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { diagramRegistry } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
@@ -10,6 +10,7 @@ import { createFromLinkedTemplate, findTemplate } from '@/ui/projects/diagramLin
 import { openSavedDiagram } from '@/ui/projects/projectActions';
 import { SaveWalkAsTestCase } from '@/ui/scenarios/ScenariosView';
 import { VariableValuesPanel } from '@/ui/variables/VariableValuesPanel';
+import { ValueRows } from './ValueRows';
 import { useWalkthroughStore, type WalkFrame } from './walkthroughStore';
 
 export const WALK_PREFIX = 'walk:';
@@ -128,7 +129,7 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
       <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
         <span className="flex size-10 items-center justify-center rounded-full bg-accent-soft text-accent"><FontAwesomeIcon icon={faRoute} /></span>
         <p className="max-w-64 text-sm leading-relaxed text-ink-600">
-          Ejecuta el proceso como lo haría UML: paso a paso, eligiendo en cada decisión y entrando, si quieres, en sus subprocesos. Descubre caminos sin salida, esperas que nunca se cumplen y ramas que no se usan.
+          {engine.intro ?? 'Ejecuta el proceso como lo haría UML: paso a paso, eligiendo en cada decisión y entrando, si quieres, en sus subprocesos. Descubre caminos sin salida, esperas que nunca se cumplen y ramas que no se usan.'}
         </p>
         <button type="button" onClick={restart} className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90">Empezar recorrido</button>
       </div>
@@ -180,6 +181,8 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
       )}
 
       {live && diagram.variables.length > 0 && <VariableValuesPanel variables={diagram.variables} values={current.variables} previous={(top!.history.at(-2) ?? current).variables} />}
+
+      {live && engine.readings && <WalkReadings readings={engine.readings(diagram, current)} previous={engine.readings(diagram, top!.history.at(-2) ?? current)} />}
 
       {current.facts.length > 0 && <DecidedFacts facts={current.facts} />}
 
@@ -253,6 +256,15 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
         )}
       </ol>
     </div>
+  );
+}
+
+/** Datos del paso actual; destaca los que cambiaron desde el anterior. */
+function WalkReadings({ readings, previous }: { readings: WalkReading[]; previous: WalkReading[] }) {
+  return (
+    <section aria-label="Datos del paso" className="shrink-0 border-b border-line px-4 py-2">
+      <ValueRows rows={readings.map(({ name, value }) => ({ name, value, before: previous.find((item) => item.name === name)?.value }))} />
+    </section>
   );
 }
 

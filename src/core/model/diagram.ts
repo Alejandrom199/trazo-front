@@ -22,6 +22,7 @@ export type DiagramType =
   | 'interactionOverview'
   | 'timing'
   | 'er'
+  | 'neural'
   | 'free';
 
 /**

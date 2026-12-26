@@ -69,6 +69,7 @@ test('construir a mano: Comunicación', ({ page }) => buildPair(page, 'Comunicac
 test('construir a mano: Descripción general de la interacción', ({ page }) => buildPair(page, 'Descripción general de la interacción', ['Control', 'Inicio'], ['Fragmentos', 'Uso de interacción'], 'Flujo de interacción'));
 test('construir a mano: Tiempos', ({ page }) => buildPair(page, 'Tiempos', ['Estados', 'Invariante de estado'], ['Estados', 'Invariante de estado'], 'Evento temporal'));
 test('construir a mano: Diagrama entidad-relación (MER)', ({ page }) => buildPair(page, 'Diagrama entidad-relación (MER)', ['Entidades', 'Entidad'], ['Relaciones', 'Relación'], 'Participación'));
+test('construir a mano: Red neuronal (deep learning)', ({ page }) => buildPair(page, 'Red neuronal (deep learning)', ['Entrada y salida', 'Entrada'], ['Capas de la red', 'Capa densa'], 'Flujo de datos'));
 
 test('un modelo de clases hecho a mano exporta sus puntas huecas', async ({ page }) => {
   await (await openGallery(page)).getByRole('button', { name: 'Clases', exact: true }).click();

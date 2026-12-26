@@ -4,7 +4,7 @@
   <img src="docs/calcomanias/portada.svg" alt="El icono de Trazo entre figuras unidas con flechas" width="560" />
 </p>
 
-Trazo es un editor de diagramas que corre en el navegador. Sirve para hacer UML, modelos entidad-relación y dibujos libres con formas, texto y ecuaciones. No pide cuenta y no tiene servidor: lo que dibujas se queda en tu equipo.
+Trazo es un editor de diagramas que corre en el navegador. Sirve para hacer UML, modelos entidad-relación, redes neuronales y dibujos libres con formas, texto y ecuaciones. No pide cuenta y no tiene servidor: lo que dibujas se queda en tu equipo.
 
 Puedes usarlo en **[trazo-diagram.netlify.app](https://trazo-diagram.netlify.app/)**.
 
@@ -68,8 +68,19 @@ Estos son los tipos que hay:
 - UML de estructura: clases, componentes, despliegue, objetos, paquetes, estructura compuesta y perfiles
 - UML de comportamiento: casos de uso, actividades, máquina de estados, secuencia, comunicación, descripción general de la interacción y tiempos
 - Entidad-relación (MER)
+- Red neuronal (deep learning)
 
 ![Galería de tipos de diagrama](docs/capturas/galeria.png)
+
+### <img src="docs/calcomanias/red-neuronal.svg" alt="" width="44" align="absmiddle" /> Redes neuronales
+
+Se arma la red capa por capa: densas, convoluciones, LSTM, atención, atajos y demás. Trazo calcula la forma del dato que sale de cada capa y cuántos parámetros aprende, y avisa si dos capas no encajan.
+
+El recorrido sigue el dato de la entrada a la salida. Si la red tiene pérdida, también se puede entrenar: se ve el error, el camino de vuelta y la corrección de los pesos. Muestra formas y parámetros, no valores: no entrena de verdad.
+
+![Recorrido del entrenamiento de una red que clasifica imágenes](docs/capturas/red-neuronal-recorrido.png)
+
+Trae ocho ejemplos, de reconocer dígitos a un bloque de Transformer.
 
 ### <img src="docs/calcomanias/libre.svg" alt="" width="44" align="absmiddle" /> Diagrama libre
 

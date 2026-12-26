@@ -86,7 +86,7 @@ export function ArtifactNodeView({ id, data, selected }: NodeProps<ArtifactFlowN
         />
       )}
       <div className="trazo-node-body size-full" onDoubleClick={editText}>
-        <Shape node={node} selected={selected} editing={isEditing} label={label} joints={data.joints} />
+        <Shape node={node} selected={selected} editing={isEditing} label={label} joints={data.joints} detail={data.detail} />
       </div>
       {kind.connectable &&
         SIDES.map((side) => <Handle key={side} id={side} type="source" position={side} className="trazo-handle" style={onFigure(side, kind.outline)} />)}

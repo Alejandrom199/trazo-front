@@ -38,6 +38,8 @@ export const PHASE_OF: Record<DiagramType, MapPhaseId> = {
   package: 'architecture',
   composite: 'architecture',
   profile: 'architecture',
+  // El modelo de IA es una pieza más del sistema.
+  neural: 'architecture',
   deployment: 'deployment',
   // Un boceto libre no pertenece a una fase concreta: se muestra al principio, con las ideas iniciales.
   free: 'scope',

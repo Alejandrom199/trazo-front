@@ -22,6 +22,10 @@ export type ArtifactCategory =
   | 'entidad'
   | 'atributo'
   | 'relación de datos'
+  | 'extremo de la red'
+  | 'capa'
+  | 'ajuste de la red'
+  | 'unión de ramas'
   | 'forma'
   | 'texto'
   | 'ecuación';
@@ -49,6 +53,10 @@ export const ARTIFACT_CATEGORIES: readonly { category: ArtifactCategory; title: 
   { category: 'entidad', title: 'Entidades', shortTitle: 'Entidades' },
   { category: 'atributo', title: 'Atributos', shortTitle: 'Atributos' },
   { category: 'relación de datos', title: 'Relaciones', shortTitle: 'Relaciones' },
+  { category: 'extremo de la red', title: 'Entrada, salida y pérdida', shortTitle: 'Entrada y salida' },
+  { category: 'capa', title: 'Capas', shortTitle: 'Capas de la red' },
+  { category: 'ajuste de la red', title: 'Activación y regularización', shortTitle: 'Activación' },
+  { category: 'unión de ramas', title: 'Unión de ramas', shortTitle: 'Uniones' },
   { category: 'nodo de control', title: 'Nodos de control', shortTitle: 'Control' },
   { category: 'nodo ejecutable', title: 'Acciones', shortTitle: 'Acciones' },
   { category: 'nodo de objeto', title: 'Objetos', shortTitle: 'Objetos' },

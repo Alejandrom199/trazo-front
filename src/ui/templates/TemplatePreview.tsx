@@ -34,6 +34,7 @@ export function TemplatePreview({ diagram, module, width, height }: TemplatePrev
   const offsetX = (width - contentWidth * scale) / 2;
   const offsetY = (height - contentHeight * scale) / 2;
 
+  const details = module.describeNodes?.(diagram);
   // Mismo orden de dibujo que el lienzo.
   const nodes = [...diagram.nodes].sort((a, b) => drawOrder(a, module, diagram) - drawOrder(b, module, diagram));
 
@@ -50,7 +51,7 @@ export function TemplatePreview({ diagram, module, width, height }: TemplatePrev
           const Shape = kind.component;
           return (
             <div key={node.id} className="absolute" style={{ left: rect.x, top: rect.y, width: rect.width, height: rect.height }}>
-              <Shape node={node} selected={false} label={kind.hasLabel ? <NodeLabel node={node} kind={kind} /> : null} />
+              <Shape node={node} selected={false} label={kind.hasLabel ? <NodeLabel node={node} kind={kind} /> : null} detail={details?.get(node.id)} />
             </div>
           );
         })}
