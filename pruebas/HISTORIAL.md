@@ -206,3 +206,54 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-25 16:46 | TIP-16 | aprobado | c6d5a7f+ | Cambió: src/diagrams/free | Con el ejemplo «Red neuronal»: sin avisos, narración, PlantUML, Mermaid, JSON, PNG, SVG y recarga. |
 | 2026-12-25 16:46 | TIP-16.2 | aprobado | c6d5a7f+ | Cambió: src/diagrams/free/motorControlTemplate.ts | Claro y oscuro, sin avisos, PNG y SVG. |
 | 2026-12-25 16:46 | TIP-16.3 | aprobado | c6d5a7f+ | Primera prueba | Claro y oscuro, sin avisos, PNG y SVG. Las cuentas cuadran: z = 0,7 y a = 0,67. |
+| 2026-12-26 01:54 | TIP-16.1 | aprobado | e49b895+ | Cambió: src/diagrams/free, src/canvas |  |
+| 2026-12-26 01:54 | TIP-01.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-02.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-03.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-04.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-05.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-06.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-07.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-08.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-09.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-10.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-11.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-12.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-13.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-14.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | TIP-15.2 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:54 | ARC-05 | aprobado | e49b895+ | Cambió: src/canvas/adapters.ts, src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 01:54 | FLE-07 | aprobado | e49b895+ | Cambió: src/canvas/adapters.ts, src/diagrams/free/nodeKinds.ts |  |
+| 2026-12-26 01:54 | HER-08 | aprobado | e49b895+ | Primera prueba |  |
+| 2026-12-26 01:54 | HER-08.1 | aprobado | e49b895+ | Primera prueba |  |
+| 2026-12-26 01:59 | TIP-16.1 | aprobado | e49b895+ | Cambió: src/diagrams/free, src/canvas |  |
+| 2026-12-26 01:59 | TIP-01.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-02.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-03.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-04.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-05.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-06.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-07.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-08.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-09.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-10.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-11.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-12.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-13.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-14.1 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | TIP-15.2 | aprobado | e49b895+ | Cambió: src/canvas |  |
+| 2026-12-26 01:59 | ARC-05 | aprobado | e49b895+ | Cambió: src/canvas/adapters.ts, src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 01:59 | FLE-07 | aprobado | e49b895+ | Cambió: src/canvas/adapters.ts, src/diagrams/free/nodeKinds.ts |  |
+| 2026-12-26 01:59 | HER-08 | aprobado | e49b895+ | Primera prueba |  |
+| 2026-12-26 01:59 | HER-08.1 | aprobado | e49b895+ | Primera prueba |  |
+| 2026-12-26 01:59 | SIN-02 | aprobado | e49b895+ | Cambió: src/ui/layout/AppShell.tsx |  |
+| 2026-12-26 01:59 | CEL-02 | aprobado | e49b895+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 01:59 | EDI-01 | aprobado | e49b895+ | Cambió: src/canvas/placeArtifact.ts |  |
+| 2026-12-26 01:59 | EDI-03 | aprobado | e49b895+ | Cambió: src/ui/shortcuts |  |
+| 2026-12-26 01:59 | PRY-01 | aprobado | e49b895+ | Cambió: src/ui/layout/AppShell.tsx |  |
+| 2026-12-26 01:59 | EDI-06 | aprobado | e49b895+ | Cambió: src/diagrams/free |  |
+| 2026-12-26 01:59 | TXT-04 | aprobado | e49b895+ | Cambió: src/diagrams/shared/letterSpacing.ts |  |
+| 2026-12-26 02:00 | TIP-16.2 | aprobado | e49b895+ | Cambió: src/diagrams/free/nodes, src/canvas/adapters.ts | Claro y oscuro, sin avisos, PNG y SVG, tras agregar la pluma. |
+| 2026-12-26 02:00 | TIP-16.3 | aprobado | e49b895+ | Cambió: src/diagrams/free/nodes, src/canvas/adapters.ts | Claro y oscuro, sin avisos, PNG y SVG, tras agregar la pluma. |
+| 2026-12-26 02:00 | HER-06.2 | aprobado | e49b895 | Cambió: lo que debe pasar | Edge emulando un Pixel 7 a 412 px, con el botón ya llamado Lazo. |
+| 2026-12-26 02:00 | CEL-03 | aprobado | e49b895+ | Cambió: src/canvas/placeArtifact.ts, src/ui/layout/AppShell.tsx | Edge emulando un Pixel 7 a 390 px. |

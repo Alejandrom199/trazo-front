@@ -67,6 +67,8 @@ export interface NumberPropertyDefinition {
   unit?: string;
   /** Se ajusta con una barra, viendo el resultado mientras se arrastra. */
   slider?: boolean;
+  /** Qué significa cada extremo de la barra. */
+  sliderEnds?: readonly [min: string, max: string];
 }
 
 export interface TextPropertyDefinition {
@@ -150,8 +152,10 @@ export interface NodeKind {
    * pasar el ratón (como un contenedor). Para marcos que encierran flechas.
    */
   gripOnly?: boolean;
-  /** 'back': se dibuja detrás de todo lo demás (p. ej. un fragmento combinado). */
-  layer?: 'back';
+  /** 'back': se dibuja detrás de todo lo demás (p. ej. un fragmento combinado); 'front': delante (p. ej. un trazo a mano). */
+  layer?: 'back' | 'front';
+  /** Nace dibujándolo con la pluma, no colocándolo: elegirlo en la paleta toma esa herramienta. */
+  drawnByHand?: boolean;
   /** Al soltarlo dentro de un contenedor, se centra en él horizontalmente. */
   centerInContainer?: boolean;
   /**

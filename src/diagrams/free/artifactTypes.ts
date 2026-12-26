@@ -1,3 +1,5 @@
+import { DRAWING_TYPE } from '@/core/model';
+
 /** Claves del catálogo propio del diagrama libre. Llevan prefijo para no chocar con las que toma de otros diagramas. */
 export const FreeArtifact = {
   rectangle: 'free.rectangle',
@@ -33,6 +35,7 @@ export const FreeArtifact = {
   stickyNote: 'free.stickyNote',
   highlight: 'free.highlight',
   marker: 'free.marker',
+  drawing: DRAWING_TYPE,
   dimension: 'free.dimension',
   brace: 'free.brace',
   bracket: 'free.bracket',

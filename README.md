@@ -131,7 +131,7 @@ Guarda versiones de un diagrama y las compara. Exporta a PNG, SVG, PlantUML, Mer
     <td align="center" valign="top" width="33%">
       <img src="docs/calcomanias/app/seleccion.svg" alt="" width="84" /><br />
       <b>Selección</b><br />
-      Puntero, mano y un lápiz para encerrar varias figuras. Luego se alinean, copian o bloquean juntas. Las flechas también llevan candado, y entonces su texto no se mueve. También se agrupan con un nombre, y cada grupo tiene un código corto para encontrarlo.
+      Puntero, mano y un lazo para encerrar varias figuras. Con la pluma y el marcador se dibuja a mano alzada sobre el diagrama. Luego se alinean, copian o bloquean juntas. Las flechas también llevan candado, y entonces su texto no se mueve. También se agrupan con un nombre, y cada grupo tiene un código corto para encontrarlo.
     </td>
     <td align="center" valign="top" width="33%">
       <img src="docs/calcomanias/app/capas.svg" alt="" width="84" /><br />

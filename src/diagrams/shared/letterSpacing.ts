@@ -4,7 +4,7 @@ import { readNumberProperty, type NumberPropertyDefinition } from '@/core/regist
 
 /** Espacio entre las letras de un texto o ecuación, en % del tamaño de letra: al agrandarla se mantiene la proporción. */
 export const letterSpacing: NumberPropertyDefinition = {
-  kind: 'number', key: 'letterSpacing', label: 'Espaciado entre letras', min: -10, max: 100, defaultValue: 0, unit: '%', slider: true,
+  kind: 'number', key: 'letterSpacing', label: 'Espaciado entre letras', min: -10, max: 100, defaultValue: 0, unit: '%', slider: true, sliderEnds: ['Más juntas', 'Más separadas'],
 };
 
 /** Un nodo o una flecha: los dos lo guardan en sus propiedades. */

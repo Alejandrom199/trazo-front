@@ -5,6 +5,7 @@ import { attachNodes, attachTarget, createNode, isMagnetic, type DiagramModule }
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { useUiStore } from '@/ui/uiStore';
 import { adoptLanes, containersFor, magneticContainers, repackLaneFrames } from './laneFrames';
+import { useCanvasInteractionStore } from './canvasInteractionStore';
 import { useActiveModule } from './useActiveModule';
 
 const store = () => useDiagramStore.getState();
@@ -19,11 +20,16 @@ const STACK_OFFSET = 24;
  * se pone en la fila de los demás que lo hacen. Lo deja seleccionado y, si tiene
  * texto, listo para escribirlo. Con `attach` (soltarlo desde la paleta), un texto que
  * cae encima de una figura queda enlazado a ella; devuelve esa figura, o null.
+ * Lo que se dibuja a mano no se coloca: se toma la pluma.
  */
 export function placeArtifact(module: DiagramModule, artifactType: string, point: Position, { attach = false } = {}): DiagramNode | null {
   const diagram = store().diagram;
   const kind = module.nodeKinds[artifactType];
   if (!diagram || !kind) return null;
+  if (kind.drawnByHand) {
+    useCanvasInteractionStore.getState().setTool('pen');
+    return null;
+  }
 
   const row = kind.dragAxis === 'x' ? rowOf(module, diagram.nodes) : null;
   const centered = { x: point.x - kind.defaultSize.width / 2, y: row ?? point.y - kind.defaultSize.height / 2 };
