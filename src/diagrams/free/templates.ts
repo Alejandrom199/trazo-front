@@ -54,11 +54,18 @@ function orderFlow(tools: FreeTools): Template {
   return build({ id: 'free.order-flow', name: 'Diagrama de flujo de un pedido', description: 'Los símbolos clásicos de un diagrama de flujo: entrada, decisión, espera, proceso y documento.', difficulty: 'básico', learningGoals: [F.manualInput, F.diamond, F.delay, F.predefinedProcess, F.document] });
 }
 
+/** Un óvalo hecho a mano donde debería estar el botón: no cierra justo donde empezó. */
+const BUTTON_CIRCLE: [number, number][] = [
+  [118, 262], [138, 255], [163, 254], [188, 258], [203, 267], [204, 278], [188, 287], [162, 291], [134, 290], [109, 284], [97, 274], [102, 264], [122, 257], [146, 252],
+];
+
 function annotatedScreen(tools: FreeTools): Template {
-  const { node, rich, build } = createBuilder(tools);
+  const { node, rich, draw, build } = createBuilder(tools);
   node(F.heading, 'Revisión de la pantalla de pago', { x: 0, y: 0 }, { size: { width: 470, height: 50 } });
   node(F.highlight, 'Cambia en esta versión', { x: 0, y: 90 }, { size: { width: 300, height: 290 } });
   node(F.window, 'Total: $ 120', { x: 30, y: 125 }, { size: { width: 240, height: 180 } });
+  draw([[106, 214], [128, 211], [152, 213], [176, 210], [192, 212]], { tip: 'marker', stroke: 'yellow', strokeWidth: 20 });
+  draw(BUTTON_CIRCLE, { tip: 'pen', stroke: 'red', strokeWidth: 3 });
   node(F.marker, '1', { x: 135, y: 335 });
   rich(F.callout, [{ text: 'El botón ' }, { text: 'no se ve', bold: true }, { text: ' en el móvil' }], { x: 340, y: 90 }, { width: 210, height: 90 });
   node(F.brace, '', { x: 320, y: 220 }, { size: { width: 24, height: 150 } });
@@ -66,7 +73,7 @@ function annotatedScreen(tools: FreeTools): Template {
   node(F.stickyNote, 'Preguntar a ventas por los descuentos', { x: 640, y: 90 });
   node(F.checkSignal, '', { x: 640, y: 259 });
   node(F.text, 'Colores aprobados', { x: 705, y: 259 }, { size: { width: 160, height: 32 } });
-  return build({ id: 'free.annotated-screen', name: 'Pantalla comentada', description: 'Globos, notas, números y señales para revisar un diseño, con una fórmula dentro del texto.', difficulty: 'básico', learningGoals: [F.highlight, F.window, F.marker, F.callout, F.brace, F.stickyNote, F.checkSignal] });
+  return build({ id: 'free.annotated-screen', name: 'Pantalla comentada', description: 'Globos, notas, números y señales para revisar un diseño, con trazos de pluma y marcador y una fórmula dentro del texto.', difficulty: 'básico', learningGoals: [F.highlight, F.window, F.marker, F.callout, F.brace, F.stickyNote, F.checkSignal, F.drawing] });
 }
 
 function mixedArchitecture(tools: FreeTools): Template {
