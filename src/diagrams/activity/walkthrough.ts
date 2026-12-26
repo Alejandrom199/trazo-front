@@ -304,13 +304,17 @@ class Walk {
       this.say(entry(`${question}: se cumplen ${met.length} salidas a la vez. ${decision.reason} Las guardas se solapan: elige una y corrígelas.`, 'warning', [node.id], decision.edgeIds));
       return true;
     }
-    this.state.choice = { tokenId: token.id, nodeId: node.id, options: options(outputs), suggested: { edgeId: decision.edgeId, reason: decision.reason, computed: true } };
-    const guard = exitText(outputs.find((edge) => edge.id === decision.edgeId)!);
+    const met = outputs.find((edge) => edge.id === decision.edgeId)!;
+    this.state.choice = {
+      tokenId: token.id, nodeId: node.id, options: options([met]), unmet: options(outputs.filter((edge) => edge !== met)),
+      suggested: { edgeId: met.id, reason: decision.reason, computed: true },
+    };
+    const guard = exitText(met);
     this.say(entry(`${question}: sigue por [${guard}]. ${decision.reason}`, 'choice', [node.id], [decision.edgeId]));
     return true;
   }
 
-  /** Sigue por el camino elegido en la decisión pendiente. */
+  /** Sigue por el camino elegido en la decisión pendiente (uno de sus `options`). */
   choose(edgeId: string) {
     const choice = this.state.choice;
     const edge = choice && outgoingOf(this.graph, choice.nodeId).find((candidate) => candidate.id === edgeId);
@@ -320,13 +324,12 @@ class Walk {
     this.state.status = 'running';
     this.state.choices.push({ nodeId: choice.nodeId, edgeId });
     // Lo que elige el usuario puede sacar al proceso del bucle: se vuelve a contar.
-    if (!choice.suggested?.computed || choice.suggested.edgeId !== edgeId) this.state.computedTurns = [];
+    if (!choice.suggested?.computed) this.state.computedTurns = [];
     const node = this.graph.nodeById.get(choice.nodeId);
     const answer = exitText(edge);
     const expected = choice.suggested && choice.suggested.edgeId !== edgeId ? outgoingOf(this.graph, choice.nodeId).find((candidate) => candidate.id === choice.suggested!.edgeId) : undefined;
     if (expected) {
-      const advice = choice.suggested!.computed ? 'Desde aquí el recorrido ya no sigue lo que dicen las variables.' : 'Si el proceso vuelve a preguntar algo ya resuelto, revisa el diagrama.';
-      this.say(entry(`elegiste [${answer || 'sin guarda'}], pero ${choice.suggested!.computed ? 'las variables indicaban' : 'lo decidido indicaba'} [${exitText(expected)}]. ${choice.suggested!.reason} ${advice}`, 'warning', [choice.nodeId], [edgeId]));
+      this.say(entry(`elegiste [${answer || 'sin guarda'}], pero lo decidido indicaba [${exitText(expected)}]. ${choice.suggested!.reason} Si el proceso vuelve a preguntar algo ya resuelto, revisa el diagrama.`, 'warning', [choice.nodeId], [edgeId]));
     }
     if (node && answer) this.state.facts = rememberFact(this.state.facts, { question: node.label.trim(), answer, nodeId: node.id, diagramName: this.diagram.name.trim() || 'este diagrama' });
     this.moveAlong(edge);
@@ -410,7 +413,8 @@ function begin(diagram: Diagram, from: Required<Pick<WalkState, 'round' | 'varia
 
 function step(diagram: Diagram, state: WalkState, chosenEdgeId?: string): WalkState {
   if (state.status === 'finished' || state.status === 'stuck' || state.status === 'call') return state;
-  if (state.status === 'choice' && !chosenEdgeId) return state;
+  // Una salida que las variables descartan no se puede tomar, la pida quien la pida.
+  if (state.status === 'choice' && !state.choice?.options.some((option) => option.edgeId === chosenEdgeId)) return state;
   const walk = new Walk(diagram, buildFlowGraph(diagram), state);
   if (state.status === 'choice' && chosenEdgeId) walk.choose(chosenEdgeId);
   else walk.advance();

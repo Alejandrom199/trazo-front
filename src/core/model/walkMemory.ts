@@ -3,7 +3,7 @@
  * subproceso. Sirve para que el recorrido no vuelva a preguntar algo resuelto
  * ni deje elegir, sin aviso, un camino que contradice lo ya decidido.
  *
- * Reglas (no se fuerza nada: se sugiere y se avisa):
+ * Reglas (la memoria no fuerza nada: sugiere y avisa):
  * - R1 Resultado del subproceso: un subproceso termina en un final de actividad;
  *   si el final tiene nombre, ese es su resultado. Si no lo tiene, el resultado
  *   es la última respuesta que se dio dentro de él.
@@ -13,7 +13,8 @@
  * - R3 Una decisión con la misma pregunta que otra ya respondida (en este u otro
  *   diagrama del recorrido) sugiere la misma respuesta. La misma decisión
  *   vuelta a visitar (un bucle) NO se sugiere: en un bucle se pregunta de nuevo.
- * - R4 Elegir otra salida que la sugerida se permite, pero queda avisado.
+ * - R4 Elegir otra salida que la sugerida se permite, pero queda avisado. Si la
+ *   calculan las variables (`computed`), no: solo se sigue por la que se cumple.
  * - Coincidir es igualdad de texto sin mayúsculas, tildes, signos ni corchetes;
  *   sí/si/yes/verdadero y no/falso cuentan como lo mismo.
  */
@@ -38,7 +39,7 @@ export interface WalkOutcome {
 export interface WalkSuggestion {
   edgeId: string;
   reason: string;
-  /** La calcularon las variables, no la memoria del recorrido. */
+  /** La calcularon las variables, no la memoria del recorrido: es la única que se puede tomar. */
   computed?: boolean;
 }
 
