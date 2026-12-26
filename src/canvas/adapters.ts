@@ -1,6 +1,6 @@
 import { MarkerType, type Edge, type Node } from '@xyflow/react';
 import { containerJoints, depthOf, hasEdgeLock, isLooseEnd, protectedNodeIds, readEdgeColor, type ContainerJoints, type Diagram, type DiagramEdge, type DiagramNode, type ElementIds } from '@/core/model';
-import { mergedHost, type ArrowHead, type DiagramModule } from '@/core/registry';
+import { mergedHost, type ArrowHead, type DiagramModule, type NodeDetail } from '@/core/registry';
 import { dashArrayFor } from './edgePath';
 import type { CanvasPresentation } from './canvasView';
 
@@ -10,7 +10,7 @@ import type { CanvasPresentation } from './canvasView';
  * pinta y avisa de cambios (componente "controlado").
  */
 
-export type ArtifactNodeData = { node: DiagramNode; joints?: ContainerJoints };
+export type ArtifactNodeData = { node: DiagramNode; joints?: ContainerJoints; detail?: NodeDetail };
 export type ArtifactFlowNode = Node<ArtifactNodeData, 'artifact'>;
 
 export type FlowEdgeData = { edge: DiagramEdge };
@@ -52,6 +52,7 @@ export function toFlowNodes(
 ): ArtifactFlowNode[] {
   const selected = new Set(selection.nodeIds);
   const undeletable = protectedNodeIds(diagram);
+  const details = module.describeNodes?.(diagram);
   // Las puntas de una flecha con candado: si se movieran, la flecha se movería con ellas.
   const heldEnds = new Set(diagram.edges.filter(hasEdgeLock).flatMap((edge) => [edge.sourceId, edge.targetId]));
   const isContainer = (node: DiagramNode) => module.nodeKinds[node.artifactType]?.isContainer ?? false;
@@ -87,7 +88,7 @@ export function toFlowNodes(
       // Bloqueado: React Flow no lo deja arrastrar; ni a él ni a su carril, borrar con Supr.
       draggable: !node.locked && !(isLooseEnd(node) && heldEnds.has(node.id)),
       deletable: !undeletable.has(node.id),
-      data: { node, joints: isContainer(node) ? containerJoints(diagram, node, isContainer) : undefined },
+      data: { node, joints: isContainer(node) ? containerJoints(diagram, node, isContainer) : undefined, detail: details?.get(node.id) },
     }));
 }
 

@@ -1,7 +1,7 @@
 import { faArrowTurnUp, faBackwardStep, faChevronRight, faCircleCheck, faForwardFast, faForwardStep, faListCheck, faRightToBracket, faRotateLeft, faRoute, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useRef } from 'react';
-import { nodeName, type Diagram, type WalkEntry, type WalkFact, type WalkState, type WalkthroughEngine } from '@/core/model';
+import { nodeName, type Diagram, type WalkEntry, type WalkFact, type WalkReading, type WalkState, type WalkthroughEngine } from '@/core/model';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { diagramRegistry } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
@@ -9,6 +9,8 @@ import { useHighlightStore } from '@/canvas/highlightStore';
 import { createFromLinkedTemplate, findTemplate } from '@/ui/projects/diagramLinkActions';
 import { openSavedDiagram } from '@/ui/projects/projectActions';
 import { SaveWalkAsTestCase } from '@/ui/scenarios/ScenariosView';
+import { VariableValuesPanel } from '@/ui/variables/VariableValuesPanel';
+import { ValueRows } from './ValueRows';
 import { useWalkthroughStore, type WalkFrame } from './walkthroughStore';
 
 export const WALK_PREFIX = 'walk:';
@@ -48,7 +50,7 @@ const engineFor = (diagram: Diagram) => (diagramRegistry.has(diagram.diagramType
 export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine; diagram: Diagram }) {
   const frames = useWalkthroughStore((state) => state.frames);
   const setHighlight = useHighlightStore((state) => state.setHighlight);
-  const logEnd = useRef<HTMLLIElement>(null);
+  const log = useRef<HTMLOListElement>(null);
   const top = frames.at(-1);
   const current = top?.history.at(-1);
   const elsewhere = top !== undefined && top.diagramId !== diagram.id;
@@ -61,7 +63,8 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
     const last = current.log.at(-1);
     const nodeIds = [...new Set([...current.tokens.map((token) => token.nodeId), ...Object.keys(current.waiting), ...(last?.nodeIds ?? [])])];
     setHighlight({ sourceKey: `${WALK_PREFIX}current`, tone: current.status === 'stuck' ? 'error' : 'focus', nodeIds, edgeIds: last?.edgeIds ?? [] });
-    logEnd.current?.scrollIntoView({ block: 'nearest' });
+    // Lo último puede ser una decisión por tomar: que se vean sus opciones, no solo el paso.
+    log.current?.lastElementChild?.scrollIntoView({ block: 'nearest' });
   }, [current, live, setHighlight]);
 
   // Al salir del recorrido, se quita su resaltado (no el de otros paneles).
@@ -126,7 +129,7 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
       <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
         <span className="flex size-10 items-center justify-center rounded-full bg-accent-soft text-accent"><FontAwesomeIcon icon={faRoute} /></span>
         <p className="max-w-64 text-sm leading-relaxed text-ink-600">
-          Ejecuta el proceso como lo haría UML: paso a paso, eligiendo en cada decisión y entrando, si quieres, en sus subprocesos. Descubre caminos sin salida, esperas que nunca se cumplen y ramas que no se usan.
+          {engine.intro ?? 'Ejecuta el proceso como lo haría UML: paso a paso, eligiendo en cada decisión y entrando, si quieres, en sus subprocesos. Descubre caminos sin salida, esperas que nunca se cumplen y ramas que no se usan.'}
         </p>
         <button type="button" onClick={restart} className="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90">Empezar recorrido</button>
       </div>
@@ -177,11 +180,15 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
         </p>
       )}
 
+      {live && diagram.variables.length > 0 && <VariableValuesPanel variables={diagram.variables} values={current.variables} previous={(top!.history.at(-2) ?? current).variables} />}
+
+      {live && engine.readings && <WalkReadings readings={engine.readings(diagram, current)} previous={engine.readings(diagram, top!.history.at(-2) ?? current)} />}
+
       {current.facts.length > 0 && <DecidedFacts facts={current.facts} />}
 
-      <ol className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-2">
+      <ol ref={log} className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-2">
         {current.log.map((item, index) => (
-          <li key={index} ref={index === current.log.length - 1 ? logEnd : undefined}>
+          <li key={index}>
             <button type="button" onClick={() => focusEntry(item, index)} className="flex w-full items-start gap-2 rounded-md px-1.5 py-1 text-left hover:bg-canvas">
               <span className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border text-[9px] font-semibold ${TONE_STYLE[item.tone]}`}>{index + 1}</span>
               <span className={`text-sm leading-snug ${item.tone === 'warning' ? 'text-danger' : 'text-ink-900'}`}>{item.text}</span>
@@ -204,8 +211,8 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
                     className={`flex items-start gap-2 rounded-md px-2.5 py-1.5 text-left text-sm hover:bg-accent-soft hover:text-accent ${isSuggested ? 'bg-surface font-medium text-ink-900 ring-1 ring-success/50' : 'bg-surface text-ink-900'}`}
                   >
                     <span className="min-w-0 flex-1">{option.label}</span>
-                    {isSuggested && <span className="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] font-semibold text-success"><FontAwesomeIcon icon={faCircleCheck} /> Coherente</span>}
-                    {contradicts && <span className="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] font-semibold text-warning"><FontAwesomeIcon icon={faTriangleExclamation} /> Contradice</span>}
+                    {isSuggested && <span className="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] font-semibold text-success"><FontAwesomeIcon icon={faCircleCheck} /> {suggested?.computed ? 'Se cumple' : 'Coherente'}</span>}
+                    {contradicts && <span className="mt-0.5 flex shrink-0 items-center gap-1 text-[10px] font-semibold text-warning"><FontAwesomeIcon icon={faTriangleExclamation} /> {suggested?.computed ? 'No se cumple' : 'Contradice'}</span>}
                   </button>
                 );
               })}
@@ -249,6 +256,15 @@ export function WalkthroughView({ engine, diagram }: { engine: WalkthroughEngine
         )}
       </ol>
     </div>
+  );
+}
+
+/** Datos del paso actual; destaca los que cambiaron desde el anterior. */
+function WalkReadings({ readings, previous }: { readings: WalkReading[]; previous: WalkReading[] }) {
+  return (
+    <section aria-label="Datos del paso" className="shrink-0 border-b border-line px-4 py-2">
+      <ValueRows rows={readings.map(({ name, value }) => ({ name, value, before: previous.find((item) => item.name === name)?.value }))} />
+    </section>
   );
 }
 

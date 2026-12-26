@@ -17,6 +17,8 @@ export interface DiagramDiff {
   addedGroups: NodeGroup[];
   removedGroups: NodeGroup[];
   changedGroups: Array<{ before: NodeGroup; after: NodeGroup }>;
+  /** Las variables o sus valores iniciales. */
+  variablesChanged: boolean;
   renamed: boolean;
 }
 
@@ -59,6 +61,7 @@ export function diffDiagrams(before: Diagram, after: Diagram): DiagramDiff {
       const old = before.groups.find((candidate) => candidate.id === group.id);
       return old && !same(old, group) ? [{ before: old, after: group }] : [];
     }),
+    variablesChanged: !same(before.variables, after.variables),
     renamed: before.name !== after.name,
   };
   for (const node of after.nodes) {
@@ -90,6 +93,7 @@ export function diffSize(diff: DiagramDiff): number {
     diff.addedGroups.length +
     diff.removedGroups.length +
     diff.changedGroups.length +
+    (diff.variablesChanged ? 1 : 0) +
     (diff.renamed ? 1 : 0)
   );
 }

@@ -3,6 +3,7 @@ import { parseDiagram } from '@/core/persistence/diagramFormat';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { copySelection, pasteClipboard } from './clipboard';
 import { DEFAULT_EDGE_SHAPE, type Diagram, type DiagramNode } from './diagram';
+import { CURRENT_SCHEMA_VERSION } from './diagram';
 import { diffDiagrams, diffSize } from './diagramDiff';
 import { createEmptyDiagram } from './factories';
 import { clickedNodeIds, createGroupId, groupNodes, renameGroup, selectedGroup, ungroup, withWholeGroups } from './groups';
@@ -94,7 +95,7 @@ describe('guardar y abrir', () => {
 
   it('Un diagrama anterior a los grupos se abre sin ninguno', () => {
     const { groups: _groups, ...old } = grouped;
-    expect(parseDiagram({ ...old, schemaVersion: 4 })).toMatchObject({ ok: true, diagram: { groups: [], schemaVersion: 5 } });
+    expect(parseDiagram({ ...old, schemaVersion: 4 })).toMatchObject({ ok: true, diagram: { groups: [], schemaVersion: CURRENT_SCHEMA_VERSION } });
   });
 
   it('Los grupos dañados se descartan y el diagrama se abre', () => {

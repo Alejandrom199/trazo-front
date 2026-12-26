@@ -206,3 +206,55 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-25 16:46 | TIP-16 | aprobado | c6d5a7f+ | Cambió: src/diagrams/free | Con el ejemplo «Red neuronal»: sin avisos, narración, PlantUML, Mermaid, JSON, PNG, SVG y recarga. |
 | 2026-12-25 16:46 | TIP-16.2 | aprobado | c6d5a7f+ | Cambió: src/diagrams/free/motorControlTemplate.ts | Claro y oscuro, sin avisos, PNG y SVG. |
 | 2026-12-25 16:46 | TIP-16.3 | aprobado | c6d5a7f+ | Primera prueba | Claro y oscuro, sin avisos, PNG y SVG. Las cuentas cuadran: z = 0,7 y a = 0,67. |
+| 2026-12-26 02:33 | TIP-16.1 | aprobado | 3fda7a0+ | Cambió: src/diagrams/free |  |
+| 2026-12-26 02:33 | TIP-09.1 | aprobado | 3fda7a0+ | Cambió: src/diagrams/activity |  |
+| 2026-12-26 02:33 | TIP-10.1 | aprobado | 3fda7a0+ | Cambió: src/diagrams/state |  |
+| 2026-12-26 02:33 | EDI-02 | aprobado | 3fda7a0+ | Cambió: src/ui/inspector |  |
+| 2026-12-26 02:33 | ARC-01 | aprobado | 3fda7a0+ | Cambió: src/core/persistence/diagramFormat.ts |  |
+| 2026-12-26 02:33 | EDI-06 | aprobado | 3fda7a0+ | Cambió: src/diagrams/free |  |
+| 2026-12-26 02:33 | PRO-01.1 | aprobado | 3fda7a0+ | Primera prueba |  |
+| 2026-12-26 02:33 | PRO-01.2 | aprobado | 3fda7a0+ | Primera prueba |  |
+| 2026-12-26 02:33 | PRO-01.3 | aprobado | 3fda7a0+ | Primera prueba |  |
+| 2026-12-26 02:34 | TIP-09 | aprobado | 3fda7a0+ | Cambió: src/diagrams/activity | «Inicio de sesión con 3 intentos», en Edge: sin avisos, narración con asignaciones, PlantUML, Mermaid, JSON, PNG y SVG, y recarga |
+| 2026-12-26 02:34 | TIP-10 | aprobado | 3fda7a0+ | Cambió: src/diagrams/state | «Cajero automático», en Edge: sin avisos, narración, cinco exportaciones y recarga |
+| 2026-12-26 02:34 | TIP-16 | aprobado | 3fda7a0+ | Cambió: src/diagrams/free | «Control PID de un motor», en Edge: sin avisos, narración, cinco exportaciones y recarga |
+| 2026-12-26 02:34 | PRO-01 | aprobado | 3fda7a0+ | Cambió: src/ui/narration, src/core/model/walkthrough.ts | Actividades con variables, y arranque de «Cajero automático». El final del recorrido lo comprueba PRO-01.1 |
+| 2026-12-26 02:34 | PRO-02 | aprobado | 3fda7a0+ | Cambió: src/ui/scenarios, src/core/model/scenarios.ts | «Inicio de sesión con 3 intentos»: 4 caminos y 4 ramas |
+| 2026-12-26 02:34 | ARC-02 | aprobado | 3fda7a0+ | Cambió: src/ui/versions, src/core/model/diagramDiff.ts | Guardar, borrar una figura y cambiar una variable, comparar (muestra ambos) y restaurar |
+| 2026-12-26 02:34 | CEL-03.2 | aprobado | 3fda7a0+ | Primera prueba | 390 px en Edge con emulación de teléfono: lista, valores y opciones a la vista, sin desbordar |
+| 2026-12-26 02:54 | TIP-16.1 | aprobado | a28f704+ | Cambió: src/diagrams/free, src/canvas |  |
+| 2026-12-26 02:54 | TIP-01.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-02.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-03.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-04.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-05.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-06.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-07.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-08.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-09.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-10.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-11.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-12.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-13.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-14.1 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-15.2 | aprobado | a28f704+ | Cambió: src/canvas |  |
+| 2026-12-26 02:54 | TIP-17.1 | aprobado | a28f704+ | Primera prueba |  |
+| 2026-12-26 02:54 | ARC-05 | aprobado | a28f704+ | Cambió: src/canvas/adapters.ts |  |
+| 2026-12-26 02:54 | FLE-07 | aprobado | a28f704+ | Cambió: src/canvas/adapters.ts |  |
+| 2026-12-26 02:54 | TIP-17.2 | aprobado | a28f704+ | Primera prueba |  |
+| 2026-12-26 02:54 | PRO-01.4 | aprobado | a28f704+ | Primera prueba |  |
+| 2026-12-26 02:54 | EDI-01 | aprobado | a28f704+ | Cambió: src/ui/templates/TemplateGallery.tsx |  |
+| 2026-12-26 02:54 | EDI-06 | aprobado | a28f704+ | Cambió: src/diagrams/free |  |
+| 2026-12-26 02:54 | PRO-01.1 | aprobado | a28f704+ | Cambió: src/ui/variables, src/ui/narration |  |
+| 2026-12-26 02:54 | PRO-01.2 | aprobado | a28f704+ | Cambió: src/ui/variables |  |
+| 2026-12-26 02:57 | TIP-17.1 | aprobado | a28f704+ | Cambió: src/diagrams/neural |  |
+| 2026-12-26 02:57 | TIP-17.2 | aprobado | a28f704+ | Cambió: src/diagrams/neural |  |
+| 2026-12-26 02:57 | PRO-01.4 | aprobado | a28f704+ | Cambió: src/diagrams/neural |  |
+| 2026-12-26 02:58 | TIP-16 | aprobado | a28f704+ | Cambió: src/diagrams/free | «Control PID de un motor», en Edge: sin avisos, narración, cinco exportaciones y recarga |
+| 2026-12-26 02:58 | TIP-16.2 | aprobado | a28f704+ | Cambió: src/canvas/adapters.ts | Claro y oscuro, sin avisos; PNG y SVG exportados |
+| 2026-12-26 02:58 | TIP-16.3 | aprobado | a28f704+ | Cambió: src/canvas/adapters.ts | Claro y oscuro, sin avisos; PNG revisado y SVG exportado. z = 0,7 y a = 0,67 |
+| 2026-12-26 02:58 | PRO-01 | aprobado | a28f704+ | Cambió: src/ui/narration, src/core/model/walkthrough.ts | «Inicio de sesión con 3 intentos» y arranque de «Cajero automático». El final lo comprueba PRO-01.1 |
+| 2026-12-26 02:58 | PRY-02 | aprobado | a28f704+ | Cambió: src/core/model/projectMap.ts | «Biblioteca Digital»: 8 diagramas y 8 relaciones |
+| 2026-12-26 02:58 | CEL-03.2 | aprobado | a28f704+ | Cambió: src/ui/variables, src/ui/narration | 390 px en Edge con emulación de teléfono: lista, valores y opciones a la vista, sin desbordar |
+| 2026-12-26 02:58 | TIP-17 | aprobado | a28f704+ | Primera prueba | Los ocho ejemplos sin avisos y legibles; Transformer y U-Net exportados a los cinco formatos y recargados; guía, taller y tema oscuro. En Edge |
+| 2026-12-26 02:58 | TIP-17.3 | aprobado | a28f704+ | Primera prueba | Convolución en un lienzo libre: símbolo, configuración y propiedades, sin errores |

@@ -1,14 +1,19 @@
+import { assignmentLines } from '@/core/model';
 import type { ArtifactNodeProps } from '@/core/registry';
 import { SHAPE_FILL, STROKE_WIDTH, centeredLabelClass, strokeFor } from '@/diagrams/shared/shapeStyles';
 
-/** Acción: rectángulo de esquinas redondeadas. */
-export function ActionShape({ selected, label }: ArtifactNodeProps) {
+/** Acción: rectángulo de esquinas redondeadas. Lo que asigna a las variables va debajo de su nombre. */
+export function ActionShape({ selected, node, label }: ArtifactNodeProps) {
+  const assignments = assignmentLines(node);
   return (
     <div
       className="relative size-full rounded-2xl"
       style={{ border: `${STROKE_WIDTH}px solid ${strokeFor(selected)}`, background: SHAPE_FILL }}
     >
-      <div className={centeredLabelClass}>{label}</div>
+      <div className={centeredLabelClass} style={assignments.length > 0 ? { paddingBottom: 18 } : undefined}>{label}</div>
+      {assignments.length > 0 && (
+        <div className="absolute inset-x-2 bottom-1.5 truncate text-center font-mono text-[11px] leading-tight text-ink-600">{assignments.join('; ')}</div>
+      )}
     </div>
   );
 }

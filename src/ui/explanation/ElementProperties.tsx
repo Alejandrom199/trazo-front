@@ -9,7 +9,10 @@ import { joinAt, segmentJoints, segmentsAt } from '@/canvas/splitEdge';
 import { DiagramLinkField } from '@/ui/projects/DiagramLinkField';
 import { GroupMembership } from '@/ui/selection/GroupField';
 import { UseCaseSheetField } from '@/ui/usecase/UseCaseSheetField';
+import { AssignmentsField, GuardReadingNote } from '@/ui/variables/VariableFields';
+import { usesVariables } from '@/ui/variables/variablesAccess';
 import { AttachmentField } from './AttachmentField';
+import { ComputedFacts } from './ComputedFacts';
 import { EdgeColorField } from './ColorSwatches';
 import { EdgeLabelField } from './EdgeLabelField';
 import { FrameLanes } from './FrameLanes';
@@ -40,6 +43,12 @@ export function NodeProperties({ node, diagram, module }: { node: DiagramNode; d
         <LabelField node={node} kind={kind} />
       )}
 
+      <ComputedFacts detail={module.describeNodes?.(diagram).get(node.id)} />
+
+      {kind?.propertiesFirst && <PropertyFields nodes={[node]} properties={kind.properties} module={module} />}
+
+      {kind?.assignsVariables && usesVariables(module) && <AssignmentsField node={node} diagram={diagram} />}
+
       <AttachmentField node={node} diagram={diagram} module={module} />
 
       <Field label={host ? `Posición (respecto a «${displayName(module, host)}»)` : lane ? `Posición (dentro de «${lane.label || 'carril'}»)` : 'Posición'} hint={lockedHint}>
@@ -58,7 +67,7 @@ export function NodeProperties({ node, diagram, module }: { node: DiagramNode; d
         </Field>
       )}
 
-      {kind && <PropertyFields nodes={[node]} properties={kind.properties} module={module} />}
+      {kind && !kind.propertiesFirst && <PropertyFields nodes={[node]} properties={kind.properties} module={module} />}
 
       {kind?.diagramLink && <DiagramLinkField node={node} link={kind.diagramLink} />}
 
@@ -144,13 +153,16 @@ export function EdgeProperties({
         </Field>
       )}
       {kind?.text === 'guard' && (
-        <Field label={kind.textCaption ?? 'Guarda'} hint="Condición para tomar este camino, sin corchetes">
-          <TextInput
-            value={edge.guard ?? ''}
-            placeholder="p. ej. pago aprobado"
-            onCommit={(guard) => useDiagramStore.getState().setEdgeGuard(edge.id, guard === '' ? null : guard)}
-          />
-        </Field>
+        <div>
+          <Field label={kind.textCaption ?? 'Guarda'} hint="Condición para tomar este camino, sin corchetes">
+            <TextInput
+              value={edge.guard ?? ''}
+              placeholder="p. ej. pago aprobado"
+              onCommit={(guard) => useDiagramStore.getState().setEdgeGuard(edge.id, guard === '' ? null : guard)}
+            />
+          </Field>
+          {usesVariables(module) && <GuardReadingNote guard={edge.guard ?? ''} diagram={diagram} />}
+        </div>
       )}
       {kind?.text === 'label' && <EdgeLabelField edge={edge} kind={kind} />}
       {!isFixed && (labelOffset.x !== 0 || labelOffset.y !== 0) && (

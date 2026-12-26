@@ -135,7 +135,7 @@ export function parseTestCases(raw: Record<string, unknown>, diagramIds: readonl
       title: typeof item.title === 'string' ? item.title : '',
       diagramId: item.diagramId as string,
       choices: (Array.isArray(item.choices) ? item.choices : []).filter(isChoice)
-        .map((choice) => ('edgeId' in choice && typeof choice.edgeId === 'string' ? { nodeId: choice.nodeId, edgeId: choice.edgeId } : { nodeId: choice.nodeId, outcome: (choice as { outcome: string | null }).outcome })),
+        .map((choice) => ('edgeId' in choice && typeof choice.edgeId === 'string' ? { nodeId: choice.nodeId, edgeId: choice.edgeId, ...(typeof choice.label === 'string' ? { label: choice.label } : {}) } : { nodeId: choice.nodeId, outcome: (choice as { outcome: string | null }).outcome })),
       given: typeof item.given === 'string' ? item.given : '',
       when: typeof item.when === 'string' ? item.when : '',
       then: typeof item.then === 'string' ? item.then : '',

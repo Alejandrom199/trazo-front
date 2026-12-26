@@ -1,4 +1,5 @@
 import type { Diagram } from './diagram';
+import type { VariableValues } from './expression';
 import type { WalkFact, WalkOutcome, WalkSuggestion } from './walkMemory';
 
 /**
@@ -27,6 +28,7 @@ export interface WalkEntry {
 
 /** Un camino que el usuario puede elegir en una decisión. */
 export interface WalkOption {
+  /** La flecha que sigue o, si la decisión no está dibujada (p. ej. entrenar otra vez), una clave del motor. */
   edgeId: string;
   label: string;
 }
@@ -35,8 +37,9 @@ export interface WalkOption {
  * Lo que se eligió en un punto del recorrido: la salida de una decisión, o cómo
  * terminó un subproceso (`outcome`: su resultado; null si se siguió sin entrar
  * o terminó sin resultado). La lista de elecciones identifica un camino.
+ * `label` es el texto de una opción que no es una flecha del diagrama.
  */
-export type WalkChoice = { nodeId: string; edgeId: string } | { nodeId: string; outcome: string | null };
+export type WalkChoice = { nodeId: string; edgeId: string; label?: string } | { nodeId: string; outcome: string | null };
 
 /**
  * running: avanza. choice: espera que se elija un camino. call: un token llegó a
@@ -70,12 +73,27 @@ export interface WalkState {
   visitedNodeIds: string[];
   visitedEdgeIds: string[];
   nextTokenId: number;
+  /** Cuánto valen ahora las variables de este diagrama (vacío si no tiene). */
+  variables: VariableValues;
+  /**
+   * Decisiones que las variables tomaron solas desde la última vez que eligió el
+   * usuario, con la situación en que se tomaron. Si una se repite, el bucle no termina.
+   */
+  computedTurns: string[];
   /** Lo decidido en el recorrido (también en los subprocesos recorridos). */
   facts: WalkFact[];
   /** Cómo terminó este diagrama, si terminó en un final de actividad. */
   outcome: WalkOutcome | null;
   /** Lo elegido en este diagrama, en orden: decisiones y resultados de subprocesos. */
   choices: WalkChoice[];
+  /** Etapa del motor, si dónde están los tokens no basta para saber qué toca (p. ej. la ida o la vuelta en una red neuronal). */
+  stage?: string;
+}
+
+/** Un dato del recorrido que cambia de un paso a otro, p. ej. la forma del dato que sale de una capa. */
+export interface WalkReading {
+  name: string;
+  value: string;
 }
 
 /** Lo que un subproceso recorrido le devuelve al proceso que lo invocó. */
@@ -97,6 +115,15 @@ export interface WalkthroughEngine {
   resumeCall?: (diagram: Diagram, state: WalkState, how: 'skipped' | 'returned', result?: WalkReturn) => WalkState;
   /** Resultados con los que puede terminar un diagrama (p. ej. los nombres de sus finales). */
   outcomes?: (diagram: Diagram) => string[];
+  /**
+   * Situación de la que depende el camino (p. ej. el valor de sus variables). Los
+   * escenarios vuelven a tomar una salida ya usada solo si la situación cambió.
+   */
+  situation?: (diagram: Diagram, state: WalkState) => string;
+  /** Datos del paso actual, para verlos cambiar mientras se avanza. */
+  readings?: (diagram: Diagram, state: WalkState) => WalkReading[];
+  /** Qué hace el recorrido, antes de empezarlo. Sin él, el texto de los procesos UML. */
+  intro?: string;
   /** Cómo simula este diagrama; se muestra al pie del recorrido. Sin él, el texto de los tokens de actividad. */
   note?: string;
   /** Qué cuenta como camino en la pestaña Escenarios. Sin él, el texto de actividad. */

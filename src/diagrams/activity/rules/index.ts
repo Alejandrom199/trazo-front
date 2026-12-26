@@ -3,6 +3,7 @@ import { nodeIsolated, nodeUnreachable, noteUnanchored } from './connectivityRul
 import { forkWithoutJoin, joinUsedAsMerge, joinWithoutFork, mergeUsedAsJoin } from './concurrencyRules';
 import { decisionGuardDuplicate, decisionGuardMissing, decisionOutgoing } from './decisionRules';
 import { actionNotVerb, actionUnnamed } from './namingRules';
+import { assignmentInvalid, guardInvalid } from './variableRules';
 import { finalMissing, initialMissing, initialMultiple } from './structureRules';
 
 /** Todas las reglas del diagrama de actividades, en el orden en que conviene leerlas. */
@@ -15,6 +16,8 @@ export const activityRules: ValidationRule[] = [
   decisionOutgoing,
   decisionGuardMissing,
   decisionGuardDuplicate,
+  guardInvalid,
+  assignmentInvalid,
   forkWithoutJoin,
   joinWithoutFork,
   mergeUsedAsJoin,

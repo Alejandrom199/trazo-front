@@ -1,4 +1,4 @@
-import { CURRENT_SCHEMA_VERSION, DEFAULT_EDGE_SHAPE, withoutBrokenGroups, type Diagram, type DiagramEdge, type DiagramNode, type EdgeRouting, type LineStyle, type NodeGroup } from '@/core/model';
+import { CURRENT_SCHEMA_VERSION, DEFAULT_EDGE_SHAPE, matchesType, variableNameProblem, withoutBrokenGroups, type Diagram, type DiagramEdge, type DiagramNode, type DiagramVariable, type EdgeRouting, type LineStyle, type NodeGroup } from '@/core/model';
 
 /**
  * Lectura segura de diagramas que vienen de fuera del programa (localStorage o
@@ -36,6 +36,8 @@ const MIGRATIONS: Record<number, (raw: Record<string, unknown>) => Record<string
   }),
   // v4 → v5: aparecen los grupos de figuras; los anteriores no tienen ninguno.
   4: (raw) => ({ ...raw, groups: [] }),
+  // v5 → v6: aparecen las variables; los anteriores no tienen ninguna y sus guardas siguen siendo texto.
+  5: (raw) => ({ ...raw, variables: [] }),
 };
 
 export function parseDiagram(raw: unknown): ParseResult {
@@ -97,6 +99,7 @@ function validateShape(raw: Record<string, unknown>): ParseResult {
       nodes: validNodes,
       edges: validEdges,
       groups: toGroups(raw.groups),
+      variables: toVariables(raw.variables),
       templateId: typeof raw.templateId === 'string' ? raw.templateId : null,
       schemaVersion: CURRENT_SCHEMA_VERSION,
       createdAt: raw.createdAt as string,
@@ -117,6 +120,17 @@ function toGroups(raw: unknown): NodeGroup[] {
     const nodeIds = entry.nodeIds.filter((id): id is string => typeof id === 'string' && !grouped.has(id) && Boolean(grouped.add(id)));
     return [{ id: entry.id, name: entry.name, nodeIds }];
   });
+}
+
+/** Una variable mal formada o repetida se descarta: lo que la usaba queda señalado en Problemas. */
+function toVariables(raw: unknown): DiagramVariable[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.reduce<DiagramVariable[]>((variables, entry: unknown) => {
+    if (!isRecord(entry) || typeof entry.name !== 'string' || variableNameProblem(entry.name, variables) !== null) return variables;
+    const type = VARIABLE_TYPES.find((candidate) => candidate === entry.type);
+    if (!type) return variables;
+    return [...variables, { name: entry.name, type, initial: matchesType(entry.initial, type) ? entry.initial : null }];
+  }, []);
 }
 
 function toNode(raw: unknown): DiagramNode | null {
@@ -162,6 +176,7 @@ function toEdge(raw: unknown): DiagramEdge | null {
   };
 }
 
+const VARIABLE_TYPES: DiagramVariable['type'][] = ['number', 'text', 'boolean'];
 const ROUTINGS: EdgeRouting[] = ['orthogonal', 'straight', 'curved'];
 const LINE_STYLES: LineStyle[] = ['solid', 'dashed', 'dotted'];
 

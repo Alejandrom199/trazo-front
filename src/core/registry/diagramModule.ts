@@ -38,11 +38,23 @@ export interface ArtifactNodeProps {
    * p. ej., dibujar rectas las esquinas donde dos carriles se unen.
    */
   joints?: ContainerJoints;
+  /** Lo que el diagrama permite calcular de esta figura (ver DiagramModule.describeNodes). */
+  detail?: NodeDetail;
   /**
    * Se dibuja como miniatura (paleta, Aprender): sin textos internos, que a ese
    * tamaño no se leen; la figura usa símbolos en su lugar.
    */
   preview?: boolean;
+}
+
+/** Un dato calculado de una figura, p. ej. la forma de lo que sale de una capa. */
+export interface NodeDetail {
+  /** Lo que cabe en la figura. */
+  short: string;
+  /** Lo mismo, completo, para el panel de propiedades. */
+  facts: { name: string; value: string }[];
+  /** Por qué no se puede calcular, si algo no encaja. */
+  problem?: string;
 }
 
 /**
@@ -131,6 +143,8 @@ export interface NodeKind {
   richText?: { base: TextMarks; growthPadding?: number };
   /** Cómo se llama ese texto en el panel de propiedades (por defecto "Nombre"). */
   labelCaption?: string;
+  /** Al ejecutarse puede cambiar variables del diagrama (ver core/model/variables): Propiedades ofrece sus asignaciones. */
+  assignsVariables?: boolean;
   resizable: boolean;
   /** Si puede contener otros nodos (p. ej. un carril). */
   isContainer: boolean;
@@ -138,6 +152,8 @@ export interface NodeKind {
   connectable: boolean;
   /** Propiedades visuales que el usuario puede ajustar en el panel de propiedades. */
   properties: PropertyDefinition[];
+  /** Sus propiedades dicen qué hace, no solo cómo se ve: el panel las muestra antes que la posición y el tamaño. */
+  propertiesFirst?: boolean;
   /**
    * 'x': solo se desliza en horizontal y comparte fila con los demás nodos que
    * también lo hacen (p. ej. los participantes de un diagrama de secuencia).
@@ -363,6 +379,8 @@ export interface DiagramModule {
   initialEdge?: (diagram: Diagram, edgeType: string, sourceId: string, targetId: string) => Pick<DiagramEdge, 'label' | 'props'>;
   rules: ValidationRule[];
   narrate: (diagram: Diagram) => Narration;
+  /** Datos de cada figura que dependen del resto del diagrama, por id. Se recalculan con cada cambio. */
+  describeNodes?: (diagram: Diagram) => ReadonlyMap<string, NodeDetail>;
   /** Recorrido paso a paso (simulación de tokens), si el tipo de diagrama lo admite. */
   walkthrough?: WalkthroughEngine;
   /**

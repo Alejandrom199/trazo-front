@@ -1,8 +1,13 @@
 import {
+  decideByVariables,
+  decisiveKeys,
+  initialValues,
   linkedTemplateId,
   mergeFacts,
+  readAssignments,
   readLinkedDiagramId,
   rememberFact,
+  runAssignments,
   suggestExit,
   type Diagram,
   type DiagramEdge,
@@ -12,6 +17,7 @@ import {
   type WalkOutcome,
   type WalkReturn,
   type WalkState,
+  type WalkToken,
   type WalkthroughEngine,
 } from '@/core/model';
 import { ActivityArtifact as A } from './artifactTypes';
@@ -31,6 +37,10 @@ import { buildFlowGraph, describeNode, incomingOf, outgoingOf, startNodeIds, typ
  * - Memoria (ver core/model/walkMemory): el final con nombre es el resultado del
  *   diagrama; la decisión que sigue a un subproceso sugiere la salida que
  *   coincide con su resultado, y una pregunta ya respondida sugiere su respuesta.
+ * - Variables (ver core/model/variables): una acción hace sus asignaciones al
+ *   ejecutarse, y una decisión con condiciones sigue por la que se cumple. Si no
+ *   se cumple ninguna, o el bucle se repite sin que nada cambie, se traba y lo dice.
+ *   Cada diagrama tiene las suyas: un subproceso no ve las de quien lo invoca.
  * Lo que el diagrama hace distinto de lo que parece (una acción que espera dos
  * caminos alternativos, dos salidas que no eligen) se avisa en el registro.
  */
@@ -40,6 +50,8 @@ const ANY_INPUT: ReadonlySet<string> = new Set([A.merge, A.decision, A.activityF
 
 /** Tope de tokens vivos: un bucle con fork podría multiplicarlos sin fin. */
 const MAX_TOKENS = 50;
+/** Tope de decisiones seguidas que toman solas las variables: un contador puede alejarse para siempre. */
+const MAX_COMPUTED_TURNS = 200;
 
 function entry(text: string, tone: WalkEntry['tone'], nodeIds: string[], edgeIds: string[] = []): WalkEntry {
   return { text: text.charAt(0).toUpperCase() + text.slice(1), tone, nodeIds, edgeIds };
@@ -89,7 +101,7 @@ class Walk {
     private readonly graph: FlowGraph,
     state: WalkState,
   ) {
-    this.state = { ...state, tokens: [...state.tokens], waiting: { ...state.waiting }, log: [...state.log], visitedNodeIds: [...state.visitedNodeIds], visitedEdgeIds: [...state.visitedEdgeIds], facts: [...state.facts], choices: [...state.choices] };
+    this.state = { ...state, tokens: [...state.tokens], waiting: { ...state.waiting }, log: [...state.log], visitedNodeIds: [...state.visitedNodeIds], visitedEdgeIds: [...state.visitedEdgeIds], facts: [...state.facts], choices: [...state.choices], variables: { ...state.variables }, computedTurns: [...state.computedTurns] };
   }
 
   result(): WalkState {
@@ -149,9 +161,19 @@ class Walk {
     }
     const guard = edge.guard?.trim() ? `[${edge.guard.trim()}] ` : '';
     const lane = laneOf(this.diagram, target);
-    const text = arrivalText(target);
+    const { changes, problems } = this.assign(target);
+    const text = changes.length > 0 ? `${arrivalText(target).replace(/\.$/, '')}: ${changes.join('; ')}.` : arrivalText(target);
     this.say(entry(`${guard}${lane ? `${lane}: ` : ''}${text}`, target.artifactType === A.fork ? 'parallel' : 'step', [target.id], [edge.id]));
+    for (const problem of problems) this.say(entry(problem, 'warning', [target.id], [edge.id]));
     this.addToken(target.id, edge.id, CARRIES.has(target.artifactType) ? carried : null);
+  }
+
+  /** Hace las asignaciones de una acción; las demás figuras no asignan. */
+  private assign(node: DiagramNode): { changes: string[]; problems: string[] } {
+    if (node.artifactType !== A.action || !readAssignments(node)) return { changes: [], problems: [] };
+    const { values, changes, problems } = runAssignments(readAssignments(node), this.diagram.variables, this.state.variables);
+    this.state.variables = values;
+    return { changes, problems };
   }
 
   /** R1: el nombre del final o, si no tiene, la última respuesta dada en este diagrama. */
@@ -191,6 +213,7 @@ class Walk {
       return;
     }
     if (node.artifactType === A.decision && outputs.length > 1) {
+      if (this.decideAlone(token, node, outputs)) return;
       const carried = token.carried ?? null;
       const suggested = suggestExit(node.label, node.id, outputs.map((edge) => ({ edgeId: edge.id, guard: exitText(edge) })), carried, this.state.facts);
       this.state.tokens.unshift(token);
@@ -217,6 +240,44 @@ class Walk {
     for (const edge of outputs) this.moveAlong(edge, carried);
   }
 
+  /** Resuelve una decisión con las variables. false: ninguna salida las usa, o hay que elegir a mano. */
+  private decideAlone(token: WalkToken, node: DiagramNode, outputs: DiagramEdge[]): boolean {
+    const decision = decideByVariables(outputs.map((edge) => ({ edgeId: edge.id, guard: exitText(edge) })), this.diagram.variables, this.state.variables);
+    if (!decision) return false;
+    const question = `decisión ${describeNode(node, 'sin pregunta')}`;
+    if (decision.kind === 'open') {
+      for (const problem of decision.problems) this.say(entry(`${question}: ${problem}`, 'warning', [node.id], outputs.map((edge) => edge.id)));
+      return false;
+    }
+
+    const stop = (text: string) => {
+      this.state.tokens.unshift(token);
+      this.state.status = 'stuck';
+      this.say(entry(text, 'warning', [node.id], outputs.map((edge) => edge.id)));
+      return true;
+    };
+    if (decision.kind === 'none') return stop(`${question}: no se cumple ninguna salida. ${decision.reason} El proceso se traba aquí: revisa las guardas o agrega una [else].`);
+
+    const turn = JSON.stringify([node.id, this.state.variables, this.state.tokens.map((other) => other.nodeId), this.state.waiting]);
+    if (this.state.computedTurns.includes(turn)) return stop(`${question}: el proceso ya pasó por aquí con los mismos valores. ${decision.reason} Es un bucle que nunca termina: algo dentro de él tiene que cambiar una variable.`);
+    if (this.state.computedTurns.length >= MAX_COMPUTED_TURNS) return stop(`${question}: van ${MAX_COMPUTED_TURNS} vueltas sin terminar. ${decision.reason} Revisa si las asignaciones acercan la condición a su fin.`);
+    this.state.computedTurns.push(turn);
+
+    this.state.tokens.unshift(token);
+    this.state.status = 'choice';
+    const options = (edges: DiagramEdge[]) => edges.map((edge) => ({ edgeId: edge.id, label: optionLabel(this.graph, edge) }));
+    if (decision.kind === 'several') {
+      const met = outputs.filter((edge) => decision.edgeIds.includes(edge.id));
+      this.state.choice = { tokenId: token.id, nodeId: node.id, options: options(met), suggested: null };
+      this.say(entry(`${question}: se cumplen ${met.length} salidas a la vez. ${decision.reason} Las guardas se solapan: elige una y corrígelas.`, 'warning', [node.id], decision.edgeIds));
+      return true;
+    }
+    this.state.choice = { tokenId: token.id, nodeId: node.id, options: options(outputs), suggested: { edgeId: decision.edgeId, reason: decision.reason, computed: true } };
+    const guard = exitText(outputs.find((edge) => edge.id === decision.edgeId)!);
+    this.say(entry(`${question}: sigue por [${guard}]. ${decision.reason}`, 'choice', [node.id], [decision.edgeId]));
+    return true;
+  }
+
   /** Sigue por el camino elegido en la decisión pendiente. */
   choose(edgeId: string) {
     const choice = this.state.choice;
@@ -226,11 +287,14 @@ class Walk {
     this.state.choice = null;
     this.state.status = 'running';
     this.state.choices.push({ nodeId: choice.nodeId, edgeId });
+    // Lo que elige el usuario puede sacar al proceso del bucle: se vuelve a contar.
+    if (!choice.suggested?.computed || choice.suggested.edgeId !== edgeId) this.state.computedTurns = [];
     const node = this.graph.nodeById.get(choice.nodeId);
     const answer = exitText(edge);
     const expected = choice.suggested && choice.suggested.edgeId !== edgeId ? outgoingOf(this.graph, choice.nodeId).find((candidate) => candidate.id === choice.suggested!.edgeId) : undefined;
     if (expected) {
-      this.say(entry(`elegiste [${answer || 'sin guarda'}], pero lo decidido indicaba [${exitText(expected)}]. ${choice.suggested!.reason} Si el proceso vuelve a preguntar algo ya resuelto, revisa el diagrama.`, 'warning', [choice.nodeId], [edgeId]));
+      const advice = choice.suggested!.computed ? 'Desde aquí el recorrido ya no sigue lo que dicen las variables.' : 'Si el proceso vuelve a preguntar algo ya resuelto, revisa el diagrama.';
+      this.say(entry(`elegiste [${answer || 'sin guarda'}], pero ${choice.suggested!.computed ? 'las variables indicaban' : 'lo decidido indicaba'} [${exitText(expected)}]. ${choice.suggested!.reason} ${advice}`, 'warning', [choice.nodeId], [edgeId]));
     }
     if (node && answer) this.state.facts = rememberFact(this.state.facts, { question: node.label.trim(), answer, nodeId: node.id, diagramName: this.diagram.name.trim() || 'este diagrama' });
     this.moveAlong(edge);
@@ -243,6 +307,8 @@ class Walk {
     const node = this.graph.nodeById.get(call.nodeId);
     this.state.call = null;
     this.state.status = 'running';
+    // Un subproceso puede terminar distinto en cada vuelta.
+    this.state.computedTurns = [];
     // El token del subproceso pasa al frente para avanzar ya.
     const index = this.state.tokens.findIndex((token) => token.id === call.tokenId);
     if (index > 0) this.state.tokens.unshift(...this.state.tokens.splice(index, 1));
@@ -281,7 +347,7 @@ class Walk {
 function start(diagram: Diagram, facts: WalkFact[] = []): WalkState {
   const graph = buildFlowGraph(diagram);
   const starts = startNodeIds(graph);
-  const empty: WalkState = { tokens: [], waiting: {}, choice: null, call: null, status: 'running', log: [], visitedNodeIds: [], visitedEdgeIds: [], nextTokenId: 0, facts: [...facts], outcome: null, choices: [] };
+  const empty: WalkState = { tokens: [], waiting: {}, choice: null, call: null, status: 'running', log: [], visitedNodeIds: [], visitedEdgeIds: [], nextTokenId: 0, variables: initialValues(diagram.variables), computedTurns: [], facts: [...facts], outcome: null, choices: [] };
   if (starts.length === 0) {
     return { ...empty, status: 'stuck', log: [entry('no hay nodo inicial: el recorrido no sabe por dónde empezar.', 'warning', [])] };
   }
@@ -318,4 +384,11 @@ function outcomes(diagram: Diagram): string[] {
   return [...new Set(diagram.nodes.filter((node) => node.artifactType === A.activityFinal).map((node) => node.label.trim()).filter(Boolean))];
 }
 
-export const activityWalkthrough: WalkthroughEngine = { start, step, resumeCall, outcomes };
+/** De las variables, solo cuentan las que pueden cambiar una decisión. */
+function situation(diagram: Diagram, state: WalkState): string {
+  const guards = diagram.edges.flatMap((edge) => edge.guard ?? []);
+  const keys = decisiveKeys(guards, diagram.nodes.map(readAssignments), diagram.variables);
+  return keys.length === 0 ? '' : JSON.stringify(keys.map((key) => state.variables[key]));
+}
+
+export const activityWalkthrough: WalkthroughEngine = { start, step, resumeCall, outcomes, situation };

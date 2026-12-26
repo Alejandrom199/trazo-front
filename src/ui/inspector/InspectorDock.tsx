@@ -16,6 +16,8 @@ import { TraceabilityPanel } from '@/ui/traceability/TraceabilityPanel';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
 import { INSPECTOR_SHEET_QUERY, useMediaQuery } from '@/ui/useMediaQuery';
 import { useUiStore, type ElementView, type InspectorTab } from '@/ui/uiStore';
+import { VariablesEditor } from '@/ui/variables/VariablesEditor';
+import { usesVariables } from '@/ui/variables/variablesAccess';
 import { ValidationPanel } from '@/ui/validation/ValidationPanel';
 import { useProjectIssues } from '@/ui/validation/useProjectIssues';
 
@@ -153,6 +155,7 @@ function PropertiesContent() {
   const selection = useDiagramStore((state) => state.selection);
   if (!module || !diagram) return null;
   const total = selection.nodeIds.length + selection.edgeIds.length;
+  if (total === 0 && usesVariables(module)) return <VariablesEditor diagram={diagram} />;
   if (total === 0) return <EmptyInspector title="Nada seleccionado" text="Selecciona una figura o una conexión para editar sus propiedades." />;
   if (total > 1) return <SelectionPanel />;
 

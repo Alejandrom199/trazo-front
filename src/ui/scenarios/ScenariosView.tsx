@@ -169,7 +169,7 @@ export function ScenariosView({ engine, diagram, onWalk }: { engine: Walkthrough
 
       <section aria-label="Caminos posibles" className="px-3 py-3">
         <h3 className="px-1 text-xs font-semibold text-ink-900">Caminos posibles <span className="font-normal text-ink-400">{scenarios.length}</span></h3>
-        <p className="mt-0.5 px-1 text-[11px] leading-snug text-ink-400">{engine.pathsNote ?? 'Cada combinación de decisiones que llega al final. Los subprocesos se abren por cada resultado; los bucles, una vuelta.'}</p>
+        <p className="mt-0.5 px-1 text-[11px] leading-snug text-ink-400">{engine.pathsNote ?? 'Cada combinación de decisiones que llega al final. Los subprocesos se abren por cada resultado; los bucles, una vuelta, o las que pidan sus variables.'}</p>
         {scenarios.length === 0 ? (
           <p className="mt-2 px-1 text-xs text-ink-600">El proceso no tiene caminos que lleguen a un final: revisa el recorrido paso a paso.</p>
         ) : (
@@ -209,7 +209,7 @@ export function ScenariosView({ engine, diagram, onWalk }: { engine: Walkthrough
             })}
           </ul>
         )}
-        {truncated && <p className="mt-2 px-1 text-[11px] text-warning">Se muestran los primeros {MAX_SCENARIOS} caminos: el proceso tiene más. Divídelo en subprocesos para probarlo por partes.</p>}
+        {truncated && <p className="mt-2 px-1 text-[11px] text-warning">Hay más caminos de los que se muestran (hasta {MAX_SCENARIOS}, con 10 vueltas por bucle). Divide el proceso en subprocesos para probarlo por partes.</p>}
       </section>
     </div>
   );
