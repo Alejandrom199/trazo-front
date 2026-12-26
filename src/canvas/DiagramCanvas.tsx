@@ -43,6 +43,7 @@ import { snapToGuides, type Guide } from './alignmentGuides';
 import { useClipboardShortcuts } from './clipboardActions';
 import { useLayerShortcuts } from './layerActions';
 import { LassoLayer } from './LassoLayer';
+import { EraserLayer } from './EraserLayer';
 import { PenLayer } from './PenLayer';
 import { addLooseEdge, ALIGN_DISTANCE, allowsLooseEnds, connectableAt, looseEndSpot, newEdge } from './looseEndActions';
 import { editEdgeAt } from './editEdgeAt';
@@ -361,6 +362,7 @@ export function DiagramCanvas() {
         {/* Con Alt presionado estas capas se apartan para dejar desplazar la vista. */}
         {canvasTool === 'lasso' && !panKeyHeld && module && <LassoLayer module={module} />}
         {canvasTool === 'pen' && !panKeyHeld && module && <PenLayer module={module} />}
+        {canvasTool === 'eraser' && !panKeyHeld && <EraserLayer />}
         <AttachmentMarks />
         <GroupMarks />
         <LockBadges />

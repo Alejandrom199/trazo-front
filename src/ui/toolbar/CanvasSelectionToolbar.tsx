@@ -11,11 +11,16 @@ const TOOLS: { id: CanvasTool; label: string; key: string; help: string; icon: t
   { id: 'hand', label: 'Mano', key: 'H', help: 'Mano (H): solo para moverte por el lienzo, sin seleccionar nada', icon: faHand },
   { id: 'pointer', label: 'Puntero', key: 'V', help: 'Puntero (V): clic para seleccionar, arrastra para mover; sobre el fondo, un recuadro selecciona. Alt + arrastrar desplaza el lienzo', icon: faArrowPointer },
   { id: 'lasso', label: 'Lazo', key: 'L', help: 'Lazo (L): encierra a mano alzada lo que quieres seleccionar (Shift suma)', icon: faDrawPolygon },
-  { id: 'pen', label: 'Pluma', key: 'P', help: 'Pluma (P): dibuja a mano alzada, con pluma o marcador', icon: faPen },
+  { id: 'pen', label: 'Pluma', key: 'P', help: 'Pluma (P): dibuja a mano alzada, con pluma o marcador; el borrador (E) está en sus opciones', icon: faPen },
 ];
 
+/** El borrador va dentro de las opciones de la pluma, pero también tiene su tecla. */
+const KEYS: readonly { id: CanvasTool; key: string }[] = [...TOOLS, { id: 'eraser', key: 'E' }];
+/** Qué botón de la barra queda marcado con cada herramienta. */
+const buttonOf = (tool: CanvasTool): CanvasTool => (tool === 'eraser' ? 'pen' : tool);
+
 /**
- * Herramientas del lienzo: mano, puntero, lazo de selección y pluma (también con H, V, L y P).
+ * Herramientas del lienzo: mano, puntero, lazo de selección y pluma (también con H, V, L y P; el borrador, con E).
  * La tecla A muestra u oculta los artefactos (ver ArtifactsToggle). Alt + arrastrar
  * desplaza el lienzo con cualquiera.
  */
@@ -32,12 +37,12 @@ export function CanvasSelectionToolbar({ embedded = false }: { embedded?: boolea
           key={item.id}
           type="button"
           aria-label={item.label}
-          aria-pressed={tool === item.id}
+          aria-pressed={buttonOf(tool) === item.id}
           aria-keyshortcuts={item.key}
           title={item.help}
           onClick={() => setTool(item.id)}
           className={`flex size-11 items-center justify-center rounded-lg text-[13px] transition-colors ${
-            tool === item.id ? 'bg-accent-soft text-accent' : 'text-ink-600 hover:bg-raised hover:text-ink-900'
+            buttonOf(tool) === item.id ? 'bg-accent-soft text-accent' : 'text-ink-600 hover:bg-raised hover:text-ink-900'
           }`}
         >
           <FontAwesomeIcon icon={item.icon} />
@@ -94,7 +99,7 @@ function toggleArtifacts() {
   setArtifactToolsVisible(!artifactToolsVisible);
 }
 
-/** H, V, L y P cambian de herramienta y A muestra u oculta los artefactos, salvo mientras se escribe en un campo. */
+/** H, V, L, P y E cambian de herramienta y A muestra u oculta los artefactos, salvo mientras se escribe en un campo. */
 function useToolShortcuts(setTool: (tool: CanvasTool) => void, toggleArtifacts: () => void) {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -102,7 +107,7 @@ function useToolShortcuts(setTool: (tool: CanvasTool) => void, toggleArtifacts: 
       const target = event.target;
       if (isTypingTarget(target)) return;
       if (event.key.toUpperCase() === 'A') return toggleArtifacts();
-      const item = TOOLS.find((candidate) => candidate.key === event.key.toUpperCase());
+      const item = KEYS.find((candidate) => candidate.key === event.key.toUpperCase());
       if (item) setTool(item.id);
     }
     window.addEventListener('keydown', onKeyDown);

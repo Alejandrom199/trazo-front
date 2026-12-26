@@ -6,8 +6,9 @@ import { create } from 'zustand';
  *   pointer: clic para seleccionar, arrastrar nodos; sobre el fondo, recuadro de selección.
  *   lasso: dibuja a mano alzada el área que se selecciona.
  *   pen: la pluma; dibuja sobre el lienzo (con qué punta y color, en penStore).
+ *   eraser: el borrador; quita los trazos a mano por los que pasa, y nada más.
  */
-export type CanvasTool = 'hand' | 'pointer' | 'lasso' | 'pen';
+export type CanvasTool = 'hand' | 'pointer' | 'lasso' | 'pen' | 'eraser';
 
 interface CanvasInteractionState {
   tool: CanvasTool;

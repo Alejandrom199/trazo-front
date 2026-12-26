@@ -401,7 +401,7 @@ export function nearestLeg(legs: Position[][], point: Position): number {
   return best;
 }
 
-function distanceToSegment(point: Position, from: Position, to: Position): number {
+export function distanceToSegment(point: Position, from: Position, to: Position): number {
   return distance(point, nearestOnSegment(point, from, to));
 }
 

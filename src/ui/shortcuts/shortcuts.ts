@@ -31,6 +31,7 @@ export const SHORTCUT_GROUPS: ShortcutGroup[] = [
       { keys: ['H'], action: 'Mano: moverse por el lienzo' },
       { keys: ['L'], action: 'Lazo: seleccionar dibujando un área' },
       { keys: ['P'], action: 'Pluma: dibujar a mano alzada, con pluma o marcador' },
+      { keys: ['E'], action: 'Borrador: quitar los trazos a mano por los que pasas' },
       { keys: ['A'], action: 'Mostrar u ocultar los artefactos' },
       { keys: ['Alt', 'arrastrar'], action: 'Desplazar el lienzo con cualquier herramienta' },
     ],
