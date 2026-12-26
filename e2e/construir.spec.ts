@@ -1,22 +1,12 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { addTool, boxOf, centerOf, drag, exportImage, nodes, openGallery, openScratch, place } from './helpers';
+import { addTool, boxOf, centerOf, connect, drag, edges, exportImage, nodes, openGallery, openScratch, place } from './helpers';
 
 /**
  * Diagramas armados desde cero, con las manos: agregar figuras, separarlas, unirlas
  * arrastrando y exportar. Abrir un ejemplo ya hecho no prueba nada de esto.
  */
 
-const edges = (page: Page) => page.locator('.react-flow__edge');
 const inspector = (page: Page) => page.getByRole('complementary').last();
-
-/** Une dos figuras arrastrando desde el punto derecho de la primera hasta la segunda. */
-async function connect(page: Page, source: Locator, target: Locator) {
-  const count = await edges(page).count();
-  const from = await boxOf(source);
-  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
-  await drag(page, { x: from.x + from.width, y: from.y + from.height / 2 }, await centerOf(target));
-  await expect(edges(page)).toHaveCount(count + 1);
-}
 
 async function chooseType(page: Page, name: string) {
   await page.getByRole('button', { name: 'Tipo de conexión' }).click();

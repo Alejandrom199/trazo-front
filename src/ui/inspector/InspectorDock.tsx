@@ -1,7 +1,7 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faArrowUpRightFromSquare, faChevronRight, faLink, faListCheck, faLock, faLockOpen, faPlay, faSliders, faTriangleExclamation, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef, type ReactNode } from 'react';
 import { useActiveModule } from '@/canvas/useActiveModule';
 import { createDiagramFromTemplate, hasEdgeLock, linkedTemplateId, setLocked, validateDiagram, type DiagramNode } from '@/core/model';
 import { diagramRegistry } from '@/core/registry';
@@ -17,7 +17,7 @@ import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
 import { SidePanel } from '@/ui/layout/SidePanel';
 import { INSPECTOR_SHEET_QUERY, useMediaQuery } from '@/ui/useMediaQuery';
 import { useUiStore, type ElementView, type InspectorTab } from '@/ui/uiStore';
-import { VariablesEditor } from '@/ui/variables/VariablesEditor';
+import { VariablesLink } from '@/ui/variables/VariableFields';
 import { usesVariables } from '@/ui/variables/variablesAccess';
 import { ValidationPanel } from '@/ui/validation/ValidationPanel';
 import { useProjectIssues } from '@/ui/validation/useProjectIssues';
@@ -160,8 +160,13 @@ function PropertiesContent() {
   const selection = useDiagramStore((state) => state.selection);
   if (!module || !diagram) return null;
   const total = selection.nodeIds.length + selection.edgeIds.length;
-  if (total === 0 && usesVariables(module)) return <VariablesEditor diagram={diagram} />;
-  if (total === 0) return <EmptyInspector title="Nada seleccionado" text="Selecciona una figura o una conexión para editar sus propiedades." />;
+  if (total === 0) {
+    return (
+      <EmptyInspector title="Nada seleccionado" text="Selecciona una figura o una conexión para editar sus propiedades.">
+        {usesVariables(module) && <VariablesLink count={diagram.variables.length} />}
+      </EmptyInspector>
+    );
+  }
   if (total > 1) return <SelectionPanel />;
 
   const node = selection.nodeIds[0] ? diagram.nodes.find((item) => item.id === selection.nodeIds[0]) : undefined;
@@ -253,7 +258,7 @@ function LockSwitch({ locked, label, onChange }: { locked: boolean; label: strin
   );
 }
 
-function EmptyInspector({ title, text }: { title: string; text: string }) {
+function EmptyInspector({ title, text, children }: { title: string; text: string; children?: ReactNode }) {
   return (
     <div className="flex h-full flex-col items-center justify-center px-8 text-center">
       <span className="mb-3 flex size-10 items-center justify-center rounded-full bg-canvas text-ink-400">
@@ -261,6 +266,7 @@ function EmptyInspector({ title, text }: { title: string; text: string }) {
       </span>
       <p className="text-sm font-medium text-ink-900">{title}</p>
       <p className="mt-1 max-w-56 text-xs leading-relaxed text-ink-600">{text}</p>
+      {children}
     </div>
   );
 }

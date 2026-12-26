@@ -181,7 +181,7 @@ Guarda versiones de un diagrama y las compara. Exporta a PNG, SVG, PlantUML, Mer
     <td align="center" valign="top" width="33%">
       <img src="docs/calcomanias/app/recorrido.svg" alt="" width="84" /><br />
       <b>Recorrido</b><br />
-      Ejecuta el diagrama paso a paso y eliges qué pasa en cada decisión. En actividades y estados. En actividades, las variables cambian de valor y deciden solas.
+      Ejecuta el diagrama paso a paso y eliges qué pasa en cada decisión. En actividades y estados. En actividades, con el botón «Variables» creas las del diagrama, dices cuándo cambian y las asignas a sus decisiones. Al terminar, «Otra vuelta» repite el proceso con los valores que quedaron.
     </td>
   </tr>
   <tr>

@@ -15,12 +15,17 @@ import type { WalkCall, WalkChoice, WalkState, WalkthroughEngine } from './walkt
  *   Si el camino depende de variables, una salida se puede repetir cuando han
  *   cambiado (hasta MAX_TURNS veces): así un contador da las vueltas que le tocan.
  * - Topes: MAX_SCENARIOS caminos y MAX_STEPS pasos por camino (se avisa).
+ * - Otra vuelta: hay caminos que solo aparecen cuando el proceso se repite con las
+ *   variables como quedaron (sin stock, tras varios pedidos). Se buscan aparte (ver
+ *   laterScenarios): un caso de prueba empieza siempre en los valores iniciales.
  */
 
 const MAX_STEPS = 500;
 export const MAX_SCENARIOS = 40;
 /** Veces que un camino puede repetir la misma salida, con las variables cambiadas. */
 const MAX_TURNS = 10;
+/** Comienzos distintos que se prueban al dar más vueltas: un contador puede alejarse para siempre. */
+export const MAX_STARTS = 100;
 
 /** Cómo puede terminar el subproceso de una llamada; null si no se sabe (se sigue sin entrar). */
 export type CallOutcomes = (call: WalkCall) => { diagramName: string; outcomes: string[] } | null;
@@ -30,6 +35,11 @@ export interface Scenario {
   choices: WalkChoice[];
   /** El estado al terminar: registro, cobertura, resultado. */
   final: WalkState;
+}
+
+/** Un camino que solo aparece al dar otra vuelta. `start` dice en cuál y con qué valores empieza. */
+export interface LaterScenario extends Scenario {
+  start: WalkState;
 }
 
 /** Una salida posible de un punto de decisión, para medir cobertura. */
@@ -58,12 +68,48 @@ function resolveCall(engine: WalkthroughEngine, diagram: Diagram, state: WalkSta
     : engine.resumeCall(diagram, state, 'returned', { outcome: { label: outcome, from: 'final', diagramName }, facts: state.facts });
 }
 
-/** Todos los caminos que terminan, en orden de aparición, y las salidas posibles en cada punto. */
-export function enumerateScenarios(engine: WalkthroughEngine, diagram: Diagram, outcomesOf: CallOutcomes): { scenarios: Scenario[]; branches: Branch[]; truncated: boolean } {
+/** Los caminos de la primera vuelta, en orden de aparición, y las salidas posibles en cada punto. */
+export const enumerateScenarios = (engine: WalkthroughEngine, diagram: Diagram, outcomesOf: CallOutcomes): { scenarios: Scenario[]; branches: Branch[]; truncated: boolean } =>
+  explore(engine, diagram, outcomesOf, engine.start(diagram));
+
+/**
+ * Los caminos que no están en `first` (los de la primera vuelta) y aparecen al repetir el
+ * proceso, cada uno en la primera vuelta en que se puede dar. Dos vueltas que empiezan en la
+ * misma situación dan los mismos caminos: se prueba una sola.
+ */
+export function laterScenarios(engine: WalkthroughEngine, diagram: Diagram, outcomesOf: CallOutcomes, first: readonly Scenario[]): { scenarios: LaterScenario[]; truncated: boolean } {
+  const scenarios: LaterScenario[] = [];
+  if (!engine.again || !engine.situation) return { scenarios, truncated: false };
+  const known = new Set(first.map((scenario) => scenario.key));
+  const tried = new Set([engine.situation(diagram, engine.start(diagram))]);
+  // Crece mientras se recorre: primero lo que sigue a la vuelta 1, luego a la 2…
+  const endings = first.map((scenario) => scenario.final);
+  let truncated = false;
+  for (const ending of endings) {
+    if (ending.status !== 'finished') continue;
+    const start = engine.again(diagram, ending);
+    const situation = engine.situation(diagram, start);
+    if (tried.has(situation)) continue;
+    if (tried.size >= MAX_STARTS || known.size >= MAX_SCENARIOS) return { scenarios, truncated: true };
+    tried.add(situation);
+    const paths = explore(engine, diagram, outcomesOf, start);
+    truncated ||= paths.truncated;
+    for (const scenario of paths.scenarios) {
+      endings.push(scenario.final);
+      if (known.has(scenario.key)) continue;
+      known.add(scenario.key);
+      scenarios.push({ ...scenario, start });
+    }
+  }
+  return { scenarios, truncated };
+}
+
+/** Los caminos que salen de un comienzo dado. */
+function explore(engine: WalkthroughEngine, diagram: Diagram, outcomesOf: CallOutcomes, start: WalkState): { scenarios: Scenario[]; branches: Branch[]; truncated: boolean } {
   const scenarios: Scenario[] = [];
   const branches = new Map<string, Branch>();
   /** Cada camino abierto, con las salidas que ya tomó y la situación en que tomó cada una. */
-  const stack: { state: WalkState; taken: readonly string[] }[] = [{ state: runToStop(engine, diagram, engine.start(diagram)), taken: [] }];
+  const stack: { state: WalkState; taken: readonly string[] }[] = [{ state: runToStop(engine, diagram, start), taken: [] }];
   let truncated = false;
   while (stack.length > 0) {
     if (scenarios.length >= MAX_SCENARIOS) {
@@ -112,10 +158,11 @@ export function enumerateScenarios(engine: WalkthroughEngine, diagram: Diagram, 
 /**
  * Repite un camino guardado paso a paso (para mostrarlo en el recorrido). Es
  * válido si cada elección sigue siendo posible donde corresponde y el camino
- * termina: si el diagrama cambió y ya no se puede, `valid` es false.
+ * termina: si el diagrama cambió y ya no se puede, `valid` es false. `start`: desde
+ * dónde, si no es la primera vuelta.
  */
-export function replayScenario(engine: WalkthroughEngine, diagram: Diagram, choices: readonly WalkChoice[], outcomesOf: CallOutcomes): { states: WalkState[]; valid: boolean } {
-  let state = engine.start(diagram);
+export function replayScenario(engine: WalkthroughEngine, diagram: Diagram, choices: readonly WalkChoice[], outcomesOf: CallOutcomes, start: WalkState = engine.start(diagram)): { states: WalkState[]; valid: boolean } {
+  let state = start;
   const states = [state];
   let index = 0;
   for (let count = 0; count < MAX_STEPS; count += 1) {

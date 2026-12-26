@@ -31,7 +31,6 @@ export const activityNodeKinds: Record<string, NodeKind> = {
     defaultLabel: 'Nueva acción',
     hasLabel: true,
     resizable: true,
-    assignsVariables: true,
   },
   [A.callBehavior]: {
     ...base,

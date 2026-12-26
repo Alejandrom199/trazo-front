@@ -80,12 +80,16 @@ export interface WalkState {
    * usuario, con la situación en que se tomaron. Si una se repite, el bucle no termina.
    */
   computedTurns: string[];
+  /** Los cambios de variables que se hicieron en este paso (ver changeKey). */
+  appliedChanges: string[];
   /** Lo decidido en el recorrido (también en los subprocesos recorridos). */
   facts: WalkFact[];
   /** Cómo terminó este diagrama, si terminó en un final de actividad. */
   outcome: WalkOutcome | null;
   /** Lo elegido en este diagrama, en orden: decisiones y resultados de subprocesos. */
   choices: WalkChoice[];
+  /** En qué vuelta del proceso va (ver `again`). Sin él, la primera. */
+  round?: number;
   /** Etapa del motor, si dónde están los tokens no basta para saber qué toca (p. ej. la ida o la vuelta en una red neuronal). */
   stage?: string;
 }
@@ -106,6 +110,11 @@ export interface WalkReturn {
 export interface WalkthroughEngine {
   /** Empieza; `facts` es lo ya decidido si se entra desde otro proceso. */
   start: (diagram: Diagram, facts?: WalkFact[]) => WalkState;
+  /**
+   * Otra vuelta de un recorrido terminado: el proceso empieza de nuevo (otro pedido, otro
+   * cliente) con las variables como quedaron, sin nada decidido. Sin él, solo se reinicia.
+   */
+  again?: (diagram: Diagram, finished: WalkState) => WalkState;
   /** Avanza un paso; en una decisión pendiente, `chosenEdgeId` dice qué camino tomar. */
   step: (diagram: Diagram, state: WalkState, chosenEdgeId?: string) => WalkState;
   /**

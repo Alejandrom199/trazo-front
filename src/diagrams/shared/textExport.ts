@@ -1,4 +1,4 @@
-import { absolutePosition, assignmentLines, type Diagram, type DiagramEdge, type DiagramNode } from '@/core/model';
+import { absolutePosition, effectsAt, type Diagram, type DiagramEdge, type DiagramNode } from '@/core/model';
 import { ClassArtifact as C, CLASSIFIER_TYPES } from '@/diagrams/class/artifactTypes';
 import { withoutGeneralElements } from '@/diagrams/free/generalElements';
 import { layerTextLines } from '@/diagrams/neural/network';
@@ -46,9 +46,14 @@ const oneLine = (text: string) => text.replace(/\s*\n\s*/g, ' ').trim();
 const quote = (text: string) => `"${oneLine(text).replace(/"/g, "'")}"`;
 const nameOf = (node: DiagramNode | undefined, fallback = 'Sin nombre') => firstLine(node?.label ?? '') || fallback;
 const nodeById = (diagram: Diagram) => new Map(diagram.nodes.map((node) => [node.id, node]));
-/** Lo que una figura muestra además de su nombre: lo que asigna una acción, o la configuración y la forma de salida de una capa. */
-const extraLines = (diagram: Diagram, node: DiagramNode) => (diagram.diagramType === 'neural' ? layerTextLines(diagram, node.id) : assignmentLines(node));
+/** Lo que una figura cuenta además de su nombre: las variables que cambia, o la configuración y la forma de salida de una capa. */
+const extraLines = (diagram: Diagram, node: DiagramNode) => (diagram.diagramType === 'neural' ? layerTextLines(diagram, node.id) : effectsAt(diagram.variables, node.id));
 const relationText = (edge: DiagramEdge) => oneLine([edge.guard ? `[${edge.guard}]` : '', edge.label].filter(Boolean).join(' '));
+/** Con las variables que cambia al salir por ella: «[no] (intentos suma 1)». */
+const flowText = (diagram: Diagram, edge: DiagramEdge) => {
+  const effects = effectsAt(diagram.variables, edge.id).join('; ');
+  return [relationText(edge), effects && `(${effects})`].filter(Boolean).join(' ');
+};
 
 /** Compartimentos de un clasificador: nombre, atributos y operaciones, separados por «--». */
 function compartments(label: string): { name: string; members: string[] } {
@@ -151,9 +156,9 @@ function toPlantUml(diagram: Diagram): string {
     default: {
       for (const node of diagram.nodes) if (node.label.trim()) lines.push(`rectangle ${quote([nameOf(node), ...extraLines(diagram, node)].join(' / '))} as ${ref(node.id)}`);
       const named = new Set(diagram.nodes.filter((node) => node.label.trim()).map((node) => node.id));
-      for (const node of diagram.nodes) if (!named.has(node.id)) lines.push(`circle " " as ${ref(node.id)}`);
+      for (const node of diagram.nodes) if (!named.has(node.id)) lines.push(`circle "${extraLines(diagram, node).join(' / ').replace(/"/g, "'") || ' '}" as ${ref(node.id)}`);
       for (const edge of diagram.edges) {
-        const text = relationText(edge);
+        const text = flowText(diagram, edge);
         lines.push(`${ref(edge.sourceId)} --> ${ref(edge.targetId)}${text ? ` : ${text}` : ''}`);
       }
     }
@@ -242,7 +247,7 @@ function toMermaid(diagram: Diagram): string {
         lines.push(name ? `  ${ref(node.id)}["${name}"]` : `  ${ref(node.id)}(( ))`);
       }
       for (const edge of diagram.edges) {
-        const text = mermaidText(relationText(edge));
+        const text = mermaidText(flowText(diagram, edge));
         lines.push(`  ${ref(edge.sourceId)} -->${text ? `|"${text}"|` : ''} ${ref(edge.targetId)}`);
       }
       return `${lines.join('\n')}\n`;

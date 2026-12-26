@@ -2,14 +2,19 @@ import { faCheck, faChevronDown, faCopy, faEye, faFloppyDisk, faPlus, faRoute, f
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useCallback, useMemo, useState } from 'react';
 import {
+  decisiveKeys,
   draftTestCase,
   enumerateScenarios,
+  formatValue,
+  laterScenarios,
   MAX_SCENARIOS,
+  MAX_STARTS,
   replayScenario,
   scenarioKey,
   scenarioTitle,
   TEST_STATUSES,
   uncoveredBranches,
+  variableKey,
   type CallOutcomes,
   type Diagram,
   type Scenario,
@@ -57,7 +62,8 @@ export function useCallOutcomes(): CallOutcomes {
 /**
  * Escenarios del proceso: todos sus caminos posibles (sacados del recorrido) y
  * los casos de prueba guardados, con cuántas ramas cubren. Cada camino se puede
- * ver en el lienzo, recorrer paso a paso o guardar como caso de prueba.
+ * ver en el lienzo, recorrer paso a paso o guardar como caso de prueba. Los que
+ * solo aparecen al dar otra vuelta van aparte y no se guardan.
  */
 export function ScenariosView({ engine, diagram, onWalk }: { engine: WalkthroughEngine; diagram: Diagram; onWalk: () => void }) {
   const outcomesOf = useCallOutcomes();
@@ -67,6 +73,7 @@ export function ScenariosView({ engine, diagram, onWalk }: { engine: Walkthrough
   const [copied, setCopied] = useState(false);
 
   const { scenarios, branches, truncated } = useMemo(() => enumerateScenarios(engine, diagram, outcomesOf), [engine, diagram, outcomesOf]);
+  const later = useMemo(() => laterScenarios(engine, diagram, outcomesOf, scenarios), [engine, diagram, outcomesOf, scenarios]);
   const allCases = project?.testCases;
   const testCases = useMemo(() => (allCases ?? []).filter((item) => item.diagramId === diagram.id), [allCases, diagram.id]);
   const inProject = project?.diagramIds.includes(diagram.id) ?? false;
@@ -82,9 +89,9 @@ export function ScenariosView({ engine, diagram, onWalk }: { engine: Walkthrough
     const final = replayScenario(engine, diagram, item.choices, outcomesOf).states.at(-1)!;
     show(item.id, final.visitedNodeIds, final.visitedEdgeIds);
   }
-  /** Carga el camino en el recorrido paso a paso, con todo su historial, y lo abre. */
-  function walk(choices: readonly WalkChoice[]) {
-    const { states } = replayScenario(engine, diagram, choices, outcomesOf);
+  /** Carga el camino en el recorrido paso a paso, con todo su historial, y lo abre. `start`: si no es la primera vuelta. */
+  function walk(choices: readonly WalkChoice[], start?: WalkState) {
+    const { states } = replayScenario(engine, diagram, choices, outcomesOf, start);
     const walkthrough = useWalkthroughStore.getState();
     walkthrough.start(diagram, states[0]!);
     for (const state of states.slice(1)) walkthrough.push(state);
@@ -94,6 +101,19 @@ export function ScenariosView({ engine, diagram, onWalk }: { engine: Walkthrough
     const id = useProjectStore.getState().addTestCase({ diagramId: diagram.id, choices: scenario.choices, ...draftTestCase(diagram, scenario.choices, scenario.final) });
     if (id) setOpenId(id);
   }
+
+  const cardOf = (scenario: Scenario, index: number, start?: WalkState) => {
+    const saved = savedByKey.get(scenario.key);
+    return {
+      title: scenarioTitle(diagram, scenario.choices),
+      position: index + 1,
+      final: scenario.final,
+      saved,
+      onShow: () => show(scenario.key, scenario.final.visitedNodeIds, scenario.final.visitedEdgeIds),
+      onWalk: () => walk(scenario.choices, start),
+      onOpenSaved: () => setOpenId(saved?.id ?? null),
+    };
+  };
 
   async function copyCases() {
     const requirementCodes = (item: TestCase) => item.requirementIds.map((id) => project?.requirements.find((requirement) => requirement.id === id)?.code).filter(Boolean).join(', ');
@@ -168,50 +188,85 @@ export function ScenariosView({ engine, diagram, onWalk }: { engine: Walkthrough
       </div>
 
       <section aria-label="Caminos posibles" className="px-3 py-3">
-        <h3 className="px-1 text-xs font-semibold text-ink-900">Caminos posibles <span className="font-normal text-ink-400">{scenarios.length}</span></h3>
+        <h3 className="px-1 text-xs font-semibold text-ink-900">Caminos posibles <span className="font-normal text-ink-400">{scenarios.length + later.scenarios.length}</span></h3>
         <p className="mt-0.5 px-1 text-[11px] leading-snug text-ink-400">{engine.pathsNote ?? 'Cada combinación de decisiones que llega al final. Los subprocesos se abren por cada resultado; los bucles, una vuelta, o las que pidan sus variables.'}</p>
         {scenarios.length === 0 ? (
           <p className="mt-2 px-1 text-xs text-ink-600">El proceso no tiene caminos que lleguen a un final: revisa el recorrido paso a paso.</p>
         ) : (
           <ul className="mt-2 space-y-1">
-            {scenarios.map((scenario, index) => {
-              const saved = savedByKey.get(scenario.key);
-              return (
-                <li key={scenario.key} className="rounded-lg border border-line px-2.5 py-2">
-                  <div className="flex items-start gap-2">
-                    <span className="mt-0.5 w-5 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-400">{index + 1}.</span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm leading-snug text-ink-900">{scenarioTitle(diagram, scenario.choices)}</p>
-                      <p className={`mt-0.5 text-[11px] ${scenario.final.status === 'stuck' ? 'text-danger' : 'text-ink-400'}`}>
-                        {scenario.final.status === 'stuck' ? 'Se traba sin llegar a un final' : scenario.final.outcome?.from === 'final' ? `Termina en «${scenario.final.outcome.label}»` : 'Llega al final'} · {scenario.final.visitedNodeIds.length} nodos
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-1.5 flex flex-wrap gap-1 pl-7">
-                    <button type="button" onClick={() => show(scenario.key, scenario.final.visitedNodeIds, scenario.final.visitedEdgeIds)} className="flex h-7 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium text-ink-600 hover:bg-canvas hover:text-ink-900">
-                      <FontAwesomeIcon icon={faEye} className="text-[10px]" /> Ver
-                    </button>
-                    <button type="button" onClick={() => walk(scenario.choices)} className="flex h-7 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium text-ink-600 hover:bg-canvas hover:text-ink-900">
-                      <FontAwesomeIcon icon={faRoute} className="text-[10px]" /> Recorrer
-                    </button>
-                    {saved ? (
-                      <button type="button" onClick={() => setOpenId(saved.id)} className="ml-auto flex h-7 items-center gap-1.5 rounded-md bg-success-soft px-2 text-[11px] font-semibold text-success">
-                        <FontAwesomeIcon icon={faCheck} className="text-[10px]" /> {saved.code}
-                      </button>
-                    ) : inProject && (
-                      <button type="button" onClick={() => save(scenario)} className="ml-auto flex h-7 items-center gap-1.5 rounded-md bg-accent-soft px-2 text-[11px] font-medium text-accent hover:bg-accent hover:text-white">
-                        <FontAwesomeIcon icon={faFloppyDisk} className="text-[10px]" /> Guardar como caso
-                      </button>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
+            {scenarios.map((scenario, index) => (
+              <ScenarioCard key={scenario.key} {...cardOf(scenario, index)} onSave={inProject ? () => save(scenario) : undefined} />
+            ))}
           </ul>
         )}
+        {later.scenarios.length > 0 && (
+          <>
+            <h4 className="mt-3 px-1 text-xs font-semibold text-ink-900">Al dar otra vuelta <span className="font-normal text-ink-400">{later.scenarios.length}</span></h4>
+            <p className="mt-0.5 px-1 text-[11px] leading-snug text-ink-400">Solo se pueden dar cuando las variables ya cambiaron. No se guardan como casos de prueba, que empiezan en los valores iniciales.</p>
+            <ul className="mt-2 space-y-1">
+              {later.scenarios.map((scenario, index) => (
+                <ScenarioCard key={scenario.key} {...cardOf(scenario, scenarios.length + index, scenario.start)} startsWith={startText(diagram, scenario.start)} />
+              ))}
+            </ul>
+          </>
+        )}
+        {later.truncated && <p className="mt-2 px-1 text-[11px] text-ink-600">Puede haber más caminos en vueltas que no se probaron (se prueban hasta {MAX_STARTS}). Para verlos, acerca el valor inicial de la variable al que cambia el camino.</p>}
         {truncated && <p className="mt-2 px-1 text-[11px] text-warning">Hay más caminos de los que se muestran (hasta {MAX_SCENARIOS}, con 10 vueltas por bucle). Divide el proceso en subprocesos para probarlo por partes.</p>}
       </section>
     </div>
+  );
+}
+
+/** «Vuelta 3, cuando stock vale 0»: solo las variables que deciden el camino. */
+function startText(diagram: Diagram, start: WalkState): string {
+  const decisive = new Set(decisiveKeys(diagram));
+  const values = diagram.variables.filter(({ name }) => decisive.has(variableKey(name))).map(({ name }) => `${name} vale ${formatValue(start.variables[variableKey(name)] ?? null)}`);
+  return `Vuelta ${start.round}, cuando ${values.join(', ')}`;
+}
+
+/** Un camino posible: cómo termina y qué se puede hacer con él. */
+function ScenarioCard({ title, position, final, startsWith, saved, onShow, onWalk, onOpenSaved, onSave }: {
+  title: string;
+  position: number;
+  final: WalkState;
+  /** En qué vuelta y con qué valores empieza, si no es la primera. */
+  startsWith?: string;
+  saved: TestCase | undefined;
+  onShow: () => void;
+  onWalk: () => void;
+  onOpenSaved: () => void;
+  onSave?: () => void;
+}) {
+  return (
+    <li className="rounded-lg border border-line px-2.5 py-2">
+      <div className="flex items-start gap-2">
+        <span className="mt-0.5 w-5 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-400">{position}.</span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm leading-snug text-ink-900">{title}</p>
+          {startsWith && <p className="mt-0.5 text-[11px] font-medium text-accent">{startsWith}</p>}
+          <p className={`mt-0.5 text-[11px] ${final.status === 'stuck' ? 'text-danger' : 'text-ink-400'}`}>
+            {final.status === 'stuck' ? 'Se traba sin llegar a un final' : final.outcome?.from === 'final' ? `Termina en «${final.outcome.label}»` : 'Llega al final'} · {final.visitedNodeIds.length} nodos
+          </p>
+        </div>
+      </div>
+      <div className="mt-1.5 flex flex-wrap gap-1 pl-7">
+        <button type="button" onClick={onShow} className="flex h-7 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium text-ink-600 hover:bg-canvas hover:text-ink-900">
+          <FontAwesomeIcon icon={faEye} className="text-[10px]" /> Ver
+        </button>
+        <button type="button" onClick={onWalk} className="flex h-7 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium text-ink-600 hover:bg-canvas hover:text-ink-900">
+          <FontAwesomeIcon icon={faRoute} className="text-[10px]" /> Recorrer
+        </button>
+        {saved ? (
+          <button type="button" onClick={onOpenSaved} className="ml-auto flex h-7 items-center gap-1.5 rounded-md bg-success-soft px-2 text-[11px] font-semibold text-success">
+            <FontAwesomeIcon icon={faCheck} className="text-[10px]" /> {saved.code}
+          </button>
+        ) : onSave && (
+          <button type="button" onClick={onSave} className="ml-auto flex h-7 items-center gap-1.5 rounded-md bg-accent-soft px-2 text-[11px] font-medium text-accent hover:bg-accent hover:text-white">
+            <FontAwesomeIcon icon={faFloppyDisk} className="text-[10px]" /> Guardar como caso
+          </button>
+        )}
+      </div>
+    </li>
   );
 }
 

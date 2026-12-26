@@ -1,4 +1,5 @@
 import type { VariableType, VariableValue } from './expression';
+import type { VariableChange } from './variableChanges';
 
 /**
  * Modelo genérico de un diagrama. No sabe nada de React ni de React Flow:
@@ -33,8 +34,9 @@ export type DiagramType =
  * v4: las conexiones tienen propiedades propias de su tipo (`props`).
  * v5: el diagrama tiene grupos de figuras (`groups`).
  * v6: el diagrama tiene variables (`variables`).
+ * v7: cada variable dice cuándo cambia (`changes`); antes lo decían las acciones.
  */
-export const CURRENT_SCHEMA_VERSION = 6;
+export const CURRENT_SCHEMA_VERSION = 7;
 
 export interface Position {
   x: number;
@@ -113,12 +115,14 @@ export interface NodeGroup {
   nodeIds: string[];
 }
 
-/** Un dato del proceso: las acciones lo cambian y las decisiones lo leen (ver variables.ts). */
+/** Un dato del proceso: cambia cuando ocurre algo en el recorrido y las decisiones lo leen (ver variables.ts). */
 export interface DiagramVariable {
   name: string;
   type: VariableType;
-  /** Con qué valor empieza; null = sin valor hasta que una acción se lo dé. */
+  /** Con qué valor empieza; null = sin valor hasta que un cambio se lo dé. */
   initial: VariableValue | null;
+  /** Cuándo cambia y cómo, en orden (ver variableChanges.ts). */
+  changes: VariableChange[];
 }
 
 export interface Diagram {
@@ -129,7 +133,7 @@ export interface Diagram {
   nodes: DiagramNode[];
   edges: DiagramEdge[];
   groups: NodeGroup[];
-  /** Solo las usan los tipos con recorrido cuyas figuras asignan valores (NodeKind.assignsVariables). */
+  /** Solo las usan los tipos cuyo recorrido trabaja con ellas (DiagramModule.variables). */
   variables: DiagramVariable[];
   /** Plantilla de origen, si el diagrama se creó desde una. */
   templateId: string | null;

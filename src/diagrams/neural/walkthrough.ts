@@ -29,7 +29,7 @@ const stageOf = (state: WalkState) => state.stage as Stage;
 const add = (known: readonly string[], ids: readonly string[]) => [...new Set([...known, ...ids])];
 
 function start(diagram: Diagram): WalkState {
-  const empty: WalkState = { tokens: [], waiting: {}, choice: null, call: null, status: 'running', log: [], visitedNodeIds: [], visitedEdgeIds: [], nextTokenId: 1, variables: {}, computedTurns: [], facts: [], outcome: null, choices: [], stage: 'use' };
+  const empty: WalkState = { tokens: [], waiting: {}, choice: null, call: null, status: 'running', log: [], visitedNodeIds: [], visitedEdgeIds: [], nextTokenId: 1, variables: {}, computedTurns: [], appliedChanges: [], facts: [], outcome: null, choices: [], stage: 'use' };
   const { order } = readNetwork(diagram);
   const first = order[0];
   if (!first) return { ...empty, status: 'stuck', log: [entry('No hay una entrada: la red no recibe ningún dato.', 'warning')] };

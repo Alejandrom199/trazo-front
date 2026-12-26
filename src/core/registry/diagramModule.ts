@@ -127,6 +127,13 @@ export function readSelectProperty(node: DiagramNode, definition: SelectProperty
   return definition.defaultValue;
 }
 
+/** Tipos de figura y de flecha con los que se relacionan las variables de un diagrama. */
+export interface VariableSupport {
+  stops: readonly string[];
+  decisions: readonly string[];
+  exits: readonly string[];
+}
+
 /** Cómo se comporta en el lienzo un artefacto que es nodo. */
 export interface NodeKind {
   component: ComponentType<ArtifactNodeProps>;
@@ -145,8 +152,6 @@ export interface NodeKind {
   richText?: { base: TextMarks; growthPadding?: number };
   /** Cómo se llama ese texto en el panel de propiedades (por defecto "Nombre"). */
   labelCaption?: string;
-  /** Al ejecutarse puede cambiar variables del diagrama (ver core/model/variables): Propiedades ofrece sus asignaciones. */
-  assignsVariables?: boolean;
   resizable: boolean;
   /** Si puede contener otros nodos (p. ej. un carril). */
   isContainer: boolean;
@@ -387,6 +392,12 @@ export interface DiagramModule {
   describeNodes?: (diagram: Diagram) => ReadonlyMap<string, NodeDetail>;
   /** Recorrido paso a paso (simulación de tokens), si el tipo de diagrama lo admite. */
   walkthrough?: WalkthroughEngine;
+  /**
+   * El recorrido trabaja con variables (ver core/model/variables): qué figuras pueden cambiar
+   * una al pasar por ellas, cuáles eligen un camino según una y qué flechas son sus salidas.
+   * Sin esto, no se ofrecen.
+   */
+  variables?: VariableSupport;
   /**
    * Orden automático del lienzo: en qué sentido van las capas ('TB' de arriba
    * abajo, 'LR' de izquierda a derecha). false si el diagrama tiene ejes fijos

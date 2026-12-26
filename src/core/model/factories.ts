@@ -1,6 +1,7 @@
 import { createId } from '@/core/utils/id';
 import { CURRENT_SCHEMA_VERSION, type Diagram, type DiagramType } from './diagram';
 import type { Template } from './template';
+import { remapChanges } from './variableChanges';
 
 export interface NewDiagramInput {
   diagramType: DiagramType;
@@ -15,11 +16,14 @@ export interface NewDiagramInput {
  */
 export function createDiagramFromTemplate(template: Template, now: Date = new Date()): Diagram {
   const newIdByOldId = new Map(template.diagram.nodes.map((node) => [node.id, createId()]));
-  const translate = (oldId: string): string => {
-    const newId = newIdByOldId.get(oldId);
-    if (!newId) throw new Error(`La plantilla "${template.id}" referencia un nodo inexistente: "${oldId}".`);
+  const newEdgeIdByOldId = new Map(template.diagram.edges.map((edge) => [edge.id, createId()]));
+  const translator = (newIds: Map<string, string>, what: string) => (oldId: string): string => {
+    const newId = newIds.get(oldId);
+    if (!newId) throw new Error(`La plantilla "${template.id}" referencia ${what} inexistente: "${oldId}".`);
     return newId;
   };
+  const translate = translator(newIdByOldId, 'un nodo');
+  const translateEdge = translator(newEdgeIdByOldId, 'una conexión');
 
   return {
     ...createEmptyDiagram(
@@ -27,7 +31,7 @@ export function createDiagramFromTemplate(template: Template, now: Date = new Da
       now,
     ),
     templateId: template.id,
-    variables: template.diagram.variables.map((variable) => ({ ...variable })),
+    variables: template.diagram.variables.map((variable) => ({ ...variable, changes: remapChanges(variable.changes, translate, translateEdge) })),
     nodes: template.diagram.nodes.map((node) => ({
       ...node,
       id: translate(node.id),
@@ -38,7 +42,7 @@ export function createDiagramFromTemplate(template: Template, now: Date = new Da
     })),
     edges: template.diagram.edges.map((edge) => ({
       ...edge,
-      id: createId(),
+      id: translateEdge(edge.id),
       props: { ...edge.props },
       sourceId: translate(edge.sourceId),
       targetId: translate(edge.targetId),

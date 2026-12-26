@@ -62,6 +62,12 @@ interface UiState {
   /** Artefacto abierto desde la vista rápida, cuando el lienzo no tiene selección. */
   pinnedExplanation: string | null;
   setPinnedExplanation: (artifactType: string | null) => void;
+  /** Panel de las variables del diagrama, sobre el lienzo. */
+  variablesOpen: boolean;
+  setVariablesOpen: (open: boolean) => void;
+  /** La variable desplegada en ese panel: el lienzo señala lo que la cambia y lo que decide con ella. */
+  expandedVariable: string | null;
+  setExpandedVariable: (name: string | null) => void;
   /** Hoja de atajos de teclado (tecla ?). */
   shortcutsOpen: boolean;
   setShortcutsOpen: (open: boolean) => void;
@@ -221,6 +227,10 @@ export const useUiStore = create<UiState>()((set) => ({
   setPinnedExplanation: (artifactType) => set({ pinnedExplanation: artifactType }),
   commandPaletteOpen: false,
   setCommandPaletteOpen: (open) => set({ commandPaletteOpen: open }),
+  variablesOpen: false,
+  setVariablesOpen: (open) => set({ variablesOpen: open }),
+  expandedVariable: null,
+  setExpandedVariable: (name) => set({ expandedVariable: name }),
   shortcutsOpen: false,
   setShortcutsOpen: (open) => set({ shortcutsOpen: open }),
   mapFocus: null,

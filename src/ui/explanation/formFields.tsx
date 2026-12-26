@@ -98,6 +98,9 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 export const inputClass =
   'w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-sm text-ink-900 outline-none placeholder:text-ink-400 focus:border-accent/50 focus:ring-2 focus:ring-accent/15 disabled:bg-canvas disabled:text-ink-400';
 
+export const compactInputClass =
+  'h-8 w-full min-w-0 rounded-md border border-line bg-surface px-2 text-xs text-ink-900 outline-none placeholder:text-ink-400 focus:border-accent/50 focus:ring-2 focus:ring-accent/15';
+
 /** Enter confirma (en multilínea, Mayús+Enter salta de línea; con `enterBreaks` salta siempre y se guarda al salir); Escape descarta lo escrito. */
 function useDraft<T>(value: T, onCommit: (value: T) => void, equals: (a: T, b: T) => boolean = Object.is) {
   const [draft, setDraft] = useState<{ base: T; text: T } | null>(null);
@@ -120,6 +123,7 @@ export function TextInput({
   enterBreaks = false,
   placeholder,
   label,
+  compact = false,
   onCommit,
 }: {
   value: string;
@@ -128,6 +132,8 @@ export function TextInput({
   placeholder?: string;
   /** Nombre accesible, si no va dentro de un <Field>. */
   label?: string;
+  /** Más bajo, para ir dentro de una tarjeta junto a otros controles. */
+  compact?: boolean;
   onCommit: (value: string) => void;
 }) {
   const draft = useDraft(value, (text) => onCommit(text.trim()));
@@ -148,7 +154,7 @@ export function TextInput({
     onChange: (event: { target: { value: string } }) => draft.change(event.target.value),
     onBlur: draft.commit,
     onKeyDown,
-    className: inputClass,
+    className: compact ? compactInputClass : inputClass,
   };
   return multiline ? <textarea rows={3} {...shared} className={`${inputClass} resize-none`} /> : <input {...shared} />;
 }

@@ -1,6 +1,6 @@
 /**
  * Expresiones de las variables de un diagrama: lo que se escribe en una
- * asignación («intentos + 1») o en una guarda («intentos < máximo y activo»).
+ * cambio («intentos + 1») o en una guarda («intentos < máximo y activo»).
  *
  * Es un lenguaje pequeño a propósito: números, textos entre comillas, sí/no,
  * variables, operaciones (+ - * / %), comparaciones (= != < <= > >=), y / o / no

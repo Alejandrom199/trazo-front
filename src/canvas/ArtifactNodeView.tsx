@@ -3,6 +3,7 @@ import type { CSSProperties, MouseEvent } from 'react';
 import { mergedAttachmentAt, type FigureOutline } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { NodeLabel } from '@/diagrams/shared/RichText';
+import { VariableChip } from '@/ui/variables/VariableFields';
 import type { ArtifactFlowNode } from './adapters';
 import { EditableText } from './EditableText';
 import { RichTextEditor } from './RichTextEditor';
@@ -21,6 +22,9 @@ function onFigure(side: Position, outline: FigureOutline | undefined): CSSProper
   const distance = { [Position.Left]: x, [Position.Right]: 100 - x, [Position.Top]: y, [Position.Bottom]: 100 - y }[side];
   return { [side]: `${distance}%` };
 }
+
+/** Más baja que esto (un nodo final, una barra), el botón de sus variables la taparía: va encima. */
+const THIN_FIGURE = 40;
 
 /** Lado mínimo al redimensionar: permite barras finas (fork/join) sin colapsar nodos. */
 const MAX_MIN_SIDE = 40;
@@ -88,6 +92,8 @@ export function ArtifactNodeView({ id, data, selected }: NodeProps<ArtifactFlowN
       <div className="trazo-node-body size-full" onDoubleClick={editText}>
         <Shape node={node} selected={selected} editing={isEditing} label={label} joints={data.joints} detail={data.detail} />
       </div>
+      {/* Sobre el borde y a un lado del centro, por donde salen y entran las flechas. */}
+      {module.variables && <VariableChip elementId={id} className={`left-[calc(50%+0.75rem)] ${node.size.height < THIN_FIGURE ? 'bottom-full mb-1' : '-bottom-2.5'}`} />}
       {kind.connectable &&
         SIDES.map((side) => <Handle key={side} id={side} type="source" position={side} className="trazo-handle" style={onFigure(side, kind.outline)} />)}
     </>
