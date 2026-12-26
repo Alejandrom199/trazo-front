@@ -32,6 +32,7 @@ import { copyTable, escapeHtml } from '@/ui/clipboard';
 import { inputClass } from '@/ui/explanation/formFields';
 import { LessonLink } from '@/ui/learn/LessonLink';
 import { useWalkthroughStore } from '@/ui/narration/walkthroughStore';
+import { findTemplate } from '@/ui/projects/diagramLinkActions';
 import { useProjectDiagrams } from '@/ui/projects/useProjectDiagrams';
 
 const SCENARIO_PREFIX = 'scenario:';
@@ -45,14 +46,16 @@ const STATUS_LABEL: Record<TestStatus, string> = { pendiente: 'Pendiente', pasa:
 
 /**
  * Cómo puede terminar el subproceso de una llamada: lee su diagrama (del
- * proyecto o, si no está, de lo guardado) y pregunta a su motor.
+ * proyecto, de lo guardado o, si aún no se ha creado, del ejemplo que lo
+ * detalla) y pregunta a su motor.
  */
 export function useCallOutcomes(): CallOutcomes {
   const projectDiagrams = useProjectDiagrams();
   const repository = usePersistenceStore((state) => state.repository);
   return useCallback<CallOutcomes>((call) => {
-    if (!call.diagramId) return null;
-    const sub = projectDiagrams.find((diagram) => diagram.id === call.diagramId) ?? repository?.load(call.diagramId) ?? null;
+    const sub = call.diagramId
+      ? (projectDiagrams.find((diagram) => diagram.id === call.diagramId) ?? repository?.load(call.diagramId) ?? null)
+      : (findTemplate(call.templateId)?.diagram ?? null);
     if (!sub) return null;
     const engine = diagramRegistry.has(sub.diagramType) ? diagramRegistry.get(sub.diagramType).walkthrough : undefined;
     return { diagramName: sub.name, outcomes: engine?.outcomes?.(sub) ?? [] };

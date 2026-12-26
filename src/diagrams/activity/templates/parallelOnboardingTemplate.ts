@@ -7,6 +7,7 @@ import { createTemplateBuilder } from './templateBuilder';
  */
 function buildParallelOnboardingTemplate() {
   const t = createTemplateBuilder();
+  t.variable('tareasListas', 'number', 0);
   const branchY = 290;
 
   const start = t.node(A.initialNode, '', { x: 380, y: 40 });
@@ -29,11 +30,17 @@ function buildParallelOnboardingTemplate() {
   t.flow(sync, welcome);
   t.flow(welcome, end);
 
+  // Cuenta lo que espera el join; el regalo va por su cuenta y no suma.
+  t.changes('tareasListas', [
+    { when: { on: 'node', nodeId: sign }, then: { do: 'reset' } },
+    ...[email, laptop, training].map((nodeId) => ({ when: { on: 'node' as const, nodeId }, then: { do: 'add' as const, value: '1' } })),
+  ]);
+
   return t.build({
     id: 'activity.parallel-onboarding',
     name: 'Incorporar a un empleado',
     description:
-      'Tras firmar el contrato, varias áreas trabajan a la vez. La bienvenida espera a que terminen tres de ellas; el regalo sigue por su cuenta.',
+      'Tras firmar el contrato, varias áreas trabajan a la vez. La bienvenida espera a que terminen tres de ellas; el regalo sigue por su cuenta. La variable «tareasListas» las va contando.',
     difficulty: 'intermedio',
     learningGoals: [A.fork, A.join, A.flowFinal, A.action, A.activityFinal],
   });

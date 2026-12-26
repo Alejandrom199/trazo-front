@@ -47,6 +47,7 @@ export interface SampleProject {
 /** Proceso principal: marco con tres carriles; la validación es un subproceso (⋔). */
 function loanProcess(): Template {
   const t = createTemplateBuilder();
+  t.variable('disponible', 'boolean', true);
   t.frame('Pedir un préstamo');
   t.lane('Socio', 0, 260, 560);
   t.lane('Portal', 260, 260, 560);
@@ -64,32 +65,40 @@ function loanProcess(): Template {
   t.flow(start, search);
   t.flow(search, validate);
   t.flow(validate, available);
-  t.flow(available, register, 'disponible');
-  t.flow(available, reserve, 'no disponible');
+  t.flow(available, register, 'sí');
+  t.flow(available, reserve, 'no');
   t.flow(reserve, reserved);
   t.flow(register, deliver);
   t.flow(deliver, receive);
   t.flow(receive, end);
+  t.changes('disponible', [
+    { when: { on: 'outcome', nodeId: validate, outcome: 'disponible' }, then: { do: 'set', value: 'sí' } },
+    { when: { on: 'outcome', nodeId: validate, outcome: 'no disponible' }, then: { do: 'set', value: 'no' } },
+  ]);
+  t.decide(available, 'disponible');
   return t.build({ id: 'sample.loan', name: 'Pedir un préstamo', description: 'El socio pide un libro; el portal valida la disponibilidad (subproceso) y el bibliotecario lo entrega.', difficulty: 'intermedio', learningGoals: [] });
 }
 
 /** Subproceso: el detalle del paso «Validar disponibilidad». */
 function availabilityProcess(): Template {
   const t = createTemplateBuilder();
+  t.variable('ejemplares', 'number', 1);
   const start = t.node(A.initialNode, '', { x: 260, y: 40 });
   const query = t.node(A.action, 'Consultar el catálogo', { x: 260, y: 120 });
   const copies = t.node(A.decision, '¿Hay ejemplares libres?', { x: 260, y: 210 });
   const hold = t.node(A.action, 'Apartar un ejemplar', { x: 260, y: 300 });
-  // Los finales con nombre son el resultado que usa «¿Disponible?» en el proceso mayor.
+  // Los finales con nombre son el resultado que cambia «disponible» en el proceso mayor.
   const ok = t.node(A.activityFinal, 'disponible', { x: 260, y: 380 });
   const blocked = t.node(A.action, 'Informar que no hay ejemplares', { x: 540, y: 210 });
   const none = t.node(A.activityFinal, 'no disponible', { x: 540, y: 300 });
   t.flow(start, query);
   t.flow(query, copies);
-  t.flow(copies, hold, 'sí');
-  t.flow(copies, blocked, 'no');
+  t.flow(copies, hold, 'ejemplares > 0');
+  t.flow(copies, blocked, 'ejemplares = 0');
   t.flow(hold, ok);
   t.flow(blocked, none);
+  t.changes('ejemplares', [{ when: { on: 'node', nodeId: hold }, then: { do: 'subtract', value: '1' } }]);
+  t.decide(copies, 'ejemplares');
   return t.build({ id: 'sample.availability', name: 'Validar disponibilidad', description: 'Detalle del subproceso: se consulta el catálogo y se aparta un ejemplar si lo hay.', difficulty: 'básico', learningGoals: [] });
 }
 

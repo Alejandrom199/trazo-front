@@ -3,10 +3,11 @@ import { parseDiagram } from '@/core/persistence/diagramFormat';
 import { diffDiagrams, diffSize } from './diagramDiff';
 import { createEmptyDiagram } from './factories';
 import type { DiagramEdge, DiagramNode, DiagramVariable } from './diagram';
+import { removeVariable } from './variableUses';
 import { decideByVariables, decidingVariable, linkDecision, readCase, readGuard, writeCase, type DecisionLink } from './decisionLinks';
 import { describeEffect, effectsAt, inputToValue, runChanges, valueToInput, type ChangeEffect, type VariableChange } from './variableChanges';
 import { renameVariable, variableElements } from './variableUses';
-import { addVariable, removeVariable, updateVariable, valuesOver, variableNameProblem } from './variables';
+import { addVariable, updateVariable, valuesOver, variableNameProblem } from './variables';
 
 const variables: DiagramVariable[] = [
   { name: 'intentos', type: 'number', initial: 0, changes: [] },

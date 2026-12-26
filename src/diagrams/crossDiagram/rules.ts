@@ -1,5 +1,6 @@
 import {
   answersMatch,
+  decidingVariable,
   isElseGuard,
   isLinkAlive,
   nodeName,
@@ -301,6 +302,7 @@ const exitGuard = (edge: Pick<DiagramEdge, 'guard' | 'label'>) => edge.guard?.tr
  * finales del subproceso. Si los finales no tienen nombre, el lector (y el
  * recorrido) no sabe qué resultado trae; si un final no tiene salida, ese
  * resultado queda sin camino. Las reglas de coincidencia son las del recorrido.
+ * Si la decisión elige según una variable, no aplica: el resultado llega por ella.
  */
 export const subprocessOutcomeUnmatched: ProjectRule = {
   id: 'project.subprocess-outcome-unmatched',
@@ -318,6 +320,7 @@ export const subprocessOutcomeUnmatched: ProjectRule = {
           const finals = sub.nodes.filter((node) => node.artifactType === ActivityArtifact.activityFinal);
           const outcomes = [...new Set(finals.map((node) => node.label.trim()).filter(Boolean))];
           return decisionsAfter(diagram, call.id).flatMap((decision): ProjectIssue[] => {
+            if (decidingVariable(diagram, decision) !== null) return [];
             const guards = diagram.edges.filter((edge) => edge.sourceId === decision.id).map(exitGuard);
             const question = nodeName(decision, 'sin pregunta');
             const elements = [nodeEndpoint(diagram, decision), ...finals.map((node) => nodeEndpoint(sub, node))];

@@ -47,8 +47,8 @@ describe('narrador del diagrama de actividades', () => {
     const text = textOf(narrateActivity(loginTemplate.diagram));
 
     expect(text).toContain('Luego, se toma una decisión: ¿Credenciales válidas?');
-    expect(text).toContain('Si [credenciales válidas]:');
-    expect(text).toContain('Si [credenciales inválidas]:');
+    expect(text).toContain('Si [sí]:');
+    expect(text).toContain('Si [no]:');
     expect(text).toContain('Después vuelve a «Ingresar usuario y contraseña».');
     expect(narrateActivity(loginTemplate.diagram).map((line) => line.kind)).toEqual(
       expect.arrayContaining(['decision', 'branch']),

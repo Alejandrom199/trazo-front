@@ -4,7 +4,7 @@ import { tokenize, variableKey, variablesIn } from './expression';
 import type { ElementIds } from './operations';
 import { effectExpression, type ChangeEffect } from './variableChanges';
 
-/** Dónde aparece una variable en el resto del diagrama: qué decide, qué la nombra y qué hay que tocar al renombrarla. */
+/** Dónde aparece una variable en el resto del diagrama: qué decide, qué la nombra y qué hay que tocar al renombrarla o quitarla. */
 
 const reads = (diagram: Diagram, edgeId: string): string[] => {
   const edge = diagram.edges.find((candidate) => candidate.id === edgeId)!;
@@ -31,6 +31,16 @@ export function variableElements(diagram: Diagram, name: string): ElementIds {
       ...triggers.flatMap((when) => (when.on === 'edge' ? [when.edgeId] : [])),
       ...diagram.edges.filter((edge) => edge.guard && reads(diagram, edge.id).includes(variableKey(name))).map((edge) => edge.id),
     ])],
+  };
+}
+
+/** Quita la variable con sus cambios. Las decisiones que la usaban pasan a «elijo yo», con sus caminos como estaban escritos. */
+export function removeVariable(diagram: Diagram, name: string): Diagram {
+  const orphans = new Set(decisionsBy(diagram, name));
+  return {
+    ...diagram,
+    variables: diagram.variables.filter((variable) => variable.name !== name),
+    nodes: diagram.nodes.map((node) => (orphans.has(node) ? { ...node, props: { ...node.props, [DECISION_LINK_KEY]: null } } : node)),
   };
 }
 

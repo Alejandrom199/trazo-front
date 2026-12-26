@@ -1,17 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { createDiagramFromTemplate, enumerateScenarios, laterScenarios, renameVariable, replayScenario, scenarioTitle, updateVariable, validateDiagram, type ChangeEffect, type Diagram, type VariableChange, type WalkState } from '@/core/model';
-import { ActivityArtifact as A } from './artifactTypes';
+import { createDiagramFromTemplate, enumerateScenarios, laterScenarios, linkDecision, removeVariable, renameVariable, replayScenario, scenarioTitle, updateVariable, validateDiagram, type CallOutcomes, type ChangeEffect, type Diagram, type VariableChange, type WalkState } from '@/core/model';
+import { ActivityArtifact as A, FLOW_EDGE_TYPES } from './artifactTypes';
 import { narrateActivity } from './narrator';
 import { activityRules } from './rules';
 import { loginAttemptsTemplate } from './templates/loginAttemptsTemplate';
 import { onlineOrderTemplate } from './templates/onlineOrderTemplate';
+import { parallelOnboardingTemplate } from './templates/parallelOnboardingTemplate';
+import { prepareShipmentTemplate } from './templates/prepareShipmentTemplate';
 import { resilientFulfillmentTemplate } from './templates/resilientFulfillmentTemplate';
 import { createTemplateBuilder } from './templates/templateBuilder';
 import { activityWalkthrough as walk } from './walkthrough';
 
 const info = { id: 't', name: 'Contador', description: '', difficulty: 'básico' as const, learningGoals: [] };
 const at = { x: 0, y: 0 };
-const login = loginAttemptsTemplate.diagram;
+/** El ejemplo como lo deja quien quita la variable de «¿Credenciales válidas?» para responder en cada intento. */
+const login = linkDecision(loginAttemptsTemplate.diagram, loginAttemptsTemplate.diagram.nodes.find((node) => node.label === '¿Credenciales válidas?')!.id, null, [...FLOW_EDGE_TYPES]);
 
 /** Recorre siguiendo lo sugerido, sin entrar en subprocesos; en las demás decisiones toma la guarda de `answers` que toque. */
 function run(diagram: Diagram, answers: string[] = [], from: WalkState = walk.start(diagram)): WalkState {
@@ -55,7 +58,7 @@ describe('recorrido con variables', () => {
     const state = run(login, ['no', 'no', 'no']);
     expect(state.outcome?.label).toBe('cuenta bloqueada');
     // Bloqueada la cuenta, el contador queda listo para otra vuelta.
-    expect(state.variables).toEqual({ intentos: 0 });
+    expect(state.variables.intentos).toBe(0);
     const texts = state.log.map((item) => item.text);
     expect(texts).toContain('[no] llega a la decisión «¿Quedan intentos?»: intentos pasa de 0 a 1.');
     expect(texts).toContain('Decisión «¿Quedan intentos?»: sigue por [else]. intentos vale 3.');
@@ -77,7 +80,7 @@ describe('recorrido con variables', () => {
     expect([before, after, walk.step(counter, after, after.choice?.options[0]?.edgeId)].map((state) => state.appliedChanges)).toEqual([[], ['n:0'], []]);
   });
 
-  it('Dada una salida que las variables no indican, Entonces se permite pero queda avisado', () => {
+  it('Dada una salida que las variables descartan, Entonces se muestra pero no se puede tomar', () => {
     const untilChoice = (from: WalkState) => {
       let state = from;
       while (state.status === 'running') state = walk.step(login, state);
@@ -85,8 +88,10 @@ describe('recorrido con variables', () => {
     };
     const credentials = untilChoice(walk.start(login));
     const paused = untilChoice(walk.step(login, credentials, credentials.choice!.options[1]!.edgeId));
-    const block = paused.choice!.options.find((option) => option.label.startsWith('[else]'))!;
-    expect(walk.step(login, paused, block.edgeId).log.at(-2)).toMatchObject({ tone: 'warning', text: expect.stringContaining('las variables indicaban [intentos < 3]') });
+    expect(paused.choice!.options.map((option) => option.edgeId)).toEqual([paused.choice!.suggested!.edgeId]);
+    const [block, ...others] = paused.choice!.unmet!;
+    expect([block!.label.startsWith('[else]'), others]).toEqual([true, []]);
+    expect(walk.step(login, paused, block!.edgeId)).toBe(paused);
   });
 
   it('Dado un bucle donde nada cambia, Entonces se detiene y dice que nunca termina', () => {
@@ -164,9 +169,9 @@ describe('otra vuelta', () => {
   const visited = (state: WalkState, label: string) => state.visitedNodeIds.includes(order.nodes.find((node) => node.label === label)!.id);
 
   it('Dado un stock de 2, Entonces cada pedido lo baja y el tercero se queda sin stock', () => {
-    const first = run(order, ['pago aprobado']);
-    const second = run(order, ['pago aprobado'], walk.again!(order, first));
-    const third = run(order, ['pago aprobado'], walk.again!(order, second));
+    const first = run(order);
+    const second = run(order, [], walk.again!(order, first));
+    const third = run(order, [], walk.again!(order, second));
     expect([first, second, third].map((state) => [state.round, state.status, state.variables.stock])).toEqual([[1, 'finished', 1], [2, 'finished', 0], [3, 'finished', 0]]);
     expect([first, second, third].map((state) => visited(state, 'Ver aviso de falta de stock'))).toEqual([false, false, true]);
     // Reiniciar vuelve al valor inicial.
@@ -174,11 +179,11 @@ describe('otra vuelta', () => {
   });
 
   it('Dado lo decidido en una vuelta, Entonces la siguiente empieza sin ello y dice con cuánto empieza', () => {
-    const first = run(order, ['pago rechazado']);
+    const first = run(order);
     expect(first.facts).not.toEqual([]);
     const next = walk.again!(order, first);
     expect(next).toMatchObject({ status: 'running', facts: [], choices: [], computedTurns: [], outcome: null });
-    expect(next.log.map((entry) => entry.text)).toEqual(['Empieza la vuelta 2 de «Pedido en línea»: stock vale 2.']);
+    expect(next.log.map((entry) => entry.text)).toEqual(['Empieza la vuelta 2 de «Pedido en línea»: stock vale 1, pagoAprobado vale sí.']);
   });
 
   it('Dado un recorrido sin terminar, Entonces no hay otra vuelta', () => {
@@ -186,10 +191,17 @@ describe('otra vuelta', () => {
     expect(walk.again!(order, state)).toBe(state);
   });
 
-  it('Dado un pago rechazado, Entonces lo reservado vuelve al inventario; aprobado, no', () => {
+  it('Dado un saldo que no alcanza, Entonces lo reservado vuelve al inventario; si alcanza, no', () => {
     const { diagram } = resilientFulfillmentTemplate;
-    expect(run(diagram, ['rechazado'])).toMatchObject({ status: 'finished', variables: { inventario: 10 } });
-    expect(run(diagram, ['aprobado'])).toMatchObject({ status: 'finished', variables: { inventario: 9 } });
+    expect(run(updateVariable(diagram, 'saldo', { initial: 49 }))).toMatchObject({ status: 'finished', variables: { inventario: 10, saldo: 49 } });
+    expect(run(diagram)).toMatchObject({ status: 'finished', variables: { inventario: 9, saldo: 50 } });
+  });
+
+  it('Dada la cuenta bloqueada, Entonces en la otra vuelta, recuperada la clave, se abre la sesión', () => {
+    const { diagram } = loginAttemptsTemplate;
+    const first = run(diagram);
+    const second = run(diagram, [], walk.again!(diagram, first));
+    expect([first, second].map((state) => state.outcome?.label)).toEqual(['cuenta bloqueada', 'sesión abierta']);
   });
 });
 
@@ -215,27 +227,37 @@ describe('escenarios con variables', () => {
 
 describe('caminos que aparecen al dar otra vuelta', () => {
   const order = onlineOrderTemplate.diagram;
-  const later = (diagram: Diagram) => laterScenarios(walk, diagram, () => null, enumerateScenarios(walk, diagram, () => null).scenarios);
+  const paymentEnds: CallOutcomes = () => ({ diagramName: 'Procesar pago', outcomes: ['pago aprobado', 'pago rechazado'] });
+  const firstRound = (diagram: Diagram) => enumerateScenarios(walk, diagram, paymentEnds);
+  const later = (diagram: Diagram) => laterScenarios(walk, diagram, paymentEnds, firstRound(diagram).scenarios);
 
   it('Dado un stock de 2, Entonces «sin stock» sale una vez, en la vuelta 3, y los de la primera no cambian', () => {
     const { scenarios, truncated } = later(order);
-    expect(scenarios.map((scenario) => [scenario.start.round, scenario.start.variables, scenarioTitle(order, scenario.choices)])).toEqual([[3, { stock: 0 }, 'stock = 0']]);
+    expect(scenarios.map((scenario) => [scenario.start.round, scenario.start.variables, scenarioTitle(order, scenario.choices)])).toEqual([[3, { stock: 0, pagoaprobado: true }, 'stock = 0']]);
     expect(truncated).toBe(false);
-    const first = enumerateScenarios(walk, order, () => null);
-    expect(first.scenarios).toHaveLength(2);
+    const first = firstRound(order);
+    expect(first.scenarios.map((scenario) => scenarioTitle(order, scenario.choices))).toEqual(['stock > 0, pago aprobado, sí', 'stock > 0, pago rechazado, no']);
     expect(first.branches.map((branch) => branch.label)).not.toContainEqual(expect.stringContaining('stock = 0'));
   });
 
   it('Dado ese camino, Entonces se recorre desde su vuelta sin contradecir las variables', () => {
     const [scenario] = later(order).scenarios;
-    const { states, valid } = replayScenario(walk, order, scenario!.choices, () => null, scenario!.start);
+    const { states, valid } = replayScenario(walk, order, scenario!.choices, paymentEnds, scenario!.start);
     expect(valid).toBe(true);
     expect(states.at(-1)!.round).toBe(3);
     expect(states.at(-1)!.log.some((entry) => entry.tone === 'warning')).toBe(false);
   });
 
+  it('Dado un caso guardado que contradice las variables, Entonces ya no se puede repetir', () => {
+    const [first] = firstRound(order).scenarios;
+    const [soldOut] = later(order).scenarios;
+    expect(replayScenario(walk, order, first!.choices, paymentEnds).valid).toBe(true);
+    expect(replayScenario(walk, order, soldOut!.choices, paymentEnds).valid).toBe(false);
+    expect(replayScenario(walk, order, first!.choices, paymentEnds, soldOut!.start).valid).toBe(false);
+  });
+
   it('Dadas variables que vuelven a su valor o que no deciden nada, Entonces no aparece ninguno', () => {
-    for (const template of [loginAttemptsTemplate, resilientFulfillmentTemplate]) expect(later(template.diagram)).toEqual({ scenarios: [], truncated: false });
+    for (const diagram of [login, parallelOnboardingTemplate.diagram, prepareShipmentTemplate.diagram]) expect(later(diagram)).toEqual({ scenarios: [], truncated: false });
   });
 
   it('Dado un stock que tarda demasiado en agotarse, Entonces avisa de que no se probaron todas las vueltas', () => {
@@ -251,7 +273,7 @@ describe('variables en el diagrama', () => {
   it('El ejemplo no tiene problemas y sus variables pasan al diagrama creado', () => {
     const diagram = createDiagramFromTemplate(loginAttemptsTemplate);
     expect(validateDiagram(diagram, activityRules)).toEqual([]);
-    expect(diagram.variables.map((variable) => variable.name)).toEqual(['intentos']);
+    expect(diagram.variables.map((variable) => variable.name)).toEqual(['intentos', 'credencialesValidas']);
     // Los cambios señalan a las figuras y flechas del diagrama creado, no a las de la plantilla.
     const [failed, opened] = diagram.variables[0]!.changes.map((change) => change.when);
     expect(diagram.edges.find((edge) => failed!.on === 'edge' && edge.id === failed!.edgeId)?.guard).toBe('no');
@@ -262,6 +284,23 @@ describe('variables en el diagrama', () => {
     const renamed = renameVariable(login, 'intentos', 'fallos');
     expect(renamed.edges.map((edge) => edge.guard).filter(Boolean)).toContain('fallos < 3');
     expect(run(renamed, ['no', 'no', 'no']).outcome?.label).toBe('cuenta bloqueada');
+  });
+
+  it.each([loginAttemptsTemplate, onlineOrderTemplate, resilientFulfillmentTemplate])('Quitar las variables de «$name» deja sus decisiones a mano, sin avisos y con todos sus caminos', ({ diagram }) => {
+    const bare = diagram.variables.reduce((current, { name }) => removeVariable(current, name), diagram);
+    expect(validateDiagram(bare, activityRules)).toEqual([]);
+    let state = walk.start(bare);
+    while (state.status === 'running') state = walk.step(bare, state);
+    expect(state.choice).toMatchObject({ suggested: null, options: [expect.anything(), expect.anything()] });
+    expect(state.choice!.unmet).toBeUndefined();
+  });
+
+  it('Quitar una de dos solo suelta las decisiones que la usaban', () => {
+    const { diagram } = onlineOrderTemplate;
+    const linkOf = (label: string, from: Diagram) => from.nodes.find((node) => node.label === label)!.props.decidesBy;
+    const without = removeVariable(diagram, 'pagoAprobado');
+    expect([linkOf('¿Hay stock?', without), linkOf('¿Pago aprobado?', without)]).toEqual(['stock', null]);
+    expect(validateDiagram(without, activityRules)).toEqual([]);
   });
 
   const problems = (diagram: Diagram) => validateDiagram(diagram, activityRules).map((issue) => issue.ruleId);
