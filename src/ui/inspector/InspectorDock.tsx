@@ -14,6 +14,7 @@ import { NarrationPanel } from '@/ui/narration/NarrationPanel';
 import { SelectionPanel } from '@/ui/selection/SelectionPanel';
 import { TraceabilityPanel } from '@/ui/traceability/TraceabilityPanel';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
+import { SidePanel } from '@/ui/layout/SidePanel';
 import { INSPECTOR_SHEET_QUERY, useMediaQuery } from '@/ui/useMediaQuery';
 import { useUiStore, type ElementView, type InspectorTab } from '@/ui/uiStore';
 import { VariablesEditor } from '@/ui/variables/VariablesEditor';
@@ -49,7 +50,7 @@ export function InspectorDock() {
   if (!open) return null;
 
   const dock = (sheet: boolean) => (
-    <aside aria-label="Inspector" className={`flex shrink-0 flex-col bg-surface ${sheet ? 'h-[min(78dvh,640px)] w-full' : 'h-full w-[25rem] border-l border-line'}`}>
+    <aside aria-label="Inspector" className={`flex shrink-0 flex-col bg-surface ${sheet ? 'h-[min(78dvh,640px)] w-full' : 'h-full border-l border-line'}`}>
       <header className="flex h-16 shrink-0 items-center gap-1 border-b border-line px-2">
         <div role="tablist" aria-label="Inspector del diagrama" className="grid min-w-0 flex-1 grid-cols-4 gap-0.5">
           {TABS.map((tabItem) => {
@@ -115,7 +116,11 @@ export function InspectorDock() {
     );
   }
 
-  return <div className="h-full">{dock(false)}</div>;
+  return (
+    <SidePanel panel="inspector" edge="left" label="Ancho del inspector">
+      {dock(false)}
+    </SidePanel>
+  );
 }
 
 const ELEMENT_VIEWS: { id: ElementView; label: string }[] = [

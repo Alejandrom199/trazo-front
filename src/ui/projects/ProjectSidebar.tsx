@@ -18,6 +18,7 @@ import { useDiagramStore } from '@/core/store/diagramStore';
 import { useProjectStore } from '@/core/store/projectStore';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import type { DiagramSummary } from '@/core/persistence/diagramRepository';
+import { SidePanel } from '@/ui/layout/SidePanel';
 import { useUiStore } from '@/ui/uiStore';
 import { addCurrentToProject, openSavedDiagram } from './projectActions';
 import { RemoveDiagramButton, RemoveDiagramConfirm } from './RemoveDiagram';
@@ -143,14 +144,14 @@ export function ProjectSidebar() {
   };
 
   const sidebar = (
-    <aside aria-label="Diagramas del proyecto" className="flex h-full w-[17.5rem] shrink-0 flex-col border-r border-line bg-surface">
+    <aside aria-label="Diagramas del proyecto" className="flex h-full flex-col border-r border-line bg-surface">
       <header className="flex h-14 shrink-0 items-center gap-3 border-b border-line px-3">
         <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
           <FontAwesomeIcon icon={faFolderOpen} className="text-sm" />
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-sm font-semibold text-ink-900">{project.name}</h2>
-          <p className="text-[11px] text-ink-400">
+          <p className="truncate text-[11px] text-ink-400">
             {project.diagramIds.length} {project.diagramIds.length === 1 ? 'diagrama' : 'diagramas'}
             {project.folders.length > 0 && ` · ${project.folders.length} ${project.folders.length === 1 ? 'carpeta' : 'carpetas'}`}
           </p>
@@ -236,9 +237,11 @@ export function ProjectSidebar() {
 
   return (
     <>
-      <div className="hidden h-full lg:block">{sidebar}</div>
-      <div className="fixed inset-0 z-40 flex bg-black/35 backdrop-blur-[1px] lg:hidden" onMouseDown={(event) => event.target === event.currentTarget && setOpen(false)}>
+      <SidePanel panel="project" edge="right" label="Ancho del proyecto" className="hidden lg:block">
         {sidebar}
+      </SidePanel>
+      <div className="fixed inset-0 z-40 flex bg-black/35 backdrop-blur-[1px] lg:hidden" onMouseDown={(event) => event.target === event.currentTarget && setOpen(false)}>
+        <div className="w-[17.5rem] shrink-0">{sidebar}</div>
       </div>
     </>
   );
