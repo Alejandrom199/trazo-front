@@ -150,7 +150,7 @@ const decision: ArtifactDefinition = {
     'Guardas que se solapan, como [monto > 100] y [monto > 50].',
     'Usarlo para unir caminos: eso lo hace el nodo de fusión.',
   ],
-  example: 'Tras "Verificar contraseña": [correcta] → "Pago exitoso"; [incorrecta] → "Contraseña incorrecta".',
+  example: 'Tras "Verificar contraseña": si es [correcta], "Pago exitoso"; si es [incorrecta], "Contraseña incorrecta".',
   relatedArtifacts: [A.merge, A.fork, A.controlFlow],
   connectionRules: { minIn: 1, maxIn: 1, minOut: 2, maxOut: UNLIMITED },
 };
@@ -262,7 +262,7 @@ const objectNode: ArtifactDefinition = {
     'Su nombre es un sustantivo: "Factura", "Pedido [aprobado]".',
   ],
   commonMistakes: ['Nombrarlo con un verbo, como si fuera una acción.', 'Dibujarlo con esquinas redondeadas como una acción.'],
-  example: '"Emitir factura" → [Factura] → "Enviar factura al cliente".',
+  example: '"Emitir factura" produce [Factura], que recibe "Enviar factura al cliente".',
   relatedArtifacts: [A.objectFlow, A.action],
   connectionRules: { minIn: 0, maxIn: UNLIMITED, minOut: 0, maxOut: UNLIMITED },
 };
@@ -388,7 +388,7 @@ const controlFlow: ArtifactDefinition = {
     'La guarda, si existe, debe cumplirse para que el token pase.',
   ],
   commonMistakes: ['Poner guardas en flujos que no salen de una decisión sin necesidad.'],
-  example: '"Iniciar sesión" → "Ver pedidos sin pagar".',
+  example: 'De "Iniciar sesión" a "Ver pedidos sin pagar".',
   relatedArtifacts: [A.objectFlow, A.decision],
   connectionRules: NO_CONNECTIONS,
 };
@@ -407,7 +407,7 @@ const objectFlow: ArtifactDefinition = {
   whenNotToUse: ['Entre dos acciones sin objeto intermedio: usa un flujo de control.'],
   rules: ['Al menos uno de sus extremos maneja objetos.', 'No puede salir de un nodo inicial.'],
   commonMistakes: ['Usar flujos de control para mover datos.'],
-  example: '"Emitir factura" → [Factura].',
+  example: 'De "Emitir factura" a [Factura].',
   relatedArtifacts: [A.objectNode, A.controlFlow],
   connectionRules: NO_CONNECTIONS,
 };

@@ -34,7 +34,7 @@ export const compositeSemantics: SimpleModuleSemantics = {
     rule('composite', 'delegation-shape', 'error', 'Delegación inválida', 'Una delegación lleva la interacción desde un puerto hacia una parte interna.', (diagram) =>
       diagram.edges
         .filter((edge) => edge.artifactType === 'delegationConnector' && (node(diagram, edge.sourceId)?.artifactType !== 'port' || node(diagram, edge.targetId)?.artifactType !== 'part'))
-        .map((edge) => issue('composite.delegation-shape', 'error', 'La delegación no va de un puerto a una parte.', 'Conecta puerto → parte.', [edge.sourceId, edge.targetId], [edge.id])),
+        .map((edge) => issue('composite.delegation-shape', 'error', 'La delegación no va de un puerto a una parte.', 'Conéctala desde el puerto hasta la parte.', [edge.sourceId, edge.targetId], [edge.id])),
     ),
     rule('composite', 'unused-port', 'warning', 'Puerto sin delegación', 'Un puerto debe conducir la interacción hacia la estructura interna.', (diagram) =>
       ofType(diagram, 'port')
@@ -119,7 +119,7 @@ export const compositeSemantics: SimpleModuleSemantics = {
           id: 'composite-brief-q',
           prompt: '¿Qué estructura interna encaja?',
           options: [
-            { id: 'parts', label: 'Puerto API → controlador; controlador — cálculo; cálculo — precios', explanation: 'Correcto: delegación al entrar y conectores entre colaboradores.', correct: true },
+            { id: 'parts', label: 'Puerto API con controlador; controlador con cálculo; cálculo con precios', explanation: 'Correcto: delegación al entrar y conectores entre colaboradores.', correct: true },
             { id: 'classes', label: 'Solo asociaciones entre clases Carrito y Precio', explanation: 'Eso no muestra el ensamblaje interno de una pieza.', correct: false },
             { id: 'states', label: 'Estados Vacío, Lleno y Pagado', explanation: 'Eso describe el ciclo de vida, no la estructura.', correct: false },
           ],

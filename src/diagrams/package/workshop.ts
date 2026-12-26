@@ -46,7 +46,7 @@ export const packageWorkshop: LearningWorkshop = {
         id: 'layers-break',
         prompt: '¿Cómo rompes el ciclo entre Lógica y Datos?',
         options: [
-          { id: 'invert', label: 'Quitar Datos → Lógica: si Datos necesita algo, que lo defina en su propio paquete o en uno común', explanation: 'Correcto. Las capas dependen hacia abajo; lo que ambas comparten va en un paquete del que dependen las dos.', correct: true },
+          { id: 'invert', label: 'Quitar la dependencia de Datos hacia Lógica: si Datos necesita algo, que lo defina en su propio paquete o en uno común', explanation: 'Correcto. Las capas dependen hacia abajo; lo que ambas comparten va en un paquete del que dependen las dos.', correct: true },
           { id: 'merge', label: 'Fusionar Lógica y Datos en un solo paquete', explanation: 'Esconde el ciclo, pero mezcla responsabilidades que convenía separar.', correct: false },
           { id: 'import', label: 'Cambiar la dependencia por un «import»', explanation: 'Un import sigue siendo una dependencia: el ciclo continúa.', correct: false },
         ],
@@ -72,7 +72,7 @@ export const packageWorkshop: LearningWorkshop = {
           id: 'modules-direction',
           prompt: '¿Cómo van las dependencias?',
           options: [
-            { id: 'down', label: 'Carrito → Catálogo; Pagos → Carrito; Envíos → Carrito', explanation: 'Correcto: cada paquete depende de lo que usa, y ninguno vuelve atrás.', correct: true },
+            { id: 'down', label: 'Carrito depende de Catálogo; Pagos y Envíos dependen de Carrito', explanation: 'Correcto: cada paquete depende de lo que usa, y ninguno vuelve atrás.', correct: true },
             { id: 'both', label: 'Catálogo y Carrito dependen el uno del otro', explanation: 'Un ciclo: no se podría cambiar uno sin revisar el otro.', correct: false },
             { id: 'none', label: 'Sin dependencias: cada paquete es independiente', explanation: 'El carrito sí usa el catálogo; ocultarlo no lo elimina.', correct: false },
           ],

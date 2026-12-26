@@ -34,7 +34,7 @@ export const profileSemantics: SimpleModuleSemantics = {
     rule('profile', 'extension-direction', 'error', 'Extensión inválida', 'La extensión UML va del estereotipo hacia la metaclase.', (diagram) =>
       diagram.edges
         .filter((edge) => edge.artifactType === 'extension' && (node(diagram, edge.sourceId)?.artifactType !== 'stereotype' || node(diagram, edge.targetId)?.artifactType !== 'metaclass'))
-        .map((edge) => issue('profile.extension-direction', 'error', 'Una extensión no une un estereotipo con una metaclase.', 'Conecta estereotipo → metaclase.', [edge.sourceId, edge.targetId], [edge.id])),
+        .map((edge) => issue('profile.extension-direction', 'error', 'Una extensión no une un estereotipo con una metaclase.', 'Conéctala desde el estereotipo hasta la metaclase.', [edge.sourceId, edge.targetId], [edge.id])),
     ),
     rule('profile', 'unextended-stereotype', 'warning', 'Estereotipo sin metaclase', 'Sin extensión no se sabe dónde puede aplicarse el estereotipo.', (diagram) =>
       ofType(diagram, 'stereotype')

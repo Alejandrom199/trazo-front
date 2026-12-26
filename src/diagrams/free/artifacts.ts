@@ -133,7 +133,7 @@ export const freeArtifacts: ArtifactDefinition[] = [
     equation(F.quadraticFormula, 'Fórmula cuadrática', 'La solución general de una ecuación de segundo grado.', 'Resolver ecuaciones de segundo grado.', String.raw`x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}`),
     equation(F.sigmoid, 'Sigmoide', 'La función sigmoide.', 'Explicar una neurona o una probabilidad.', String.raw`\sigma(z)=\frac{1}{1+e^{-z}}`),
   ]),
-  connector(F.arrow, 'Flecha', 'Una línea con punta.', 'Mostrar dirección u orden entre dos elementos.', 'A → B'),
+  connector(F.arrow, 'Flecha', 'Una línea con punta.', 'Mostrar dirección u orden entre dos elementos.', 'De A a B'),
   connector(F.plainLine, 'Línea', 'Una línea sin puntas.', 'Unir dos elementos sin indicar dirección.', 'A — B'),
   connector(F.dashedArrow, 'Flecha discontinua', 'Una línea de guiones con punta.', 'Mostrar una dependencia o un camino opcional.', 'usa'),
   connector(F.dashedLine, 'Línea discontinua', 'Una línea de guiones sin puntas.', 'Unir una nota con lo que comenta.', 'Nota — elemento'),

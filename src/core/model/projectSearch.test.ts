@@ -45,7 +45,7 @@ describe('búsqueda en todo el proyecto', () => {
   it('busca dentro de notas, propiedades (atributos) y textos de flechas', () => {
     expect(search('tres libros')[0]).toMatchObject({ kind: 'node', title: 'Socio', field: 'nota' });
     expect(search('fechaDevolucion')[0]).toMatchObject({ kind: 'node', title: 'Préstamo', field: 'atributos' });
-    expect(search('solicita')[0]).toMatchObject({ kind: 'edge', title: 'Socio → Préstamo', field: 'texto' });
+    expect(search('solicita')[0]).toMatchObject({ kind: 'edge', title: 'De Socio a Préstamo', field: 'texto' });
   });
 
   it('todas las palabras deben estar en el mismo elemento', () => {

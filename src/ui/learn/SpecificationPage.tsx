@@ -238,7 +238,7 @@ function KindLesson({ kind }: { kind: RequirementKind }) {
       <p className="mt-4 rounded-xl bg-accent-soft/60 px-4 py-3 font-medium text-ink-900">{guide.pattern}</p>
       <Tips items={guide.tips} />
 
-      <h3 className="mt-8 text-base font-semibold text-ink-900">Mal escrito → bien escrito</h3>
+      <h3 className="mt-8 text-base font-semibold text-ink-900">Mal escrito y bien escrito</h3>
       <div className="mt-3 grid items-stretch gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <div className="rounded-xl border border-danger/30 bg-danger-soft/40 p-4">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-danger"><FontAwesomeIcon icon={faXmark} /> Así no</p>

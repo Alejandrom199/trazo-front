@@ -250,7 +250,7 @@ export default function EquationEditor({ target, module }: { target: EquationTar
           Listo
         </button>
       </div>
-      <p className="text-[11px] text-ink-400">Selecciona algo ya escrito y pulsa Subíndice o Superíndice para bajarlo o subirlo · → sale del subíndice · Tab pasa al siguiente cuadrito · Enter guarda · Esc cancela</p>
+      <p className="text-[11px] text-ink-400">Selecciona algo ya escrito y pulsa Subíndice o Superíndice para bajarlo o subirlo · La flecha derecha sale del subíndice · Tab pasa al siguiente cuadrito · Enter guarda · Esc cancela</p>
     </div>
   );
 }

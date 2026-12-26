@@ -292,7 +292,7 @@ test('una flecha puede quedar con la punta suelta y unirse después a otra forma
   await drag({ x: a.x + 100, y: a.y + 50 }, { x: middle.x + 250, y: middle.y - 120 });
   await expect(edge).toHaveCount(1);
   await expect(looseEnd).toHaveCount(1);
-  await expect(page.getByText('«Círculo» → «punta suelta»')).toBeVisible();
+  await expect(page.getByText('De «Círculo» a «punta suelta»')).toBeVisible();
 
   // Sin seleccionar, la punta se agarra y se mueve.
   await page.mouse.click(middle.x, middle.y + 250);
@@ -307,7 +307,7 @@ test('una flecha puede quedar con la punta suelta y unirse después a otra forma
   await page.mouse.click(middle.x, middle.y + 250);
   await drag({ x: tip.x + tip.width / 2, y: tip.y + tip.height / 2 }, middle);
   await expect(looseEnd).toHaveCount(0);
-  await expect(page.getByText('«Círculo» → «Estrella»')).toBeVisible();
+  await expect(page.getByText('De «Círculo» a «Estrella»')).toBeVisible();
 
   // Y con la flecha seleccionada, su extremo se puede volver a soltar.
   const handle = page.getByTitle('Arrastra este extremo a otro nodo para reconectar la flecha').last();
@@ -349,7 +349,7 @@ test('una flecha queda en el punto de conexión elegido, se invierte y muestra l
   expect(Math.hypot(top.x - (a.x + 50), top.y - a.y)).toBeLessThan(3);
 
   await page.getByRole('button', { name: 'Invertir sentido' }).click();
-  await expect(page.getByText('«punta suelta» → «Círculo»')).toBeVisible();
+  await expect(page.getByText('De «punta suelta» a «Círculo»')).toBeVisible();
   const tip = await centerOfEnd(1);
   expect(Math.hypot(tip.x - (a.x + 50), tip.y - a.y)).toBeLessThan(3);
 
@@ -398,7 +398,7 @@ test('con la cuadrícula visible, la punta suelta queda donde se deja y se aline
   const free = { x: center + 78, y: a.y - 127 };
   await drag(await tip(), free);
   expect(Math.hypot((await tip()).x - free.x, (await tip()).y - free.y)).toBeLessThan(9);
-  await expect(page.getByText('«Círculo» → «punta suelta»')).toBeVisible();
+  await expect(page.getByText('De «Círculo» a «punta suelta»')).toBeVisible();
 
   await drag(await tip(), { x: center - 4, y: a.y - 130 });
   expect(Math.abs((await tip()).x - center)).toBeLessThan(1.5);

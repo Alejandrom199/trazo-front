@@ -84,9 +84,9 @@ const dependency = relation({
   whyExists: 'Controlar hacia dónde apuntan las dependencias es la base de una buena arquitectura.',
   whenToUse: ['Siempre que una parte usa a otra.'],
   whenNotToUse: ['Si el uso es una importación de nombres: usa «import» o «access».'],
-  rules: ['Va del cliente al proveedor: «Interfaz» → «Dominio».', 'No debe haber ciclos: A → B → A.'],
+  rules: ['Va del cliente al proveedor: de «Interfaz» a «Dominio».', 'No debe haber ciclos: que A dependa de B y B de A.'],
   commonMistakes: ['Dibujarla al revés.', 'Crear ciclos.'],
-  example: '«Pagos» - - → «Pedidos».',
+  example: '«Pagos» depende de «Pedidos».',
   relatedArtifacts: [P.packageImport, P.packageAccess, P.package],
 });
 
@@ -102,7 +102,7 @@ const packageImport = relation({
   whenNotToUse: ['Si los nombres importados no deben verse desde fuera: usa «access».'],
   rules: ['Va del paquete que importa al importado.', 'Es pública: quien importe al primero también ve los nombres.'],
   commonMistakes: ['Usar «import» cuando el uso es interno.'],
-  example: '«Tienda» «import» → «Catálogo».',
+  example: '«Tienda» importa («import») «Catálogo».',
   relatedArtifacts: [P.packageAccess, P.dependency],
 });
 
@@ -118,7 +118,7 @@ const packageAccess = relation({
   whenNotToUse: ['Si quien importe al paquete también debe ver esos nombres: usa «import».'],
   rules: ['Va del paquete que accede al accedido.', 'Es privada: no se propaga.'],
   commonMistakes: ['Confundirla con «import».'],
-  example: '«Facturación» «access» → «Impuestos».',
+  example: '«Facturación» accede («access») a «Impuestos».',
   relatedArtifacts: [P.packageImport, P.dependency],
 });
 

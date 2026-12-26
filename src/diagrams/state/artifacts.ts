@@ -62,7 +62,7 @@ const initial: ArtifactDefinition = {
   whenNotToUse: ['Para marcar el fin: eso es el estado final.'],
   rules: ['Tiene exactamente una transición de salida y ninguna de entrada.', 'Esa transición no lleva evento: ocurre al crearse el objeto.'],
   commonMistakes: ['Poner dos en el mismo nivel.', 'Rotular la transición inicial con un evento.'],
-  example: '● → «Solicitado».',
+  example: 'De ● a «Solicitado».',
   relatedArtifacts: [S.final, S.state],
   connectionRules: { minIn: 0, maxIn: 0, minOut: 1, maxOut: 1 },
 };
@@ -81,7 +81,7 @@ const final: ArtifactDefinition = {
   whenNotToUse: ['En objetos que viven indefinidamente, como un semáforo: su máquina no termina.'],
   rules: ['Solo tiene transiciones de entrada.', 'Puede haber varios, uno por cada forma de terminar.'],
   commonMistakes: ['Sacarle transiciones de salida.'],
-  example: '«Devuelto» → ◉.',
+  example: 'De «Devuelto» a ◉.',
   relatedArtifacts: [S.initial, S.state],
   connectionRules: { minIn: 1, maxIn: null, minOut: 0, maxOut: 0 },
 };
@@ -100,7 +100,7 @@ const choice: ArtifactDefinition = {
   whenNotToUse: ['Si solo hay un camino posible: la transición va directa.'],
   rules: ['Tiene al menos dos salidas, cada una con su guarda: «[aprobado]», «[rechazado]».', 'Las guardas no se superponen y cubren todos los casos (usa «[else]»).'],
   commonMistakes: ['Dejar salidas sin guarda.', 'Guardas que no cubren todos los casos.'],
-  example: '«Validando» —pago recibido→ ◇ → [aprobado] «Pagado» / [rechazado] «Rechazado».',
+  example: 'Con «pago recibido», «Validando» llega a ◇: si [aprobado], pasa a «Pagado»; si [rechazado], a «Rechazado».',
   relatedArtifacts: [S.transition],
   connectionRules: { minIn: 1, maxIn: null, minOut: 2, maxOut: null },
 };
@@ -119,7 +119,7 @@ const history: ArtifactDefinition = {
   whenNotToUse: ['Si al volver siempre se empieza desde el principio: basta el estado inicial.'],
   rules: ['Va dentro de un estado compuesto.', 'La transición que vuelve al compuesto apunta a la H.'],
   commonMistakes: ['Ponerla fuera de un estado compuesto.'],
-  example: '«Suspendida» —reactivar→ H dentro de «Activa»: vuelve a «Normal» o «Restringida», según estaba.',
+  example: 'Con «reactivar», «Suspendida» pasa a H, dentro de «Activa»: vuelve a «Normal» o «Restringida», según estaba.',
   relatedArtifacts: [S.compositeState],
   connectionRules: MANY,
 };
@@ -165,7 +165,7 @@ const transition = relation({
     'Sin evento es una transición de finalización: ocurre en cuanto termina lo que hace el estado.',
   ],
   commonMistakes: ['Dejar transiciones sin evento sin querer.', 'Escribir la guarda sin corchetes.'],
-  example: '«Activo» —devolver / registrar fecha→ «Devuelto».',
+  example: 'De «Activo» a «Devuelto», con «devolver / registrar fecha».',
   relatedArtifacts: [S.state, S.choice],
 });
 

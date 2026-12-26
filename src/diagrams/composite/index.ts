@@ -84,7 +84,7 @@ export const compositeModule = createSimpleModule({
   ],
   edges: [
     { type: C.connector, name: 'Conector', umlName: 'Connector', notation: 'Línea entre partes o puertos.', whatIs: 'Un enlace de comunicación dentro de la estructura.', whatFor: 'Mostrar qué partes colaboran.', example: 'controlador — servicio', arrow: null, textCaption: 'Contrato' },
-    { type: C.delegation, name: 'Delegación', umlName: 'DelegationConnector', notation: 'Conector desde un puerto externo a una parte interna.', whatIs: 'Delega una petición recibida hacia una parte.', whatFor: 'Explicar cómo entra una interacción al interior.', example: 'apiPrestamos → controlador', dashed: true, arrow: null },
+    { type: C.delegation, name: 'Delegación', umlName: 'DelegationConnector', notation: 'Conector desde un puerto externo a una parte interna.', whatIs: 'Delega una petición recibida hacia una parte.', whatFor: 'Explicar cómo entra una interacción al interior.', example: 'De apiPrestamos a controlador', dashed: true, arrow: null },
   ],
   guide: {
     summary: 'Un diagrama de estructura compuesta abre una clase o componente para mostrar sus partes, puertos y conectores internos.',

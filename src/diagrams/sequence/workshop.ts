@@ -88,7 +88,7 @@ export const sequenceWorkshop: LearningWorkshop = {
       context: 'Dos diagramas describen la búsqueda de un libro. ¿Cuál sirve mejor para acordar la interacción entre componentes?',
       options: [
         { id: 'code', label: 'Un mensaje por cada línea de código: abrir conexión, preparar consulta, leer filas…', explanation: 'Mezcla la implementación con la interacción y caduca con cualquier refactor.', correct: false },
-        { id: 'contract', label: 'Portal → Catálogo: buscar(título); Catálogo → Portal: resultados', explanation: 'Correcto. Muestra quién pide qué y qué recibe, al nivel que los equipos tienen que acordar.', correct: true },
+        { id: 'contract', label: 'Portal pide a Catálogo buscar(título); Catálogo le devuelve los resultados', explanation: 'Correcto. Muestra quién pide qué y qué recibe, al nivel que los equipos tienen que acordar.', correct: true },
       ],
     },
   ],

@@ -573,7 +573,7 @@ function connectionEnds(module: DiagramModule, diagram: Diagram, sourceId: strin
 }
 
 const attachedNotice = (module: DiagramModule, host: DiagramNode) =>
-  `Enlazado a «${displayName(module, host)}»: ahora son una sola pieza. Edítalo en Propiedades o suéltalo con clic derecho → Desenlazar.`;
+  `Enlazado a «${displayName(module, host)}»: ahora son una sola pieza. Edítalo en Propiedades o suéltalo con clic derecho y «Desenlazar».`;
 
 /**
  * Al soltar nodos tras arrastrarlos, entran en el carril que quede bajo su centro (o

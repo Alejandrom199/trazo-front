@@ -50,7 +50,7 @@ describe('escenarios: caminos posibles de un proceso', () => {
     const diagram = b.build(info).diagram;
 
     const { scenarios } = enumerateScenarios(engine, diagram, none);
-    expect(scenarios.map((scenario) => scenarioTitle(diagram, scenario.choices))).toEqual(['sí', 'no → sí']);
+    expect(scenarios.map((scenario) => scenarioTitle(diagram, scenario.choices))).toEqual(['sí', 'no, sí']);
   });
 
   it('Dado un subproceso con dos resultados y una decisión sobre él, Entonces solo hay caminos coherentes', () => {
@@ -76,7 +76,7 @@ describe('escenarios: caminos posibles de un proceso', () => {
     expect(branches).toHaveLength(4);
     expect(uncoveredBranches(branches, [scenarios[0]!.choices]).map((branch) => branch.label)).toEqual([
       '«Validar disponibilidad» termina en «no disponible»',
-      '[no disponible] → «Reservar»',
+      '[no disponible]: «Reservar»',
     ]);
   });
 
@@ -97,7 +97,7 @@ describe('escenarios: caminos posibles de un proceso', () => {
     expect(draftTestCase(diagram, reserve!.choices, reserve!.final)).toEqual({
       title: 'no',
       given: '',
-      when: '¿Disponible? → no',
+      when: '¿Disponible? no',
       then: 'Se ejecuta «Reservar». El proceso termina.',
     });
     expect(nextTestCaseCode([{ code: 'CP-01' }, { code: 'CP-07' }])).toBe('CP-08');

@@ -47,6 +47,9 @@ export function choiceText(diagram: Diagram, choice: WalkChoice): { question: st
   return { question: nodeName(node, 'Subproceso'), answer: choice.outcome ?? 'sin entrar' };
 }
 
+/** La pregunta lista para escribirle la respuesta al lado: «¿Disponible? no», «Decisión: no». */
+export const asPrompt = (question: string): string => (question.endsWith('?') ? `${question} ` : `${question}: `);
+
 /**
  * Nombre corto del camino: sus respuestas, en orden. Una respuesta igual a la
  * anterior (la decisión que sigue al resultado de un subproceso) no se repite.
@@ -54,7 +57,7 @@ export function choiceText(diagram: Diagram, choice: WalkChoice): { question: st
 export function scenarioTitle(diagram: Diagram, choices: readonly WalkChoice[]): string {
   if (choices.length === 0) return 'Camino único';
   const answers = choices.map((choice) => choiceText(diagram, choice).answer);
-  return answers.filter((answer, index) => index === 0 || !answersMatch(answer, answers[index - 1]!)).join(' → ');
+  return answers.filter((answer, index) => index === 0 || !answersMatch(answer, answers[index - 1]!)).join(', ');
 }
 
 /** El paso sin la guarda por la que se llegó («[no] Se ejecuta…»): la guarda ya está en Cuando. */
@@ -70,7 +73,7 @@ function withoutGuard(text: string): string {
 export function draftTestCase(diagram: Diagram, choices: readonly WalkChoice[], final: WalkState): Pick<TestCase, 'title' | 'given' | 'when' | 'then'> {
   const when = choices.map((choice) => {
     const { question, answer } = choiceText(diagram, choice);
-    return `${question} → ${answer}`;
+    return `${asPrompt(question)}${answer}`;
   });
   const lastStep = [...final.log].reverse().find((entry) => entry.tone === 'step');
   const ending = final.status === 'stuck'
