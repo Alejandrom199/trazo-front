@@ -44,7 +44,7 @@ export function WelcomeDialog() {
     <div className="motion-backdrop fixed inset-0 z-50 flex overflow-y-auto bg-black/40 p-4 backdrop-blur-[2px]" onMouseDown={(event) => event.target === event.currentTarget && close()}>
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="welcome-title" tabIndex={-1} className="m-auto w-full max-w-xl rounded-2xl border border-line bg-surface p-6 shadow-panel outline-none sm:p-8">
         <div className="flex flex-col items-center text-center">
-          <Logo size={64} />
+          <Logo size={88} />
           <p className="mt-3 text-sm font-medium text-ink-600">Trazo Diagram</p>
           <h2 id="welcome-title" className="mt-1 text-2xl font-semibold tracking-tight text-ink-900">¿Qué quieres crear?</h2>
         </div>
