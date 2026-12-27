@@ -1,5 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
+import { interactionOverviewHowTo } from './howTo';
 import { interactionOverviewSemantics } from './semantics';
 
 const I = { frame: 'interactionOverviewFrame', interaction: 'interactionUse', decision: 'interactionDecision', start: 'interactionStart', end: 'interactionEnd', flow: 'interactionFlow' } as const;
@@ -98,7 +99,7 @@ const templates: SimpleTemplateSpec[] = [
 ];
 
 export const interactionOverviewModule = createSimpleModule({
-  diagramType: 'interactionOverview', displayName: 'Diagrama de descripción general de la interacción', defaultEdge: I.flow, semantics: interactionOverviewSemantics,
+  diagramType: 'interactionOverview', displayName: 'Diagrama de descripción general de la interacción', defaultEdge: I.flow, semantics: interactionOverviewSemantics, howTo: interactionOverviewHowTo,
   nodes: [
     { type: I.frame, name: 'Marco de interacción', umlName: 'Interaction', category: 'agrupación', visual: 'frame', defaultLabel: 'Interacción', size: { width: 760, height: 440 }, notation: 'Marco que contiene el flujo de interacciones.', whatIs: 'El límite de una interacción compuesta.', whatFor: 'Reunir varios escenarios en un recorrido de alto nivel.', example: 'Gestionar préstamo', container: true, labelCaption: 'Nombre de la interacción' },
     { type: I.interaction, name: 'Uso de interacción', umlName: 'InteractionUse', category: 'fragmento combinado', visual: 'interaction', defaultLabel: 'Interacción', size: { width: 210, height: 80 }, notation: 'Rectángulo redondeado rotulado ref.', whatIs: 'Una referencia a otra interacción detallada.', whatFor: 'Reutilizar una secuencia sin copiar todos sus mensajes.', example: 'ref Validar disponibilidad', labelCaption: 'Referencia', properties: [refName] },

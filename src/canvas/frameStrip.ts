@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { activeFrame, activeFrameIndex, cleanFrame, type Diagram } from '@/core/model';
-import { isStepDone, pathFor, type DiagramModule, type HowToPath, type HowToStep } from '@/core/registry';
+import { firstStep, isStepDone, pathFor, piecesOf, type DiagramModule, type HowToPath, type HowToStep } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { goToFrame, pauseFrames, playSlides, type Slides } from './framePlayer';
 
@@ -50,13 +50,16 @@ export function frameStripOf(diagram: Diagram | null, module: DiagramModule | nu
 }
 
 /** La enciende: en los cuadros del diagrama o, si no tiene, en el primer paso de «Cómo se hace». */
-export function openFrameStrip(diagram: Diagram): void {
-  set({ ...OFF, openId: diagram.id, step: diagram.frames.length > 0 ? null : 0 });
+export function openFrameStrip(diagram: Diagram, module?: DiagramModule | null): void {
+  set({ ...OFF, openId: diagram.id, step: diagram.frames.length > 0 ? null : startOf(diagram, module) });
 }
+
+const startOf = (diagram: Diagram, module: DiagramModule | null | undefined, pathId: string | null = null): number | null =>
+  module?.howTo ? firstStep(pathFor(module.howTo, diagram, pathId), diagram) : null;
 
 /** La enciende y la reproduce de una vez. */
 export function playFrameStrip(diagram: Diagram, module: DiagramModule): void {
-  openFrameStrip(diagram);
+  openFrameStrip(diagram, module);
   playSlides(slidesOf(diagram, frameStripOf(diagram, module, useFrameStripStore.getState())));
 }
 
@@ -69,18 +72,20 @@ export function closeFrameStrip(diagram: Diagram): void {
 }
 
 /** Cambia entre los cuadros del diagrama y los pasos para hacer el que se ve. */
-export function toggleSteps(diagram: Diagram, shown: boolean): void {
+export function toggleSteps(diagram: Diagram, module: DiagramModule, shown: boolean): void {
   pauseFrames();
-  set({ openId: diagram.id, showsSteps: shown, step: shown ? 0 : null, piece: null });
+  set({ openId: diagram.id, showsSteps: shown, step: shown ? startOf(diagram, module) : null, piece: null });
 }
 
 export const showStep = (step: number | null, piece: string | null = null): void => set({ step, piece });
-export const choosePath = (pathId: string): void => set({ pathId, piece: null });
+/** Otro camino se cuenta desde su principio: sus pasos no son los mismos. */
+export const choosePath = (diagram: Diagram, module: DiagramModule, pathId: string): void => set({ pathId, piece: null, step: startOf(diagram, module, pathId) });
 
 /** La pieza que se explica en un paso: la elegida o, si no, la primera que ya está dibujada. */
 export function pieceOf(step: HowToStep, diagram: Diagram, chosen: string | null): string {
   if (chosen && step.artifactTypes.includes(chosen)) return chosen;
-  return step.artifactTypes.find((type) => isStepDone({ ...step, artifactTypes: [type] }, diagram)) ?? step.artifactTypes[0]!;
+  const pieces = piecesOf(step, diagram);
+  return pieces.find((type) => isStepDone({ ...step, artifactTypes: [type] }, diagram)) ?? pieces[0]!;
 }
 
 /** Lo que recorre la tira, para reproducirlo o pasar al anterior y al siguiente. */

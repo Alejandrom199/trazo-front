@@ -21,7 +21,7 @@ export function FramesBar() {
   const module = useActiveModule();
   const strip = frameStripOf(diagram, module, useFrameStripStore());
   if (!diagram || !module || (diagram.frames.length === 0 && !module.howTo)) return null;
-  if (!strip.isOpen) return <TurnOnButton diagram={diagram} />;
+  if (!strip.isOpen) return <TurnOnButton diagram={diagram} module={module} />;
   const frame = activeFrame(diagram);
   return (
     <section aria-label="Cuadros" className="glass-panel pointer-events-auto relative w-full max-w-2xl rounded-xl">
@@ -31,13 +31,13 @@ export function FramesBar() {
   );
 }
 
-function TurnOnButton({ diagram }: { diagram: Diagram }) {
+function TurnOnButton({ diagram, module }: { diagram: Diagram; module: DiagramModule }) {
   const count = diagram.frames.length;
   return (
     <button
       type="button"
       title={count > 0 ? 'Este es el cuadro limpio. Enciende la tira para ver los demás' : 'Ver paso a paso cómo se dibuja. El diagrama no cambia'}
-      onClick={() => openFrameStrip(diagram)}
+      onClick={() => openFrameStrip(diagram, module)}
       className="glass-panel pointer-events-auto relative flex h-10 items-center gap-2 rounded-full px-4 text-xs font-medium text-ink-600 transition-colors hover:text-accent"
     >
       <FontAwesomeIcon icon={count > 0 ? faFilm : faListOl} />
@@ -130,7 +130,7 @@ function FramePlayer({ diagram, module, strip }: { diagram: Diagram; module: Dia
       </ol>
       <span className="flex-1 sm:hidden" />
       {hasFrames && module.howTo && (
-        <IconButton label="Cómo se hace" title={strip.steps ? 'Volver a los cuadros del diagrama' : 'Ver paso a paso cómo se dibuja este cuadro'} icon={faListOl} isPressed={strip.steps !== null} onClick={() => toggleSteps(diagram, strip.steps === null)} />
+        <IconButton label="Cómo se hace" title={strip.steps ? 'Volver a los cuadros del diagrama' : 'Ver paso a paso cómo se dibuja este cuadro'} icon={faListOl} isPressed={strip.steps !== null} onClick={() => toggleSteps(diagram, module, strip.steps === null)} />
       )}
       {hasFrames && !strip.steps && (
         <>

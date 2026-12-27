@@ -2,6 +2,7 @@ import type { DiagramModule } from '@/core/registry';
 import { stateArtifacts } from './artifacts';
 import { resolveStateConnection } from './connections';
 import { stateGuide } from './guide';
+import { stateHowTo } from './howTo';
 import { narrateStates } from './narrator';
 import { stateEdgeKinds, stateNodeKinds } from './nodeKinds';
 import { stateRules } from './rules';
@@ -20,6 +21,7 @@ export const stateModule: DiagramModule = {
   rules: stateRules,
   narrate: narrateStates,
   templates: stateTemplates,
+  howTo: stateHowTo,
   guide: stateGuide,
   walkthrough: stateWalkthrough,
 };

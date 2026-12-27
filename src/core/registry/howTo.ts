@@ -1,5 +1,5 @@
-import type { Diagram, DiagramNode, FrameScene } from '@/core/model';
-import type { HowTo, HowToPath, HowToStep, Storyboard } from './diagramModule';
+import type { Diagram, DiagramNode, FrameScene, Template } from '@/core/model';
+import type { DiagramModule, HowTo, HowToPath, HowToStep, Storyboard } from './diagramModule';
 
 /**
  * «Cómo se hace» sobre un diagrama concreto: qué camino sigue, qué se ve en cada paso y cuáles
@@ -25,6 +25,16 @@ export function stepOfNode(path: HowToPath, node: DiagramNode): number | null {
 export const isStepDone = (step: HowToStep, diagram: Diagram): boolean =>
   [...diagram.nodes, ...diagram.edges].some((element) => step.artifactTypes.includes(element.artifactType));
 
+/** Por dónde se empieza: el primer paso que siempre hace falta o que ya tiene algo dibujado. */
+export const firstStep = (path: HowToPath, diagram: Diagram): number => Math.max(0, path.steps.findIndex((step) => !step.optional || isStepDone(step, diagram)));
+
+/** Las piezas que se enseñan en un paso: todas o, si son demasiadas, las que se ofrecen y las que ya están dibujadas. */
+export function piecesOf({ artifactTypes, suggested }: HowToStep, diagram: Diagram): readonly string[] {
+  if (!suggested) return artifactTypes;
+  const drawn = new Set([...diagram.nodes, ...diagram.edges].map((element) => element.artifactType));
+  return [...suggested, ...artifactTypes.filter((type) => drawn.has(type) && !suggested.includes(type))];
+}
+
 /** Lo que todavía no ha llegado en ese paso: lo de los pasos siguientes, lo que va dentro de ello y las flechas que lo unen. */
 export function pendingAt(path: HowToPath, diagram: Diagram, index: number): { nodeIds: Set<string>; edgeIds: Set<string> } {
   const isLater = (artifactType: string) => stepIndexOf(path, artifactType) > index;
@@ -33,6 +43,14 @@ export function pendingAt(path: HowToPath, diagram: Diagram, index: number): { n
   const nodeIds = new Set(diagram.nodes.filter(isPending).map((node) => node.id));
   const edges = diagram.edges.filter((edge) => isLater(edge.artifactType) || nodeIds.has(edge.sourceId) || nodeIds.has(edge.targetId));
   return { nodeIds, edgeIds: new Set(edges.map((edge) => edge.id)) };
+}
+
+/** El ejemplo con el que se cuenta un camino: de los que no son avanzados, el que pasa por más pasos y, si empatan, el más corto. */
+export function exampleFor({ howTo, templates }: DiagramModule, path: HowToPath): Template | undefined {
+  const stepsDone = ({ diagram }: Template) => path.steps.filter((step) => isStepDone(step, diagram)).length;
+  const ofPath = templates.filter(({ diagram }) => howTo && pathFor(howTo, diagram).id === path.id);
+  const simple = ofPath.filter(({ difficulty }) => difficulty !== 'avanzado');
+  return [...(simple.length > 0 ? simple : ofPath)].sort((a, b) => stepsDone(b) - stepsDone(a) || a.diagram.nodes.length - b.diagram.nodes.length)[0];
 }
 
 /** El diagrama terminado y, después, un cuadro por cada paso que tiene algo dibujado. */

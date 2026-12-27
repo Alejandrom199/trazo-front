@@ -4,6 +4,7 @@ import { goToFrame } from '@/canvas/framePlayer';
 import { openFrameStrip, useFrameStripStore } from '@/canvas/frameStrip';
 import { useActiveModule } from '@/canvas/useActiveModule';
 import { addFrame, chooseCleanFrame, cleanFrame, copyToEveryFrame, moveFrame, removeFrame, updateFrame, type Diagram, type DiagramFrame, type FrameKind } from '@/core/model';
+import { howToStoryboard } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { Field, TextInput } from '@/ui/explanation/formFields';
 import { useUiStore } from '@/ui/uiStore';
@@ -62,19 +63,18 @@ const USES: { kind: FrameKind; title: string; text: string; icon: IconDefinition
 ];
 
 function FirstFrames({ diagram }: { diagram: Diagram }) {
-  const storyboard = useActiveModule()?.storyboard;
-  const scenes = storyboard?.scenes(diagram) ?? null;
+  const module = useActiveModule();
+  // Los del propio tipo y, si tiene «Cómo se hace», sus pasos.
+  const storyboards = [module?.storyboard, module?.howTo && howToStoryboard(module.howTo)].filter((storyboard) => storyboard !== undefined);
   return (
     <>
       <p className="text-xs leading-relaxed text-ink-600">El mismo diagrama en momentos distintos. Lo que ya dibujaste será el primer cuadro; el segundo empieza igual y ahí haces los cambios.</p>
-      {storyboard && scenes !== null && (
-        <StartOption
-          title={storyboard.title}
-          text={typeof scenes === 'string' ? `Todavía no se puede: ${scenes}` : storyboard.text}
-          icon={faListOl}
-          onClick={typeof scenes === 'string' ? undefined : () => createStoryboard(scenes)}
-        />
-      )}
+      {storyboards.map(({ title, text, scenes: scenesOf }) => {
+        const scenes = scenesOf(diagram);
+        if (scenes === null) return null;
+        const isMissing = typeof scenes === 'string';
+        return <StartOption key={title} title={title} text={isMissing ? `Todavía no se puede: ${scenes}` : text} icon={faListOl} onClick={isMissing ? undefined : () => createStoryboard(scenes)} />;
+      })}
       {USES.map(({ kind, ...option }) => <StartOption key={kind} {...option} onClick={() => createFrames(kind)} />)}
     </>
   );

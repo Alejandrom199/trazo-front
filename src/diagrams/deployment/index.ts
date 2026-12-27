@@ -1,4 +1,4 @@
-import { howToStoryboard, type DiagramModule } from '@/core/registry';
+import type { DiagramModule } from '@/core/registry';
 import { deploymentArtifacts } from './artifacts';
 import { initialDeploymentEdge, resolveDeploymentConnection } from './connections';
 import { deploymentGuide } from './guide';
@@ -20,7 +20,6 @@ export const deploymentModule: DiagramModule = {
   rules: deploymentRules,
   narrate: narrateDeployment,
   howTo: deploymentHowTo,
-  storyboard: howToStoryboard(deploymentHowTo),
   templates: deploymentTemplates,
   guide: deploymentGuide,
 };

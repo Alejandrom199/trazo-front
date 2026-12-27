@@ -377,6 +377,8 @@ export interface HowToStep {
   title: string;
   why: string;
   artifactTypes: readonly string[];
+  /** Las que se ofrecen, si son demasiadas para mostrarlas todas; las demás aparecen al dibujarlas. */
+  suggested?: readonly string[];
   /** No todos los diagramas lo necesitan. */
   optional?: true;
 }
@@ -394,6 +396,16 @@ export interface ArtifactHome {
   props?: Readonly<Record<string, unknown>>;
 }
 
+/**
+ * Dónde queda una pieza al agregarla desde otra:
+ *   beside / below: al lado o debajo de esa otra;
+ *   row / column: al final de la fila o la columna que forman las de su clase (p. ej. las líneas de vida);
+ *   over: encima de lo dibujado, porque lo rodea (p. ej. un fragmento);
+ *   border: sobre el borde de lo que la contiene (p. ej. un puerto);
+ *   centered: centrada en lo que la contiene (p. ej. una activación).
+ */
+export type PieceSpot = 'beside' | 'below' | 'row' | 'column' | 'over' | 'border' | 'centered';
+
 /** El lugar de una pieza dentro del diagrama. */
 export interface ArtifactPlace {
   /** Dónde va, en palabras: «En la subred privada». */
@@ -404,8 +416,12 @@ export interface ArtifactPlace {
   why: string;
   /** Dónde se coloca al agregarla desde otra. null: fuera de todo. Sin él: junto a la otra o, si la otra contiene, dentro. */
   home?: ArtifactHome | null;
-  /** Es un límite (una región, una red): contiene piezas, pero no se une a ellas con flechas. */
-  isBoundary?: true;
+  /** Sin él, el de `HowTo.spot`. */
+  spot?: PieceSpot;
+  /** Al agregarla no se une con una flecha: es un límite (una región) o sus flechas cuentan algo que aún no se sabe (un mensaje). */
+  unlinked?: true;
+  /** Flecha con la que las demás apuntan a ella, si no es la que sale por defecto (p. ej. una herencia). */
+  linkAs?: string;
   /** Con qué nace al agregarla, según las que ya hay de su tipo. */
   initial?: (others: readonly DiagramNode[]) => Partial<Pick<DiagramNode, 'label' | 'props'>>;
 }
@@ -414,6 +430,8 @@ export interface ArtifactPlace {
 export interface HowTo {
   paths: readonly HowToPath[];
   places: Readonly<Record<string, ArtifactPlace>>;
+  /** Hacia dónde se sigue dibujando: 'beside' si no se dice. */
+  spot?: 'below';
 }
 
 /** Animación que arma el propio módulo; se ofrece en el panel de cuadros. */

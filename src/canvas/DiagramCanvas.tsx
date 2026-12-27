@@ -129,6 +129,7 @@ export function DiagramCanvas() {
   useResetViewOnOpen(diagram?.id);
   const highlight = useHighlightStore((state) => state.highlight);
   useRevealHighlight(highlight);
+  useRevealAdded();
   const motion = useFramePlayerStore((state) => state.motion);
   const isPlaying = useFramePlayerStore((state) => state.playingId !== null && state.playingId === diagram?.id);
   const stripState = useFrameStripStore();
@@ -704,18 +705,40 @@ function useFitViewOnOpen(diagramId: string | undefined) {
   }, [diagramId, fitView, setViewport, flowStore]);
 }
 
-/** Al encender la tira o reproducir, aleja o desplaza la vista lo justo para que se vea lo de todos los cuadros. */
-function useRevealAllFrames(shown: string | null) {
+/** Aleja o desplaza la vista lo justo para que se vea esa zona del diagrama. */
+function useRevealBox() {
   const { getViewport, setViewport } = useReactFlow();
   const flowStore = useStoreApi();
+  return useCallback(
+    (diagram: Diagram, box: ReturnType<typeof boundingBox>) => {
+      const { width, height } = flowStore.getState();
+      const next = box && revealViewport(box, getViewport(), { width, height }, marginsFor(diagram, width));
+      if (next) void setViewport(next, { duration: 350 });
+    },
+    [getViewport, setViewport, flowStore],
+  );
+}
+
+const boxOfNodes = (diagram: Diagram, isIncluded: (node: DiagramNode) => boolean) =>
+  boundingBox(diagram.nodes.filter(isIncluded).map((node) => ({ ...absolutePosition(diagram, node), width: node.size.width, height: node.size.height })));
+
+/** Al encender la tira o reproducir, para que se vea lo de todos los cuadros. */
+function useRevealAllFrames(shown: string | null) {
+  const reveal = useRevealBox();
   useEffect(() => {
     const diagram = store().diagram;
-    const box = shown && diagram ? allFramesBox(diagram) : null;
-    if (!box || !diagram) return;
-    const { width, height } = flowStore.getState();
-    const next = revealViewport(box, getViewport(), { width, height }, marginsFor(diagram, width));
-    if (next) void setViewport(next, { duration: 350 });
-  }, [shown, getViewport, setViewport, flowStore]);
+    if (shown && diagram) reveal(diagram, allFramesBox(diagram));
+  }, [shown, reveal]);
+}
+
+/** Lo que se agrega junto a otra figura puede quedar fuera de la pantalla. */
+function useRevealAdded() {
+  const reveal = useRevealBox();
+  const addedId = useCanvasInteractionStore((state) => state.addedId);
+  useEffect(() => {
+    const diagram = store().diagram;
+    if (addedId && diagram) reveal(diagram, boxOfNodes(diagram, (node) => node.id === addedId));
+  }, [addedId, reveal]);
 }
 
 function useResetViewOnOpen(diagramId: string | undefined) {
@@ -732,8 +755,7 @@ function useResetViewOnOpen(diagramId: string | undefined) {
  * Sin elementos concretos (p. ej. "falta el nodo inicial") tampoco.
  */
 function useRevealHighlight(highlight: Highlight | null) {
-  const { getViewport, setViewport } = useReactFlow();
-  const flowStore = useStoreApi();
+  const reveal = useRevealBox();
   const lastShown = useRef('');
   useEffect(() => {
     const diagram = store().diagram;
@@ -748,15 +770,8 @@ function useRevealHighlight(highlight: Highlight | null) {
     const key = `${diagram.id}:${ids.join(',')}`;
     if (ids.length === 0 || key === lastShown.current) return;
     lastShown.current = key;
-    const box = boundingBox(
-      diagram.nodes
-        .filter((node) => ids.includes(node.id))
-        .map((node) => ({ ...absolutePosition(diagram, node), width: node.size.width, height: node.size.height })),
-    );
-    const { width, height } = flowStore.getState();
-    const next = box && revealViewport(box, getViewport(), { width, height }, marginsFor(diagram, width));
-    if (next) void setViewport(next, { duration: 350 });
-  }, [highlight, getViewport, setViewport, flowStore]);
+    reveal(diagram, boxOfNodes(diagram, (node) => ids.includes(node.id)));
+  }, [highlight, reveal]);
 }
 
 /** Ctrl+Z deshace; Ctrl+Y o Ctrl+Mayús+Z rehace. No interfiere al escribir texto. */

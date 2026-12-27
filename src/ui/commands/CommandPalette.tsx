@@ -165,7 +165,7 @@ export function CommandPalette() {
       items.push({ id: 'frames:play', group: 'Acciones', label: 'Reproducir los cuadros', keywords: 'frames animacion play', run: go(() => module && playFrameStrip(openDiagram, module)) });
     }
     if (openDiagram && module?.howTo && openDiagram.frames.length === 0) {
-      items.push({ id: 'how-to', group: 'Acciones', label: 'Ver cómo se hace', keywords: 'pasos paso a paso guia orden dibujar aws', run: go(() => openFrameStrip(openDiagram)) });
+      items.push({ id: 'how-to', group: 'Acciones', label: 'Ver cómo se hace', keywords: 'pasos paso a paso guia orden dibujar', run: go(() => openFrameStrip(openDiagram, module)) });
     }
     if (module && canAutoLayout(module)) {
       items.push({

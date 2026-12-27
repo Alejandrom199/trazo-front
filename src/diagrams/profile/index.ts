@@ -1,5 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
+import { profileHowTo } from './howTo';
 import { profileSemantics } from './semantics';
 
 const P = { profile: 'profile', stereotype: 'stereotype', metaclass: 'metaclass', extension: 'extension', reference: 'profileReference' } as const;
@@ -113,7 +114,7 @@ const templates: SimpleTemplateSpec[] = [
 ];
 
 export const profileModule = createSimpleModule({
-  diagramType: 'profile', displayName: 'Diagrama de perfiles', defaultEdge: P.extension, semantics: profileSemantics,
+  diagramType: 'profile', displayName: 'Diagrama de perfiles', defaultEdge: P.extension, semantics: profileSemantics, howTo: profileHowTo,
   nodes: [
     { type: P.profile, name: 'Perfil', umlName: 'Profile', category: 'agrupación', visual: 'profile', defaultLabel: 'Perfil', size: { width: 360, height: 230 }, notation: 'Paquete rotulado «profile».', whatIs: 'Un paquete que reúne extensiones UML para un dominio.', whatFor: 'Definir un vocabulario de modelado propio sin cambiar UML.', example: 'Perfil API REST', container: true, labelCaption: 'Nombre del perfil' },
     { type: P.stereotype, name: 'Estereotipo', umlName: 'Stereotype', category: 'clasificador', visual: 'stereotype', defaultLabel: 'Estereotipo', size: { width: 170, height: 70 }, notation: 'Clase rotulada «stereotype».', whatIs: 'Una especialización que añade significado y propiedades.', whatFor: 'Marcar elementos UML con conceptos del dominio.', example: '«endpoint»', labelCaption: 'Estereotipo', properties: [baseMetaclass, taggedValue] },

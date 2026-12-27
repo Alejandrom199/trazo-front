@@ -5,7 +5,7 @@ import { addPieceFrom, pieceSource } from '@/canvas/addPiece';
 import { choosePath, pieceOf, showStep, useFrameStripStore } from '@/canvas/frameStrip';
 import { useAddArtifactAtCenter } from '@/canvas/placeArtifact';
 import type { Diagram } from '@/core/model';
-import { stepOfNode, type DiagramModule, type HowToPath, type HowToStep } from '@/core/registry';
+import { piecesOf, stepOfNode, type DiagramModule, type HowToPath, type HowToStep } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { ArtifactFigure } from '@/ui/artifacts/ArtifactFigure';
 import { EdgeFigure } from '@/ui/artifacts/EdgeFigure';
@@ -31,7 +31,7 @@ export function HowToCaption({ diagram, module, path, index }: HowToCaptionProps
           {step?.optional && <span className="ml-2 rounded-full bg-raised px-2 py-0.5 text-[11px] font-medium text-ink-600">Si hace falta</span>}
         </p>
         {module.howTo!.paths.length > 1 && (
-          <select aria-label="Qué estás dibujando" value={path.id} onChange={(event) => choosePath(event.target.value)} className="h-8 max-w-44 shrink-0 rounded-md border border-line bg-surface px-1.5 text-xs text-ink-900">
+          <select aria-label="Qué estás dibujando" value={path.id} onChange={(event) => choosePath(diagram, module, event.target.value)} className="h-8 max-w-44 shrink-0 rounded-md border border-line bg-surface px-1.5 text-xs text-ink-900">
             {module.howTo!.paths.map(({ id, name }) => (
               <option key={id} value={id}>
                 {name}
@@ -54,7 +54,7 @@ function StepPieces({ diagram, module, step }: { diagram: Diagram; module: Diagr
   return (
     <>
       <ul className="flex gap-1.5 overflow-x-auto pb-0.5">
-        {step.artifactTypes.map((type) => (
+        {piecesOf(step, diagram).map((type) => (
           <li key={type} className="shrink-0">
             <PieceButton type={type} module={module} isDrawn={[...diagram.nodes, ...diagram.edges].some((element) => element.artifactType === type)} isChosen={type === piece} />
           </li>
@@ -94,7 +94,7 @@ function DrawnPieces({ type, name, diagram, module }: { type: string; name: stri
   const drawn = diagram.nodes.filter((node) => node.artifactType === type);
   const add = () => {
     const source = pieceSource(module, diagram, type, useDiagramStore.getState().selection.nodeIds[0]);
-    if (source) addPieceFrom(module, type, source);
+    if (source && !module.nodeKinds[type]?.drawnByHand) addPieceFrom(module, type, source);
     else addAtCenter(type);
   };
   return (

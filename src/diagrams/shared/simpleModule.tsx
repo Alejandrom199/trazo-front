@@ -17,7 +17,7 @@ import {
   type Template,
   type ValidationRule,
 } from '@/core/model';
-import type { ArtifactNodeProps, DiagramGuide, DiagramModule, EdgeKind, LearningWorkshop, NodeKind, PropertyDefinition } from '@/core/registry';
+import type { ArtifactNodeProps, DiagramGuide, DiagramModule, EdgeKind, HowTo, LearningWorkshop, NodeKind, PropertyDefinition } from '@/core/registry';
 import { ActivityFinalShape, DiamondShape, InitialNodeShape } from './ControlNodes';
 import { centeredLabelClass, SHAPE_FILL, STROKE_WIDTH, strokeFor } from './shapeStyles';
 
@@ -108,6 +108,7 @@ interface SimpleModuleSpec {
   semantics?: SimpleModuleSemantics;
   /** Sentido del orden automático (ver DiagramModule.autoLayout). */
   autoLayout?: 'TB' | 'LR' | false;
+  howTo: HowTo;
 }
 
 interface SimpleScenario {
@@ -139,6 +140,7 @@ export function createSimpleModule(spec: SimpleModuleSpec): DiagramModule {
     edgeKinds,
     resolveConnection: spec.semantics?.resolveConnection ?? ((diagram, sourceId, targetId) => resolve(diagram, sourceId, targetId, spec.defaultEdge)),
     initialEdge: (_diagram, edgeType) => ({ label: spec.edges.find((edge) => edge.type === edgeType)?.defaultLabel ?? '', props: {} }),
+    howTo: spec.howTo,
     rules: [...rulesFor(spec.diagramType, new Set(spec.nodes.filter((node) => node.hasLabel === false).map((node) => node.type))), ...(spec.semantics?.rules ?? [])],
     narrate: spec.semantics?.narrate ?? narrateRelations,
     templates,

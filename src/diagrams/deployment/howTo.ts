@@ -67,15 +67,15 @@ const places: Record<string, ArtifactPlace> = {
     why: 'Primero tiene que existir el lugar donde se instala.',
   },
 
-  [D.awsRegion]: { where: 'Por fuera de todo lo que vive en AWS', before: [D.device], after: [D.awsVpc, D.awsS3, D.awsApiGateway], why: 'Es el límite de afuera: lo demás se dibuja dentro.', home: null, isBoundary: true },
-  [D.awsVpc]: { where: 'Dentro de la región', before: [D.awsRegion], after: [D.awsSubnet], why: 'La red se crea dentro de una región y después se divide en subredes.', home: REGION, isBoundary: true },
+  [D.awsRegion]: { where: 'Por fuera de todo lo que vive en AWS', before: [D.device], after: [D.awsVpc, D.awsS3, D.awsApiGateway], why: 'Es el límite de afuera: lo demás se dibuja dentro.', home: null, unlinked: true },
+  [D.awsVpc]: { where: 'Dentro de la región', before: [D.awsRegion], after: [D.awsSubnet], why: 'La red se crea dentro de una región y después se divide en subredes.', home: REGION, unlinked: true },
   [D.awsSubnet]: {
     where: 'Dentro de la VPC',
     before: [D.awsVpc],
     after: [D.awsLoadBalancer, D.awsEcs, D.awsEc2, D.awsRds],
     why: 'La pública recibe al balanceador; la privada guarda la aplicación y los datos.',
     home: { type: D.awsVpc },
-    isBoundary: true,
+    unlinked: true,
     // La primera recibe a los usuarios; las siguientes guardan lo demás.
     initial: (others) => {
       const isPublic = !others.some((subnet) => subnet.props[subnetAccess.key] === 'public');
