@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { useReactFlow } from '@xyflow/react';
 import { toPng, toSvg } from 'html-to-image';
 import { useDiagramStore } from '@/core/store/diagramStore';
+import { showStep } from './frameStrip';
 import { useHighlightStore } from './highlightStore';
 
 export type ImageFormat = 'png' | 'svg';
@@ -60,6 +61,8 @@ export function useDiagramImageExport() {
 
       useDiagramStore.getState().setSelection({ nodeIds: [], edgeIds: [] });
       useHighlightStore.getState().setHighlight(null);
+      // En un paso de «Cómo se hace» faltan piezas por aparecer: la imagen es del diagrama entero.
+      showStep(null);
 
       await fontsReady();
       const root = document.documentElement;

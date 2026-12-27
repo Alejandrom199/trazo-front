@@ -2,6 +2,7 @@ import type { DiagramModule } from '@/core/registry';
 import { erArtifacts } from './artifacts';
 import { initialErEdge, resolveErConnection } from './connections';
 import { erGuide } from './guide';
+import { erHowTo } from './howTo';
 import { narrateEr } from './narrator';
 import { erEdgeKinds, erNodeKinds } from './nodeKinds';
 import { erRules } from './rules';
@@ -20,5 +21,6 @@ export const erModule: DiagramModule = {
   rules: erRules,
   narrate: narrateEr,
   templates: erTemplates,
+  howTo: erHowTo,
   guide: erGuide,
 };

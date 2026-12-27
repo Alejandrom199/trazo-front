@@ -2,6 +2,7 @@ import type { DiagramModule } from '@/core/registry';
 import { sequenceArtifacts } from './artifacts';
 import { initialSequenceEdge, resolveSequenceConnection } from './connections';
 import { sequenceGuide } from './guide';
+import { sequenceHowTo } from './howTo';
 import { narrateSequence } from './narrator';
 import { sequenceEdgeKinds, sequenceNodeKinds } from './nodeKinds';
 import { sequenceRules } from './rules';
@@ -20,5 +21,6 @@ export const sequenceModule: DiagramModule = {
   rules: sequenceRules,
   narrate: narrateSequence,
   templates: sequenceTemplates,
+  howTo: sequenceHowTo,
   guide: sequenceGuide,
 };

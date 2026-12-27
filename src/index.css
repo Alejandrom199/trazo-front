@@ -307,6 +307,14 @@ select {
 .react-flow__edge.trazo-dimmed {
   opacity: 0.1;
 }
+/* Un paso de «Cómo se hace»: lo que viene después todavía no está. */
+.react-flow__node.trazo-pending {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.react-flow__node.trazo-pending * {
+  pointer-events: none !important;
+}
 .react-flow__node,
 .react-flow__edge {
   transition: opacity 160ms ease, filter 160ms ease;

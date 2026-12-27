@@ -1,7 +1,8 @@
-import { anchorNoteFix, isInsideOf, type Diagram, type DiagramNode, type ValidationRule } from '@/core/model';
+import { anchorNoteFix, isInsideOf, reversedEdge, updateEdge, type Diagram, type DiagramNode, type ValidationRule } from '@/core/model';
 import { readSelectProperty } from '@/core/registry';
 import { DeploymentArtifact as D, HOST_TYPES, MACHINE_TYPES } from './artifactTypes';
 import { createDiagramRuleFactory } from '@/diagrams/shared/defineRule';
+import { oddFlow } from './howTo';
 import { subnetAccess } from './properties';
 
 /** Crea una regla: describe lo que encontró; id y gravedad los pone el envoltorio común. */
@@ -94,6 +95,21 @@ const publicDatabase = rule(
     }),
 );
 
+/** Regla (informativa): los flujos van de quien pide a quien responde, en el orden de «Cómo se hace». */
+const oddFlowOrder = rule(
+  { id: 'deployment.odd-flow', severity: 'info', title: 'Flujo en un orden poco común', explanation: 'La flecha va de quien pide a quien responde: del usuario hacia los datos. Si en tu sistema es así a propósito, déjala.' },
+  (diagram) =>
+    diagram.edges.flatMap((edge) => {
+      const [source, target] = [edge.sourceId, edge.targetId].map((id) => diagram.nodes.find((node) => node.id === id));
+      const odd = edge.artifactType === D.cloudFlow && source && target ? oddFlow(source.artifactType, target.artifactType) : null;
+      if (!odd) return [];
+      const found = { nodeIds: [source!.id, target!.id], edgeIds: [edge.id] };
+      return odd === 'reversed'
+        ? [{ ...found, message: `Lo habitual es que ${name(target)} pida a ${name(source)}, y la flecha va al revés.`, suggestion: 'Inviértela, salvo que sea a propósito.', fix: { label: 'Invertir la flecha', apply: (current: Diagram) => updateEdge(current, edge.id, reversedEdge(edge)) } }]
+        : [{ ...found, message: `${name(source)} llama a ${name(target)}, que es la puerta de entrada.`, suggestion: 'A la puerta de entrada llega el usuario. Une la flecha con quien le responde.' }];
+    }),
+);
+
 /** Regla (informativa): toda nota se ancla a algo. */
 const noteLoose = rule(
   { id: 'deployment.note-loose', severity: 'info', title: 'Nota sin anclar', explanation: 'Una nota suelta puede leerse como comentario de cualquier elemento.' },
@@ -104,4 +120,4 @@ const noteLoose = rule(
 );
 
 /** Todas las reglas, en el orden en que conviene leerlas. */
-export const deploymentRules: ValidationRule[] = [unnamed, artifactNotDeployed, environmentLoose, subnetLoose, publicDatabase, machineIsolated, pathWithoutProtocol, noteLoose];
+export const deploymentRules: ValidationRule[] = [unnamed, artifactNotDeployed, environmentLoose, subnetLoose, publicDatabase, machineIsolated, pathWithoutProtocol, oddFlowOrder, noteLoose];

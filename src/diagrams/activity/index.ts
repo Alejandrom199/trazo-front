@@ -3,6 +3,7 @@ import { activityArtifacts } from './artifacts';
 import { ActivityArtifact as A, FLOW_EDGE_TYPES } from './artifactTypes';
 import { resolveActivityConnection } from './connections';
 import { activityGuide } from './guide';
+import { activityHowTo } from './howTo';
 import { narrateActivity } from './narrator';
 import { activityEdgeKinds, activityNodeKinds } from './nodeKinds';
 import { activityRules } from './rules';
@@ -26,5 +27,6 @@ export const activityModule: DiagramModule = {
     exits: [...FLOW_EDGE_TYPES],
   },
   templates: activityTemplates,
+  howTo: activityHowTo,
   guide: activityGuide,
 };

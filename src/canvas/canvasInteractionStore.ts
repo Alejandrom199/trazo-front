@@ -19,11 +19,14 @@ interface CanvasInteractionState {
    */
   nextEdgeType: string | null;
   setNextEdgeType: (edgeType: string | null) => void;
+  /** La última figura que se agregó junto a otra: puede caer fuera de la vista, y se lleva hasta ella. */
+  addedId: string | null;
 }
 
 export const useCanvasInteractionStore = create<CanvasInteractionState>((set) => ({
   tool: 'pointer',
   setTool: (tool) => set({ tool }),
   nextEdgeType: null,
+  addedId: null,
   setNextEdgeType: (nextEdgeType) => set({ nextEdgeType }),
 }));

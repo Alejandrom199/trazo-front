@@ -1,6 +1,8 @@
 import { useCallback } from 'react';
 import { createDiagramFromTemplate, type DiagramType, type Template } from '@/core/model';
+import { choosePath, toggleSteps } from '@/canvas/frameStrip';
 import { useAddArtifactAtCenter } from '@/canvas/placeArtifact';
+import type { DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { navigate } from '@/ui/navigation/route';
 import { useUiStore } from '@/ui/uiStore';
@@ -22,6 +24,18 @@ export function useGuideActions() {
   return {
     openTemplate: (template: Template) => {
       useDiagramStore.getState().openDiagram(createDiagramFromTemplate(template));
+      goToEditor();
+    },
+    /** Lo abre (o empieza uno en blanco) con «Cómo se hace» encendido en ese camino. */
+    followSteps: (module: DiagramModule, pathId: string, template?: Template) => {
+      const { openDiagram, newDiagram } = useDiagramStore.getState();
+      if (template) openDiagram(createDiagramFromTemplate(template));
+      else newDiagram({ diagramType: module.diagramType, name: 'Diagrama sin título' });
+      const { diagram } = useDiagramStore.getState();
+      if (diagram) {
+        toggleSteps(diagram, module, true);
+        choosePath(diagram, module, pathId);
+      }
       goToEditor();
     },
     startBlank: (diagramType: DiagramType) => {

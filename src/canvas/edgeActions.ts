@@ -1,5 +1,5 @@
 import {
-  isEdgeFixed, isEquationLabel, latexToText, readEdgeSide, textToLatex, withEdgeSides, withLabelFormat,
+  isEdgeFixed, isEquationLabel, latexToText, reversedEdge, textToLatex, withLabelFormat,
   type Diagram, type DiagramEdge, type EdgeLabelFormat, type Position,
 } from '@/core/model';
 import type { DiagramModule } from '@/core/registry';
@@ -59,12 +59,7 @@ export function reverseEdge(module: DiagramModule, edgeId: string): void {
   const { diagram } = useDiagramStore.getState();
   const edge = diagram?.edges.find((candidate) => candidate.id === edgeId);
   if (!diagram || !edge || !canReverseEdge(module, diagram, edge)) return;
-  useDiagramStore.getState().updateEdge(edgeId, {
-    sourceId: edge.targetId,
-    targetId: edge.sourceId,
-    waypoints: [...edge.waypoints].reverse(),
-    props: withEdgeSides(edge.props, { source: readEdgeSide(edge, 'target'), target: readEdgeSide(edge, 'source') }),
-  });
+  useDiagramStore.getState().updateEdge(edgeId, reversedEdge(edge));
 }
 
 /** El texto de la flecha pasa a ser una ecuación, o al revés, conservando lo escrito. */

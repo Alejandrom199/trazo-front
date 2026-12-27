@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_EDGE_SHAPE, type Diagram, type DiagramNode } from './diagram';
 import { createDiagramFromTemplate, createEmptyDiagram } from './factories';
-import { activeFrame, addFrame, atFrame, contentsOf, copyToEveryFrame, elementIdsOf, moveFrame, removeFrame, startFrames, updateFrame } from './frames';
+import { activeFrame, addFrame, atCleanFrame, atFrame, chooseCleanFrame, cleanFrame, contentsOf, copyToEveryFrame, elementIdsOf, moveFrame, removeFrame, startFrames, updateFrame } from './frames';
 import { tweenDiagrams } from './frameTween';
 import { absolutePosition, moveNodes, removeElements, updateNode } from './operations';
 
@@ -23,6 +23,20 @@ describe('cuadros de un diagrama', () => {
     expect(names(diagram)).toEqual(['AS IS', 'TO BE']);
     expect(activeFrame(diagram)?.name).toBe('TO BE');
     expect(idsIn(diagram)).toEqual([['a', 'b'], ['a', 'b']]);
+  });
+
+  it('Dado un diagrama sin cuadro elegido, Entonces el limpio es el primero; al elegir otro, se abre en ese y solo en ese', () => {
+    const diagram = compared();
+    expect(cleanFrame(diagram)?.name).toBe('AS IS');
+    expect(activeFrame(atCleanFrame(diagram))?.name).toBe('AS IS');
+
+    const chosen = chooseCleanFrame(chooseCleanFrame(diagram, firstId(diagram)), diagram.frames[1]!.id);
+    expect(chosen.frames.map((frame) => frame.isClean)).toEqual([undefined, true]);
+    expect(activeFrame(atCleanFrame(atFrame(chosen, firstId(chosen))))?.name).toBe('TO BE');
+    // Sigue siéndolo al cambiar de puesto, y si se quita vuelve a serlo el primero.
+    expect(cleanFrame(moveFrame(chosen, chosen.frames[1]!.id, -1))?.name).toBe('TO BE');
+    const three = addFrame(chosen);
+    expect(cleanFrame(removeFrame(three, chosen.frames[1]!.id))?.name).toBe('AS IS');
   });
 
   it('Dado un cambio en TO BE, Entonces AS IS se queda como estaba y se vuelve a ver al ir a él', () => {

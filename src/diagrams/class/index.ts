@@ -2,6 +2,7 @@ import type { DiagramModule } from '@/core/registry';
 import { classArtifacts } from './artifacts';
 import { initialClassEdge, resolveClassConnection } from './connections';
 import { classGuide } from './guide';
+import { classHowTo } from './howTo';
 import { narrateClass } from './narrator';
 import { classEdgeKinds, classNodeKinds } from './nodeKinds';
 import { classRules } from './rules';
@@ -17,5 +18,6 @@ export const classModule: DiagramModule = {
   rules: classRules,
   narrate: narrateClass,
   templates: classTemplates,
+  howTo: classHowTo,
   guide: classGuide,
 };

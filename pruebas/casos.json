@@ -134,14 +134,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "f123ed4025",
           "archivos": {
-            "src/diagrams/free": "166dbc8d27",
+            "src/diagrams/free": "ec70965f13",
             "src/core/registry/borrowedTools.ts": "c38c888b51",
-            "src/ui/palette": "162d07c97a"
+            "src/ui/palette": "c61bc3a2a5"
           }
         }
       }
@@ -157,13 +157,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 21:51",
+        "commit": "353bc3e+",
         "huellas": {
           "debe": "fec9e2f08a",
           "archivos": {
             "src/core/registry/borrowedTools.ts": "c38c888b51",
-            "src/ui/palette": "162d07c97a"
+            "src/ui/palette": "c61bc3a2a5"
           }
         }
       }
@@ -278,14 +278,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 21:51",
+        "commit": "353bc3e+",
         "huellas": {
           "debe": "650ee15d12",
           "archivos": {
             "src/ui/explanation/PropertyFields.tsx": "80e8a6c415",
             "src/diagrams/shared/letterSpacing.ts": "ad8549acca",
-            "src/core/store/diagramStore.ts": "4fa77e1b05"
+            "src/core/store/diagramStore.ts": "f78c8f71f1"
           }
         }
       }
@@ -347,12 +347,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 21:51",
+        "commit": "353bc3e+",
         "huellas": {
           "debe": "22e7734638",
           "archivos": {
-            "src/canvas/edgeActions.ts": "816eda1a92",
+            "src/canvas/edgeActions.ts": "0924074295",
             "src/canvas/edgeGeometry.ts": "0e02f11b11",
             "src/canvas/edgeMarkers.ts": "74c8f912eb",
             "src/ui/explanation/EdgeTypePicker.tsx": "6488979a47"
@@ -441,12 +441,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 21:51",
+        "commit": "353bc3e+",
         "huellas": {
           "debe": "7fdeb299ae",
           "archivos": {
-            "src/canvas/adapters.ts": "d2c4aac4e3",
+            "src/canvas/adapters.ts": "3b8ab8b49d",
             "src/diagrams/free/nodeKinds.ts": "5bad47627a"
           }
         }
@@ -514,13 +514,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "La nota de «Facturación» ya se lee completa; Recorrido completo con script y revisión de la imagen",
+        "fecha": "2026-12-26 22:41",
+        "commit": "b46fd22+",
+        "nota": "«Estrategia de pagos»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/class": "455291a737"
+            "src/diagrams/class": "25fca40881"
           }
         }
       }
@@ -536,13 +536,39 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/class": "455291a737",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/class": "25fca40881",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-01.2",
+      "titulo": "Clases paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Clases",
+      "archivos": [
+        "src/diagrams/class/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/class/howTo.ts": "b2658efc30",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -563,13 +589,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:41",
+        "commit": "b46fd22+",
+        "nota": "«Ventas por subsistemas»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/component": "e93e189d57"
+            "src/diagrams/component": "3a60ca9f74"
           }
         }
       }
@@ -585,13 +611,39 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/component": "e93e189d57",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/component": "3a60ca9f74",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-02.2",
+      "titulo": "Componentes paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Componentes",
+      "archivos": [
+        "src/diagrams/component/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/component/howTo.ts": "f7d97ca0a0",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -612,13 +664,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:52",
-        "commit": "e69b4ff+",
-        "nota": "Ejemplo de AWS en TO BE: sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG; sigue igual al recargar",
+        "fecha": "2026-12-26 22:41",
+        "commit": "b46fd22+",
+        "nota": "«Pedidos con cola de mensajes»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/deployment": "0e5e2590a2"
+            "src/diagrams/deployment": "cbc0f731a1"
           }
         }
       }
@@ -634,13 +686,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/deployment": "0e5e2590a2",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/deployment": "cbc0f731a1",
+            "src/canvas": "8ff3d36027"
           }
         }
       }
@@ -681,14 +733,170 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "85dbd272f3",
           "archivos": {
             "src/diagrams/deployment/templates/awsTemplates.ts": "1342861e8a",
             "src/canvas/canvasFrames.ts": "d43cf0da30",
-            "src/ui/frames": "635127a0d8"
+            "src/ui/frames": "61f1915278"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-03.4",
+      "titulo": "Cómo se hace: paso a paso",
+      "debe": "Un ejemplo de despliegue se abre sin nada más que el diagrama. Al encender la tira se arma por pasos con «Anterior» y «Siguiente»: lo que falta no se ve, ni sus textos, y la pieza que se explica se señala y dice qué va antes y después. Al apagarla queda como estaba, sin nada que deshacer.",
+      "prueba": "e2e/como-se-hace.spec.ts > un ejemplo sale limpio; encendido se arma paso a paso y, al apagarlo, queda como estaba",
+      "archivos": [
+        "src/core/registry/howTo.ts",
+        "src/diagrams/deployment/howTo.ts",
+        "src/ui/howTo",
+        "src/canvas/frameStrip.ts",
+        "src/canvas/canvasView.ts",
+        "src/ui/frames/FramesBar.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "21db495c16",
+          "archivos": {
+            "src/core/registry/howTo.ts": "fe31e029a5",
+            "src/diagrams/deployment/howTo.ts": "c54eb2973e",
+            "src/ui/howTo": "08386b39d3",
+            "src/canvas/frameStrip.ts": "80dba4e6a1",
+            "src/canvas/canvasView.ts": "f0399e8638",
+            "src/ui/frames/FramesBar.tsx": "ac5d10a61d"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-03.5",
+      "titulo": "Cómo se hace: reproducir y exportar",
+      "debe": "Los pasos se reproducen solos, y «Siguiente» los detiene. Exportar la imagen en medio de un paso saca el diagrama entero.",
+      "prueba": "e2e/como-se-hace.spec.ts > reproducir recorre los pasos solo, y la imagen se exporta entera",
+      "archivos": [
+        "src/canvas/framePlayer.ts",
+        "src/canvas/frameStrip.ts",
+        "src/canvas/exportImage.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "59c6ff2528",
+          "archivos": {
+            "src/canvas/framePlayer.ts": "c66eb50e1e",
+            "src/canvas/frameStrip.ts": "80dba4e6a1",
+            "src/canvas/exportImage.ts": "a30a9d7f4b"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-03.6",
+      "titulo": "Agregar piezas en su sitio",
+      "debe": "En un despliegue guardado antes de esta función y vacío, cada pieza se agrega desde los pasos en su sitio: la subred dentro de la VPC (la primera pública, la segunda privada) y el balanceador ya unido. En Propiedades, «Qué va antes y después» está plegado y agrega la siguiente pieza unida, en un solo paso de deshacer. También sale en «Qué es».",
+      "prueba": "e2e/como-se-hace.spec.ts > en un despliegue de antes y en blanco, los pasos ponen cada pieza en su sitio",
+      "archivos": [
+        "src/core/registry/howTo.ts",
+        "src/diagrams/deployment/howTo.ts",
+        "src/ui/howTo",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/explanation/ArtifactExplanation.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "c33443d94d",
+          "archivos": {
+            "src/core/registry/howTo.ts": "fe31e029a5",
+            "src/diagrams/deployment/howTo.ts": "c54eb2973e",
+            "src/ui/howTo": "08386b39d3",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/explanation/ArtifactExplanation.tsx": "69e6f78637"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-03.7",
+      "titulo": "Agregar una figura a medio camino",
+      "debe": "Si en medio de un paso se agrega desde la lista de artefactos una figura de un paso posterior, la tira salta a ese paso y la figura no queda oculta.",
+      "prueba": "e2e/como-se-hace.spec.ts > una figura agregada a medio camino no queda oculta: la tira pasa a su paso",
+      "archivos": [
+        "src/ui/howTo/HowToCaption.tsx",
+        "src/core/registry/howTo.ts",
+        "src/ui/palette/PalettePanel.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "d8db33e215",
+          "archivos": {
+            "src/ui/howTo/HowToCaption.tsx": "fd777361a5",
+            "src/core/registry/howTo.ts": "fe31e029a5",
+            "src/ui/palette/PalettePanel.tsx": "5edb5611bf"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-03.8",
+      "titulo": "Guardar los pasos como cuadros",
+      "debe": "Desde el panel «Cuadros», los pasos de «Cómo se hace» se guardan como cuadros propios, y el primero es el diagrama entero.",
+      "prueba": "e2e/como-se-hace.spec.ts > los pasos se pueden guardar como cuadros propios",
+      "archivos": [
+        "src/core/registry/howTo.ts",
+        "src/ui/frames/createFrames.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "68410b8b63",
+          "archivos": {
+            "src/core/registry/howTo.ts": "fe31e029a5",
+            "src/ui/frames/createFrames.ts": "4ce0fa30be"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-03.9",
+      "titulo": "Despliegue paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Despliegue",
+      "archivos": [
+        "src/diagrams/deployment/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/deployment/howTo.ts": "c54eb2973e",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -710,14 +918,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:41",
+        "commit": "b46fd22+",
+        "nota": "«Carrito de compra»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/object": "5263024afb",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+            "src/diagrams/object": "dd11ee495e",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea"
           }
         }
       }
@@ -734,14 +942,40 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/object": "5263024afb",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/object": "dd11ee495e",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-04.2",
+      "titulo": "Objetos paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Objetos",
+      "archivos": [
+        "src/diagrams/object/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/object/howTo.ts": "09fb5ed250",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -762,13 +996,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:41",
+        "commit": "b46fd22+",
+        "nota": "«Tienda en línea»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/package": "d33d8b4eec"
+            "src/diagrams/package": "898d6d2504"
           }
         }
       }
@@ -784,13 +1018,39 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/package": "d33d8b4eec",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/package": "898d6d2504",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-05.2",
+      "titulo": "Paquetes paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Paquetes",
+      "archivos": [
+        "src/diagrams/package/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "6797817e17",
+          "archivos": {
+            "src/diagrams/package/howTo.ts": "66da09fe72",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -812,14 +1072,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:41",
+        "commit": "b46fd22+",
+        "nota": "«Interior del carrito»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/composite": "3d2a4a8766",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+            "src/diagrams/composite": "8864c0461a",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea"
           }
         }
       }
@@ -836,14 +1096,40 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/composite": "3d2a4a8766",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/composite": "8864c0461a",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-06.2",
+      "titulo": "Estructura compuesta paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Estructura compuesta",
+      "archivos": [
+        "src/diagrams/composite/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/composite/howTo.ts": "2c2acd88de",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -865,14 +1151,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:41",
+        "commit": "b46fd22+",
+        "nota": "«Perfil de nube»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/profile": "2f9e669174",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+            "src/diagrams/profile": "22e4f654db",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea"
           }
         }
       }
@@ -889,14 +1175,40 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/profile": "2f9e669174",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/profile": "22e4f654db",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-07.2",
+      "titulo": "Perfiles paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Perfiles",
+      "archivos": [
+        "src/diagrams/profile/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/profile/howTo.ts": "3eaedae1cd",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -917,13 +1229,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:41",
+        "commit": "b46fd22+",
+        "nota": "«Compra en línea»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/usecase": "bdc16d3c7f"
+            "src/diagrams/usecase": "a34d44f6ef"
           }
         }
       }
@@ -939,13 +1251,39 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/usecase": "bdc16d3c7f",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/usecase": "a34d44f6ef",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-08.2",
+      "titulo": "Casos de uso paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Casos de uso",
+      "archivos": [
+        "src/diagrams/usecase/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "6797817e17",
+          "archivos": {
+            "src/diagrams/usecase/howTo.ts": "ab22be73a1",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -966,13 +1304,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:26",
-        "commit": "86b1fea+",
-        "nota": "«Inicio de sesión con 3 intentos», ya con sus dos decisiones por variables: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "«Procesar pago»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/activity": "78448385ef"
+            "src/diagrams/activity": "1eb7fcb74e"
           }
         }
       }
@@ -988,13 +1326,39 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/activity": "78448385ef",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/activity": "1eb7fcb74e",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-09.2",
+      "titulo": "Actividades paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Actividades",
+      "archivos": [
+        "src/diagrams/activity/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/activity/howTo.ts": "e6e03a2bb4",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -1015,13 +1379,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "«Pedido en línea»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/state": "171aa34cd1"
+            "src/diagrams/state": "b25bfa5732"
           }
         }
       }
@@ -1037,13 +1401,39 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/state": "171aa34cd1",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/state": "b25bfa5732",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-10.2",
+      "titulo": "Máquina de estados paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Máquina de estados",
+      "archivos": [
+        "src/diagrams/state/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/state/howTo.ts": "f2b46dd15b",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -1064,13 +1454,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "«Inicio de sesión»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/sequence": "486ccdb377"
+            "src/diagrams/sequence": "eff742ee21"
           }
         }
       }
@@ -1086,13 +1476,39 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/sequence": "486ccdb377",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/sequence": "eff742ee21",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-11.2",
+      "titulo": "Secuencia paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Secuencia",
+      "archivos": [
+        "src/diagrams/sequence/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "6797817e17",
+          "archivos": {
+            "src/diagrams/sequence/howTo.ts": "fc8f3b32b7",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -1114,14 +1530,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "«Confirmar una compra»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/communication": "756318045f",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+            "src/diagrams/communication": "7dfac42949",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea"
           }
         }
       }
@@ -1138,14 +1554,40 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/communication": "756318045f",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/communication": "7dfac42949",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-12.2",
+      "titulo": "Comunicación paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Comunicación",
+      "archivos": [
+        "src/diagrams/communication/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "6797817e17",
+          "archivos": {
+            "src/diagrams/communication/howTo.ts": "064a9fd1c5",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -1167,14 +1609,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "«Checkout con inventario»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/interactionOverview": "80292e7ce9",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+            "src/diagrams/interactionOverview": "d3bed573e6",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea"
           }
         }
       }
@@ -1191,14 +1633,40 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/interactionOverview": "80292e7ce9",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/interactionOverview": "d3bed573e6",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-13.2",
+      "titulo": "Descripción general de la interacción paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Descripción general de la interacción",
+      "archivos": [
+        "src/diagrams/interactionOverview/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/interactionOverview/howTo.ts": "be694d8934",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -1220,14 +1688,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 21:06",
-        "commit": "f028319+",
-        "nota": "Recorrido completo con script y revisión de la imagen",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "«Semáforo»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/timing": "7b599d1eb4",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72"
+            "src/diagrams/timing": "3117efdfbc",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea"
           }
         }
       }
@@ -1244,14 +1712,40 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/timing": "7b599d1eb4",
-            "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/timing": "3117efdfbc",
+            "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-14.2",
+      "titulo": "Tiempos paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Tiempos",
+      "archivos": [
+        "src/diagrams/timing/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "6797817e17",
+          "archivos": {
+            "src/diagrams/timing/howTo.ts": "b71a592e59",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -1272,13 +1766,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "«Tienda: clientes y pedidos»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "af0793d633",
           "archivos": {
-            "src/diagrams/er": "3a0b83962e"
+            "src/diagrams/er": "6630c19554"
           }
         }
       }
@@ -1298,13 +1792,13 @@
       "pendiente": "No se llegó a probar en la auditoría",
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "PNG y SVG de un ejemplo de entidad-relación, exportados con un guion en Edge",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "«Tienda: clientes y pedidos» a PNG y SVG: miradas las dos imágenes, sale todo",
         "huellas": {
           "debe": "a0fec54ff3",
           "archivos": {
-            "src/diagrams/er": "3a0b83962e"
+            "src/diagrams/er": "6630c19554"
           }
         }
       }
@@ -1320,13 +1814,39 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/er": "3a0b83962e",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/er": "6630c19554",
+            "src/canvas": "8ff3d36027"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-15.3",
+      "titulo": "Entidad-relación paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Diagrama entidad-relación (MER)",
+      "archivos": [
+        "src/diagrams/er/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/er/howTo.ts": "5ec9db7215",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -1347,13 +1867,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:43",
-        "commit": "7083c93+",
-        "nota": "«Pantalla comentada» con trazos de pluma y marcador, en tema oscuro y claro: sin avisos, exporta a los cinco formatos y sigue al recargar",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "«Mapa de ideas»: se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada)",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/free": "166dbc8d27"
+            "src/diagrams/free": "ec70965f13"
           }
         }
       }
@@ -1369,13 +1889,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/free": "166dbc8d27",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/free": "ec70965f13",
+            "src/canvas": "8ff3d36027"
           }
         }
       }
@@ -1397,15 +1917,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:52",
-        "commit": "e69b4ff+",
-        "nota": "Abierto sin avisos y mirado en oscuro; exportado a PNG y SVG",
+        "fecha": "2026-12-26 21:56",
+        "commit": "353bc3e+",
+        "nota": "Sin avisos; mirado en oscuro; exportado a PNG y SVG",
         "huellas": {
           "debe": "8db8af8359",
           "archivos": {
             "src/diagrams/free/motorControlTemplate.ts": "f2d866ad17",
             "src/diagrams/free/nodes": "464f9d4e4d",
-            "src/canvas/adapters.ts": "d2c4aac4e3"
+            "src/canvas/adapters.ts": "3b8ab8b49d"
           }
         }
       }
@@ -1429,16 +1949,42 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:52",
-        "commit": "e69b4ff+",
-        "nota": "Abierto sin avisos y mirado en claro; exportado a PNG y SVG",
+        "fecha": "2026-12-26 21:56",
+        "commit": "353bc3e+",
+        "nota": "Sin avisos; mirado el PNG en claro; exportado a PNG y SVG",
         "huellas": {
           "debe": "92846a98d7",
           "archivos": {
             "src/diagrams/free/neuralNetworkTemplate.ts": "5fdebf7361",
             "src/diagrams/free/templateBuilder.ts": "975f80d835",
             "src/diagrams/free/nodes": "464f9d4e4d",
-            "src/canvas/adapters.ts": "d2c4aac4e3"
+            "src/canvas/adapters.ts": "3b8ab8b49d"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-16.4",
+      "titulo": "Libre paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Diagrama libre",
+      "archivos": [
+        "src/diagrams/free/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "6797817e17",
+          "archivos": {
+            "src/diagrams/free/howTo.ts": "4566b4286d",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -1460,13 +2006,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:52",
-        "commit": "e69b4ff+",
-        "nota": "Los nueve ejemplos sin avisos; el XOR nuevo mirado paso a paso en claro, oscuro y a 390 px; narración, cinco exportaciones, recarga y guía",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "Los nueve ejemplos sin avisos; el de imágenes, mirado en captura, narrado, exportado a los cinco formatos y recargado; guía abierta",
         "huellas": {
           "debe": "011d583936",
           "archivos": {
-            "src/diagrams/neural": "945dcb3f28"
+            "src/diagrams/neural": "61bdc85379"
           }
         }
       }
@@ -1482,13 +2028,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "665ec31f52",
           "archivos": {
-            "src/diagrams/neural": "945dcb3f28",
-            "src/canvas": "6edc67d671"
+            "src/diagrams/neural": "61bdc85379",
+            "src/canvas": "8ff3d36027"
           }
         }
       }
@@ -1505,14 +2051,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "eb966445cb",
           "archivos": {
-            "src/diagrams/neural": "945dcb3f28",
-            "src/canvas/adapters.ts": "d2c4aac4e3",
-            "src/ui/explanation": "2b4830e09c"
+            "src/diagrams/neural": "61bdc85379",
+            "src/canvas/adapters.ts": "3b8ab8b49d",
+            "src/ui/explanation": "7db7614dbc"
           }
         }
       }
@@ -1531,13 +2077,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:52",
-        "commit": "e69b4ff+",
-        "nota": "Convolución, densa, neurona, error y tarjeta en un lienzo libre; la tarjeta dice dónde se llena",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "Convolución, densa y tarjeta en un lienzo libre: se leen, sin errores, y la tarjeta dice dónde se llena",
         "huellas": {
           "debe": "2ecd46f4ed",
           "archivos": {
-            "src/diagrams/neural": "945dcb3f28",
+            "src/diagrams/neural": "61bdc85379",
             "src/diagrams/free/borrowedTools.tsx": "119c8eedbb"
           }
         }
@@ -1583,8 +2129,8 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "7fc65f8cbc",
           "archivos": {
@@ -1594,7 +2140,33 @@
             "src/diagrams/neural/training.ts": "6541d2e2d5",
             "src/diagrams/neural/storyboard.ts": "69568966f1",
             "src/diagrams/neural/nodes/LessonCardShape.tsx": "a224ff9dfc",
-            "src/ui/frames/FramesControl.tsx": "faa2b17331"
+            "src/ui/frames/FramesControl.tsx": "ca95be5827"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-17.6",
+      "titulo": "Red neuronal paso a paso",
+      "debe": "En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta.",
+      "prueba": "e2e/como-se-hace-tipos.spec.ts > paso a paso desde un lienzo en blanco: Red neuronal (deep learning)",
+      "archivos": [
+        "src/diagrams/neural/howTo.ts",
+        "src/canvas/addPiece.ts",
+        "src/core/registry/placeNext.ts",
+        "src/ui/howTo"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "b4338a461d",
+          "archivos": {
+            "src/diagrams/neural/howTo.ts": "98ad711ccf",
+            "src/canvas/addPiece.ts": "f6632c3ce9",
+            "src/core/registry/placeNext.ts": "589187c8c3",
+            "src/ui/howTo": "08386b39d3"
           }
         }
       }
@@ -1723,12 +2295,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "465568f6c8",
           "archivos": {
-            "src/diagrams/neural": "945dcb3f28",
+            "src/diagrams/neural": "61bdc85379",
             "src/ui/narration": "9936465e00",
             "src/core/model/walkthrough.ts": "79f43038e6"
           }
@@ -1815,12 +2387,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 21:51",
+        "commit": "353bc3e+",
         "huellas": {
           "debe": "9198ed07be",
           "archivos": {
-            "src/core/persistence/diagramFormat.ts": "db58284d91",
+            "src/core/persistence/diagramFormat.ts": "8566a16d11",
             "src/core/model/decisionLinks.ts": "5d7c3e3675",
             "src/ui/variables": "ded28d6b16"
           }
@@ -2012,13 +2584,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:52",
-        "commit": "e69b4ff+",
-        "nota": "«valid» encuentra «Validar»; «as is» y «reproducir» encuentran las acciones de cuadros y funcionan",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "«valid» encuentra «Validar»; «como se hace» enciende los pasos en un lienzo libre",
         "huellas": {
           "debe": "8232495c60",
           "archivos": {
-            "src/ui/commands": "5fc493fd00"
+            "src/ui/commands": "6cff1b5616"
           }
         }
       }
@@ -2091,13 +2663,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24",
-        "commit": "255c9f9",
+        "fecha": "2026-12-26 21:56",
+        "commit": "353bc3e+",
         "huellas": {
           "debe": "03c2a00cf1",
           "archivos": {
             "src/ui/toolbar/CanvasViewControl.tsx": "a1a923036a",
-            "src/canvas/canvasView.ts": "66572781c2",
+            "src/canvas/canvasView.ts": "f0399e8638",
             "src/canvas/canvasViewStore.ts": "3634008f72"
           }
         }
@@ -2355,12 +2927,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "0ea08d9e7c",
           "archivos": {
-            "src/canvas/DiagramCanvas.tsx": "142009aa10",
+            "src/canvas/DiagramCanvas.tsx": "b2612cd18b",
             "src/canvas/PenLayer.tsx": "d8f2491b46"
           }
         }
@@ -2423,15 +2995,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "78403aac2c",
           "archivos": {
-            "src/core/model/frames.ts": "f37e2b6cdf",
-            "src/core/persistence/diagramFormat.ts": "db58284d91",
+            "src/core/model/frames.ts": "3cf054e546",
+            "src/core/persistence/diagramFormat.ts": "8566a16d11",
             "src/canvas/canvasFrames.ts": "d43cf0da30",
-            "src/ui/frames": "635127a0d8"
+            "src/ui/frames": "61f1915278"
           }
         }
       }
@@ -2447,13 +3019,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "11a8e986d3",
           "archivos": {
-            "src/core/model/frames.ts": "f37e2b6cdf",
-            "src/ui/frames/FramesControl.tsx": "faa2b17331"
+            "src/core/model/frames.ts": "3cf054e546",
+            "src/ui/frames/FramesControl.tsx": "ca95be5827"
           }
         }
       }
@@ -2472,16 +3044,44 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "eb5da36466",
           "archivos": {
-            "src/canvas/framePlayer.ts": "f12e562dee",
+            "src/canvas/framePlayer.ts": "c66eb50e1e",
             "src/core/model/frameTween.ts": "53ae0ab65f",
             "src/core/model/edgeMotion.ts": "e651fed524",
-            "src/ui/frames/FramesBar.tsx": "2d99b76227",
+            "src/ui/frames/FramesBar.tsx": "ac5d10a61d",
             "src/diagrams/neural/templates/xorTemplate.ts": "405d611314"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-10.3",
+      "titulo": "Elegir el cuadro limpio",
+      "debe": "Un diagrama con cuadros se abre en su cuadro limpio, con la tira apagada y sin marcas. Cualquier cuadro se puede elegir como limpio, y es el que se ve al apagar la tira y al recargar. Con la tira encendida, «Cómo se hace» muestra los pasos del cuadro que se ve.",
+      "prueba": "e2e/como-se-hace.spec.ts > cualquier cuadro puede ser el limpio: es el que se ve al abrir y al apagar la tira",
+      "archivos": [
+        "src/core/model/frames.ts",
+        "src/core/persistence/diagramFormat.ts",
+        "src/core/store/diagramStore.ts",
+        "src/canvas/frameStrip.ts",
+        "src/ui/frames"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "72a948a804",
+          "archivos": {
+            "src/core/model/frames.ts": "3cf054e546",
+            "src/core/persistence/diagramFormat.ts": "8566a16d11",
+            "src/core/store/diagramStore.ts": "f78c8f71f1",
+            "src/canvas/frameStrip.ts": "80dba4e6a1",
+            "src/ui/frames": "61f1915278"
           }
         }
       }
@@ -2497,13 +3097,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 21:51",
+        "commit": "353bc3e+",
         "huellas": {
           "debe": "aa32e86403",
           "archivos": {
             "src/ui/files": "5343ba3476",
-            "src/core/persistence/diagramFormat.ts": "db58284d91"
+            "src/core/persistence/diagramFormat.ts": "8566a16d11"
           }
         }
       }
@@ -2598,14 +3198,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "bac0a1daf1",
           "archivos": {
-            "src/canvas/exportImage.ts": "c833d4c847",
-            "src/canvas/adapters.ts": "d2c4aac4e3",
-            "src/canvas/DiagramCanvas.tsx": "142009aa10"
+            "src/canvas/exportImage.ts": "a30a9d7f4b",
+            "src/canvas/adapters.ts": "3b8ab8b49d",
+            "src/canvas/DiagramCanvas.tsx": "b2612cd18b"
           }
         }
       }
@@ -2620,12 +3220,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 21:51",
+        "commit": "353bc3e+",
         "huellas": {
           "debe": "58949ac748",
           "archivos": {
-            "src/canvas/exportImage.ts": "c833d4c847"
+            "src/canvas/exportImage.ts": "a30a9d7f4b"
           }
         }
       }
@@ -2644,13 +3244,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Dos PNG seguidos en una sesión nueva: idénticos byte a byte",
+        "fecha": "2026-12-26 21:56",
+        "commit": "353bc3e+",
+        "nota": "Cinco PNG comparados con el primero: idénticos, salvo uno con 2 valores de color distintos en 1 de 255; no se nota",
         "huellas": {
           "debe": "e53b6ef54e",
           "archivos": {
-            "src/canvas/exportImage.ts": "c833d4c847",
+            "src/canvas/exportImage.ts": "a30a9d7f4b",
             "index.html": "f7534285d6"
           }
         }
@@ -2746,14 +3346,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:57",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 21:56",
+        "commit": "353bc3e+",
         "nota": "Proyecto de ejemplo con sus 8 imágenes, en Edge",
         "huellas": {
           "debe": "f46e4036d4",
           "archivos": {
             "src/ui/documents": "22f948560d",
-            "src/canvas/exportImage.ts": "c833d4c847"
+            "src/canvas/exportImage.ts": "a30a9d7f4b"
           }
         }
       }
@@ -2798,8 +3398,8 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:08",
+        "commit": "353bc3e",
         "huellas": {
           "debe": "f7b0486eb0",
           "archivos": {
@@ -2856,23 +3456,120 @@
     },
     {
       "id": "APR-01",
-      "titulo": "Guías de los 16 tipos",
+      "titulo": "Guías de los 17 tipos",
       "debe": "Cada guía abre y trae sus secciones.",
       "pasos": [
-        "Abrir «Aprender» y entrar a la guía de cada tipo."
+        "Abrir «Aprender» y entrar a la guía de cada tipo.",
+        "Mirar que estén todas las secciones de su índice."
       ],
       "archivos": [
         "src/ui/learn"
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:57",
-        "commit": "7083c93+",
-        "nota": "19 guías con contenido y sin «→», con un guion en Edge",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "Las 17 guías abren con sus secciones, también «Cómo dibujarlo»; entidad-relación y libre no traen taller, por diseño",
         "huellas": {
           "debe": "7eedafcd57",
           "archivos": {
-            "src/ui/learn": "75dbaa61f5"
+            "src/ui/learn": "1edaa04a62"
+          }
+        }
+      }
+    },
+    {
+      "id": "APR-01.1",
+      "titulo": "Cómo dibujarlo",
+      "debe": "La guía de cada tipo cuenta cómo se dibuja un ejemplo, del primer paso al último, con «Anterior» y «Siguiente».",
+      "prueba": "e2e/como-dibujarlo.spec.ts > la guía de los 17 tipos cuenta cómo dibujarlo, del primer paso al último",
+      "archivos": [
+        "src/ui/learn/HowToDraw.tsx",
+        "src/ui/templates/PreviewEdges.tsx",
+        "src/core/registry/howTo.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "a2878fff00",
+          "archivos": {
+            "src/ui/learn/HowToDraw.tsx": "9a8080ed10",
+            "src/ui/templates/PreviewEdges.tsx": "7e150d4f4f",
+            "src/core/registry/howTo.ts": "fe31e029a5"
+          }
+        }
+      }
+    },
+    {
+      "id": "APR-01.2",
+      "titulo": "Reproducir cómo se dibuja",
+      "debe": "Lo de los pasos siguientes no se ve, «Anterior» vuelve atrás y «Reproducir» llega solo al último paso y ahí para.",
+      "prueba": "e2e/como-dibujarlo.spec.ts > lo de los pasos siguientes no se ve, «Anterior» vuelve y reproducir llega solo al final",
+      "archivos": [
+        "src/ui/learn/HowToDraw.tsx",
+        "src/ui/templates/PreviewEdges.tsx",
+        "src/core/registry/howTo.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "cecc7b7d67",
+          "archivos": {
+            "src/ui/learn/HowToDraw.tsx": "9a8080ed10",
+            "src/ui/templates/PreviewEdges.tsx": "7e150d4f4f",
+            "src/core/registry/howTo.ts": "fe31e029a5"
+          }
+        }
+      }
+    },
+    {
+      "id": "APR-01.3",
+      "titulo": "De la guía al editor",
+      "debe": "Donde hay varios caminos se elige cuál. Los botones abren en el editor el ejemplo, o un lienzo en blanco, con los pasos encendidos.",
+      "prueba": "e2e/como-dibujarlo.spec.ts > se elige qué dibujar y se sigue en el editor, en blanco o con el ejemplo",
+      "archivos": [
+        "src/ui/learn/HowToDraw.tsx",
+        "src/ui/templates/PreviewEdges.tsx",
+        "src/core/registry/howTo.ts",
+        "src/ui/learn/guideActions.ts",
+        "src/canvas/frameStrip.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "9855c6f933",
+          "archivos": {
+            "src/ui/learn/HowToDraw.tsx": "9a8080ed10",
+            "src/ui/templates/PreviewEdges.tsx": "7e150d4f4f",
+            "src/core/registry/howTo.ts": "fe31e029a5",
+            "src/ui/learn/guideActions.ts": "6b15173fb8",
+            "src/canvas/frameStrip.ts": "80dba4e6a1"
+          }
+        }
+      }
+    },
+    {
+      "id": "APR-01.4",
+      "titulo": "Cómo dibujarlo en el celular",
+      "debe": "En 390 px la sección cabe a lo ancho, sin desplazarse de lado.",
+      "prueba": "e2e/como-dibujarlo.spec.ts > en un teléfono la sección cabe a lo ancho",
+      "archivos": [
+        "src/ui/learn/HowToDraw.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "dd877b5ea6",
+          "archivos": {
+            "src/ui/learn/HowToDraw.tsx": "9a8080ed10"
           }
         }
       }
@@ -2912,14 +3609,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "ab2a0214f2",
           "archivos": {
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
             "src/canvas/RichTextEditor.tsx": "06d027b96f",
-            "src/canvas/DiagramCanvas.tsx": "142009aa10",
+            "src/canvas/DiagramCanvas.tsx": "b2612cd18b",
             "src/ui/useMediaQuery.ts": "c90e16f540"
           }
         }
@@ -2939,13 +3636,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:52",
-        "commit": "e69b4ff+",
-        "nota": "A 390 px, un rectángulo agregado tocando; la página no se desborda y el menú se detiene antes de la tira de cuadros",
+        "fecha": "2026-12-26 21:56",
+        "commit": "353bc3e+",
+        "nota": "A 390 px, un rectángulo agregado; la página no se desborda",
         "huellas": {
           "debe": "ee90a0b40e",
           "archivos": {
-            "src/ui/palette": "162d07c97a",
+            "src/ui/palette": "c61bc3a2a5",
             "src/canvas/placeArtifact.ts": "607b9165b6",
             "src/ui/layout/AppShell.tsx": "21e3f9a10d"
           }
@@ -2962,12 +3659,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 21:51",
+        "commit": "353bc3e+",
         "huellas": {
           "debe": "8e0960c3b0",
           "archivos": {
-            "src/ui/palette": "162d07c97a"
+            "src/ui/palette": "c61bc3a2a5"
           }
         }
       }
@@ -3031,13 +3728,35 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
         "huellas": {
           "debe": "b07e435925",
           "archivos": {
-            "src/ui/frames": "635127a0d8",
+            "src/ui/frames": "61f1915278",
             "src/ui/layout/AppShell.tsx": "21e3f9a10d"
+          }
+        }
+      }
+    },
+    {
+      "id": "CEL-03.5",
+      "titulo": "Cómo se hace en el celular",
+      "debe": "En 360 px la tira de pasos cabe entera, con sus botones de reproducir, anterior, siguiente y apagar, y deja a la vista el diagrama.",
+      "prueba": "e2e/como-se-hace.spec.ts > en el celular la tira cabe entera y no tapa el botón de las figuras",
+      "archivos": [
+        "src/ui/howTo/HowToCaption.tsx",
+        "src/ui/frames/FramesBar.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 22:36",
+        "commit": "b46fd22+",
+        "huellas": {
+          "debe": "613a41259f",
+          "archivos": {
+            "src/ui/howTo/HowToCaption.tsx": "fd777361a5",
+            "src/ui/frames/FramesBar.tsx": "ac5d10a61d"
           }
         }
       }
@@ -3186,15 +3905,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:52",
-        "commit": "e69b4ff+",
-        "nota": "WebKit de Playwright: crear, conectar, formato, dos trazos, exportar PNG y SVG y recargar, sin errores",
+        "fecha": "2026-12-26 22:42",
+        "commit": "b46fd22+",
+        "nota": "WebKit 27.2: crear, escribir, conectar, exportar PNG, recargar, encender los pasos y «Cómo dibujarlo», sin errores",
         "huellas": {
           "debe": "cbfcd2023b",
           "archivos": {
             "src/main.tsx": "677f0eab4e",
-            "src/canvas/DiagramCanvas.tsx": "142009aa10",
-            "src/canvas/exportImage.ts": "c833d4c847"
+            "src/canvas/DiagramCanvas.tsx": "b2612cd18b",
+            "src/canvas/exportImage.ts": "a30a9d7f4b"
           }
         }
       }

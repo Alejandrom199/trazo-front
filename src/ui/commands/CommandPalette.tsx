@@ -1,6 +1,6 @@
 import { useReactFlow } from '@xyflow/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { playFrames } from '@/canvas/framePlayer';
+import { openFrameStrip, playFrameStrip } from '@/canvas/frameStrip';
 import { selectGroup } from '@/canvas/groupActions';
 import { useAddArtifactAtCenter } from '@/canvas/placeArtifact';
 import { useActiveModule } from '@/canvas/useActiveModule';
@@ -162,7 +162,10 @@ export function CommandPalette() {
         { id: 'frames:animation', group: 'Acciones', label: 'Crear cuadros para animar', keywords: 'frames animacion diapositivas pasos reproducir', run: go(() => createFrames('animation')) },
       );
     } else if (openDiagram) {
-      items.push({ id: 'frames:play', group: 'Acciones', label: 'Reproducir los cuadros', keywords: 'frames animacion play', run: go(playFrames) });
+      items.push({ id: 'frames:play', group: 'Acciones', label: 'Reproducir los cuadros', keywords: 'frames animacion play', run: go(() => module && playFrameStrip(openDiagram, module)) });
+    }
+    if (openDiagram && module?.howTo && openDiagram.frames.length === 0) {
+      items.push({ id: 'how-to', group: 'Acciones', label: 'Ver cómo se hace', keywords: 'pasos paso a paso guia orden dibujar', run: go(() => openFrameStrip(openDiagram, module)) });
     }
     if (module && canAutoLayout(module)) {
       items.push({

@@ -1,5 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
+import { compositeHowTo } from './howTo';
 import { compositeSemantics } from './semantics';
 
 const C = { classifier: 'structuredClassifier', part: 'part', port: 'port', connector: 'connector', delegation: 'delegationConnector' } as const;
@@ -76,7 +77,7 @@ const templates: SimpleTemplateSpec[] = [
 ];
 
 export const compositeModule = createSimpleModule({
-  diagramType: 'composite', displayName: 'Diagrama de estructura compuesta', defaultEdge: C.connector, semantics: compositeSemantics,
+  diagramType: 'composite', displayName: 'Diagrama de estructura compuesta', defaultEdge: C.connector, semantics: compositeSemantics, howTo: compositeHowTo,
   nodes: [
     { type: C.classifier, name: 'Clasificador estructurado', umlName: 'StructuredClassifier', category: 'clasificador', visual: 'frame', defaultLabel: 'Sistema', size: { width: 620, height: 340 }, notation: 'Marco del clasificador con sus partes dentro.', whatIs: 'Una clase o componente cuyo interior se muestra.', whatFor: 'Explicar la estructura interna de una pieza.', example: 'Servicio de Préstamos', container: true, labelCaption: 'Clasificador' },
     { type: C.part, name: 'Parte', umlName: 'Part', category: 'componente', visual: 'part', defaultLabel: 'parte: Tipo', size: { width: 180, height: 80 }, notation: 'Rectángulo dentro del clasificador, con nombre y tipo.', whatIs: 'Un rol interno que forma parte del clasificador.', whatFor: 'Mostrar quién colabora dentro de la pieza.', example: 'repositorio: RepositorioPrestamos', labelCaption: 'Rol', properties: [partType, multiplicity] },

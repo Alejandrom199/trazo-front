@@ -3,6 +3,7 @@ import { neuralArtifacts } from './artifacts';
 import { initialNeuralEdge, resolveNeuralConnection } from './connections';
 import { describeNeural, describeNeuralEdges } from './describe';
 import { neuralGuide } from './guide';
+import { neuralHowTo } from './howTo';
 import { narrateNeural } from './narrator';
 import { neuralEdgeKinds, neuralNodeKinds } from './nodeKinds';
 import { neuralRules } from './rules';
@@ -27,5 +28,6 @@ export const neuralModule: DiagramModule = {
   storyboard: neuralStoryboard,
   walkthrough: neuralWalkthrough,
   templates: neuralTemplates,
+  howTo: neuralHowTo,
   guide: neuralGuide,
 };

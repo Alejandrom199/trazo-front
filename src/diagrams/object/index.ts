@@ -1,5 +1,6 @@
 import type { PropertyDefinition } from '@/core/registry';
 import { createSimpleModule, type SimpleTemplateSpec } from '@/diagrams/shared/simpleModule';
+import { objectHowTo } from './howTo';
 import { objectSemantics } from './semantics';
 
 const O = { object: 'objectInstance', value: 'valueSpecification', link: 'objectLink' } as const;
@@ -147,7 +148,7 @@ export const objectModule = createSimpleModule({
   diagramType: 'object',
   displayName: 'Diagrama de objetos',
   defaultEdge: O.link,
-  semantics: objectSemantics,
+  semantics: objectSemantics, howTo: objectHowTo,
   nodes: [
     {
       type: O.object,

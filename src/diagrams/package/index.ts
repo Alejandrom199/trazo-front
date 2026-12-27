@@ -2,6 +2,7 @@ import type { DiagramModule } from '@/core/registry';
 import { packageArtifacts } from './artifacts';
 import { initialPackageEdge, resolvePackageConnection } from './connections';
 import { packageGuide } from './guide';
+import { packageHowTo } from './howTo';
 import { narratePackages } from './narrator';
 import { packageEdgeKinds, packageNodeKinds } from './nodeKinds';
 import { packageRules } from './rules';
@@ -19,5 +20,6 @@ export const packageModule: DiagramModule = {
   rules: packageRules,
   narrate: narratePackages,
   templates: packageTemplates,
+  howTo: packageHowTo,
   guide: packageGuide,
 };

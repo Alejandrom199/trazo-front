@@ -1,8 +1,10 @@
-import { faArrowDown, faArrowUp, faClone, faCodeCompare, faFilm, faListOl, faPlus, faTrashCan, faXmark, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { faArrowDown, faArrowUp, faClone, faCodeCompare, faFilm, faListOl, faPlus, faStar, faTrashCan, faXmark, type IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { goToFrame } from '@/canvas/framePlayer';
+import { openFrameStrip, useFrameStripStore } from '@/canvas/frameStrip';
 import { useActiveModule } from '@/canvas/useActiveModule';
-import { addFrame, copyToEveryFrame, moveFrame, removeFrame, updateFrame, type Diagram, type DiagramFrame, type FrameKind } from '@/core/model';
+import { addFrame, chooseCleanFrame, cleanFrame, copyToEveryFrame, moveFrame, removeFrame, updateFrame, type Diagram, type DiagramFrame, type FrameKind } from '@/core/model';
+import { howToStoryboard } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { Field, TextInput } from '@/ui/explanation/formFields';
 import { useUiStore } from '@/ui/uiStore';
@@ -24,7 +26,12 @@ export function FramesControl() {
         aria-controls="trazo-frames"
         aria-label={count > 0 ? `Cuadros (${count})` : 'Cuadros'}
         title="Cuadros: compara el antes y el después (AS IS / TO BE) o anima el diagrama paso a paso"
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          // Aquí se cambia de cuadro: con los del diagrama a la vista se sabe en cuál se está.
+          const { openId, showsSteps } = useFrameStripStore.getState();
+          if (!open && count > 0 && (openId !== diagram.id || showsSteps)) openFrameStrip(diagram);
+          setOpen(!open);
+        }}
         className={`glass-panel relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-3 text-[13px] transition-colors sm:px-3.5 ${open ? 'text-accent' : 'text-ink-600 hover:text-ink-900'}`}
       >
         <FontAwesomeIcon icon={faFilm} />
@@ -35,7 +42,7 @@ export function FramesControl() {
         <section
           id="trazo-frames"
           aria-label="Cuadros del diagrama"
-          className="glass-panel absolute top-[3.25rem] right-0 z-10 flex max-h-[calc(100dvh-21rem)] w-88 max-w-[calc(100vw-1.5rem)] flex-col rounded-xl sm:max-h-[min(44rem,calc(100dvh-17rem))]"
+          className="glass-panel absolute top-[3.25rem] right-0 z-10 flex max-h-[min(44rem,calc(100dvh-var(--bottom-bars,0px)-10.5rem))] w-88 max-w-[calc(100vw-1.5rem)] flex-col rounded-xl"
         >
           <header className="flex shrink-0 items-center justify-between border-b border-line/70 py-1 pr-1.5 pl-3.5">
             <p className="text-sm font-semibold text-ink-900">Cuadros</p>
@@ -56,19 +63,18 @@ const USES: { kind: FrameKind; title: string; text: string; icon: IconDefinition
 ];
 
 function FirstFrames({ diagram }: { diagram: Diagram }) {
-  const storyboard = useActiveModule()?.storyboard;
-  const scenes = storyboard?.scenes(diagram) ?? null;
+  const module = useActiveModule();
+  // Los del propio tipo y, si tiene «Cómo se hace», sus pasos.
+  const storyboards = [module?.storyboard, module?.howTo && howToStoryboard(module.howTo)].filter((storyboard) => storyboard !== undefined);
   return (
     <>
       <p className="text-xs leading-relaxed text-ink-600">El mismo diagrama en momentos distintos. Lo que ya dibujaste será el primer cuadro; el segundo empieza igual y ahí haces los cambios.</p>
-      {storyboard && scenes !== null && (
-        <StartOption
-          title={storyboard.title}
-          text={typeof scenes === 'string' ? `Todavía no se puede: ${scenes}` : storyboard.text}
-          icon={faListOl}
-          onClick={typeof scenes === 'string' ? undefined : () => createStoryboard(scenes)}
-        />
-      )}
+      {storyboards.map(({ title, text, scenes: scenesOf }) => {
+        const scenes = scenesOf(diagram);
+        if (scenes === null) return null;
+        const isMissing = typeof scenes === 'string';
+        return <StartOption key={title} title={title} text={isMissing ? `Todavía no se puede: ${scenes}` : text} icon={faListOl} onClick={isMissing ? undefined : () => createStoryboard(scenes)} />;
+      })}
       {USES.map(({ kind, ...option }) => <StartOption key={kind} {...option} onClick={() => createFrames(kind)} />)}
     </>
   );
@@ -94,7 +100,7 @@ function FrameList({ diagram }: { diagram: Diagram }) {
     <>
       <ol className="space-y-1.5">
         {diagram.frames.map((frame, index) => (
-          <FrameRow key={frame.id} frame={frame} index={index} count={diagram.frames.length} />
+          <FrameRow key={frame.id} frame={frame} index={index} count={diagram.frames.length} isClean={frame === cleanFrame(diagram)} />
         ))}
       </ol>
       <button type="button" onClick={() => change(addFrame)} className={ACTION}>
@@ -110,14 +116,15 @@ const ACTION =
   'flex min-h-9 w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 text-xs font-medium text-ink-900 transition-colors hover:border-accent/50 hover:text-accent disabled:cursor-not-allowed disabled:opacity-40';
 
 /** Una fila por cuadro; la del que se ve, abierta para cambiar su nombre, su nota y su puesto. */
-function FrameRow({ frame, index, count }: { frame: DiagramFrame; index: number; count: number }) {
+function FrameRow({ frame, index, count, isClean }: { frame: DiagramFrame; index: number; count: number; isClean: boolean }) {
   const isShown = frame.content === null;
   if (!isShown) {
     return (
       <li>
         <button type="button" onClick={() => goToFrame(frame.id)} className="flex min-h-10 w-full items-center gap-2.5 rounded-lg border border-line bg-surface px-3 text-left text-[13px] text-ink-900 transition-colors hover:border-accent/50">
           <span className="w-4 text-center text-xs text-ink-400 tabular-nums">{index + 1}</span>
-          <span className="min-w-0 truncate">{frame.name}</span>
+          <span className="min-w-0 flex-1 truncate">{frame.name}</span>
+          {isClean && <CleanMark />}
         </button>
       </li>
     );
@@ -135,6 +142,17 @@ function FrameRow({ frame, index, count }: { frame: DiagramFrame; index: number;
         {button('Mover después', faArrowDown, () => change((diagram) => moveFrame(diagram, frame.id, 1)), index === count - 1)}
         {button(count === 2 ? 'Quitar este cuadro y dejar solo el otro' : 'Quitar este cuadro', faTrashCan, () => change((diagram) => removeFrame(diagram, frame.id)))}
       </div>
+      {isClean ? (
+        <p className="flex items-center gap-2 rounded-lg bg-accent-soft px-3 py-2 text-xs text-accent">
+          <CleanMark />
+          Es el limpio: se ve al abrir, sin nada más.
+        </p>
+      ) : (
+        <button type="button" onClick={() => change((diagram) => chooseCleanFrame(diagram, frame.id))} className={ACTION}>
+          <FontAwesomeIcon icon={faStar} className="text-[11px]" />
+          Usar como diagrama limpio
+        </button>
+      )}
       <Field label="Nombre">
         <TextInput value={frame.name} onCommit={(name) => name !== '' && change((diagram) => updateFrame(diagram, frame.id, { name }))} />
       </Field>
@@ -144,6 +162,8 @@ function FrameRow({ frame, index, count }: { frame: DiagramFrame; index: number;
     </li>
   );
 }
+
+const CleanMark = () => <FontAwesomeIcon icon={faStar} title="Cuadro limpio" className="text-[11px] text-accent" />;
 
 /** Para lo que se olvidó poner desde el principio: evita repetir el cambio cuadro por cuadro. */
 function CopySelection() {

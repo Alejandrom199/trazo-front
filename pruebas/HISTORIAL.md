@@ -571,3 +571,141 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-26 20:52 | CEL-03 | aprobado | e69b4ff+ | Cambió: src/ui/palette, src/ui/layout/AppShell.tsx | A 390 px, un rectángulo agregado tocando; la página no se desborda y el menú se detiene antes de la tira de cuadros |
 | 2026-12-26 20:52 | NAV-01 | aprobado | e69b4ff+ | Cambió: src/canvas/DiagramCanvas.tsx | Firefox 152: crear, conectar, formato, dos trazos, exportar PNG y SVG y recargar, sin errores |
 | 2026-12-26 20:52 | NAV-02.1 | aprobado | e69b4ff+ | Cambió: src/canvas/DiagramCanvas.tsx | WebKit de Playwright: crear, conectar, formato, dos trazos, exportar PNG y SVG y recargar, sin errores |
+| 2026-12-26 21:51 | ARC-06 | aprobado | 353bc3e+ | Cambió: src/canvas/exportImage.ts |  |
+| 2026-12-26 21:51 | TIP-03.4 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | TIP-03.5 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | TIP-03.6 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | TIP-03.7 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | HER-10.3 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | TIP-03.8 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | CEL-03.5 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | TIP-16.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-01.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-02.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-03.1 | aprobado | 353bc3e+ | Cambió: src/diagrams/deployment, src/canvas |  |
+| 2026-12-26 21:51 | TIP-04.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-05.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-06.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-07.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-08.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-09.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-10.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-11.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-12.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-13.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-14.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-15.2 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-17.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | ARC-05 | aprobado | 353bc3e+ | Cambió: src/canvas/exportImage.ts, src/canvas/adapters.ts, src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 21:51 | FLE-07 | aprobado | 353bc3e+ | Cambió: src/canvas/adapters.ts |  |
+| 2026-12-26 21:51 | HER-10 | aprobado | 353bc3e+ | Cambió: src/core/model/frames.ts, src/core/persistence/diagramFormat.ts, src/ui/frames |  |
+| 2026-12-26 21:51 | HER-10.1 | aprobado | 353bc3e+ | Cambió: src/core/model/frames.ts, src/ui/frames/FramesControl.tsx |  |
+| 2026-12-26 21:51 | TIP-03.3 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 21:51 | HER-10.2 | aprobado | 353bc3e+ | Cambió: src/canvas/framePlayer.ts, src/ui/frames/FramesBar.tsx |  |
+| 2026-12-26 21:51 | CEL-03.4 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 21:51 | TIP-17.5 | aprobado | 353bc3e+ | Cambió: src/ui/frames/FramesControl.tsx |  |
+| 2026-12-26 21:51 | HER-08.4 | aprobado | 353bc3e+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 21:51 | CEL-02 | aprobado | 353bc3e+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 21:51 | CEL-03.1 | aprobado | 353bc3e+ | Cambió: src/ui/palette |  |
+| 2026-12-26 21:51 | TIP-17.2 | aprobado | 353bc3e+ | Cambió: src/canvas/adapters.ts, src/ui/explanation |  |
+| 2026-12-26 21:51 | ARC-01 | aprobado | 353bc3e+ | Cambió: src/core/persistence/diagramFormat.ts |  |
+| 2026-12-26 21:51 | EDI-06 | aprobado | 353bc3e+ | Cambió: src/ui/palette |  |
+| 2026-12-26 21:51 | FLE-03 | aprobado | 353bc3e+ | Cambió: src/canvas/edgeActions.ts |  |
+| 2026-12-26 21:51 | TXT-04 | aprobado | 353bc3e+ | Cambió: src/core/store/diagramStore.ts |  |
+| 2026-12-26 21:51 | EDI-07 | aprobado | 353bc3e+ | Cambió: src/ui/palette |  |
+| 2026-12-26 21:51 | PRO-01.8 | aprobado | 353bc3e+ | Cambió: src/core/persistence/diagramFormat.ts |  |
+| 2026-12-26 21:56 | TIP-03 | aprobado | 353bc3e+ | Cambió: src/diagrams/deployment | API sin servidores en AWS: sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG; sigue igual al recargar |
+| 2026-12-26 21:56 | HER-01 | aprobado | 353bc3e+ | Cambió: src/ui/commands | «valid» encuentra «Validar»; «como se hace» enciende los pasos |
+| 2026-12-26 21:56 | HER-04 | aprobado | 353bc3e+ | Cambió: src/canvas/canvasView.ts |  |
+| 2026-12-26 21:56 | CEL-03 | aprobado | 353bc3e+ | Cambió: src/ui/palette | A 390 px, un rectángulo agregado; la página no se desborda |
+| 2026-12-26 21:56 | ARC-07 | aprobado | 353bc3e+ | Cambió: src/canvas/exportImage.ts | Cinco PNG comparados con el primero: idénticos, salvo uno con 2 valores de color distintos en 1 de 255; no se nota |
+| 2026-12-26 21:56 | PRY-04 | aprobado | 353bc3e+ | Cambió: src/canvas/exportImage.ts | Proyecto de ejemplo con sus 8 imágenes, en Edge |
+| 2026-12-26 21:56 | TIP-16.2 | aprobado | 353bc3e+ | Cambió: src/canvas/adapters.ts | Sin avisos; mirado en oscuro; exportado a PNG y SVG |
+| 2026-12-26 21:56 | TIP-16.3 | aprobado | 353bc3e+ | Cambió: src/canvas/adapters.ts | Sin avisos; mirado el PNG en claro; exportado a PNG y SVG |
+| 2026-12-26 22:01 | HER-10.3 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:01 | HER-10 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:01 | HER-10.1 | aprobado | 353bc3e+ | Cambió: src/ui/frames/FramesControl.tsx |  |
+| 2026-12-26 22:01 | TIP-03.3 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:01 | CEL-03.4 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:01 | TIP-17.5 | aprobado | 353bc3e+ | Cambió: src/ui/frames/FramesControl.tsx |  |
+| 2026-12-26 22:01 | PRY-05.1 | falla | 353bc3e | Se repitió sin cambios | Test timeout of 30000ms exceeded. |
+| 2026-12-26 22:08 | PRY-05.1 | aprobado | 353bc3e | Fallaba desde 353bc3e |  |
+| 2026-12-26 22:36 | APR-01.1 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | APR-01.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | APR-01.3 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | APR-01.4 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-09.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-10.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-17.6 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-11.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-08.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-01.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-02.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-03.9 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-05.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-04.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-07.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-06.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-12.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-13.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-14.2 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-15.3 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-16.4 | aprobado | b46fd22+ | Primera prueba |  |
+| 2026-12-26 22:36 | TIP-03.4 | aprobado | b46fd22+ | Cambió: src/core/registry/howTo.ts, src/diagrams/deployment/howTo.ts, src/ui/howTo, src/canvas/frameStrip.ts, src/ui/frames/FramesBar.tsx |  |
+| 2026-12-26 22:36 | TIP-03.5 | aprobado | b46fd22+ | Cambió: src/canvas/framePlayer.ts, src/canvas/frameStrip.ts |  |
+| 2026-12-26 22:36 | TIP-03.6 | aprobado | b46fd22+ | Cambió: src/core/registry/howTo.ts, src/diagrams/deployment/howTo.ts, src/ui/howTo, src/canvas/addPiece.ts, src/core/registry/placeNext.ts |  |
+| 2026-12-26 22:36 | TIP-03.7 | aprobado | b46fd22+ | Cambió: src/ui/howTo/HowToCaption.tsx, src/core/registry/howTo.ts |  |
+| 2026-12-26 22:36 | HER-10.3 | aprobado | b46fd22+ | Cambió: src/canvas/frameStrip.ts, src/ui/frames |  |
+| 2026-12-26 22:36 | TIP-03.8 | aprobado | b46fd22+ | Cambió: src/core/registry/howTo.ts |  |
+| 2026-12-26 22:36 | CEL-03.5 | aprobado | b46fd22+ | Cambió: src/ui/howTo/HowToCaption.tsx, src/ui/frames/FramesBar.tsx |  |
+| 2026-12-26 22:36 | TIP-16.1 | aprobado | b46fd22+ | Cambió: src/diagrams/free, src/canvas |  |
+| 2026-12-26 22:36 | TIP-01.1 | aprobado | b46fd22+ | Cambió: src/diagrams/class, src/canvas |  |
+| 2026-12-26 22:36 | TIP-02.1 | aprobado | b46fd22+ | Cambió: src/diagrams/component, src/canvas |  |
+| 2026-12-26 22:36 | TIP-03.1 | aprobado | b46fd22+ | Cambió: src/diagrams/deployment, src/canvas |  |
+| 2026-12-26 22:36 | TIP-04.1 | aprobado | b46fd22+ | Cambió: src/diagrams/object, src/diagrams/shared/simpleModule.tsx, src/canvas |  |
+| 2026-12-26 22:36 | TIP-05.1 | aprobado | b46fd22+ | Cambió: src/diagrams/package, src/canvas |  |
+| 2026-12-26 22:36 | TIP-06.1 | aprobado | b46fd22+ | Cambió: src/diagrams/composite, src/diagrams/shared/simpleModule.tsx, src/canvas |  |
+| 2026-12-26 22:36 | TIP-07.1 | aprobado | b46fd22+ | Cambió: src/diagrams/profile, src/diagrams/shared/simpleModule.tsx, src/canvas |  |
+| 2026-12-26 22:36 | TIP-08.1 | aprobado | b46fd22+ | Cambió: src/diagrams/usecase, src/canvas |  |
+| 2026-12-26 22:36 | TIP-09.1 | aprobado | b46fd22+ | Cambió: src/diagrams/activity, src/canvas |  |
+| 2026-12-26 22:36 | TIP-10.1 | aprobado | b46fd22+ | Cambió: src/diagrams/state, src/canvas |  |
+| 2026-12-26 22:36 | TIP-11.1 | aprobado | b46fd22+ | Cambió: src/diagrams/sequence, src/canvas |  |
+| 2026-12-26 22:36 | TIP-12.1 | aprobado | b46fd22+ | Cambió: src/diagrams/communication, src/diagrams/shared/simpleModule.tsx, src/canvas |  |
+| 2026-12-26 22:36 | TIP-13.1 | aprobado | b46fd22+ | Cambió: src/diagrams/interactionOverview, src/diagrams/shared/simpleModule.tsx, src/canvas |  |
+| 2026-12-26 22:36 | TIP-14.1 | aprobado | b46fd22+ | Cambió: src/diagrams/timing, src/diagrams/shared/simpleModule.tsx, src/canvas |  |
+| 2026-12-26 22:36 | TIP-15.2 | aprobado | b46fd22+ | Cambió: src/diagrams/er, src/canvas |  |
+| 2026-12-26 22:36 | TIP-17.1 | aprobado | b46fd22+ | Cambió: src/diagrams/neural, src/canvas |  |
+| 2026-12-26 22:36 | ARC-05 | aprobado | b46fd22+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 22:36 | HER-10 | aprobado | b46fd22+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:36 | HER-10.1 | aprobado | b46fd22+ | Cambió: src/ui/frames/FramesControl.tsx |  |
+| 2026-12-26 22:36 | TIP-03.3 | aprobado | b46fd22+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:36 | HER-10.2 | aprobado | b46fd22+ | Cambió: src/canvas/framePlayer.ts, src/ui/frames/FramesBar.tsx |  |
+| 2026-12-26 22:36 | CEL-03.4 | aprobado | b46fd22+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:36 | TIP-17.5 | aprobado | b46fd22+ | Cambió: src/ui/frames/FramesControl.tsx |  |
+| 2026-12-26 22:36 | HER-08.4 | aprobado | b46fd22+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 22:36 | CEL-02 | aprobado | b46fd22+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 22:36 | TIP-17.2 | aprobado | b46fd22+ | Cambió: src/diagrams/neural |  |
+| 2026-12-26 22:36 | PRO-01.4 | aprobado | b46fd22+ | Cambió: src/diagrams/neural |  |
+| 2026-12-26 22:36 | EDI-06 | aprobado | b46fd22+ | Cambió: src/diagrams/free |  |
+| 2026-12-26 22:41 | TIP-01 | aprobado | b46fd22+ | Cambió: src/diagrams/class | «Estrategia de pagos»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:41 | TIP-02 | aprobado | b46fd22+ | Cambió: src/diagrams/component | «Ventas por subsistemas»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:41 | TIP-03 | aprobado | b46fd22+ | Cambió: src/diagrams/deployment | «Pedidos con cola de mensajes»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:41 | TIP-04 | aprobado | b46fd22+ | Cambió: src/diagrams/object, src/diagrams/shared/simpleModule.tsx | «Carrito de compra»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:41 | TIP-05 | aprobado | b46fd22+ | Cambió: src/diagrams/package | «Tienda en línea»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:41 | TIP-06 | aprobado | b46fd22+ | Cambió: src/diagrams/composite, src/diagrams/shared/simpleModule.tsx | «Interior del carrito»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:41 | TIP-07 | aprobado | b46fd22+ | Cambió: src/diagrams/profile, src/diagrams/shared/simpleModule.tsx | «Perfil de nube»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:41 | TIP-08 | aprobado | b46fd22+ | Cambió: src/diagrams/usecase | «Compra en línea»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:42 | TIP-09 | aprobado | b46fd22+ | Cambió: src/diagrams/activity | «Procesar pago»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:42 | TIP-10 | aprobado | b46fd22+ | Cambió: src/diagrams/state | «Pedido en línea»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:42 | TIP-11 | aprobado | b46fd22+ | Cambió: src/diagrams/sequence | «Inicio de sesión»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:42 | TIP-12 | aprobado | b46fd22+ | Cambió: src/diagrams/communication, src/diagrams/shared/simpleModule.tsx | «Confirmar una compra»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:42 | TIP-13 | aprobado | b46fd22+ | Cambió: src/diagrams/interactionOverview, src/diagrams/shared/simpleModule.tsx | «Checkout con inventario»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:42 | TIP-14 | aprobado | b46fd22+ | Cambió: src/diagrams/timing, src/diagrams/shared/simpleModule.tsx | «Semáforo»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:42 | TIP-15 | aprobado | b46fd22+ | Cambió: src/diagrams/er | «Tienda: clientes y pedidos»: sin avisos, se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:42 | TIP-16 | aprobado | b46fd22+ | Cambió: src/diagrams/free | «Mapa de ideas»: se lee bien, se narra, exporta a los cinco formatos y sigue al recargar (guion en Edge y captura revisada) |
+| 2026-12-26 22:42 | TIP-17 | aprobado | b46fd22+ | Cambió: src/diagrams/neural | Los nueve ejemplos sin avisos; el de imágenes, mirado en captura, narrado, exportado a los cinco formatos y recargado; guía abierta |
+| 2026-12-26 22:42 | TIP-15.1 | aprobado | b46fd22+ | Cambió: src/diagrams/er | «Tienda: clientes y pedidos» a PNG y SVG: miradas las dos imágenes, sale todo |
+| 2026-12-26 22:42 | TIP-17.3 | aprobado | b46fd22+ | Cambió: src/diagrams/neural | Convolución, densa y tarjeta en un lienzo libre: se leen, sin errores, y la tarjeta dice dónde se llena |
+| 2026-12-26 22:42 | HER-01 | aprobado | b46fd22+ | Cambió: src/ui/commands | «valid» encuentra «Validar»; «como se hace» enciende los pasos en un lienzo libre |
+| 2026-12-26 22:42 | APR-01 | aprobado | b46fd22+ | Cambió: src/ui/learn | Las 17 guías abren con sus secciones, también «Cómo dibujarlo»; entidad-relación y libre no traen taller, por diseño |
+| 2026-12-26 22:42 | NAV-02.1 | aprobado | b46fd22+ | Cambió: src/canvas/DiagramCanvas.tsx, src/canvas/exportImage.ts | WebKit 27.2: crear, escribir, conectar, exportar PNG, recargar, encender los pasos y «Cómo dibujarlo», sin errores |

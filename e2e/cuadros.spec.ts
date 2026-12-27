@@ -6,6 +6,8 @@ import { boxOf, connect, importDiagram, nodes, openBlankActivity, openExample, p
 const bar = (page: Page) => page.getByRole('region', { name: 'Cuadros', exact: true });
 const panel = (page: Page) => page.getByRole('region', { name: 'Cuadros del diagrama' });
 const openPanel = (page: Page) => page.locator('[aria-controls="trazo-frames"]').click();
+/** Un diagrama con cuadros se abre en el limpio, con la tira apagada. */
+const turnOn = (page: Page) => page.getByRole('button', { name: /^Ver los \d+ cuadros$/ }).click();
 /** La ficha de un cuadro en la tira. */
 const chip = (page: Page, name: string) => bar(page).getByRole('listitem').filter({ hasText: name });
 const shown = (page: Page) => bar(page).locator('[aria-current="step"]');
@@ -48,6 +50,8 @@ test('un diagrama de antes pasa a AS IS / TO BE: lo que cambia en uno no toca al
   await page.waitForTimeout(800);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /Continuar con/ }).click();
+  await expect(bar(page)).toHaveCount(0);
+  await turnOn(page);
   await expect(shown(page)).toContainText('AS IS');
   await chip(page, 'TO BE').getByRole('button').click();
   await expect(bar(page)).toContainText('2 se retiran');
@@ -85,6 +89,7 @@ test('el panel nombra, anota, agrega y quita cuadros, y deshacer los devuelve', 
 
 test('la migración a AWS marca lo nuevo, lo que cambia y lo que se retira, y se puede dejar de marcar', async ({ page }) => {
   await openExample(page, /^Despliegue/, /^Migrar a AWS/);
+  await turnOn(page);
   await chip(page, 'TO BE').getByRole('button').click();
   await expect(bar(page)).toContainText('16 nuevos');
   await expect(bar(page)).toContainText('2 cambian');
@@ -104,6 +109,7 @@ test('la migración a AWS marca lo nuevo, lo que cambia y lo que se retira, y se
 
 test('el XOR se reproduce solo hasta el último cuadro, se puede pausar, y el punto va y vuelve', async ({ page }) => {
   await openExample(page, /^Red neuronal/, /^XOR: ida, error y backpropagation/);
+  await turnOn(page);
   const output = figure(page, 'sal').first();
   const card = figure(page, 'Paso a paso');
   const dots = page.locator('.react-flow__edge animateMotion');
@@ -141,6 +147,7 @@ test('el XOR se reproduce solo hasta el último cuadro, se puede pausar, y el pu
 test('en el celular, la tira y el panel de cuadros caben enteros', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await openExample(page, /^Despliegue/, /^Migrar a AWS/);
+  await turnOn(page);
   await chip(page, 'TO BE').getByRole('button').click();
   await expect(bar(page)).toContainText('16 nuevos');
   // El menú de figuras se detiene antes de la tira: su último botón se puede tocar.

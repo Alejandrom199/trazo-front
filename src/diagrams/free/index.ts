@@ -5,6 +5,7 @@ import { freeArtifacts } from './artifacts';
 import { borrowTools } from './borrowedTools';
 import { initialFreeEdge, resolveFreeConnection, type ToolSource } from './connections';
 import { freeGuide } from './guide';
+import { freeHowTo } from './howTo';
 import { freeEdgeKinds, freeNodeKinds } from './nodeKinds';
 import { FREE_ATTACHMENT_TOOLS, FREE_QUICK_TOOLS } from './shortcutTools';
 import { freeTemplates } from './templates';
@@ -20,12 +21,16 @@ export function createFreeModule(otherModules: readonly DiagramModule[]): Diagra
   const resolveConnection = (diagram: Diagram, sourceId: string, targetId: string) => resolveFreeConnection(sources, diagram, sourceId, targetId);
   const initialEdge = (diagram: Diagram, edgeType: string, sourceId: string, targetId: string) => initialFreeEdge(sources, diagram, edgeType, sourceId, targetId);
 
+  const artifacts = [...freeArtifacts, ...borrowed.flatMap((catalog) => catalog.artifacts)];
+  const edgeKinds = asFreeConnections(Object.assign({}, freeEdgeKinds, ...borrowed.map((catalog) => catalog.edgeKinds)));
+
   return {
     diagramType: 'free',
     displayName: 'Diagrama libre',
-    artifacts: [...freeArtifacts, ...borrowed.flatMap((catalog) => catalog.artifacts)],
+    artifacts,
     nodeKinds,
-    edgeKinds: asFreeConnections(Object.assign({}, freeEdgeKinds, ...borrowed.map((catalog) => catalog.edgeKinds))),
+    edgeKinds,
+    howTo: freeHowTo({ artifacts, nodeKinds, edgeKinds }),
     resolveConnection,
     initialEdge,
     rules: [],
