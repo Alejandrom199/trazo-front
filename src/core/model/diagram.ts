@@ -35,8 +35,9 @@ export type DiagramType =
  * v5: el diagrama tiene grupos de figuras (`groups`).
  * v6: el diagrama tiene variables (`variables`).
  * v7: cada variable dice cuándo cambia (`changes`); antes lo decían las acciones.
+ * v8: el diagrama puede tener cuadros (`frames`).
  */
-export const CURRENT_SCHEMA_VERSION = 7;
+export const CURRENT_SCHEMA_VERSION = 9;
 
 export interface Position {
   x: number;
@@ -125,6 +126,19 @@ export interface DiagramVariable {
   changes: VariableChange[];
 }
 
+/** Lo que cambia de un cuadro a otro; el resto (nombre, tipo, fechas) es del diagrama entero. */
+export type FrameContent = Pick<Diagram, 'nodes' | 'edges' | 'groups' | 'variables'>;
+
+/** Un momento del diagrama: AS IS, TO BE o un paso de una animación (ver frames.ts). */
+export interface DiagramFrame {
+  id: string;
+  name: string;
+  /** Qué se cuenta en este cuadro; se lee al reproducir. */
+  note: string;
+  /** null en el cuadro que se ve: su contenido es el del diagrama. */
+  content: FrameContent | null;
+}
+
 export interface Diagram {
   id: string;
   name: string;
@@ -135,6 +149,8 @@ export interface Diagram {
   groups: NodeGroup[];
   /** Solo las usan los tipos cuyo recorrido trabaja con ellas (DiagramModule.variables). */
   variables: DiagramVariable[];
+  /** Vacío si el diagrama no usa cuadros; si no, dos o más, en orden. */
+  frames: DiagramFrame[];
   /** Plantilla de origen, si el diagrama se creó desde una. */
   templateId: string | null;
   schemaVersion: number;

@@ -3,9 +3,7 @@ import { readNumberProperty, readSelectProperty, readTextProperty, type DiagramM
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { commonValue } from '@/ui/selection/selectionSummary';
 import { ColorSwatches } from './ColorSwatches';
-import { Field, inputClass, NumberInput, SliderField, TextInput } from './formFields';
-
-const MIXED = 'Varios';
+import { Field, MIXED, NumberInput, SelectField, SliderField, TextInput } from './formFields';
 
 /**
  * Propiedades visuales que declara el tipo, para un nodo o varios a la vez: cada cambio
@@ -44,8 +42,10 @@ interface PropertyFieldProps {
 }
 
 function PropertyField({ nodes, property, onCommit, onSlide }: PropertyFieldProps) {
+  const diagram = useDiagramStore((state) => state.diagram);
   if (property.kind === 'text') {
     const shared = commonValue(nodes.map((node) => readTextProperty(node, property)));
+    if (property.choices && diagram) return <SelectField label={property.label} hint={property.hint} value={shared} options={property.choices(diagram)} onChange={onCommit} />;
     return (
       <Field label={property.label} hint={property.hint}>
         <TextInput value={shared ?? ''} placeholder={shared === null ? MIXED : property.placeholder} onCommit={onCommit} />
@@ -74,16 +74,5 @@ function PropertyField({ nodes, property, onCommit, onSlide }: PropertyFieldProp
   if (property.options.some((option) => option.swatch)) {
     return <ColorSwatches label={property.label} hint={property.hint} value={shared} options={property.options} allowsCustom={property.allowsCustomColor} onChange={onCommit} />;
   }
-  return (
-    <Field label={property.label} hint={property.hint}>
-      <select value={shared ?? ''} onChange={(event) => onCommit(event.target.value)} className={inputClass}>
-        {shared === null && <option value="">{MIXED}</option>}
-        {property.options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
-    </Field>
-  );
+  return <SelectField label={property.label} hint={property.hint} value={shared} options={property.options} onChange={onCommit} />;
 }

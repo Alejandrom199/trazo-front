@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import {
   addEdge,
   addNode,
+  atFrame,
   createEmptyDiagram,
   moveNodes,
   removeElements,
@@ -81,6 +82,8 @@ interface DiagramState {
    * carriles al soltar uno en un marco): sin paso propio de deshacer.
    */
   adjustLayout: (change: (diagram: Diagram) => Diagram) => void;
+  /** Pone otro cuadro a la vista. Solo cambia lo que se ve: ni paso de deshacer ni fecha de modificación. */
+  showFrame: (frameId: string) => void;
   /** Cambia el orden de los nodos (capas: qué se dibuja encima). Un paso de deshacer. */
   reorderNodes: (reorder: (nodes: DiagramNode[]) => DiagramNode[]) => void;
 
@@ -210,6 +213,20 @@ export const useDiagramStore = create<DiagramState>()((set, get) => {
       ),
     applyChange: (change) => apply(change, true),
     adjustLayout: (change) => apply(change, false),
+    showFrame: (frameId) => {
+      const { diagram, selection } = get();
+      const next = diagram && atFrame(diagram, frameId);
+      if (!next || next === diagram) return;
+      set({
+        diagram: next,
+        selection: {
+          nodeIds: selection.nodeIds.filter((id) => next.nodes.some((node) => node.id === id)),
+          edgeIds: selection.edgeIds.filter((id) => next.edges.some((edge) => edge.id === id)),
+        },
+        editingNodeId: null,
+        editingEdgeId: null,
+      });
+    },
     reorderNodes: (reorder) =>
       apply((diagram) => {
         const nodes = reorder(diagram.nodes);

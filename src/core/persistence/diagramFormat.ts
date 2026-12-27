@@ -1,5 +1,6 @@
 import { assignmentsToChanges } from './assignmentsToChanges';
-import { CURRENT_SCHEMA_VERSION, DEFAULT_EDGE_SHAPE, matchesType, variableNameProblem, withoutBrokenGroups, type Diagram, type DiagramEdge, type DiagramNode, type DiagramVariable, type EdgeRouting, type LineStyle, type NodeGroup, type VariableChange } from '@/core/model';
+import { thresholdsToBiases } from './thresholdsToBiases';
+import { CURRENT_SCHEMA_VERSION, DEFAULT_EDGE_SHAPE, matchesType, variableNameProblem, withoutBrokenGroups, type Diagram, type DiagramEdge, type DiagramFrame, type DiagramNode, type DiagramVariable, type EdgeRouting, type FrameContent, type LineStyle, type NodeGroup, type VariableChange } from '@/core/model';
 
 /**
  * Lectura segura de diagramas que vienen de fuera del programa (localStorage o
@@ -41,6 +42,10 @@ const MIGRATIONS: Record<number, (raw: Record<string, unknown>) => Record<string
   5: (raw) => ({ ...raw, variables: [] }),
   // v6 → v7: lo que asignaba cada acción pasa a ser un cambio de su variable.
   6: assignmentsToChanges,
+  // v7 → v8: aparecen los cuadros; los anteriores no tienen ninguno.
+  7: (raw) => ({ ...raw, frames: [] }),
+  // v8 → v9: el umbral de una neurona pasa a ser su sesgo.
+  8: thresholdsToBiases,
 };
 
 export function parseDiagram(raw: unknown): ParseResult {
@@ -74,23 +79,10 @@ function validateShape(raw: Record<string, unknown>): ParseResult {
   for (const field of requiredText) {
     if (typeof raw[field] !== 'string') return fail(`Falta el campo "${field}" o no es texto.`);
   }
-  if (!Array.isArray(raw.nodes) || !Array.isArray(raw.edges)) return fail('El diagrama no tiene listas de nodos y conexiones.');
-
-  const nodes = raw.nodes.map(toNode);
-  if (nodes.some((node) => node === null)) return fail('Hay nodos con un formato inválido.');
-  const edges = raw.edges.map(toEdge);
-  if (edges.some((edge) => edge === null)) return fail('Hay conexiones con un formato inválido.');
-
-  const validNodes = nodes as DiagramNode[];
-  const validEdges = edges as DiagramEdge[];
-  const nodeIds = new Set(validNodes.map((node) => node.id));
-  if (nodeIds.size !== validNodes.length) return fail('Hay nodos con el mismo id.');
-  if (validNodes.some((node) => node.parentId !== null && !nodeIds.has(node.parentId))) {
-    return fail('Un nodo dice estar dentro de un contenedor que no existe.');
-  }
-  if (validEdges.some((edge) => !nodeIds.has(edge.sourceId) || !nodeIds.has(edge.targetId))) {
-    return fail('Una conexión apunta a un nodo que no existe.');
-  }
+  const content = toContent(raw);
+  if (typeof content === 'string') return fail(content);
+  const frames = toFrames(raw.frames);
+  if (typeof frames === 'string') return fail(frames);
 
   return {
     ok: true,
@@ -99,16 +91,50 @@ function validateShape(raw: Record<string, unknown>): ParseResult {
       name: raw.name as string,
       diagramType: raw.diagramType as Diagram['diagramType'],
       description: raw.description as string,
-      nodes: validNodes,
-      edges: validEdges,
-      groups: toGroups(raw.groups),
-      variables: toVariables(raw.variables),
+      ...content,
+      frames,
       templateId: typeof raw.templateId === 'string' ? raw.templateId : null,
       schemaVersion: CURRENT_SCHEMA_VERSION,
       createdAt: raw.createdAt as string,
       updatedAt: raw.updatedAt as string,
     }),
   };
+}
+
+/** Figuras, flechas, grupos y variables de un diagrama o de uno de sus cuadros; un texto dice por qué no se pueden leer. */
+function toContent(raw: Record<string, unknown>): FrameContent | string {
+  if (!Array.isArray(raw.nodes) || !Array.isArray(raw.edges)) return 'El diagrama no tiene listas de nodos y conexiones.';
+  const nodes = raw.nodes.map(toNode);
+  if (nodes.some((node) => node === null)) return 'Hay nodos con un formato inválido.';
+  const edges = raw.edges.map(toEdge);
+  if (edges.some((edge) => edge === null)) return 'Hay conexiones con un formato inválido.';
+
+  const validNodes = nodes as DiagramNode[];
+  const validEdges = edges as DiagramEdge[];
+  const nodeIds = new Set(validNodes.map((node) => node.id));
+  if (nodeIds.size !== validNodes.length) return 'Hay nodos con el mismo id.';
+  if (validNodes.some((node) => node.parentId !== null && !nodeIds.has(node.parentId))) {
+    return 'Un nodo dice estar dentro de un contenedor que no existe.';
+  }
+  if (validEdges.some((edge) => !nodeIds.has(edge.sourceId) || !nodeIds.has(edge.targetId))) {
+    return 'Una conexión apunta a un nodo que no existe.';
+  }
+
+  return { nodes: validNodes, edges: validEdges, groups: toGroups(raw.groups), variables: toVariables(raw.variables) };
+}
+
+/** Un cuadro ilegible impide abrir el diagrama: descartarlo perdería parte del dibujo sin avisar. */
+function toFrames(raw: unknown): DiagramFrame[] | string {
+  if (!Array.isArray(raw) || raw.length === 0) return [];
+  const frames: DiagramFrame[] = [];
+  for (const entry of raw as unknown[]) {
+    if (!isRecord(entry) || typeof entry.id !== 'string' || typeof entry.name !== 'string') return 'Hay cuadros con un formato inválido.';
+    const content = entry.content === null ? null : isRecord(entry.content) ? toContent(entry.content) : 'Hay un cuadro sin contenido.';
+    if (typeof content === 'string') return `En el cuadro «${entry.name}»: ${content}`;
+    frames.push({ id: entry.id, name: entry.name, note: typeof entry.note === 'string' ? entry.note : '', content });
+  }
+  if (new Set(frames.map((frame) => frame.id)).size !== frames.length) return 'Hay cuadros con el mismo id.';
+  return frames.length > 1 && frames.filter((frame) => frame.content === null).length === 1 ? frames : 'No se sabe qué cuadro del diagrama es el que se ve.';
 }
 
 /** Un grupo mal formado o repetido se descarta: solo organiza, no es motivo para no abrir el diagrama. */

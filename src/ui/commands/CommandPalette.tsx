@@ -1,9 +1,11 @@
 import { useReactFlow } from '@xyflow/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { playFrames } from '@/canvas/framePlayer';
 import { selectGroup } from '@/canvas/groupActions';
 import { useAddArtifactAtCenter } from '@/canvas/placeArtifact';
 import { useActiveModule } from '@/canvas/useActiveModule';
 import { diagramToJson, downloadText, toFileName } from '@/ui/files/fileTransfer';
+import { createFrames } from '@/ui/frames/createFrames';
 import { navigate, openScreen, useRoute } from '@/ui/navigation/route';
 import { pickTrazoFile } from '@/ui/files/pickTrazoFile';
 import { openSampleProject } from '@/ui/projects/projectActions';
@@ -154,6 +156,14 @@ export function CommandPalette() {
       });
     }
     items.push({ id: 'versions', group: 'Acciones', label: 'Versiones del diagrama', keywords: 'historial foto restaurar comparar volver entrega', run: go(() => openScreen({ kind: 'versions' })) });
+    if (openDiagram && openDiagram.frames.length === 0) {
+      items.push(
+        { id: 'frames:comparison', group: 'Acciones', label: 'Comparar AS IS / TO BE', keywords: 'cuadros frames antes despues hoy futuro diferencias migracion', run: go(() => createFrames('comparison')) },
+        { id: 'frames:animation', group: 'Acciones', label: 'Crear cuadros para animar', keywords: 'frames animacion diapositivas pasos reproducir', run: go(() => createFrames('animation')) },
+      );
+    } else if (openDiagram) {
+      items.push({ id: 'frames:play', group: 'Acciones', label: 'Reproducir los cuadros', keywords: 'frames animacion play', run: go(playFrames) });
+    }
     if (module && canAutoLayout(module)) {
       items.push({
         id: 'auto-layout',
@@ -217,7 +227,7 @@ export function CommandPalette() {
       });
     }
     return items;
-  }, [addAtCenter, fitView, module, openDiagram?.groups, project, route.page, setOpen, summaries]);
+  }, [addAtCenter, fitView, module, openDiagram, project, route.page, setOpen, summaries]);
 
   const visible = [...filterCommands(commands, query), ...contentItems];
   const selected = visible[Math.min(cursor, Math.max(visible.length - 1, 0))];

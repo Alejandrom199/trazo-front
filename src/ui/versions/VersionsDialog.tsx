@@ -195,6 +195,7 @@ function DiffDetails({ diff, before, after }: { diff: DiagramDiff; before: Diagr
       items: [
         ...(diff.renamed ? [`Nombre del diagrama: de «${before.name}» a «${after.name}»`] : []),
         ...(diff.variablesChanged ? ['Variables del diagrama'] : []),
+        ...(diff.framesChanged ? ['Cuadros del diagrama'] : []),
         ...diff.changedNodes.map(({ before: old, after: now, fields }) => (old.label !== now.label ? `«${nodeName(old)}» ahora es «${nodeName(now)}»` : `${nodeName(now)}: ${fields.join(', ')}`)),
         ...diff.changedEdges.map(({ after: now, fields }) => `${describeEdge(now, after)}: ${fields.join(', ')}`),
         ...diff.changedGroups.map(({ before: old, after: now }) => (old.name !== now.name ? `Grupo «${old.name}» ahora es «${now.name}»` : `Grupo «${now.name}»: figuras`)),

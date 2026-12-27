@@ -13,7 +13,7 @@ import { GuardReadingNote, NodeVariablesField } from '@/ui/variables/VariableFie
 import { usesVariables } from '@/ui/variables/variablesAccess';
 import { AttachmentField } from './AttachmentField';
 import { ComputedFacts } from './ComputedFacts';
-import { EdgeColorField } from './ColorSwatches';
+import { EdgeColorField, EdgeMotionField } from './ColorSwatches';
 import { EdgeLabelField } from './EdgeLabelField';
 import { FrameLanes } from './FrameLanes';
 import { LabelField } from './LabelField';
@@ -208,6 +208,7 @@ export function EdgeProperties({
       )}
 
       <EdgeColorField edges={[edge]} />
+      <EdgeMotionField edges={[edge]} />
     </div>
   );
 }

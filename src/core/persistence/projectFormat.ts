@@ -1,4 +1,5 @@
 import {
+  elementIdsOf,
   isTraceRelation,
   parseProjectDocument,
   PROJECT_FILE_FORMAT,
@@ -86,7 +87,7 @@ export function projectFromJson(text: string): ProjectParseResult {
 
 function parseTraceLinks(value: unknown, diagrams: Diagram[]): DiagramProjectFile['traceLinks'] | string {
   if (!Array.isArray(value)) return 'El proyecto no contiene una lista válida de vínculos.';
-  const elements = new Map(diagrams.map((diagram) => [diagram.id, new Set([...diagram.nodes.map((node) => node.id), ...diagram.edges.map((edge) => edge.id)])]));
+  const elements = new Map(diagrams.map((diagram) => [diagram.id, elementIdsOf(diagram)]));
   const links: DiagramProjectFile['traceLinks'] = [];
   for (const link of value) {
     if (!isRecord(link) || typeof link.id !== 'string' || !isRecord(link.source) || !isRecord(link.target)
@@ -94,7 +95,11 @@ function parseTraceLinks(value: unknown, diagrams: Diagram[]): DiagramProjectFil
       || typeof link.target.diagramId !== 'string' || typeof link.target.elementId !== 'string'
       || (link.source.kind !== 'node' && link.source.kind !== 'edge') || (link.target.kind !== 'node' && link.target.kind !== 'edge')
       || !isTraceRelation(link.relation)) return 'El proyecto contiene un vínculo de trazabilidad inválido.';
-    if (!elements.get(link.source.diagramId)?.has(link.source.elementId) || !elements.get(link.target.diagramId)?.has(link.target.elementId)) {
+    const exists = ({ diagramId, elementId }: Record<string, unknown>) => {
+      const ids = elements.get(diagramId as string);
+      return ids !== undefined && (ids.nodeIds.has(elementId as string) || ids.edgeIds.has(elementId as string));
+    };
+    if (!exists(link.source) || !exists(link.target)) {
       return 'El proyecto contiene un vínculo hacia un elemento que no existe.';
     }
     links.push({

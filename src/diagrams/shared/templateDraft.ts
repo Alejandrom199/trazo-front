@@ -1,10 +1,12 @@
 import {
   addEdge,
   addNode,
+  contentOf,
   createEmptyDiagram,
   type ConnectionResult,
   type Diagram,
   type DiagramEdge,
+  type DiagramFrame,
   type DiagramType,
   type Position,
   type Size,
@@ -28,6 +30,8 @@ export type TemplateInfo = Omit<Template, 'diagram' | 'diagramType'>;
 export function createTemplateDraft(diagramType: DiagramType, nodeKinds: Record<string, NodeKind>, idPrefix: string) {
   let diagram: Diagram = createEmptyDiagram({ diagramType, name: '' }, new Date(0));
   let sequence = 0;
+  /** Cuadros ya cerrados con `frame`, cada uno con su contenido. */
+  const frames: DiagramFrame[] = [];
 
   const nextId = (): string => {
     sequence += 1;
@@ -84,8 +88,16 @@ export function createTemplateDraft(diagramType: DiagramType, nodeKinds: Record<
       diagram = addEdge(diagram, edge);
     },
 
+    /** Cierra un cuadro con lo que hay hasta aquí. Lo que se agregue, mueva o quite después es del siguiente. */
+    frame(name: string, note: string): void {
+      frames.push({ id: `${idPrefix}-cuadro-${frames.length + 1}`, name, note, content: contentOf(diagram) });
+    },
+
+    /** Con cuadros, el ejemplo se abre en el primero. */
     build(info: TemplateInfo): Template {
-      return { ...info, diagramType, diagram: { ...diagram, id: info.id, name: info.name, description: info.description, templateId: info.id } };
+      const [first, ...rest] = frames;
+      const shown = first ? { ...diagram, ...first.content, frames: [{ ...first, content: null }, ...rest] } : diagram;
+      return { ...info, diagramType, diagram: { ...shown, id: info.id, name: info.name, description: info.description, templateId: info.id } };
     },
   };
 }

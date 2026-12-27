@@ -4,6 +4,7 @@ import {
   BackgroundVariant,
   ConnectionLineType,
   ConnectionMode,
+  getViewportForBounds,
   ReactFlow,
   SelectionMode,
   useKeyPress,
@@ -50,7 +51,9 @@ import { editEdgeAt } from './editEdgeAt';
 import { LockBadges } from './LockBadges';
 import { keepingAlignment } from './attachmentActions';
 import { centerInParent, placeArtifact } from './placeArtifact';
+import { allFramesBox, canvasView, DrawnDiagramContext } from './canvasFrames';
 import { canvasPresentation } from './canvasView';
+import { showsDifferences, useFramePlayerStore } from './framePlayer';
 import { useCanvasViewStore } from './canvasViewStore';
 import { useCanvasInteractionStore } from './canvasInteractionStore';
 import { chosenEdgeType } from './edgeTypeChoice';
@@ -68,18 +71,30 @@ function customEdgeColors(diagram: Diagram | null): PaletteColor[] {
 
 const NOTICE_DURATION_MS = 3500;
 
+const MIN_ZOOM = 0.25;
+
 /** Paso de ajuste cuando no se muestra la cuadrícula: los nodos se alinean sin que se note. */
 const FREE_SNAP_STEP = 10;
 
 /**
  * Espacio que se deja libre al encuadrar: las barras flotantes de arriba
  * (artefactos, capas) y de abajo (herramientas, zoom). Los paneles laterales
- * van al lado del lienzo, no encima, así que a los lados basta un respiro.
+ * van al lado del lienzo, no encima, así que a los lados basta un respiro; salvo la
+ * tira de artefactos, que sí flota encima: en un lienzo ancho se le deja su sitio.
  */
 const CANVAS_MARGINS: Margins = { top: 76, right: 24, bottom: 76, left: 24 };
+const ARTIFACT_TOOLS_WIDTH = 168;
+const WIDE_CANVAS = 900;
+/** Con cuadros, abajo están además su tira y su nota, que en un teléfono ocupa más renglones. */
+const framesBarHeight = (canvasWidth: number) => (canvasWidth < 640 ? 230 : 140);
 
-const fitPadding = () =>
-  ({ top: `${CANVAS_MARGINS.top}px`, right: `${CANVAS_MARGINS.right}px`, bottom: `${CANVAS_MARGINS.bottom}px`, left: `${CANVAS_MARGINS.left}px` }) as const;
+function marginsFor(diagram: Diagram, canvasWidth: number): Margins {
+  const { bottom, left, ...rest } = CANVAS_MARGINS;
+  const toolsShown = canvasWidth >= WIDE_CANVAS && useUiStore.getState().artifactToolsVisible;
+  return { ...rest, bottom: bottom + (diagram.frames.length > 0 ? framesBarHeight(canvasWidth) : 0), left: left + (toolsShown ? ARTIFACT_TOOLS_WIDTH : 0) };
+}
+
+const toPadding = ({ top, right, bottom, left }: Margins) => ({ top: `${top}px`, right: `${right}px`, bottom: `${bottom}px`, left: `${left}px` }) as const;
 
 /**
  * Lienzo basado en React Flow, conectado al store mediante los adaptadores.
@@ -103,10 +118,17 @@ export function DiagramCanvas() {
   useResetViewOnOpen(diagram?.id);
   const highlight = useHighlightStore((state) => state.highlight);
   useRevealHighlight(highlight);
+  const motion = useFramePlayerStore((state) => state.motion);
+  const isPlaying = useFramePlayerStore((state) => state.playingId !== null && state.playingId === diagram?.id);
+  const isComparing = useFramePlayerStore((state) => diagram !== null && showsDifferences(diagram, state.differences));
+  useRevealAllFrames(isPlaying);
   const grid = useGridStore();
   const detailMode = useCanvasViewStore((state) => state.detail);
   const focus = useCanvasViewStore((state) => state.focus);
-  const canvasTool = useCanvasInteractionStore((state) => state.tool);
+  const chosenTool = useCanvasInteractionStore((state) => state.tool);
+  // Mientras los cuadros se mueven solo se navega: lo que se editara a medio paso acabaría en otro cuadro.
+  const isMoving = isPlaying || motion !== null;
+  const canvasTool = isMoving ? 'hand' : chosenTool;
   const panKeyHeld = useKeyPress('Alt');
   // Zoom actual de la vista (también tras encuadrar al abrir, no solo al desplazarse).
   const zoom = useStore((state) => state.transform[2]);
@@ -120,17 +142,18 @@ export function DiagramCanvas() {
     }),
     [highlight],
   );
+  const view = useMemo(() => (diagram ? canvasView(diagram, motion, isComparing) : undefined), [diagram, motion, isComparing]);
   const presentation = useMemo(
-    () => diagram ? canvasPresentation(diagram, selection, focus) : undefined,
-    [diagram, selection, focus],
+    () => view ? canvasPresentation(view.drawn, selection, focus) : undefined,
+    [view, selection, focus],
   );
   const nodes = useMemo(
-    () => (diagram && module ? toFlowNodes(diagram, module, selection, canvasHighlight, presentation) : []),
-    [diagram, module, selection, canvasHighlight, presentation, canvasTool],
+    () => (view && module ? toFlowNodes(view.drawn, module, selection, canvasHighlight, presentation, view) : []),
+    [view, module, selection, canvasHighlight, presentation, canvasTool],
   );
   const edges = useMemo(
-    () => (diagram && module ? toFlowEdges(diagram, module, selection, canvasHighlight, presentation) : []),
-    [diagram, module, selection, canvasHighlight, presentation],
+    () => (view && module ? toFlowEdges(view.drawn, module, selection, canvasHighlight, presentation, view) : []),
+    [view, module, selection, canvasHighlight, presentation],
   );
 
   const onNodesChange = useCallback(
@@ -270,114 +293,116 @@ export function DiagramCanvas() {
   );
 
   return (
-    <div
-      className={`relative size-full ${(detailMode === 'compact' || (detailMode === 'auto' && zoom < 0.62)) ? 'trazo-detail-compact' : ''}`}
-      // El CSS lo usa para que lo que se agarra (p. ej. los bordes de redimensionar) mida lo mismo en pantalla a cualquier zoom.
-      style={{ '--trazo-zoom': zoom } as CSSProperties}
-      onDragOver={onDragOver}
-      onDrop={onDrop}
-      onPointerDownCapture={(event) => canvasTool === 'pointer' && pickGroupOnPress(event)}
-    >
-      <ReactFlow<ArtifactFlowNode, FlowEdge>
-        nodes={nodes}
-        edges={edges}
-        nodeTypes={nodeTypes}
-        edgeTypes={edgeTypes}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onNodeDragStart={onNodeDragStart}
-        onNodeDrag={onNodeDrag}
-        onNodeDragStop={onNodeDragStop}
-        onConnect={onConnect}
-        onConnectEnd={onConnectEnd}
-        isValidConnection={isValidConnection}
-        onDelete={onDelete}
-        onEdgeDoubleClick={(event, edge) => module && editEdgeAt(module, edge.id, event, exactPointer)}
-        // Con la mano solo se navega: un clic no abre el popup de nada.
-        onNodeClick={(event, node) => canvasTool !== 'hand' && publishNodeClick(event, node.id)}
-        onEdgeClick={(event, edge) => canvasTool !== 'hand' && publishEdgeClick(event, edge.id)}
-        // Un recuadro no parte un grupo: si toca una de sus figuras, lo toma entero.
-        onSelectionEnd={() => {
-          const { diagram: current, selection: chosen } = store();
-          if (current) store().setSelection({ ...chosen, nodeIds: withWholeGroups(current, chosen.nodeIds) });
-        }}
-        onMoveStart={(event) => {
-          if (!event) return;
-          useContextMenuStore.getState().close();
-        }}
-        onPaneContextMenu={(event) => openContextMenu(event, { kind: 'pane' }, screenToFlowPosition)}
-        onNodeContextMenu={(event, node) => {
-          const edgeId = edgeOfLooseEnd(node.id);
-          openContextMenu(event, edgeId ? { kind: 'edge', id: edgeId } : { kind: 'node', id: node.id }, screenToFlowPosition);
-        }}
-        // Sobre una flecha cuenta el punto exacto de la línea, no el de la cuadrícula.
-        onEdgeContextMenu={(event, edge) => openContextMenu(event, { kind: 'edge', id: edge.id }, ({ x, y }) => exactPointer({ clientX: x, clientY: y }))}
-        onPaneClick={() => {
-          useHighlightStore.getState().setHighlight(null);
-        }}
-        multiSelectionKeyCode="Shift"
-        selectionKeyCode={null}
-        // Puntero: arrastrar sobre el fondo traza un recuadro (solo cuenta lo que queda
-        // entero dentro, así un carril no se selecciona por rozarlo); la rueda del medio desplaza.
-        selectionOnDrag={canvasTool === 'pointer'}
-        selectionMode={SelectionMode.Full}
-        // Mantener Alt y arrastrar desplaza la vista con cualquier herramienta.
-        panOnDrag={canvasTool === 'hand' ? true : [1]}
-        panActivationKeyCode="Alt"
-        nodesDraggable={canvasTool === 'pointer'}
-        nodesConnectable={canvasTool === 'pointer'}
-        elementsSelectable={canvasTool !== 'hand'}
-        deleteKeyCode={['Delete', 'Backspace']}
-        connectionMode={ConnectionMode.Loose}
-        connectionLineType={ConnectionLineType.SmoothStep}
-        connectionLineStyle={{ stroke: 'var(--color-accent)', strokeWidth: 1.5 }}
-        connectionRadius={28}
-        elevateNodesOnSelect={false}
-        // La flecha seleccionada se dibuja sobre los nodos: si un vértice la lleva por
-        // detrás de uno, se ve todo su recorrido mientras se edita.
-        elevateEdgesOnSelect
-        snapToGrid
-        snapGrid={[snapStep, snapStep]}
-        minZoom={0.25}
-        maxZoom={2}
-        zoomOnDoubleClick={false}
+    <DrawnDiagramContext.Provider value={view?.drawn ?? null}>
+      <div
+        className={`relative size-full ${(detailMode === 'compact' || (detailMode === 'auto' && zoom < 0.62)) ? 'trazo-detail-compact' : ''}`}
+        // El CSS lo usa para que lo que se agarra (p. ej. los bordes de redimensionar) mida lo mismo en pantalla a cualquier zoom.
+        style={{ '--trazo-zoom': zoom } as CSSProperties}
+        onDragOver={onDragOver}
+        onDrop={onDrop}
+        onPointerDownCapture={(event) => canvasTool === 'pointer' && pickGroupOnPress(event)}
       >
-        {/* Dentro del viewport, que es lo que se captura al exportar: fuera, la imagen perdía las puntas huecas. */}
-        <ViewportPortal>
-          <svg className="pointer-events-none absolute size-0" aria-hidden>
-            <defs>
-              {[null, ...PALETTE, ...customEdgeColors(diagram)].map((color) => (
-                <marker key={hollowMarkerId(color?.id)} id={hollowMarkerId(color?.id)} markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-                  <path d="M1 1 11 6 1 11Z" style={{ fill: 'var(--color-board)', stroke: color?.css ?? 'var(--color-edge)' }} strokeWidth="1.3" strokeLinejoin="round" />
-                </marker>
-              ))}
-            </defs>
-          </svg>
-        </ViewportPortal>
-        {grid.visible ? (
-          <Background variant={BackgroundVariant.Lines} gap={grid.size} lineWidth={1} color="var(--color-line)" />
-        ) : (
-          <Background variant={BackgroundVariant.Dots} gap={20} size={1.2} color="var(--color-dot)" />
-        )}
-        {/* Con Alt presionado estas capas se apartan para dejar desplazar la vista. */}
-        {canvasTool === 'lasso' && !panKeyHeld && module && <LassoLayer module={module} />}
-        {canvasTool === 'pen' && !panKeyHeld && module && <PenLayer module={module} />}
-        {canvasTool === 'eraser' && !panKeyHeld && <EraserLayer />}
-        <AttachmentMarks />
-        <GroupMarks />
-        <LockBadges />
-        <GuideLines />
-      </ReactFlow>
-
-      {notice && (
-        <div
-          role="status"
-          className="pointer-events-none absolute top-20 left-1/2 z-30 max-w-md -translate-x-1/2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm text-ink-600 shadow-panel"
+        <ReactFlow<ArtifactFlowNode, FlowEdge>
+          nodes={nodes}
+          edges={edges}
+          nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          onNodeDragStart={onNodeDragStart}
+          onNodeDrag={onNodeDrag}
+          onNodeDragStop={onNodeDragStop}
+          onConnect={onConnect}
+          onConnectEnd={onConnectEnd}
+          isValidConnection={isValidConnection}
+          onDelete={onDelete}
+          onEdgeDoubleClick={(event, edge) => module && editEdgeAt(module, edge.id, event, exactPointer)}
+          // Con la mano solo se navega: un clic no abre el popup de nada.
+          onNodeClick={(event, node) => canvasTool !== 'hand' && publishNodeClick(event, node.id)}
+          onEdgeClick={(event, edge) => canvasTool !== 'hand' && publishEdgeClick(event, edge.id)}
+          // Un recuadro no parte un grupo: si toca una de sus figuras, lo toma entero.
+          onSelectionEnd={() => {
+            const { diagram: current, selection: chosen } = store();
+            if (current) store().setSelection({ ...chosen, nodeIds: withWholeGroups(current, chosen.nodeIds) });
+          }}
+          onMoveStart={(event) => {
+            if (!event) return;
+            useContextMenuStore.getState().close();
+          }}
+          onPaneContextMenu={(event) => openContextMenu(event, { kind: 'pane' }, screenToFlowPosition)}
+          onNodeContextMenu={(event, node) => {
+            const edgeId = edgeOfLooseEnd(node.id);
+            openContextMenu(event, edgeId ? { kind: 'edge', id: edgeId } : { kind: 'node', id: node.id }, screenToFlowPosition);
+          }}
+          // Sobre una flecha cuenta el punto exacto de la línea, no el de la cuadrícula.
+          onEdgeContextMenu={(event, edge) => openContextMenu(event, { kind: 'edge', id: edge.id }, ({ x, y }) => exactPointer({ clientX: x, clientY: y }))}
+          onPaneClick={() => {
+            useHighlightStore.getState().setHighlight(null);
+          }}
+          multiSelectionKeyCode="Shift"
+          selectionKeyCode={null}
+          // Puntero: arrastrar sobre el fondo traza un recuadro (solo cuenta lo que queda
+          // entero dentro, así un carril no se selecciona por rozarlo); la rueda del medio desplaza.
+          selectionOnDrag={canvasTool === 'pointer'}
+          selectionMode={SelectionMode.Full}
+          // Mantener Alt y arrastrar desplaza la vista con cualquier herramienta.
+          panOnDrag={canvasTool === 'hand' ? true : [1]}
+          panActivationKeyCode="Alt"
+          nodesDraggable={canvasTool === 'pointer'}
+          nodesConnectable={canvasTool === 'pointer'}
+          elementsSelectable={canvasTool !== 'hand'}
+          deleteKeyCode={isMoving ? null : ['Delete', 'Backspace']}
+          connectionMode={ConnectionMode.Loose}
+          connectionLineType={ConnectionLineType.SmoothStep}
+          connectionLineStyle={{ stroke: 'var(--color-accent)', strokeWidth: 1.5 }}
+          connectionRadius={28}
+          elevateNodesOnSelect={false}
+          // La flecha seleccionada se dibuja sobre los nodos: si un vértice la lleva por
+          // detrás de uno, se ve todo su recorrido mientras se edita.
+          elevateEdgesOnSelect
+          snapToGrid
+          snapGrid={[snapStep, snapStep]}
+          minZoom={MIN_ZOOM}
+          maxZoom={2}
+          zoomOnDoubleClick={false}
         >
-          {notice}
-        </div>
-      )}
-    </div>
+          {/* Dentro del viewport, que es lo que se captura al exportar: fuera, la imagen perdía las puntas huecas. */}
+          <ViewportPortal>
+            <svg className="pointer-events-none absolute size-0" aria-hidden>
+              <defs>
+                {[null, ...PALETTE, ...customEdgeColors(view?.drawn ?? null)].map((color) => (
+                  <marker key={hollowMarkerId(color?.id)} id={hollowMarkerId(color?.id)} markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+                    <path d="M1 1 11 6 1 11Z" style={{ fill: 'var(--color-board)', stroke: color?.css ?? 'var(--color-edge)' }} strokeWidth="1.3" strokeLinejoin="round" />
+                  </marker>
+                ))}
+              </defs>
+            </svg>
+          </ViewportPortal>
+          {grid.visible ? (
+            <Background variant={BackgroundVariant.Lines} gap={grid.size} lineWidth={1} color="var(--color-line)" />
+          ) : (
+            <Background variant={BackgroundVariant.Dots} gap={20} size={1.2} color="var(--color-dot)" />
+          )}
+          {/* Con Alt presionado estas capas se apartan para dejar desplazar la vista. */}
+          {canvasTool === 'lasso' && !panKeyHeld && module && <LassoLayer module={module} />}
+          {canvasTool === 'pen' && !panKeyHeld && module && <PenLayer module={module} />}
+          {canvasTool === 'eraser' && !panKeyHeld && <EraserLayer />}
+          <AttachmentMarks />
+          <GroupMarks />
+          <LockBadges />
+          <GuideLines />
+        </ReactFlow>
+
+        {notice && (
+          <div
+            role="status"
+            className="pointer-events-none absolute top-20 left-1/2 z-30 max-w-md -translate-x-1/2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm text-ink-600 shadow-panel"
+          >
+            {notice}
+          </div>
+        )}
+      </div>
+    </DrawnDiagramContext.Provider>
   );
 }
 
@@ -638,17 +663,39 @@ function useNotice() {
 /** Al abrir otro diagrama (p. ej. desde una plantilla), lo encuadra completo en pantalla. */
 function useFitViewOnOpen(diagramId: string | undefined) {
   const { fitView, setViewport } = useReactFlow();
+  const flowStore = useStoreApi();
   useEffect(() => {
-    if (!diagramId) return;
+    const diagram = store().diagram;
+    if (!diagramId || !diagram) return;
     // Vacío no hay qué encuadrar: React Flow dejaría el pedido pendiente y movería la vista al aparecer la primera figura.
-    if (useDiagramStore.getState().diagram?.nodes.length === 0) {
+    if (diagram.nodes.length === 0) {
       void setViewport({ x: 0, y: 0, zoom: 1 });
       return;
     }
     // Se espera un fotograma para que React Flow ya tenga los nodos nuevos.
-    const frame = window.requestAnimationFrame(() => void fitView({ padding: fitPadding(), maxZoom: 1 }));
+    const frame = window.requestAnimationFrame(() => {
+      const { width, height } = flowStore.getState();
+      const padding = toPadding(marginsFor(diagram, width));
+      const box = diagram.frames.length > 0 ? allFramesBox(diagram) : null;
+      if (box) void setViewport(getViewportForBounds(box, width, height, MIN_ZOOM, 1, padding));
+      else void fitView({ padding, maxZoom: 1 });
+    });
     return () => window.cancelAnimationFrame(frame);
-  }, [diagramId, fitView, setViewport]);
+  }, [diagramId, fitView, setViewport, flowStore]);
+}
+
+/** Al reproducir, aleja o desplaza la vista lo justo para que se vea lo de todos los cuadros. */
+function useRevealAllFrames(isPlaying: boolean) {
+  const { getViewport, setViewport } = useReactFlow();
+  const flowStore = useStoreApi();
+  useEffect(() => {
+    const diagram = store().diagram;
+    const box = isPlaying && diagram ? allFramesBox(diagram) : null;
+    if (!box || !diagram) return;
+    const { width, height } = flowStore.getState();
+    const next = revealViewport(box, getViewport(), { width, height }, marginsFor(diagram, width));
+    if (next) void setViewport(next, { duration: 350 });
+  }, [isPlaying, getViewport, setViewport, flowStore]);
 }
 
 function useResetViewOnOpen(diagramId: string | undefined) {
@@ -687,7 +734,7 @@ function useRevealHighlight(highlight: Highlight | null) {
         .map((node) => ({ ...absolutePosition(diagram, node), width: node.size.width, height: node.size.height })),
     );
     const { width, height } = flowStore.getState();
-    const next = box && revealViewport(box, getViewport(), { width, height }, CANVAS_MARGINS);
+    const next = box && revealViewport(box, getViewport(), { width, height }, marginsFor(diagram, width));
     if (next) void setViewport(next, { duration: 350 });
   }, [highlight, getViewport, setViewport, flowStore]);
 }

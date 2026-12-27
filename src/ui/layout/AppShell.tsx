@@ -17,6 +17,9 @@ import { AutoLayoutControl } from '@/ui/toolbar/AutoLayoutControl';
 import { PenOptions } from '@/ui/toolbar/PenOptions';
 import { GridControl } from '@/ui/toolbar/GridControl';
 import { LayersControl } from '@/ui/layers/LayersControl';
+import { FramesBar } from '@/ui/frames/FramesBar';
+import { FramesControl } from '@/ui/frames/FramesControl';
+import { useBottomBarsHeight } from './useBottomBarsHeight';
 import { VariablesControl } from '@/ui/variables/VariablesControl';
 import { SubprocessBreadcrumb } from '@/ui/projects/SubprocessBreadcrumb';
 import { DiagramLinkPicker } from '@/ui/projects/DiagramLinkPicker';
@@ -62,6 +65,7 @@ export function AppShell() {
   const inEditor = route.page === 'editor';
   // Las pantallas del proyecto viven en la URL (#/mapa, #/requisitos…): Atrás las cierra.
   const screen = route.page === 'editor' ? route.screen?.kind : undefined;
+  const bottomBars = useBottomBarsHeight();
 
   return (
     <ReactFlowProvider>
@@ -93,10 +97,12 @@ export function AppShell() {
               </div>
               <div className="absolute top-3 right-3 z-10 flex items-start gap-2">
                 <VariablesControl />
+                <FramesControl />
                 <InspectorToggle />
               </div>
-              <div className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex flex-col items-center gap-2 px-3">
+              <div ref={bottomBars} className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex flex-col items-center gap-2 px-3">
                 <PenOptions />
+                <FramesBar />
                 <div className="glass-panel pointer-events-auto relative flex max-w-full flex-wrap items-center justify-center gap-1 rounded-xl p-1">
                   {/* Sin overflow: recortaría los menús «Vista» y «Cuadrícula», que se abren hacia arriba. */}
                   <CanvasSelectionToolbar embedded />

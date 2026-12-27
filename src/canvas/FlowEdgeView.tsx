@@ -2,12 +2,13 @@ import { BaseEdge, EdgeLabelRenderer, useInternalNode, useReactFlow, type EdgePr
 import { faLock } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { absolutePosition, EDGE_OFFSET_KEY, hasEdgeLock, isEdgeFixed, isEquationLabel, isLooseEnd, LABEL_OFFSET_KEY, LOOSE_END_SIZE, readLabelOffset, type DiagramEdge, type EdgeEnd, type Position } from '@/core/model';
-import type { EdgeTextKind } from '@/core/registry';
+import { absolutePosition, EDGE_OFFSET_KEY, hasEdgeLock, isEdgeFixed, isEquationLabel, isLooseEnd, LABEL_OFFSET_KEY, LOOSE_END_SIZE, readEdgeColor, readLabelOffset, readMovingDot, type DiagramEdge, type DotDirection, type EdgeEnd, type Position } from '@/core/model';
+import type { EdgeDetail, EdgeTextKind } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { Equation } from '@/diagrams/shared/Equation';
 import { centeredSpacingStyle } from '@/diagrams/shared/letterSpacing';
 import type { FlowEdge } from './adapters';
+import { useDrawnDiagram } from './canvasFrames';
 import { connectionPath } from './connectionPath';
 import { EditableText } from './EditableText';
 import type { Rect } from './edgeGeometry';
@@ -17,6 +18,7 @@ import { editEdgeAt } from './editEdgeAt';
 import { ALIGN_DISTANCE, allowsLooseEnds, CONNECTION_POINT_DISTANCE, connectionPointAt, looseEndSpot, moveEndToNode, moveEndToPoint, moveLooseEnd } from './looseEndActions';
 import { joinAt, jointAt, segmentsAt, straightJointSpot, straightWaypointSpot } from './splitEdge';
 import { snapPoint, useGridStore, visibleGridStep } from './gridStore';
+import { useMediaQuery } from '@/ui/useMediaQuery';
 import { VariableChip } from '@/ui/variables/VariableFields';
 import { useCanvasInteractionStore } from './canvasInteractionStore';
 import { useActiveModule } from './useActiveModule';
@@ -42,7 +44,7 @@ function rectOf(node: InternalNode): Rect {
  */
 export function FlowEdgeView({ id, source, target, data, style, markerEnd, selected }: EdgeProps<FlowEdge>) {
   const module = useActiveModule();
-  const diagram = useDiagramStore((state) => state.diagram);
+  const diagram = useDrawnDiagram();
   const sourceNode = useInternalNode(source);
   const targetNode = useInternalNode(target);
   const isEditing = useDiagramStore((state) => state.editingEdgeId === id);
@@ -57,7 +59,8 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
 
   if (!sourceNode || !targetNode || !data || !module || !diagram) return null;
 
-  const { edge } = data;
+  const { edge, opacity, detail } = data;
+  const dotDirection = readMovingDot(edge);
   const kind = module.edgeKinds[edge.artifactType];
   const path = connectionPath(diagram, module, edge, rectOf(sourceNode), rectOf(targetNode));
   const isHorizontal = kind?.layout === 'horizontal';
@@ -73,7 +76,7 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
       <BaseEdge
         id={id}
         path={path.d}
-        style={reconnect.preview ? { ...style, opacity: 0.35 } : style}
+        style={{ ...style, opacity: reconnect.preview ? 0.35 : opacity }}
         markerEnd={markerEnd}
         interactionWidth={16}
       />
@@ -98,9 +101,10 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
           stroke={stroke}
           strokeWidth={1.2}
           strokeLinejoin="round"
-          style={{ pointerEvents: 'none' }}
+          style={{ pointerEvents: 'none', opacity }}
         />
       )}
+      {dotDirection && <MovingDot path={path} direction={dotDirection} color={readEdgeColor(edge)?.css ?? 'var(--color-accent)'} opacity={opacity} />}
       {reconnect.preview && (
         // Vista previa mientras se arrastra un extremo hacia otro nodo.
         <path
@@ -119,9 +123,11 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
         {kind?.text && (
           <EdgeText
             edge={edge}
+            detail={detail}
             textKind={kind.text}
             at={{ x: path.label.x + labelOffset.x, y: path.label.y + labelOffset.y }}
             above={isHorizontal}
+            opacity={opacity}
             isEditing={isEditing && !isEquationLabel(edge)}
             isFixed={isFixed}
             onDragStart={(event) => startLabelDrag(event, edge)}
@@ -196,6 +202,19 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
   );
 }
 
+/** Todos los puntos tardan lo mismo en su flecha: los que salen a la vez llegan a la vez. */
+const DOT_TRAVEL_TIME = '1.6s';
+
+/** Punto que recorre la flecha sin parar (ver core/model/edgeMotion). Con menos movimiento, quieto en el medio. */
+function MovingDot({ path, direction, color, opacity }: { path: EdgePath; direction: DotDirection; color: string; opacity: number | undefined }) {
+  const isStill = useMediaQuery('(prefers-reduced-motion: reduce)');
+  return (
+    <circle data-moving-dot data-export-ignore r={5} cx={isStill ? path.label.x : 0} cy={isStill ? path.label.y : 0} style={{ fill: color, pointerEvents: 'none', opacity }}>
+      {!isStill && <animateMotion dur={DOT_TRAVEL_TIME} repeatCount="indefinite" path={path.d} calcMode="linear" keyTimes="0;1" keyPoints={direction === 'forward' ? '0;1' : '1;0'} />}
+    </circle>
+  );
+}
+
 /** Candado de una flecha: junto a su texto o, sin él, en su punto medio. No sale al exportar. */
 function EdgeLockBadge({ at, hasText }: { at: Position; hasText: boolean }) {
   return (
@@ -213,10 +232,12 @@ function EdgeLockBadge({ at, hasText }: { at: Position; hasText: boolean }) {
 
 interface EdgeTextProps {
   edge: DiagramEdge;
+  detail: EdgeDetail | undefined;
   textKind: EdgeTextKind;
   at: Position;
   /** Encima de la línea (mensajes) en vez de centrado sobre ella. */
   above: boolean;
+  opacity: number | undefined;
   isEditing: boolean;
   /** Flecha bloqueada: el texto se puede escribir, pero no mover. */
   isFixed: boolean;
@@ -230,7 +251,7 @@ const store = () => useDiagramStore.getState();
  * Texto de la conexión: la guarda entre corchetes, la ecuación dibujada o la etiqueta tal cual.
  * Doble clic para escribirlo; la ecuación, en su propio editor (EquationEditorHost).
  */
-function EdgeText({ edge, textKind, at, above, isEditing, isFixed, onDragStart }: EdgeTextProps) {
+function EdgeText({ edge, detail, textKind, at, above, opacity, isEditing, isFixed, onDragStart }: EdgeTextProps) {
   const isGuard = textKind === 'guard';
   const isEquation = !isGuard && isEquationLabel(edge);
   const value = isGuard ? (edge.guard ?? '') : edge.label;
@@ -246,7 +267,7 @@ function EdgeText({ edge, textKind, at, above, isEditing, isFixed, onDragStart }
     <div
       title={isEditing ? undefined : isFixed ? 'Está bloqueado: no se puede mover. Doble clic para editarlo' : 'Arrastra para mover el texto. Doble clic para editarlo'}
       onPointerDown={isEditing || isFixed ? undefined : onDragStart}
-      className={`trazo-edge-label nodrag nopan pointer-events-auto absolute rounded-md px-1.5 py-0.5 whitespace-nowrap ${isEquation ? 'text-[17px]' : 'text-xs'} ${
+      className={`trazo-edge-label nodrag nopan pointer-events-auto absolute rounded-md px-1.5 py-0.5 whitespace-nowrap ${detail?.note ? 'text-center' : ''} ${isEquation ? 'text-[17px]' : 'text-xs'} ${
         isEditing ? '' : isFixed ? 'cursor-default ' : 'cursor-move '
       }${
         above ? 'text-ink-900' : 'bg-board text-ink-600'
@@ -255,6 +276,7 @@ function EdgeText({ edge, textKind, at, above, isEditing, isFixed, onDragStart }
       style={{
         transform: `translate(-50%, ${above ? '-100%' : '-50%'}) translate(${at.x}px, ${at.y - (above ? 2 : 0)}px)`,
         zIndex: 1000,
+        opacity,
       }}
       data-edge-label={edge.id}
       onDoubleClick={() => store().startEditingEdge(edge.id)}
@@ -277,8 +299,12 @@ function EdgeText({ edge, textKind, at, above, isEditing, isFixed, onDragStart }
       ) : isEquation ? (
         <Equation latex={value} owner={edge} />
       ) : (
-        <span className="inline-block" style={centeredSpacingStyle(edge)}>{value}</span>
+        <>
+          {detail?.symbol && <><span className="text-[14px]"><Equation latex={detail.symbol} owner={edge} inline /></span> = </>}
+          <span className="inline-block" style={centeredSpacingStyle(edge)}>{value}</span>
+        </>
       )}
+      {!isEditing && detail?.note && <span className={`block text-[11px] leading-tight font-semibold tabular-nums ${detail.note.tone === 'danger' ? 'text-danger' : 'text-accent'}`}>{detail.note.text}</span>}
     </div>
   );
 }

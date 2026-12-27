@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CURRENT_SCHEMA_VERSION, createEmptyDiagram, type Diagram } from '@/core/model';
+import { CURRENT_SCHEMA_VERSION, createEmptyDiagram, removeElements, startFrames, type Diagram } from '@/core/model';
 import { parseDiagram } from './diagramFormat';
 import { createDiagramRepository, type KeyValueStorage } from './diagramRepository';
 
@@ -25,6 +25,9 @@ function sampleDiagram(name = 'Login', updatedAt = '2026-10-28T12:00:00.000Z'): 
   };
 }
 
+/** Lo guardado, en la versión actual y sin cuadros. */
+const sampleDiagramLike = (saved: Omit<Diagram, 'frames'>): Diagram => ({ ...saved, frames: [], schemaVersion: CURRENT_SCHEMA_VERSION });
+
 describe('parseDiagram', () => {
   it('Dado un diagrama válido serializado, Entonces lo recupera idéntico', () => {
     const diagram = sampleDiagram();
@@ -43,6 +46,39 @@ describe('parseDiagram', () => {
 
     expect(result.ok).toBe(false);
     if (!result.ok) expect(result.error.length).toBeGreaterThan(0);
+  });
+
+  it('Dado un diagrama guardado en la versión 7 (sin cuadros), Entonces se abre igual, sin cuadros', () => {
+    const { frames: _frames, ...v7 } = { ...sampleDiagram(), schemaVersion: 7 };
+    expect(parseDiagram(v7)).toEqual({ ok: true, diagram: sampleDiagramLike(v7) });
+  });
+
+  it('Dado un diagrama con cuadros, Entonces los recupera con lo de cada uno', () => {
+    const diagram = removeElements(startFrames(sampleDiagram(), 'comparison'), { nodeIds: ['b'], edgeIds: [] });
+    expect(parseDiagram(JSON.parse(JSON.stringify(diagram)))).toEqual({ ok: true, diagram });
+  });
+
+  it('v8: el umbral de una neurona pasa a ser su sesgo, también dentro de los cuadros', () => {
+    const neuron = (id: string, props: Record<string, unknown>) => ({ ...sampleDiagram().nodes[0]!, id, artifactType: 'neuron', props });
+    const old = { ...startFrames({ ...sampleDiagram(), edges: [], nodes: [neuron('or', { threshold: '0.5', status: 'on' }), neuron('x', { value: '1' })] }, 'comparison'), schemaVersion: 8 };
+    const result = parseDiagram(JSON.parse(JSON.stringify(old)));
+    if (!result.ok) throw new Error('No se leyó.');
+    const contents = [result.diagram, ...result.diagram.frames.flatMap((frame) => frame.content ?? [])];
+    expect(contents).toHaveLength(2);
+    for (const { nodes } of contents) expect(nodes.map((node) => node.props)).toEqual([{ bias: '−0.5', activation: 'step' }, { value: '1' }]);
+  });
+
+  it('Dado un cuadro que no se puede leer, Entonces dice cuál en vez de perderlo', () => {
+    const diagram = startFrames(sampleDiagram(), 'comparison');
+    const [asIs, toBe] = diagram.frames;
+    const broken = (frames: unknown) => {
+      const result = parseDiagram({ ...diagram, frames });
+      return result.ok ? null : result.error;
+    };
+    expect(broken([{ ...asIs, content: { nodes: [{}], edges: [] } }, toBe])).toContain('En el cuadro «AS IS»');
+    expect(broken([asIs, { ...toBe, id: asIs!.id }])).toContain('el mismo id');
+    expect(broken([asIs, { ...toBe, content: asIs!.content }])).toContain('No se sabe qué cuadro');
+    expect(broken([{ name: 'sin id' }])).toContain('formato inválido');
   });
 
   it('Dado un diagrama guardado en la versión 1 (sin bloqueo), Entonces lo migra con los nodos desbloqueados', () => {

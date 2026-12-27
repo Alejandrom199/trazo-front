@@ -1,4 +1,4 @@
-import type { Diagram } from '@/core/model';
+import { atFrame, type Diagram } from '@/core/model';
 import { parseDiagram } from './diagramFormat';
 import type { KeyValueStorage } from './diagramRepository';
 
@@ -27,7 +27,9 @@ export const MAX_AUTO_VERSIONS = 20;
 
 /** Lo que define el contenido (sin fechas): dos fotos iguales no hacen falta dos veces. */
 export function contentSignature(diagram: Diagram): string {
-  return JSON.stringify({ nodes: diagram.nodes, edges: diagram.edges, groups: diagram.groups, name: diagram.name, description: diagram.description });
+  // Desde el primer cuadro: ver otro no es un cambio de contenido.
+  const { nodes, edges, groups, variables, frames, name, description } = atFrame(diagram, diagram.frames[0]?.id ?? '');
+  return JSON.stringify({ nodes, edges, groups, variables, frames, name, description });
 }
 
 export function createVersionRepository(storage: KeyValueStorage, now: () => Date = () => new Date(), newId: () => string = () => crypto.randomUUID()) {
