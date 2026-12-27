@@ -131,7 +131,7 @@ function toFrames(raw: unknown): DiagramFrame[] | string {
     if (!isRecord(entry) || typeof entry.id !== 'string' || typeof entry.name !== 'string') return 'Hay cuadros con un formato inválido.';
     const content = entry.content === null ? null : isRecord(entry.content) ? toContent(entry.content) : 'Hay un cuadro sin contenido.';
     if (typeof content === 'string') return `En el cuadro «${entry.name}»: ${content}`;
-    frames.push({ id: entry.id, name: entry.name, note: typeof entry.note === 'string' ? entry.note : '', content });
+    frames.push({ id: entry.id, name: entry.name, note: typeof entry.note === 'string' ? entry.note : '', content, ...(entry.isClean === true && { isClean: true }) });
   }
   if (new Set(frames.map((frame) => frame.id)).size !== frames.length) return 'Hay cuadros con el mismo id.';
   return frames.length > 1 && frames.filter((frame) => frame.content === null).length === 1 ? frames : 'No se sabe qué cuadro del diagrama es el que se ve.';

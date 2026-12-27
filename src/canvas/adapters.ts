@@ -88,6 +88,7 @@ export function toFlowNodes(
         isLooseEnd(node) && 'trazo-loose-end',
         highlight.ids.has(node.id) && highlight.className,
         presentation?.dimmedNodeIds.has(node.id) && 'trazo-dimmed',
+        stepClass(node.id, presentation),
         module.nodeKinds[node.artifactType]?.secondaryDetail && 'trazo-secondary-detail',
         view?.marks.has(node.id) && `trazo-difference trazo-difference-${view.marks.get(node.id)}`,
         isGhost(node) && 'trazo-ghost',
@@ -152,8 +153,10 @@ export function toFlowEdges(
       target: edge.targetId,
       selected: isSelected,
       ...(isGhost ? { selectable: false } : {}),
+      // El texto de una flecha se dibuja aparte de su línea: una clase no lo ocultaría.
+      hidden: presentation?.pendingIds.has(edge.id) ?? false,
       deletable: !hasEdgeLock(edge) && !isGhost,
-      className: classNames(highlight.ids.has(edge.id) && highlight.className, presentation?.dimmedEdgeIds.has(edge.id) && 'trazo-dimmed', kind?.secondaryDetail && 'trazo-secondary-detail', isGhost && 'trazo-ghost'),
+      className: classNames(highlight.ids.has(edge.id) && highlight.className, presentation?.dimmedEdgeIds.has(edge.id) && 'trazo-dimmed', stepClass(edge.id, presentation), kind?.secondaryDetail && 'trazo-secondary-detail', isGhost && 'trazo-ghost'),
       data: { edge, opacity: view?.opacity.get(edge.id), detail: details?.get(edge.id) },
       // React Flow envuelve el id con url('#…'); hay que pasar solo el id del <marker>.
       // El rombo de agregación/composición lo dibuja FlowEdgeView (no un marker-start).
@@ -173,3 +176,7 @@ export function toFlowEdges(
     };
   });
 }
+
+/** Cómo se ve una figura o una flecha en un paso de «Cómo se hace». */
+const stepClass = (id: string, presentation: CanvasPresentation | undefined): string | false =>
+  (presentation?.pendingIds.has(id) && 'trazo-pending') || (presentation?.currentIds.has(id) && 'trazo-highlight trazo-highlight-focus') || false;

@@ -1,7 +1,8 @@
-import type { DiagramModule } from '@/core/registry';
+import { howToStoryboard, type DiagramModule } from '@/core/registry';
 import { deploymentArtifacts } from './artifacts';
 import { initialDeploymentEdge, resolveDeploymentConnection } from './connections';
 import { deploymentGuide } from './guide';
+import { deploymentHowTo } from './howTo';
 import { narrateDeployment } from './narrator';
 import { deploymentEdgeKinds, deploymentNodeKinds } from './nodeKinds';
 import { deploymentRules } from './rules';
@@ -18,6 +19,8 @@ export const deploymentModule: DiagramModule = {
   initialEdge: (_diagram, edgeType) => initialDeploymentEdge(edgeType),
   rules: deploymentRules,
   narrate: narrateDeployment,
+  howTo: deploymentHowTo,
+  storyboard: howToStoryboard(deploymentHowTo),
   templates: deploymentTemplates,
   guide: deploymentGuide,
 };

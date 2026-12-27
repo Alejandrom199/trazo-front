@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CURRENT_SCHEMA_VERSION, createEmptyDiagram, removeElements, startFrames, type Diagram } from '@/core/model';
+import { CURRENT_SCHEMA_VERSION, chooseCleanFrame, createEmptyDiagram, removeElements, startFrames, type Diagram } from '@/core/model';
 import { parseDiagram } from './diagramFormat';
 import { createDiagramRepository, type KeyValueStorage } from './diagramRepository';
 
@@ -56,6 +56,8 @@ describe('parseDiagram', () => {
   it('Dado un diagrama con cuadros, Entonces los recupera con lo de cada uno', () => {
     const diagram = removeElements(startFrames(sampleDiagram(), 'comparison'), { nodeIds: ['b'], edgeIds: [] });
     expect(parseDiagram(JSON.parse(JSON.stringify(diagram)))).toEqual({ ok: true, diagram });
+    const chosen = chooseCleanFrame(diagram, diagram.frames[1]!.id);
+    expect(parseDiagram(JSON.parse(JSON.stringify(chosen)))).toEqual({ ok: true, diagram: chosen });
   });
 
   it('v8: el umbral de una neurona pasa a ser su sesgo, también dentro de los cuadros', () => {

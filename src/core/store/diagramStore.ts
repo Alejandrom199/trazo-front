@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import {
   addEdge,
   addNode,
+  atCleanFrame,
   atFrame,
   createEmptyDiagram,
   moveNodes,
@@ -149,7 +150,7 @@ export const useDiagramStore = create<DiagramState>()((set, get) => {
     editingEdgeId: null,
 
     newDiagram: (input) => reset(createEmptyDiagram(input)),
-    openDiagram: (diagram) => reset(diagram),
+    openDiagram: (diagram) => reset(atCleanFrame(diagram)),
     renameDiagram: (name) => apply((diagram) => ({ ...diagram, name }), false),
 
     checkpoint: () => {

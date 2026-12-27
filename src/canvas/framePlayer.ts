@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { activeFrame, activeFrameIndex, type Diagram } from '@/core/model';
+import { activeFrameIndex, type Diagram } from '@/core/model';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { RETIRED_OPACITY, type FrameMotion } from './canvasFrames';
 
@@ -78,16 +78,23 @@ let timer: number | undefined;
 /** El diagrama tal como lo dejó el último paso: si ya no es ese, alguien lo cambió y la reproducción se detiene. */
 let expected: Diagram | null = null;
 
-/** Reproduce los cuadros desde el que se ve; desde el último, vuelve a empezar. */
-export function playFrames(): void {
+/** Lo que se recorre: los cuadros del diagrama o los pasos de «Cómo se hace». */
+export interface Slides {
+  count: number;
+  show: (index: number) => void;
+  /** Lo que se lee en cada uno: cuanto más largo, más se queda. */
+  note: (index: number) => string;
+}
+
+/** Los reproduce desde el que se ve; desde el último, vuelve a empezar. */
+export function playSlides({ index, ...slides }: Slides & { index: number }): void {
   const diagram = currentDiagram();
-  if (!diagram || diagram.frames.length === 0) return;
+  if (!diagram || slides.count === 0) return;
   const store = useDiagramStore.getState();
   store.startEditing(null);
   store.setSelection({ nodeIds: [], edgeIds: [] });
   player.setState({ playingId: diagram.id });
-  const isAtEnd = activeFrameIndex(diagram) === diagram.frames.length - 1;
-  playStep(isAtEnd ? 0 : activeFrameIndex(diagram) + 1);
+  playSlide(slides, index === slides.count - 1 ? 0 : index + 1);
 }
 
 export function pauseFrames(): void {
@@ -95,15 +102,11 @@ export function pauseFrames(): void {
   player.setState({ playingId: null });
 }
 
-function playStep(index: number): void {
-  const frame = currentDiagram()?.frames[index];
-  if (!frame) return pauseFrames();
-  goToFrame(frame.id);
+function playSlide(slides: Slides, index: number): void {
+  slides.show(index);
   expected = currentDiagram();
-  const isLast = index === expected!.frames.length - 1;
-  const wait = MOTION_MS + (isLast ? 0 : holdFor(expected!));
+  const isLast = index === slides.count - 1;
+  const wait = MOTION_MS + (isLast ? 0 : Math.min(LONGEST_HOLD_MS, HOLD_MS + slides.note(index).length * READING_MS_PER_LETTER));
   window.clearTimeout(timer);
-  timer = window.setTimeout(() => (isLast || currentDiagram() !== expected ? pauseFrames() : playStep(index + 1)), wait / player.getState().speed);
+  timer = window.setTimeout(() => (isLast || currentDiagram() !== expected ? pauseFrames() : playSlide(slides, index + 1)), wait / player.getState().speed);
 }
-
-const holdFor = (diagram: Diagram) => Math.min(LONGEST_HOLD_MS, HOLD_MS + (activeFrame(diagram)?.note.length ?? 0) * READING_MS_PER_LETTER);

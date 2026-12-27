@@ -372,6 +372,50 @@ export interface BorrowedToolGroup {
   tools: BorrowedTool[];
 }
 
+/** Un paso de «Cómo se hace»: qué se dibuja en ese momento y por qué ahí. */
+export interface HowToStep {
+  title: string;
+  why: string;
+  artifactTypes: readonly string[];
+  /** No todos los diagramas lo necesitan. */
+  optional?: true;
+}
+
+/** Una forma de armar el diagrama, de principio a fin (p. ej. en AWS o con servidores propios). */
+export interface HowToPath {
+  id: string;
+  name: string;
+  steps: readonly HowToStep[];
+}
+
+/** El contenedor en el que suele vivir una pieza; `props`, si solo sirve uno con esas propiedades. */
+export interface ArtifactHome {
+  type: string;
+  props?: Readonly<Record<string, unknown>>;
+}
+
+/** El lugar de una pieza dentro del diagrama. */
+export interface ArtifactPlace {
+  /** Dónde va, en palabras: «En la subred privada». */
+  where?: string;
+  /** Qué suele haber antes y después de ella. */
+  before: readonly string[];
+  after: readonly string[];
+  why: string;
+  /** Dónde se coloca al agregarla desde otra. null: fuera de todo. Sin él: junto a la otra o, si la otra contiene, dentro. */
+  home?: ArtifactHome | null;
+  /** Es un límite (una región, una red): contiene piezas, pero no se une a ellas con flechas. */
+  isBoundary?: true;
+  /** Con qué nace al agregarla, según las que ya hay de su tipo. */
+  initial?: (others: readonly DiagramNode[]) => Partial<Pick<DiagramNode, 'label' | 'props'>>;
+}
+
+/** Cómo se dibuja este tipo de diagrama, paso a paso. Se calcula sobre lo que haya dibujado, sin guardarse en él. */
+export interface HowTo {
+  paths: readonly HowToPath[];
+  places: Readonly<Record<string, ArtifactPlace>>;
+}
+
 /** Animación que arma el propio módulo; se ofrece en el panel de cuadros. */
 export interface Storyboard {
   title: string;
@@ -411,6 +455,8 @@ export interface DiagramModule {
   describeNodes?: (diagram: Diagram) => ReadonlyMap<string, NodeDetail>;
   /** Lo mismo para las flechas. */
   describeEdges?: (diagram: Diagram) => ReadonlyMap<string, EdgeDetail>;
+  /** «Cómo se hace»: los pasos para dibujarlo y el lugar de cada pieza. */
+  howTo?: HowTo;
   /** Cuadros que este tipo sabe armar solo para contar el diagrama paso a paso. */
   storyboard?: Storyboard;
   /** Recorrido paso a paso (simulación de tokens), si el tipo de diagrama lo admite. */

@@ -7,6 +7,7 @@ import { keepingAlignment } from '@/canvas/attachmentActions';
 import { canReverseEdge, hasDirection, reverseEdge } from '@/canvas/edgeActions';
 import { joinAt, segmentJoints, segmentsAt } from '@/canvas/splitEdge';
 import { DiagramLinkField } from '@/ui/projects/DiagramLinkField';
+import { PlaceDisclosure } from '@/ui/howTo/ArtifactPlaceCard';
 import { GroupMembership } from '@/ui/selection/GroupField';
 import { UseCaseSheetField } from '@/ui/usecase/UseCaseSheetField';
 import { GuardReadingNote, NodeVariablesField } from '@/ui/variables/VariableFields';
@@ -42,6 +43,8 @@ export function NodeProperties({ node, diagram, module }: { node: DiagramNode; d
       {kind?.hasLabel && (
         <LabelField node={node} kind={kind} />
       )}
+
+      <PlaceDisclosure key={node.id} node={node} diagram={diagram} module={module} />
 
       <ComputedFacts detail={module.describeNodes?.(diagram).get(node.id)} />
 

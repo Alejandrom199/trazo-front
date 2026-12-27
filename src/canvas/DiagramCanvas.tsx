@@ -21,7 +21,7 @@ import {
   type OnNodeDrag,
 } from '@xyflow/react';
 import { absolutePosition, clickedNodeIds, findContainerAt, groupOfNode, withWholeGroups, isLooseEnd, PALETTE, readEdgeColor, snapContainerPosition, toEdgeSide, type Diagram, type DiagramNode, type EdgeSide, type EdgeSides, type NodeMove, type PaletteColor } from '@/core/model';
-import { attachmentHost, attachTarget, displayName, isMagnetic, mergedHost, type DiagramModule } from '@/core/registry';
+import { attachmentHost, attachTarget, diagramRegistry, displayName, isMagnetic, mergedHost, type DiagramModule } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { isTypingTarget } from '@/core/utils/typingTarget';
 import { INSPECTOR_SHEET_QUERY } from '@/ui/useMediaQuery';
@@ -52,7 +52,8 @@ import { LockBadges } from './LockBadges';
 import { keepingAlignment } from './attachmentActions';
 import { centerInParent, placeArtifact } from './placeArtifact';
 import { allFramesBox, canvasView, DrawnDiagramContext } from './canvasFrames';
-import { canvasPresentation } from './canvasView';
+import { canvasPresentation, stepPresentation } from './canvasView';
+import { frameStripOf, pieceOf, useFrameStripStore } from './frameStrip';
 import { showsDifferences, useFramePlayerStore } from './framePlayer';
 import { useCanvasViewStore } from './canvasViewStore';
 import { useCanvasInteractionStore } from './canvasInteractionStore';
@@ -85,13 +86,23 @@ const FREE_SNAP_STEP = 10;
 const CANVAS_MARGINS: Margins = { top: 76, right: 24, bottom: 76, left: 24 };
 const ARTIFACT_TOOLS_WIDTH = 168;
 const WIDE_CANVAS = 900;
-/** Con cuadros, abajo están además su tira y su nota, que en un teléfono ocupa más renglones. */
-const framesBarHeight = (canvasWidth: number) => (canvasWidth < 640 ? 230 : 140);
+/** El botón que enciende la tira de cuadros. */
+const STRIP_BUTTON_HEIGHT = 48;
+
+/** Lo que ocupa abajo la tira de cuadros con su nota, o con el paso que se explica; en un teléfono, más renglones. */
+function frameStripHeight(module: DiagramModule | null | undefined, diagram: Diagram, canvasWidth: number): number {
+  if (diagram.frames.length === 0 && !module?.howTo) return 0;
+  const { isOpen, steps } = frameStripOf(diagram, module, useFrameStripStore.getState());
+  if (!isOpen) return STRIP_BUTTON_HEIGHT;
+  const isNarrow = canvasWidth < 640;
+  return steps ? (isNarrow ? 330 : 290) : isNarrow ? 230 : 140;
+}
 
 function marginsFor(diagram: Diagram, canvasWidth: number): Margins {
   const { bottom, left, ...rest } = CANVAS_MARGINS;
+  const module = diagramRegistry.get(diagram.diagramType);
   const toolsShown = canvasWidth >= WIDE_CANVAS && useUiStore.getState().artifactToolsVisible;
-  return { ...rest, bottom: bottom + (diagram.frames.length > 0 ? framesBarHeight(canvasWidth) : 0), left: left + (toolsShown ? ARTIFACT_TOOLS_WIDTH : 0) };
+  return { ...rest, bottom: bottom + frameStripHeight(module, diagram, canvasWidth), left: left + (toolsShown ? ARTIFACT_TOOLS_WIDTH : 0) };
 }
 
 const toPadding = ({ top, right, bottom, left }: Margins) => ({ top: `${top}px`, right: `${right}px`, bottom: `${bottom}px`, left: `${left}px` }) as const;
@@ -120,8 +131,11 @@ export function DiagramCanvas() {
   useRevealHighlight(highlight);
   const motion = useFramePlayerStore((state) => state.motion);
   const isPlaying = useFramePlayerStore((state) => state.playingId !== null && state.playingId === diagram?.id);
-  const isComparing = useFramePlayerStore((state) => diagram !== null && showsDifferences(diagram, state.differences));
-  useRevealAllFrames(isPlaying);
+  const stripState = useFrameStripStore();
+  const strip = frameStripOf(diagram, module, stripState);
+  const marksDifferences = useFramePlayerStore((state) => diagram !== null && showsDifferences(diagram, state.differences));
+  const isComparing = marksDifferences && strip.isOpen && strip.steps === null;
+  useRevealAllFrames(strip.isOpen ? `${strip.steps ? 'steps' : 'frames'}-${isPlaying}` : null);
   const grid = useGridStore();
   const detailMode = useCanvasViewStore((state) => state.detail);
   const focus = useCanvasViewStore((state) => state.focus);
@@ -143,9 +157,15 @@ export function DiagramCanvas() {
     [highlight],
   );
   const view = useMemo(() => (diagram ? canvasView(diagram, motion, isComparing) : undefined), [diagram, motion, isComparing]);
+  const stepPath = strip.steps?.path ?? null;
+  const stepIndex = strip.steps?.index ?? null;
   const presentation = useMemo(
-    () => view ? canvasPresentation(view.drawn, selection, focus) : undefined,
-    [view, selection, focus],
+    () => {
+      if (!view) return undefined;
+      const step = stepPath && stepIndex !== null ? stepPath.steps[stepIndex] : undefined;
+      return step ? stepPresentation(view.drawn, stepPath!, stepIndex!, pieceOf(step, view.drawn, stripState.piece)) : canvasPresentation(view.drawn, selection, focus);
+    },
+    [view, selection, focus, stepPath, stepIndex, stripState.piece],
   );
   const nodes = useMemo(
     () => (view && module ? toFlowNodes(view.drawn, module, selection, canvasHighlight, presentation, view) : []),
@@ -684,18 +704,18 @@ function useFitViewOnOpen(diagramId: string | undefined) {
   }, [diagramId, fitView, setViewport, flowStore]);
 }
 
-/** Al reproducir, aleja o desplaza la vista lo justo para que se vea lo de todos los cuadros. */
-function useRevealAllFrames(isPlaying: boolean) {
+/** Al encender la tira o reproducir, aleja o desplaza la vista lo justo para que se vea lo de todos los cuadros. */
+function useRevealAllFrames(shown: string | null) {
   const { getViewport, setViewport } = useReactFlow();
   const flowStore = useStoreApi();
   useEffect(() => {
     const diagram = store().diagram;
-    const box = isPlaying && diagram ? allFramesBox(diagram) : null;
+    const box = shown && diagram ? allFramesBox(diagram) : null;
     if (!box || !diagram) return;
     const { width, height } = flowStore.getState();
     const next = revealViewport(box, getViewport(), { width, height }, marginsFor(diagram, width));
     if (next) void setViewport(next, { duration: 350 });
-  }, [isPlaying, getViewport, setViewport, flowStore]);
+  }, [shown, getViewport, setViewport, flowStore]);
 }
 
 function useResetViewOnOpen(diagramId: string | undefined) {

@@ -419,10 +419,8 @@ function FlyoutGroup({ title, name, startsOpen = false, children }: { title: str
   );
 }
 
-/** Alto que se deja libre abajo: ahí flota la barra de herramientas del lienzo, que taparía el final de la lista. */
-const TOOLBAR_CLEARANCE = 76;
-/** En un teléfono esa barra ocupa dos filas. */
-const PHONE_TOOLBAR_CLEARANCE = 144;
+/** Lo que flota abajo (la barra de herramientas y la tira de cuadros) taparía el final de la lista: se detiene antes. */
+const SPACE_BELOW = 'var(--bottom-bars, 3.5rem) - 1.25rem';
 /** Ancho del desplegable (w-72) y aire hasta el borde de la pantalla. */
 const FLYOUT_WIDTH = 288;
 const FLYOUT_MARGIN = 8;
@@ -452,7 +450,7 @@ function CategoryFlyout({ title, anchor, onClose, children }: { title: string; a
 
   const top = Math.max(12, Math.min(anchor.top, window.innerHeight - 360));
   const isPhone = useMediaQuery(PHONE_QUERY);
-  const maxHeight = `calc(100dvh - ${top + (isPhone ? PHONE_TOOLBAR_CLEARANCE : TOOLBAR_CLEARANCE)}px)`;
+  const maxHeight = `max(10rem, calc(100dvh - ${top}px - ${SPACE_BELOW}))`;
   // En un teléfono no cabe al lado: se corre sobre la tira de categorías y lleva un botón para volver a ella.
   const left = Math.max(FLYOUT_MARGIN, Math.min(anchor.right + FLYOUT_MARGIN, window.innerWidth - FLYOUT_WIDTH - FLYOUT_MARGIN));
   return (

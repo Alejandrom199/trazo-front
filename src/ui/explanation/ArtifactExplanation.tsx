@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import { useActiveModule } from '@/canvas/useActiveModule';
 import type { ArtifactDefinition } from '@/core/model';
+import { ArtifactPlaceCard } from '@/ui/howTo/ArtifactPlaceCard';
 import { describeConnectionRules } from './connectionRulesText';
 
 interface ArtifactExplanationProps {
@@ -15,11 +17,15 @@ interface ArtifactExplanationProps {
 
 /** Ficha de un artefacto. `brief` es la vista rápida; `full` es la del inspector. */
 export function ArtifactExplanation({ definition, definitionsByType, onOpenRelated, instance, variant = 'full' }: ArtifactExplanationProps) {
+  const module = useActiveModule();
+  const place = module?.howTo?.places[definition.type];
+  const placeCard = module && place && <ArtifactPlaceCard place={place} module={module} />;
   if (variant === 'brief') {
     return (
       <article className="space-y-3 text-sm leading-relaxed text-ink-600">
         <p className="text-ink-900">{definition.whatIs}</p>
         <p>{definition.whatFor}</p>
+        {placeCard}
         <p className="rounded-xl border-l-2 border-accent bg-accent-soft/60 px-3 py-2.5 text-ink-900">{definition.example}</p>
       </article>
     );
@@ -52,6 +58,7 @@ export function ArtifactExplanation({ definition, definitionsByType, onOpenRelat
       <Section title="Cómo se dibuja">
         <p>{definition.notation}</p>
       </Section>
+      {placeCard && <Section title="Qué va antes y después">{placeCard}</Section>}
       <Section title="Cuándo usarlo">
         <BulletList items={definition.whenToUse} marker="bg-success" />
       </Section>

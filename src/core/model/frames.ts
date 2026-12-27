@@ -36,6 +36,17 @@ export function atFrame(diagram: Diagram, frameId: string): Diagram {
   return { ...diagram, ...target.content, frames };
 }
 
+/** El cuadro que se ve al abrir el diagrama, sin nada más encima: el elegido o, sin elegir, el primero. */
+export const cleanFrame = (diagram: Diagram): DiagramFrame | undefined => diagram.frames.find((frame) => frame.isClean) ?? diagram.frames[0];
+
+/** El diagrama con su cuadro limpio a la vista. */
+export const atCleanFrame = (diagram: Diagram): Diagram => atFrame(diagram, cleanFrame(diagram)?.id ?? '');
+
+/** Hace de ese cuadro el limpio, en lugar del que lo era. */
+export function chooseCleanFrame(diagram: Diagram, frameId: string): Diagram {
+  return { ...diagram, frames: diagram.frames.map(({ isClean: _previous, ...frame }) => (frame.id === frameId ? { ...frame, isClean: true } : frame)) };
+}
+
 /** Empieza a usar cuadros: lo que hay es el primero y el segundo, que queda a la vista, nace igual. */
 export function startFrames(diagram: Diagram, kind: FrameKind): Diagram {
   if (diagram.frames.length > 0) return diagram;

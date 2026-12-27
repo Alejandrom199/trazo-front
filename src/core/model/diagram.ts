@@ -137,6 +137,8 @@ export interface DiagramFrame {
   note: string;
   /** null en el cuadro que se ve: su contenido es el del diagrama. */
   content: FrameContent | null;
+  /** Es el cuadro limpio: el que se ve al abrir el diagrama. Si ninguno lo es, lo es el primero. */
+  isClean?: true;
 }
 
 export interface Diagram {
