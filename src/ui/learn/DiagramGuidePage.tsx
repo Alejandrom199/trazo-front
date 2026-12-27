@@ -7,6 +7,7 @@ import { ArtifactCatalog, artifactAnchor } from './ArtifactCatalog';
 import { ArtifactQuiz } from './ArtifactQuiz';
 import { ExampleCatalog } from './ExampleCatalog';
 import { useGuideActions } from './guideActions';
+import { HowToDraw } from './HowToDraw';
 import { HowToRead } from './HowToRead';
 import { LearningWorkshop } from './LearningWorkshop';
 import { RuleCatalog } from './RuleCatalog';
@@ -15,6 +16,7 @@ const SECTIONS = [
   { id: 'guia-que-es', title: 'Qué es' },
   { id: 'guia-idea', title: 'La idea clave' },
   { id: 'guia-leer', title: 'Cómo leerlo' },
+  { id: 'guia-dibujar', title: 'Cómo dibujarlo' },
   { id: 'guia-artefactos', title: 'Artefactos' },
   { id: 'guia-prueba', title: 'Ponte a prueba' },
   { id: 'guia-taller', title: 'Taller' },
@@ -136,6 +138,16 @@ export function DiagramGuidePage({ module, scrollRoot, focusArtifact }: DiagramG
 
         <Section id="guia-leer" title="Cómo leerlo" lead="Recorre el diagrama en este orden. Elige un paso para ver sus artefactos.">
           <HowToRead module={module} />
+        </Section>
+
+        <Section id="guia-dibujar" title="Cómo dibujarlo" lead="En qué orden se dibuja y por qué cada pieza va en su sitio.">
+          {/* key: cada tipo tiene sus caminos y su ejemplo. */}
+          <HowToDraw
+            key={module.diagramType}
+            module={module}
+            onFollowExample={(template, pathId) => actions.followSteps(module, pathId, template)}
+            onStart={(pathId) => actions.followSteps(module, pathId)}
+          />
         </Section>
 
         <Section id="guia-artefactos" title="Artefactos" lead="Cada pieza del diagrama: qué es, cuándo usarla y los errores comunes. Ábrela para ver la ficha completa.">

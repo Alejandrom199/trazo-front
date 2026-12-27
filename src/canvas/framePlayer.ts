@@ -78,6 +78,9 @@ let timer: number | undefined;
 /** El diagrama tal como lo dejó el último paso: si ya no es ese, alguien lo cambió y la reproducción se detiene. */
 let expected: Diagram | null = null;
 
+/** Cuánto se queda a la vista algo que se lee al reproducir. */
+export const readingTime = (text: string): number => Math.min(LONGEST_HOLD_MS, HOLD_MS + text.length * READING_MS_PER_LETTER);
+
 /** Lo que se recorre: los cuadros del diagrama o los pasos de «Cómo se hace». */
 export interface Slides {
   count: number;
@@ -106,7 +109,7 @@ function playSlide(slides: Slides, index: number): void {
   slides.show(index);
   expected = currentDiagram();
   const isLast = index === slides.count - 1;
-  const wait = MOTION_MS + (isLast ? 0 : Math.min(LONGEST_HOLD_MS, HOLD_MS + slides.note(index).length * READING_MS_PER_LETTER));
+  const wait = MOTION_MS + (isLast ? 0 : readingTime(slides.note(index)));
   window.clearTimeout(timer);
   timer = window.setTimeout(() => (isLast || currentDiagram() !== expected ? pauseFrames() : playSlide(slides, index + 1)), wait / player.getState().speed);
 }
