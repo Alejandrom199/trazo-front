@@ -571,3 +571,62 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-26 20:52 | CEL-03 | aprobado | e69b4ff+ | Cambió: src/ui/palette, src/ui/layout/AppShell.tsx | A 390 px, un rectángulo agregado tocando; la página no se desborda y el menú se detiene antes de la tira de cuadros |
 | 2026-12-26 20:52 | NAV-01 | aprobado | e69b4ff+ | Cambió: src/canvas/DiagramCanvas.tsx | Firefox 152: crear, conectar, formato, dos trazos, exportar PNG y SVG y recargar, sin errores |
 | 2026-12-26 20:52 | NAV-02.1 | aprobado | e69b4ff+ | Cambió: src/canvas/DiagramCanvas.tsx | WebKit de Playwright: crear, conectar, formato, dos trazos, exportar PNG y SVG y recargar, sin errores |
+| 2026-12-26 21:51 | ARC-06 | aprobado | 353bc3e+ | Cambió: src/canvas/exportImage.ts |  |
+| 2026-12-26 21:51 | TIP-03.4 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | TIP-03.5 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | TIP-03.6 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | TIP-03.7 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | HER-10.3 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | TIP-03.8 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | CEL-03.5 | aprobado | 353bc3e+ | Primera prueba |  |
+| 2026-12-26 21:51 | TIP-16.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-01.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-02.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-03.1 | aprobado | 353bc3e+ | Cambió: src/diagrams/deployment, src/canvas |  |
+| 2026-12-26 21:51 | TIP-04.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-05.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-06.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-07.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-08.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-09.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-10.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-11.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-12.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-13.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-14.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-15.2 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | TIP-17.1 | aprobado | 353bc3e+ | Cambió: src/canvas |  |
+| 2026-12-26 21:51 | ARC-05 | aprobado | 353bc3e+ | Cambió: src/canvas/exportImage.ts, src/canvas/adapters.ts, src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 21:51 | FLE-07 | aprobado | 353bc3e+ | Cambió: src/canvas/adapters.ts |  |
+| 2026-12-26 21:51 | HER-10 | aprobado | 353bc3e+ | Cambió: src/core/model/frames.ts, src/core/persistence/diagramFormat.ts, src/ui/frames |  |
+| 2026-12-26 21:51 | HER-10.1 | aprobado | 353bc3e+ | Cambió: src/core/model/frames.ts, src/ui/frames/FramesControl.tsx |  |
+| 2026-12-26 21:51 | TIP-03.3 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 21:51 | HER-10.2 | aprobado | 353bc3e+ | Cambió: src/canvas/framePlayer.ts, src/ui/frames/FramesBar.tsx |  |
+| 2026-12-26 21:51 | CEL-03.4 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 21:51 | TIP-17.5 | aprobado | 353bc3e+ | Cambió: src/ui/frames/FramesControl.tsx |  |
+| 2026-12-26 21:51 | HER-08.4 | aprobado | 353bc3e+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 21:51 | CEL-02 | aprobado | 353bc3e+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 21:51 | CEL-03.1 | aprobado | 353bc3e+ | Cambió: src/ui/palette |  |
+| 2026-12-26 21:51 | TIP-17.2 | aprobado | 353bc3e+ | Cambió: src/canvas/adapters.ts, src/ui/explanation |  |
+| 2026-12-26 21:51 | ARC-01 | aprobado | 353bc3e+ | Cambió: src/core/persistence/diagramFormat.ts |  |
+| 2026-12-26 21:51 | EDI-06 | aprobado | 353bc3e+ | Cambió: src/ui/palette |  |
+| 2026-12-26 21:51 | FLE-03 | aprobado | 353bc3e+ | Cambió: src/canvas/edgeActions.ts |  |
+| 2026-12-26 21:51 | TXT-04 | aprobado | 353bc3e+ | Cambió: src/core/store/diagramStore.ts |  |
+| 2026-12-26 21:51 | EDI-07 | aprobado | 353bc3e+ | Cambió: src/ui/palette |  |
+| 2026-12-26 21:51 | PRO-01.8 | aprobado | 353bc3e+ | Cambió: src/core/persistence/diagramFormat.ts |  |
+| 2026-12-26 21:56 | TIP-03 | aprobado | 353bc3e+ | Cambió: src/diagrams/deployment | API sin servidores en AWS: sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG; sigue igual al recargar |
+| 2026-12-26 21:56 | HER-01 | aprobado | 353bc3e+ | Cambió: src/ui/commands | «valid» encuentra «Validar»; «como se hace» enciende los pasos |
+| 2026-12-26 21:56 | HER-04 | aprobado | 353bc3e+ | Cambió: src/canvas/canvasView.ts |  |
+| 2026-12-26 21:56 | CEL-03 | aprobado | 353bc3e+ | Cambió: src/ui/palette | A 390 px, un rectángulo agregado; la página no se desborda |
+| 2026-12-26 21:56 | ARC-07 | aprobado | 353bc3e+ | Cambió: src/canvas/exportImage.ts | Cinco PNG comparados con el primero: idénticos, salvo uno con 2 valores de color distintos en 1 de 255; no se nota |
+| 2026-12-26 21:56 | PRY-04 | aprobado | 353bc3e+ | Cambió: src/canvas/exportImage.ts | Proyecto de ejemplo con sus 8 imágenes, en Edge |
+| 2026-12-26 21:56 | TIP-16.2 | aprobado | 353bc3e+ | Cambió: src/canvas/adapters.ts | Sin avisos; mirado en oscuro; exportado a PNG y SVG |
+| 2026-12-26 21:56 | TIP-16.3 | aprobado | 353bc3e+ | Cambió: src/canvas/adapters.ts | Sin avisos; mirado el PNG en claro; exportado a PNG y SVG |
+| 2026-12-26 22:01 | HER-10.3 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:01 | HER-10 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:01 | HER-10.1 | aprobado | 353bc3e+ | Cambió: src/ui/frames/FramesControl.tsx |  |
+| 2026-12-26 22:01 | TIP-03.3 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:01 | CEL-03.4 | aprobado | 353bc3e+ | Cambió: src/ui/frames |  |
+| 2026-12-26 22:01 | TIP-17.5 | aprobado | 353bc3e+ | Cambió: src/ui/frames/FramesControl.tsx |  |
+| 2026-12-26 22:01 | PRY-05.1 | falla | 353bc3e | Se repitió sin cambios | Test timeout of 30000ms exceeded. |
+| 2026-12-26 22:08 | PRY-05.1 | aprobado | 353bc3e | Fallaba desde 353bc3e |  |

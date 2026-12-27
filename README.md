@@ -97,6 +97,12 @@ El diagrama de despliegue tiene piezas de AWS (VPC, subredes, Lambda, S3, RDS y 
 
 ![Migración a AWS: lo nuevo en verde, lo que cambia en ámbar y lo que se retira en rojo](docs/capturas/cuadros-as-is-to-be.png)
 
+El diagrama se abre siempre en su cuadro limpio, sin nada más en pantalla; tú eliges cuál es. Un botón al pie del lienzo enciende la tira para reproducirlos o pasar al anterior y al siguiente.
+
+### Cómo se hace
+
+En los diagramas de despliegue, el botón «Ver cómo se hace» arma el diagrama paso a paso: qué se dibuja primero, dónde va cada pieza, qué suele ir antes y después, y por qué. Sirve igual en uno en blanco, donde cada pieza se agrega desde ahí en su sitio y ya unida, y en los que ya tenías. Hay un camino para AWS y otro para servidores propios.
+
 ### <img src="docs/calcomanias/libre.svg" alt="" width="44" align="absmiddle" /> Diagrama libre
 
 Aquí no hay reglas. Tiene figuras geométricas, símbolos de diagrama de flujo, globos, notas adhesivas, cotas, llaves y señales, y además puedes traer piezas de los otros diagramas.
