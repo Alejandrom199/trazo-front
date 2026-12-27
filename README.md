@@ -101,7 +101,9 @@ El diagrama se abre siempre en su cuadro limpio, sin nada más en pantalla; tú 
 
 ### Cómo se hace
 
-En los diagramas de despliegue, el botón «Ver cómo se hace» arma el diagrama paso a paso: qué se dibuja primero, dónde va cada pieza, qué suele ir antes y después, y por qué. Sirve igual en uno en blanco, donde cada pieza se agrega desde ahí en su sitio y ya unida, y en los que ya tenías. Hay un camino para AWS y otro para servidores propios.
+En todos los tipos de diagrama, el botón «Ver cómo se hace» lo arma paso a paso: qué se dibuja primero, dónde va cada pieza, qué suele ir antes y después, y por qué. Sirve igual en uno en blanco, donde cada pieza se agrega desde ahí en su sitio y, si corresponde, ya unida, y en los que ya tenías. Donde hay más de una forma de empezar se elige el camino: AWS o servidores propios en despliegue, por capas o neurona por neurona en las redes.
+
+La guía de cada tipo en Aprender lo cuenta con un ejemplo, en «Cómo dibujarlo», y desde ahí se sigue en el editor.
 
 ### <img src="docs/calcomanias/libre.svg" alt="" width="44" align="absmiddle" /> Diagrama libre
 
