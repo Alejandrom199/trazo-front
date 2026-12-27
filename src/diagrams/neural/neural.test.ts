@@ -29,6 +29,8 @@ function lastOf(shape: string, ...steps: Step[]) {
   return { output: output && formatShape(output), params, problem: problem?.message ?? null };
 }
 
+/** Los ejemplos por capas; el XOR, neurona por neurona, se prueba en neurons.test.ts. */
+const layered = neuralTemplates.filter(({ diagram }) => readNetwork(diagram).layers.size > 0);
 const example = (id: string) => neuralTemplates.find((template) => template.id === `neural.${id}`)!.diagram;
 const ruleIds = (diagram: Diagram) => validateDiagram(diagram, neuralRules).map((issue) => issue.ruleId);
 const run = (diagram: Diagram, ...chosen: string[]): WalkState => {
@@ -120,7 +122,7 @@ describe('ejemplos', () => {
 
   it('todos se calculan enteros, no dan ningún aviso y su salida tiene la forma que promete', () => {
     const outputs: Record<string, string> = { digits: '10', 'house-price': '1', 'image-classifier': '10', 'review-sentiment': '1', autoencoder: '784', residual: '10', segmentation: '128 × 128 × 1', transformer: '4' };
-    for (const { id, diagram } of neuralTemplates) {
+    for (const { id, diagram } of layered) {
       const { layers, order } = readNetwork(diagram);
       expect(order, id).toHaveLength(layers.size);
       expect(order.every((layer) => layer.output !== null), id).toBe(true);
@@ -273,7 +275,7 @@ describe('recorrido', () => {
   });
 
   it('sus caminos: usarla, entrenarla con un lote o con más', () => {
-    for (const { id, diagram } of neuralTemplates) {
+    for (const { id, diagram } of layered) {
       const { scenarios, truncated } = enumerateScenarios(engine, diagram, () => null);
       expect(truncated).toBe(false);
       expect(scenarios.map((scenario) => scenario.final.status), id).toEqual(['finished', 'finished', 'finished']);

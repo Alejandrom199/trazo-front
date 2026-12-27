@@ -62,11 +62,11 @@ function buildNetwork(diagram: Diagram): Network {
   };
 }
 
-/** Orden topológico: una capa entra cuando ya entraron todas las que la alimentan. Deja fuera los ciclos. */
-function inCalculationOrder(layers: ReadonlyMap<string, Layer>): Layer[] {
+/** Orden topológico: una capa (o una neurona) entra cuando ya entraron todas las que la alimentan. Deja fuera los ciclos. */
+export function inCalculationOrder<T extends Pick<Layer, 'incoming' | 'outgoing'>>(layers: ReadonlyMap<string, T>): T[] {
   const pending = new Map([...layers].map(([id, layer]) => [id, layer.incoming.length]));
   const ready = [...layers.values()].filter((layer) => layer.incoming.length === 0);
-  const sorted: Layer[] = [];
+  const sorted: T[] = [];
   for (let layer = ready.shift(); layer; layer = ready.shift()) {
     sorted.push(layer);
     for (const { targetId } of layer.outgoing) {

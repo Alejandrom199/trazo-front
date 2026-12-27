@@ -2,7 +2,9 @@ import type { Diagram, WalkEntry, WalkOption, WalkReading, WalkState, Walkthroug
 import { NeuralArtifact as N } from './artifactTypes';
 import { LAYERS, optimizerName } from './layers';
 import { layerName, readNetwork, type Layer, type Network } from './network';
+import { hasNeurons, neuronReadings, startNeurons, stepNeurons } from './neuronWalk';
 import { formatCount, formatShape, sameShape, valuesIn } from './shape';
+import { add, entry, IDLE } from './walkKit';
 
 /**
  * Recorrido de una red neuronal. No calcula valores: muestra qué le hace cada capa al dato,
@@ -12,6 +14,7 @@ import { formatCount, formatShape, sameShape, valuesIn } from './shape';
  *   en sentido contrario y el optimizador corrige los pesos. Después se repite con otro lote o se termina.
  * - Sin pérdida, o si se elige usar la red, solo hay ida.
  * El token está en la última capa calculada; `stage` dice en qué etapa va.
+ * Si no hay capas sino neuronas sueltas, el recorrido hace la cuenta de cada una (neuronWalk.ts).
  */
 type Stage = 'ask' | 'use' | 'train' | 'back' | 'update';
 
@@ -24,12 +27,14 @@ const REPEAT: WalkOption = { edgeId: 'neural:repeat', label: 'Repetir con otro l
 const STOP: WalkOption = { edgeId: 'neural:stop', label: 'Terminar el entrenamiento' };
 const OPTIONS = [TRAIN, USE, REPEAT, STOP];
 
-const entry = (text: string, tone: WalkEntry['tone'], nodeIds: string[] = [], edgeIds: string[] = []): WalkEntry => ({ text, tone, nodeIds, edgeIds });
 const stageOf = (state: WalkState) => state.stage as Stage;
-const add = (known: readonly string[], ids: readonly string[]) => [...new Set([...known, ...ids])];
+
+/** Manda la red por capas; las neuronas sueltas solo se recorren si no hay ninguna capa. */
+const isByNeurons = (diagram: Diagram) => readNetwork(diagram).layers.size === 0 && hasNeurons(diagram);
 
 function start(diagram: Diagram): WalkState {
-  const empty: WalkState = { tokens: [], waiting: {}, choice: null, call: null, status: 'running', log: [], visitedNodeIds: [], visitedEdgeIds: [], nextTokenId: 1, variables: {}, computedTurns: [], appliedChanges: [], facts: [], outcome: null, choices: [], stage: 'use' };
+  if (isByNeurons(diagram)) return startNeurons(diagram);
+  const empty: WalkState = { ...IDLE, stage: 'use' };
   const { order } = readNetwork(diagram);
   const first = order[0];
   if (!first) return { ...empty, status: 'stuck', log: [entry('No hay una entrada: la red no recibe ningún dato.', 'warning')] };
@@ -52,6 +57,7 @@ function ask(state: WalkState, at: Layer, options: WalkOption[], text: string): 
 }
 
 function step(diagram: Diagram, state: WalkState, chosenId?: string): WalkState {
+  if (isByNeurons(diagram)) return stepNeurons(diagram, state, chosenId);
   const network = readNetwork(diagram);
   if (state.status === 'choice') return choose(network, state, chosenId);
   if (state.status !== 'running') return state;
@@ -161,6 +167,7 @@ const askAgain = ({ order }: Network, state: WalkState): WalkState =>
   ask(state, order.find((layer) => layer.node.artifactType === N.loss)!, [REPEAT, STOP], 'Con un solo lote casi no se aprende: se repite muchas veces. ¿Sigue el entrenamiento?');
 
 function readings(diagram: Diagram, state: WalkState): WalkReading[] {
+  if (isByNeurons(diagram)) return neuronReadings(diagram, state);
   const { order, layers, totalParams } = readNetwork(diagram);
   const stage = stageOf(state);
   const current = layers.get(state.tokens[0]?.nodeId ?? '');
@@ -178,7 +185,7 @@ export const neuralWalkthrough: WalkthroughEngine = {
   start,
   step,
   readings,
-  intro: 'Sigue el dato capa por capa: qué le hace cada una, con qué forma sale y cuánto aprende. Si la red tiene pérdida, recorre también el entrenamiento: el error, el camino de vuelta y la corrección de los pesos.',
-  note: 'Muestra formas y parámetros, no valores: los pesos de una red solo existen al entrenarla con datos. Las formas no incluyen el lote.',
-  pathsNote: 'Usar la red, o entrenarla con uno o con más lotes. En todos, el dato pasa por las mismas capas.',
+  intro: 'Sigue el dato capa por capa: qué le hace cada una, con qué forma sale y cuánto aprende. Si la red tiene pérdida, recorre también el entrenamiento: el error, el camino de vuelta y la corrección de los pesos. Con neuronas sueltas, hace la cuenta de cada una y, si uniste el error, también la vuelta.',
+  note: 'De las capas muestra formas y parámetros, no valores: sus pesos solo existen al entrenarla con datos. Las formas no incluyen el lote.',
+  pathsNote: 'Usar la red, o entrenarla con uno o con más lotes. En todos, el dato pasa por las mismas capas. Con neuronas sueltas, un camino por cada ejemplo de entrada.',
 };

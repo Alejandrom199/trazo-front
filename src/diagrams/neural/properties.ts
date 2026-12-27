@@ -41,6 +41,19 @@ export const activationFunction = choice('function', 'Función', 'relu', Object.
 export const normalizationKind = choice('kind', 'Normaliza', 'batch', { batch: 'Por lote (BatchNorm)', layer: 'Por capa (LayerNorm)' });
 export const dropRate = count('rate', 'Neuronas que apaga (%)', 50, 95);
 
+export const neuronValue: TextPropertyDefinition = {
+  kind: 'text', key: 'value', label: 'Valor de entrada', defaultValue: '', placeholder: 'p. ej. 1',
+  hint: 'Solo cuenta si no le llega ninguna flecha: el de las demás sale de su cuenta.',
+};
+export const neuronActivation = choice('activation', 'Activación', 'sigmoid', { sigmoid: 'Sigmoide (entre 0 y 1)', step: 'Escalón (0 o 1)' }, 'Para entrenar la red hace falta la sigmoide.');
+export const bias: TextPropertyDefinition = {
+  kind: 'text', key: 'bias', label: 'Sesgo (b)', defaultValue: '0', placeholder: 'p. ej. −0.5',
+  hint: 'Se suma a lo que le llega. En una entrada no cuenta.',
+};
+export const learningRate: TextPropertyDefinition = {
+  kind: 'text', key: 'rate', label: 'Tasa de aprendizaje (η)', defaultValue: '1', placeholder: 'p. ej. 0.1',
+  hint: 'Tamaño de cada corrección: muy grande, se pasa; muy pequeña, tarda.',
+};
 export const lossFunction = choice('function', 'Cómo mide el error', 'crossEntropy', {
   crossEntropy: 'Entropía cruzada (varias clases)',
   binaryCrossEntropy: 'Entropía cruzada binaria (sí o no)',
