@@ -47,6 +47,7 @@ test('construir a mano: Diagrama libre', ({ page }) => buildPair(page, 'Diagrama
 test('construir a mano: Clases', ({ page }) => buildPair(page, 'Clases', ['Clasificadores', 'Clase'], ['Clasificadores', 'Interfaz'], 'Asociación'));
 test('construir a mano: Componentes', ({ page }) => buildPair(page, 'Componentes', ['Componentes', 'Componente'], ['Interfaces', 'Interfaz requerida'], 'Requerimiento'));
 test('construir a mano: Despliegue', ({ page }) => buildPair(page, 'Despliegue', ['Infraestructura', 'Nodo'], ['Infraestructura', 'Dispositivo'], 'Camino de comunicación'));
+test('construir a mano: servicios de AWS', ({ page }) => buildPair(page, 'Despliegue', ['AWS', 'CloudFront'], ['AWS', 'API Gateway'], 'Flujo en la nube'));
 test('construir a mano: Objetos', ({ page }) => buildPair(page, 'Objetos', ['Clasificadores', 'Objeto'], ['Clasificadores', 'Objeto'], 'Enlace'));
 test('construir a mano: Paquetes', ({ page }) => buildPair(page, 'Paquetes', ['Agrupación', 'Paquete'], ['Clasificadores', 'Elemento'], 'Dependencia'));
 test('construir a mano: Estructura compuesta', ({ page }) => buildPair(page, 'Estructura compuesta', ['Componentes', 'Parte'], ['Componentes', 'Parte'], 'Conector'));

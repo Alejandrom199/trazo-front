@@ -1,19 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
-import { addTool, boxOf, connect, exportImage, nodes, openBlankActivity, openGallery, openSampleProject, openScratch, place } from './helpers';
+import { addTool, boxOf, connect, exportImage, importDiagram, nodes, openBlankActivity, openExample, openSampleProject, openScratch, place } from './helpers';
 
 /** Variables del diagrama de actividades: declararlas, decir cuándo cambian, enlazarlas a una decisión y verlas en el recorrido. */
 
 const values = (page: Page) => page.getByRole('region', { name: 'Valores de las variables' });
 const button = (page: Page, name: string | RegExp, exact = false) => page.getByRole('button', { name, exact });
 
-async function openExample(page: Page, title: RegExp) {
-  await (await openGallery(page)).getByRole('button', { name: /^Ejemplos/ }).click();
-  const examples = page.getByRole('dialog', { name: 'Ejemplos' });
-  await examples.getByRole('tab', { name: /^Actividades/ }).click();
-  await examples.getByRole('button', { name: title }).click();
-  await expect(examples).toBeHidden();
-}
-const openLoginExample = (page: Page) => openExample(page, /Inicio de sesión con 3 intentos/);
+const openActivityExample = (page: Page, title: RegExp) => openExample(page, /^Actividades/, title);
+const openLoginExample = (page: Page) => openActivityExample(page, /Inicio de sesión con 3 intentos/);
 
 test('el recorrido cuenta los intentos, muestra los valores y bloquea la cuenta al tercero', async ({ page }) => {
   await openLoginExample(page);
@@ -167,9 +161,7 @@ const oldDiagram = (content: object) =>
 
 async function openOld(page: Page, diagram: object) {
   await openBlankActivity(page);
-  await button(page, 'Archivo').click();
-  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('menuitem', { name: /Importar/ }).click()]);
-  await chooser.setFiles({ name: 'anterior.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(diagram)) });
+  await importDiagram(page, diagram);
 }
 
 test('un diagrama con el formato anterior se abre con sus asignaciones convertidas en cambios', async ({ page }) => {
@@ -231,7 +223,7 @@ async function walkToEnd(page: Page) {
 }
 
 test('otra vuelta repite el proceso con los valores que quedaron, hasta agotar el stock', async ({ page }) => {
-  await openExample(page, /^Pedido en línea/);
+  await openActivityExample(page, /^Pedido en línea/);
   await page.getByRole('tab', { name: 'Probar' }).click();
   await button(page, 'Empezar recorrido').click();
   await expect(button(page, 'Otra vuelta')).toHaveCount(0);
@@ -257,7 +249,7 @@ test('otra vuelta repite el proceso con los valores que quedaron, hasta agotar e
 });
 
 test('Escenarios lista también los caminos que aparecen al dar otra vuelta, y se recorren desde ella', async ({ page }) => {
-  await openExample(page, /^Pedido en línea/);
+  await openActivityExample(page, /^Pedido en línea/);
   await page.getByRole('tab', { name: 'Probar' }).click();
   await page.getByRole('tab', { name: 'Escenarios' }).click();
   await expect(page.getByRole('heading', { name: /Caminos posibles/ })).toHaveText('Caminos posibles 3');
@@ -273,7 +265,7 @@ test('Escenarios lista también los caminos que aparecen al dar otra vuelta, y s
 });
 
 test('sin stock no se puede seguir por «stock > 0», y el stock nunca baja de 0', async ({ page }) => {
-  await openExample(page, /^Pedido en línea/);
+  await openActivityExample(page, /^Pedido en línea/);
   await page.getByRole('tab', { name: 'Probar' }).click();
   await button(page, 'Empezar recorrido').click();
   for (let round = 1; round < 3; round += 1) {

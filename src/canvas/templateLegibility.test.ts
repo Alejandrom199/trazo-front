@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { absolutePosition, type Diagram, type Position, type Template } from '@/core/model';
+import { absolutePosition, readLabelOffset, type Diagram, type Position, type Template } from '@/core/model';
 import { createRegistry, type DiagramModule } from '@/core/registry';
 import { registerDiagramModules } from '@/diagrams';
 import { connectionPath } from './connectionPath';
@@ -38,7 +38,9 @@ function edgeTexts(module: DiagramModule, template: Template) {
     const source = rects.get(edge.sourceId);
     const target = rects.get(edge.targetId);
     if (!text || !source || !target) return [];
-    return [{ text, box: textBox(text, connectionPath(diagram, module, edge, source, target).label) }];
+    const { label } = connectionPath(diagram, module, edge, source, target);
+    const offset = readLabelOffset(edge);
+    return [{ text, box: textBox(text, { x: label.x + offset.x, y: label.y + offset.y }) }];
   });
 }
 
