@@ -80,7 +80,22 @@ El recorrido sigue el dato de la entrada a la salida. Si la red tiene pérdida, 
 
 ![Recorrido del entrenamiento de una red que clasifica imágenes](docs/capturas/red-neuronal-recorrido.png)
 
-Trae ocho ejemplos, de reconocer dígitos a un bloque de Transformer.
+Las redes pequeñas también se pueden dibujar neurona por neurona. Ahí sí hay valores: cada neurona suma lo que le llega por sus pesos, agrega su sesgo y pasa el resultado por la sigmoide. Al unir la salida con el error aparece la vuelta (backpropagation): la culpa de cada neurona, la pendiente de cada peso y su valor nuevo. La tarjeta «Paso a paso» muestra cada ecuación con sus números, y desde «Cuadros» la red arma sola un cuadro por paso. El ejemplo del XOR lo cuenta completo:
+
+![El XOR en el paso 3.3: la culpa de la neurona A, con su ecuación, de dónde sale y sus números](docs/capturas/cuadros-xor.png)
+
+Trae nueve ejemplos, de un XOR a un bloque de Transformer.
+
+### Cuadros: el antes y el después, o una animación
+
+Con el botón «Cuadros», cualquier diagrama puede tener varios momentos, también los que ya tenías hechos. Sirven para dos cosas:
+
+- **AS IS / TO BE**: cómo está hoy y cómo quedará. Se marca lo nuevo, lo que cambia y lo que se retira.
+- **Animar**: al reproducirlos, las figuras se mueven solas de un cuadro al siguiente, y una flecha puede llevar un punto en movimiento.
+
+El diagrama de despliegue tiene piezas de AWS (VPC, subredes, Lambda, S3, RDS y otras), y uno de sus ejemplos compara una tienda en servidores propios con la misma tienda en la nube:
+
+![Migración a AWS: lo nuevo en verde, lo que cambia en ámbar y lo que se retira en rojo](docs/capturas/cuadros-as-is-to-be.png)
 
 ### <img src="docs/calcomanias/libre.svg" alt="" width="44" align="absmiddle" /> Diagrama libre
 

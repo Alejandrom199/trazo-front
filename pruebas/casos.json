@@ -134,14 +134,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:42",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "f123ed4025",
           "archivos": {
             "src/diagrams/free": "166dbc8d27",
             "src/core/registry/borrowedTools.ts": "c38c888b51",
-            "src/ui/palette": "71c59b40d1"
+            "src/ui/palette": "162d07c97a"
           }
         }
       }
@@ -157,13 +157,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "fec9e2f08a",
           "archivos": {
             "src/core/registry/borrowedTools.ts": "c38c888b51",
-            "src/ui/palette": "71c59b40d1"
+            "src/ui/palette": "162d07c97a"
           }
         }
       }
@@ -179,12 +179,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-24 20:38",
-        "commit": "a525c12",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "f6454769c5",
           "archivos": {
-            "src/ui/explanation/ColorSwatches.tsx": "dc198eef09",
+            "src/ui/explanation/ColorSwatches.tsx": "35f0be3e16",
             "src/core/model/color.ts": "7d57d241a3"
           }
         }
@@ -278,14 +278,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 01:59",
-        "commit": "e49b895+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "650ee15d12",
           "archivos": {
-            "src/ui/explanation/PropertyFields.tsx": "804c4bb381",
+            "src/ui/explanation/PropertyFields.tsx": "80e8a6c415",
             "src/diagrams/shared/letterSpacing.ts": "ad8549acca",
-            "src/core/store/diagramStore.ts": "00aafcf112"
+            "src/core/store/diagramStore.ts": "4fa77e1b05"
           }
         }
       }
@@ -301,12 +301,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "e9c00eeac1",
           "archivos": {
-            "src/canvas/FlowEdgeView.tsx": "5feed1c99c",
+            "src/canvas/FlowEdgeView.tsx": "f9997d6596",
             "src/canvas/editEdgeAt.ts": "8eca5473fb"
           }
         }
@@ -419,13 +419,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "3bbd2041ed",
           "archivos": {
             "src/canvas/splitEdge.ts": "ac2819e638",
-            "src/canvas/FlowEdgeView.tsx": "5feed1c99c"
+            "src/canvas/FlowEdgeView.tsx": "f9997d6596"
           }
         }
       }
@@ -441,12 +441,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:06",
-        "commit": "6146eb9+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "7fdeb299ae",
           "archivos": {
-            "src/canvas/adapters.ts": "18dde26088",
+            "src/canvas/adapters.ts": "d2c4aac4e3",
             "src/diagrams/free/nodeKinds.ts": "5bad47627a"
           }
         }
@@ -463,13 +463,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "8ed6fffa1a",
           "archivos": {
             "src/core/model/edgeLock.ts": "4512640722",
-            "src/canvas/FlowEdgeView.tsx": "5feed1c99c"
+            "src/canvas/FlowEdgeView.tsx": "f9997d6596"
           }
         }
       }
@@ -486,14 +486,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "3216e738b3",
           "archivos": {
             "src/core/model/edgeLock.ts": "4512640722",
-            "src/canvas/FlowEdgeView.tsx": "5feed1c99c",
-            "src/ui/selection/SelectionPanel.tsx": "2f24bbe197"
+            "src/canvas/FlowEdgeView.tsx": "f9997d6596",
+            "src/ui/selection/SelectionPanel.tsx": "37835e9afc"
           }
         }
       }
@@ -536,13 +536,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/class": "455291a737",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -585,13 +585,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/component": "e93e189d57",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -612,13 +612,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "Ejemplo de AWS en TO BE: sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG; sigue igual al recargar",
         "huellas": {
           "debe": "a23bdff232",
           "archivos": {
-            "src/diagrams/deployment": "17c6d99f5c"
+            "src/diagrams/deployment": "0e5e2590a2"
           }
         }
       }
@@ -634,13 +634,61 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/deployment": "17c6d99f5c",
-            "src/canvas": "c59981563c"
+            "src/diagrams/deployment": "0e5e2590a2",
+            "src/canvas": "6edc67d671"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-03.2",
+      "titulo": "Servicios de AWS desde cero",
+      "debe": "En un despliegue en blanco se agregan dos servicios de AWS, se unen arrastrando y sale el flujo en la nube, con su punta de flecha en la imagen.",
+      "prueba": "e2e/construir.spec.ts > construir a mano: servicios de AWS",
+      "archivos": [
+        "src/diagrams/deployment/aws.ts",
+        "src/diagrams/deployment/nodes/AwsShapes.tsx",
+        "src/diagrams/deployment/connections.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
+        "huellas": {
+          "debe": "253e68c2fe",
+          "archivos": {
+            "src/diagrams/deployment/aws.ts": "9aa1a288a1",
+            "src/diagrams/deployment/nodes/AwsShapes.tsx": "8702d89cc6",
+            "src/diagrams/deployment/connections.ts": "b3bd8faeeb"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-03.3",
+      "titulo": "Ejemplo «Migrar a AWS (AS IS / TO BE)»",
+      "debe": "Al pasar a TO BE se marca lo nuevo, lo que cambia y lo que se retira. Lo retirado se ve atenuado y no se selecciona. «Marcar diferencias» lo quita y no hay avisos.",
+      "prueba": "e2e/cuadros.spec.ts > la migración a AWS marca lo nuevo, lo que cambia y lo que se retira, y se puede dejar de marcar",
+      "archivos": [
+        "src/diagrams/deployment/templates/awsTemplates.ts",
+        "src/canvas/canvasFrames.ts",
+        "src/ui/frames"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
+        "huellas": {
+          "debe": "85dbd272f3",
+          "archivos": {
+            "src/diagrams/deployment/templates/awsTemplates.ts": "1342861e8a",
+            "src/canvas/canvasFrames.ts": "d43cf0da30",
+            "src/ui/frames": "635127a0d8"
           }
         }
       }
@@ -686,14 +734,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/object": "5263024afb",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -736,13 +784,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/package": "d33d8b4eec",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -788,14 +836,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/composite": "3d2a4a8766",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -841,14 +889,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/profile": "2f9e669174",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -891,13 +939,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/usecase": "bdc16d3c7f",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -940,13 +988,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/activity": "78448385ef",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -989,13 +1037,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/state": "171aa34cd1",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -1038,13 +1086,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/sequence": "486ccdb377",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -1090,14 +1138,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/communication": "756318045f",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -1143,14 +1191,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/interactionOverview": "80292e7ce9",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -1196,14 +1244,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/timing": "7b599d1eb4",
             "src/diagrams/shared/simpleModule.tsx": "712abd6d72",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -1272,13 +1320,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/er": "3a0b83962e",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -1321,13 +1369,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/free": "166dbc8d27",
-            "src/canvas": "c59981563c"
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -1349,15 +1397,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:09",
-        "commit": "6146eb9+",
-        "nota": "Claro y oscuro, sin avisos; PNG y SVG exportados",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "Abierto sin avisos y mirado en oscuro; exportado a PNG y SVG",
         "huellas": {
           "debe": "8db8af8359",
           "archivos": {
             "src/diagrams/free/motorControlTemplate.ts": "f2d866ad17",
             "src/diagrams/free/nodes": "464f9d4e4d",
-            "src/canvas/adapters.ts": "18dde26088"
+            "src/canvas/adapters.ts": "d2c4aac4e3"
           }
         }
       }
@@ -1381,16 +1429,16 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:43",
-        "commit": "7083c93+",
-        "nota": "53 figuras en claro y oscuro, sin avisos, PNG y SVG; 0,48 + 0,27 + 0,35 - 0,4 = 0,7 y su sigmoide da 0,67",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "Abierto sin avisos y mirado en claro; exportado a PNG y SVG",
         "huellas": {
           "debe": "92846a98d7",
           "archivos": {
             "src/diagrams/free/neuralNetworkTemplate.ts": "5fdebf7361",
             "src/diagrams/free/templateBuilder.ts": "975f80d835",
             "src/diagrams/free/nodes": "464f9d4e4d",
-            "src/canvas/adapters.ts": "18dde26088"
+            "src/canvas/adapters.ts": "d2c4aac4e3"
           }
         }
       }
@@ -1400,7 +1448,7 @@
       "titulo": "Red neuronal",
       "debe": "Sus ejemplos se abren sin avisos y se leen completos, se narran, se exportan a PlantUML, Mermaid, JSON, PNG y SVG, y siguen ahí al recargar. Su guía está en Aprender.",
       "pasos": [
-        "Abrir los ocho ejemplos y mirar que se lean bien.",
+        "Abrir los nueve ejemplos y mirar que se lean bien.",
         "Abrir la pestaña «Problemas»: no debe haber avisos.",
         "Abrir la narración: debe contar la red.",
         "Exportar uno a PlantUML, Mermaid, JSON, PNG y SVG desde «Archivo».",
@@ -1412,13 +1460,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guion en Edge: primer ejemplo sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG, y sigue al recargar",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "Los nueve ejemplos sin avisos; el XOR nuevo mirado paso a paso en claro, oscuro y a 390 px; narración, cinco exportaciones, recarga y guía",
         "huellas": {
           "debe": "011d583936",
           "archivos": {
-            "src/diagrams/neural": "ebc136432f"
+            "src/diagrams/neural": "945dcb3f28"
           }
         }
       }
@@ -1434,13 +1482,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "665ec31f52",
           "archivos": {
-            "src/diagrams/neural": "ebc136432f",
-            "src/canvas": "c59981563c"
+            "src/diagrams/neural": "945dcb3f28",
+            "src/canvas": "6edc67d671"
           }
         }
       }
@@ -1457,14 +1505,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "eb966445cb",
           "archivos": {
-            "src/diagrams/neural": "ebc136432f",
-            "src/canvas/adapters.ts": "18dde26088",
-            "src/ui/explanation": "a1b91a4589"
+            "src/diagrams/neural": "945dcb3f28",
+            "src/canvas/adapters.ts": "d2c4aac4e3",
+            "src/ui/explanation": "2b4830e09c"
           }
         }
       }
@@ -1472,7 +1520,7 @@
     {
       "id": "TIP-17.3",
       "titulo": "Capas en el lienzo libre",
-      "debe": "Desde «Otros diagramas» se agregan capas de la red al lienzo libre, y se ven con su símbolo y su configuración.",
+      "debe": "Desde «Otros diagramas» se agregan capas y neuronas de la red al lienzo libre, y se ven con su símbolo y su configuración. La tabla y la tarjeta «Paso a paso» dicen que se llenan en un diagrama de red neuronal.",
       "pasos": [
         "Abrir un lienzo libre, «Otros diagramas», «Red neuronal».",
         "Agregar una convolución y una capa densa: se leen bien y no muestran errores."
@@ -1483,14 +1531,70 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Convolución y capa densa en un lienzo libre: símbolo y configuración, sin errores",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "Convolución, densa, neurona, error y tarjeta en un lienzo libre; la tarjeta dice dónde se llena",
         "huellas": {
-          "debe": "0dfde8854f",
+          "debe": "2ecd46f4ed",
           "archivos": {
-            "src/diagrams/neural": "ebc136432f",
+            "src/diagrams/neural": "945dcb3f28",
             "src/diagrams/free/borrowedTools.tsx": "119c8eedbb"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-17.4",
+      "titulo": "Neurona por neurona",
+      "debe": "Con neuronas unidas a mano, cada una suma lo que le llega y su sesgo, y entrega un valor entre 0 y 1 (sigmoide) o 0 y 1 (escalón). La tabla de ejemplos se llena sola y resalta la fila de los valores puestos.",
+      "prueba": "e2e/cuadros.spec.ts > tres neuronas unidas a mano hacen su cuenta, y la tabla se llena sola",
+      "archivos": [
+        "src/diagrams/neural/neurons.ts",
+        "src/diagrams/neural/nodes/NeuronShapes.tsx",
+        "src/diagrams/neural/connections.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
+        "huellas": {
+          "debe": "fa5568cf6b",
+          "archivos": {
+            "src/diagrams/neural/neurons.ts": "c3cd9d551e",
+            "src/diagrams/neural/nodes/NeuronShapes.tsx": "8c0d9dbe2c",
+            "src/diagrams/neural/connections.ts": "f26eb07c7a"
+          }
+        }
+      }
+    },
+    {
+      "id": "TIP-17.5",
+      "titulo": "Error, paso a paso y cuadros de la red",
+      "debe": "En una red en blanco, unir la salida con el error muestra la culpa de cada neurona. «Cuadros» ofrece «La cuenta de la red, paso a paso», que arma un cuadro por paso con su tarjeta; si falta un valor, dice cuál en vez de ofrecerlo.",
+      "prueba": "e2e/cuadros.spec.ts > en una red en blanco, el error muestra la vuelta y los cuadros de cada paso se arman solos",
+      "archivos": [
+        "src/diagrams/neural/lesson.ts",
+        "src/diagrams/neural/lessonTraining.ts",
+        "src/diagrams/neural/lessonCard.ts",
+        "src/diagrams/neural/training.ts",
+        "src/diagrams/neural/storyboard.ts",
+        "src/diagrams/neural/nodes/LessonCardShape.tsx",
+        "src/ui/frames/FramesControl.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
+        "huellas": {
+          "debe": "7fc65f8cbc",
+          "archivos": {
+            "src/diagrams/neural/lesson.ts": "eb634147ce",
+            "src/diagrams/neural/lessonTraining.ts": "974dcaf2ef",
+            "src/diagrams/neural/lessonCard.ts": "56fa4600ba",
+            "src/diagrams/neural/training.ts": "6541d2e2d5",
+            "src/diagrams/neural/storyboard.ts": "69568966f1",
+            "src/diagrams/neural/nodes/LessonCardShape.tsx": "a224ff9dfc",
+            "src/ui/frames/FramesControl.tsx": "faa2b17331"
           }
         }
       }
@@ -1619,12 +1723,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:12",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "465568f6c8",
           "archivos": {
-            "src/diagrams/neural": "ebc136432f",
+            "src/diagrams/neural": "945dcb3f28",
             "src/ui/narration": "9936465e00",
             "src/core/model/walkthrough.ts": "79f43038e6"
           }
@@ -1711,12 +1815,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:04",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "9198ed07be",
           "archivos": {
-            "src/core/persistence/diagramFormat.ts": "f7272baae5",
+            "src/core/persistence/diagramFormat.ts": "db58284d91",
             "src/core/model/decisionLinks.ts": "5d7c3e3675",
             "src/ui/variables": "ded28d6b16"
           }
@@ -1908,13 +2012,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 14:08",
-        "commit": "e810f26+",
-        "nota": "También sale «Importar un proyecto o un diagrama».",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "«valid» encuentra «Validar»; «as is» y «reproducir» encuentran las acciones de cuadros y funcionan",
         "huellas": {
           "debe": "8232495c60",
           "archivos": {
-            "src/ui/commands": "796d382e07"
+            "src/ui/commands": "5fc493fd00"
           }
         }
       }
@@ -2063,14 +2167,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "a4c56b361d",
           "archivos": {
             "src/core/model/groups.ts": "ac0ca80705",
             "src/canvas/groupActions.ts": "cad1337693",
-            "src/canvas/GroupMarks.tsx": "97f500fd5d",
+            "src/canvas/GroupMarks.tsx": "7c621422a1",
             "src/ui/selection/GroupField.tsx": "4dbc72856c"
           }
         }
@@ -2090,14 +2194,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 13:37",
-        "commit": "e810f26+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "2fdb62a286",
           "archivos": {
             "src/core/model/groups.ts": "ac0ca80705",
             "src/canvas/groupActions.ts": "cad1337693",
-            "src/canvas/GroupMarks.tsx": "97f500fd5d",
+            "src/canvas/GroupMarks.tsx": "7c621422a1",
             "src/ui/selection/GroupField.tsx": "4dbc72856c",
             "src/ui/layers": "31bbb7a369"
           }
@@ -2251,12 +2355,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "0ea08d9e7c",
           "archivos": {
-            "src/canvas/DiagramCanvas.tsx": "bb22119aab",
+            "src/canvas/DiagramCanvas.tsx": "142009aa10",
             "src/canvas/PenLayer.tsx": "d8f2491b46"
           }
         }
@@ -2307,6 +2411,82 @@
       }
     },
     {
+      "id": "HER-10",
+      "titulo": "Cuadros: AS IS / TO BE",
+      "debe": "Un diagrama guardado antes de que existieran los cuadros se convierte en AS IS y TO BE. Lo que se cambia en TO BE no toca a AS IS y se marca. Sigue ahí al recargar, y pasar de cuadro no cuenta como un cambio que deshacer.",
+      "prueba": "e2e/cuadros.spec.ts > un diagrama de antes pasa a AS IS / TO BE: lo que cambia en uno no toca al otro y se marca",
+      "archivos": [
+        "src/core/model/frames.ts",
+        "src/core/persistence/diagramFormat.ts",
+        "src/canvas/canvasFrames.ts",
+        "src/ui/frames"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
+        "huellas": {
+          "debe": "78403aac2c",
+          "archivos": {
+            "src/core/model/frames.ts": "f37e2b6cdf",
+            "src/core/persistence/diagramFormat.ts": "db58284d91",
+            "src/canvas/canvasFrames.ts": "d43cf0da30",
+            "src/ui/frames": "635127a0d8"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-10.1",
+      "titulo": "Panel de cuadros",
+      "debe": "Los cuadros se nombran, se anotan, se agregan y se quitan. Lo seleccionado se lleva a todos de una vez, y deshacer devuelve un cuadro quitado.",
+      "prueba": "e2e/cuadros.spec.ts > el panel nombra, anota, agrega y quita cuadros, y deshacer los devuelve",
+      "archivos": [
+        "src/core/model/frames.ts",
+        "src/ui/frames/FramesControl.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
+        "huellas": {
+          "debe": "11a8e986d3",
+          "archivos": {
+            "src/core/model/frames.ts": "f37e2b6cdf",
+            "src/ui/frames/FramesControl.tsx": "faa2b17331"
+          }
+        }
+      }
+    },
+    {
+      "id": "HER-10.2",
+      "titulo": "Reproducir los cuadros",
+      "debe": "En el ejemplo del XOR, reproducir avanza solo hasta el último cuadro y ahí para; desde el último vuelve a empezar, y elegir un cuadro lo detiene. Cada cuadro muestra solo lo calculado hasta ese paso, y el punto avanza en la ida y regresa en la vuelta.",
+      "prueba": "e2e/cuadros.spec.ts > el XOR se reproduce solo hasta el último cuadro, se puede pausar, y el punto va y vuelve",
+      "archivos": [
+        "src/canvas/framePlayer.ts",
+        "src/core/model/frameTween.ts",
+        "src/core/model/edgeMotion.ts",
+        "src/ui/frames/FramesBar.tsx",
+        "src/diagrams/neural/templates/xorTemplate.ts"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
+        "huellas": {
+          "debe": "eb5da36466",
+          "archivos": {
+            "src/canvas/framePlayer.ts": "f12e562dee",
+            "src/core/model/frameTween.ts": "53ae0ab65f",
+            "src/core/model/edgeMotion.ts": "e651fed524",
+            "src/ui/frames/FramesBar.tsx": "2d99b76227",
+            "src/diagrams/neural/templates/xorTemplate.ts": "405d611314"
+          }
+        }
+      }
+    },
+    {
       "id": "ARC-01",
       "titulo": "Exportar e importar JSON",
       "debe": "Un diagrama exportado a JSON se importa igual.",
@@ -2317,13 +2497,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:50",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "aa32e86403",
           "archivos": {
             "src/ui/files": "5343ba3476",
-            "src/core/persistence/diagramFormat.ts": "f7272baae5"
+            "src/core/persistence/diagramFormat.ts": "db58284d91"
           }
         }
       }
@@ -2343,15 +2523,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:56",
-        "commit": "7083c93+",
-        "nota": "Guardar, comparar, borrar una figura y restaurar (14, 13 y otra vez 14 figuras), en Edge",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "Guardar versión, comparar (dice que cambiaron los cuadros) y restaurar",
         "huellas": {
           "debe": "b855602fe3",
           "archivos": {
-            "src/ui/versions": "ae6f15b47d",
-            "src/core/persistence/versionRepository.ts": "15a35fc977",
-            "src/core/model/diagramDiff.ts": "1f942df2c5"
+            "src/ui/versions": "740e1a2aa7",
+            "src/core/persistence/versionRepository.ts": "5584971dea",
+            "src/core/model/diagramDiff.ts": "dfb8414148"
           }
         }
       }
@@ -2418,14 +2598,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "bac0a1daf1",
           "archivos": {
             "src/canvas/exportImage.ts": "c833d4c847",
-            "src/canvas/adapters.ts": "18dde26088",
-            "src/canvas/DiagramCanvas.tsx": "bb22119aab"
+            "src/canvas/adapters.ts": "d2c4aac4e3",
+            "src/canvas/DiagramCanvas.tsx": "142009aa10"
           }
         }
       }
@@ -2487,13 +2667,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:24",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "92c26b916c",
           "archivos": {
             "src/ui/navigation/route.ts": "dfe4aeadb4",
-            "src/ui/layout/AppShell.tsx": "4ccdbeed03"
+            "src/ui/layout/AppShell.tsx": "21e3f9a10d"
           }
         }
       }
@@ -2593,15 +2773,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 14:08",
-        "commit": "e810f26+",
-        "nota": "Importado desde Proyectos: mismos 8 diagramas y carpetas.",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "Exportado e importado en un navegador vacío: mismas carpetas y diagramas, y el que tenía AS IS / TO BE los conserva",
         "huellas": {
           "debe": "00fdaaf246",
           "archivos": {
-            "src/ui/projects/projectTransfer.ts": "cb62973779",
+            "src/ui/projects/projectTransfer.ts": "13210148c3",
             "src/ui/files/importTrazoFile.ts": "213c0141f4",
-            "src/core/persistence/projectFormat.ts": "c5acafa5c0"
+            "src/core/persistence/projectFormat.ts": "61bcde32ee"
           }
         }
       }
@@ -2618,14 +2798,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:25",
-        "commit": "7083c93",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "f7b0486eb0",
           "archivos": {
             "src/ui/files/pickTrazoFile.ts": "bd89f5c308",
             "src/ui/files/importTrazoFile.ts": "213c0141f4",
-            "src/ui/projects/projectTransfer.ts": "cb62973779"
+            "src/ui/projects/projectTransfer.ts": "13210148c3"
           }
         }
       }
@@ -2732,14 +2912,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "ab2a0214f2",
           "archivos": {
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
             "src/canvas/RichTextEditor.tsx": "06d027b96f",
-            "src/canvas/DiagramCanvas.tsx": "bb22119aab",
+            "src/canvas/DiagramCanvas.tsx": "142009aa10",
             "src/ui/useMediaQuery.ts": "c90e16f540"
           }
         }
@@ -2759,15 +2939,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:57",
-        "commit": "7083c93+",
-        "nota": "Edge emulando un Pixel 7 a 390 px: un rectángulo, sin desbordar",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "A 390 px, un rectángulo agregado tocando; la página no se desborda y el menú se detiene antes de la tira de cuadros",
         "huellas": {
           "debe": "ee90a0b40e",
           "archivos": {
-            "src/ui/palette": "71c59b40d1",
+            "src/ui/palette": "162d07c97a",
             "src/canvas/placeArtifact.ts": "607b9165b6",
-            "src/ui/layout/AppShell.tsx": "4ccdbeed03"
+            "src/ui/layout/AppShell.tsx": "21e3f9a10d"
           }
         }
       }
@@ -2782,12 +2962,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "8e0960c3b0",
           "archivos": {
-            "src/ui/palette": "71c59b40d1"
+            "src/ui/palette": "162d07c97a"
           }
         }
       }
@@ -2829,13 +3009,35 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 12:04",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "a09b85b04c",
           "archivos": {
             "src/ui/variables": "ded28d6b16",
-            "src/ui/layout/AppShell.tsx": "4ccdbeed03"
+            "src/ui/layout/AppShell.tsx": "21e3f9a10d"
+          }
+        }
+      }
+    },
+    {
+      "id": "CEL-03.4",
+      "titulo": "Cuadros en el celular",
+      "debe": "A 360 px, la tira y el panel de cuadros se ven enteros, el panel no tapa la tira y la tira no tapa el menú de figuras.",
+      "prueba": "e2e/cuadros.spec.ts > en el celular, la tira y el panel de cuadros caben enteros",
+      "archivos": [
+        "src/ui/frames",
+        "src/ui/layout/AppShell.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
+        "huellas": {
+          "debe": "b07e435925",
+          "archivos": {
+            "src/ui/frames": "635127a0d8",
+            "src/ui/layout/AppShell.tsx": "21e3f9a10d"
           }
         }
       }
@@ -2891,13 +3093,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:24",
-        "commit": "7083c93+",
+        "fecha": "2026-12-26 20:50",
+        "commit": "e69b4ff+",
         "huellas": {
           "debe": "6956085817",
           "archivos": {
             "src/ui/layout/onDemand.tsx": "216a000d32",
-            "src/ui/layout/AppShell.tsx": "4ccdbeed03"
+            "src/ui/layout/AppShell.tsx": "21e3f9a10d"
           }
         }
       }
@@ -2939,14 +3141,14 @@
       "pendiente": "Solo se ha probado en Edge",
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:26",
-        "commit": "86b1fea+",
-        "nota": "Firefox 152 instalado en Windows, manejado con un guion",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "Firefox 152: crear, conectar, formato, dos trazos, exportar PNG y SVG y recargar, sin errores",
         "huellas": {
           "debe": "44bccea2b3",
           "archivos": {
             "src/main.tsx": "677f0eab4e",
-            "src/canvas/DiagramCanvas.tsx": "bb22119aab",
+            "src/canvas/DiagramCanvas.tsx": "142009aa10",
             "src/canvas/exportImage.ts": "c833d4c847"
           }
         }
@@ -2984,14 +3186,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:26",
-        "commit": "86b1fea+",
-        "nota": "WebKit de Playwright en Windows",
+        "fecha": "2026-12-26 20:52",
+        "commit": "e69b4ff+",
+        "nota": "WebKit de Playwright: crear, conectar, formato, dos trazos, exportar PNG y SVG y recargar, sin errores",
         "huellas": {
           "debe": "cbfcd2023b",
           "archivos": {
             "src/main.tsx": "677f0eab4e",
-            "src/canvas/DiagramCanvas.tsx": "bb22119aab",
+            "src/canvas/DiagramCanvas.tsx": "142009aa10",
             "src/canvas/exportImage.ts": "c833d4c847"
           }
         }
