@@ -8,6 +8,8 @@ export const deploymentGuide: DiagramGuide = {
     'Un diagrama de despliegue muestra dónde corre el software: en qué máquinas (nodos y dispositivos), sobre qué plataformas (entornos de ejecución), qué archivos se instalan en cada una y cómo se comunican por la red.',
   purposes: [
     'Planear la infraestructura: servidores, contenedores, bases de datos y redes.',
+    'Dibujar una arquitectura en AWS con sus servicios, su VPC y sus subredes.',
+    'Comparar cómo está hoy y cómo quedará (AS IS / TO BE), con el botón «Cuadros».',
     'Saber qué archivo se instala dónde para desplegar o actualizar el sistema.',
     'Ver los protocolos y caminos de red para decidir puertos, cifrado y firewalls.',
   ],
@@ -34,6 +36,7 @@ export const deploymentGuide: DiagramGuide = {
     { title: 'Entra en sus plataformas', text: 'Dentro de una máquina puede haber entornos de ejecución: contenedores o máquinas virtuales de un lenguaje.', artifactTypes: [D.executionEnvironment] },
     { title: 'Busca los archivos', text: 'Los artefactos son lo que se instala: api.jar, sitio.zip. Van dentro de donde corren o unidos con «deploy».', artifactTypes: [D.artifact, D.deployment] },
     { title: 'Sigue la red', text: 'Las líneas entre máquinas son caminos de comunicación, rotulados con el protocolo.', artifactTypes: [D.communicationPath] },
+    { title: 'Si está en AWS', text: 'Los recuadros son los límites: la región, la red privada (VPC) y sus subredes. Cada icono es un servicio, y las flechas van de quien pide a quien responde.', artifactTypes: [D.awsRegion, D.awsVpc, D.awsSubnet, D.cloudFlow] },
   ],
   workshop: deploymentWorkshop,
 };
