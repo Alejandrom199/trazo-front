@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { absolutePosition, type Diagram, type DiagramNode } from '@/core/model';
 import { attachmentHost, attachmentsOf, mergedHost } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
+import { useDrawnDiagram } from './canvasFrames';
 import { useActiveModule } from './useActiveModule';
 
 /** Figura a la que se enlazará lo que se arrastra si se suelta ahora (null el resto del tiempo). */
@@ -22,7 +23,7 @@ const OUTLINE_GAP = 5;
  */
 export function AttachmentMarks() {
   const module = useActiveModule();
-  const diagram = useDiagramStore((state) => state.diagram);
+  const diagram = useDrawnDiagram();
   const selectedIds = useDiagramStore((state) => state.selection.nodeIds);
   const targetId = useAttachTargetStore((state) => state.targetId);
   if (!module || !diagram) return null;

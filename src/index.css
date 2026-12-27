@@ -312,6 +312,21 @@ select {
   transition: opacity 160ms ease, filter 160ms ease;
 }
 
+/* Comparar cuadros: además del color cambia el trazo del borde, para distinguirlos sin depender del color. */
+.trazo-difference {
+  outline: 2px solid var(--difference);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.trazo-difference-added { --difference: var(--color-success); }
+.trazo-difference-changed { --difference: var(--color-warning); outline-style: dashed; }
+.trazo-difference-removed { --difference: var(--color-danger); outline-style: dotted; }
+/* Lo retirado se ve, pero ya no es de este cuadro: el ratón lo atraviesa. */
+.trazo-ghost,
+.trazo-ghost * {
+  pointer-events: none !important;
+}
+
 /* Zoom semántico: en detalle compacto se conservan las figuras y el flujo,
    pero desaparecen los textos auxiliares y los puntos de edición. */
 /* Los tiradores de tamaño y los puntos de conexión NO se ocultan: solo aparecen al

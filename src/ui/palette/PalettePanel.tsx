@@ -4,7 +4,9 @@ import {
   faBolt,
   faCircleDot,
   faCircleInfo,
+  faCircleNodes,
   faChevronRight,
+  faCloud,
   faCodeBranch,
   faCube,
   faFileCode,
@@ -57,6 +59,8 @@ const CATEGORY_ICONS: Partial<Record<ArtifactCategory, IconDefinition>> = {
   interfaz: faPlug,
   infraestructura: faServer,
   'artefacto desplegable': faFileCode,
+  'servicio en la nube': faCloud,
+  neurona: faCircleNodes,
   estado: faSquare,
   pseudoestado: faCircleDot,
   forma: faShapes,
@@ -246,32 +250,35 @@ export function PalettePanel() {
 
   return (
     // glass-panel desenfoca en una capa propia: los desplegables (position: fixed) siguen ubicándose respecto a la pantalla.
-    <aside aria-label="Artefactos" data-canvas-panel className="glass-panel relative flex w-40 flex-col gap-0.5 rounded-xl p-1">
-      {sections.map((section) => (
-        <div key={section.id} role="group" aria-label={section.id === 'general' ? 'Herramientas generales' : 'Herramientas del diagrama'} className="flex flex-col gap-0.5">
-          {section.id === 'general' && (
-            <>
-              <Separator />
-              <span className="px-2.5 pt-0.5 text-[10px] font-semibold tracking-wider text-ink-400 uppercase">Generales</span>
-            </>
-          )}
-          {section.categories.map(({ category, shortTitle }) => toolButton({ section: section.id, key: category }, shortTitle, CATEGORY_ICONS[category] ?? faShapes))}
-          {section.connectors.length > 0 && connectorsButton(section)}
-        </div>
-      ))}
-      {fromOtherDiagrams.length > 0 && toolButton({ section: 'own', key: BORROWED }, 'Otros diagramas', faLayerGroup)}
-      <Separator />
-      <button
-        type="button"
-        onClick={(event) => openSearch(event.currentTarget.closest('aside')!.getBoundingClientRect())}
-        title="También con clic derecho en el lienzo"
-        className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13px] text-ink-600 hover:bg-raised hover:text-ink-900"
-      >
-        <span className="flex w-4 shrink-0 justify-center text-xs">
-          <FontAwesomeIcon icon={faMagnifyingGlass} />
-        </span>
-        Buscar
-      </button>
+    <aside aria-label="Artefactos" data-canvas-panel className="glass-panel relative flex max-h-[calc(100dvh-8.5rem-var(--bottom-bars,3.5rem))] w-40 flex-col rounded-xl p-1 max-md:max-h-[calc(100dvh-10.5rem-var(--bottom-bars,8rem))]">
+      {/* Si no cabe sobre las barras de abajo, se desplaza el interior (ver CategoryFlyout). */}
+      <div className="flex min-h-0 flex-col gap-0.5 overflow-y-auto">
+        {sections.map((section) => (
+          <div key={section.id} role="group" aria-label={section.id === 'general' ? 'Herramientas generales' : 'Herramientas del diagrama'} className="flex flex-col gap-0.5">
+            {section.id === 'general' && (
+              <>
+                <Separator />
+                <span className="px-2.5 pt-0.5 text-[10px] font-semibold tracking-wider text-ink-400 uppercase">Generales</span>
+              </>
+            )}
+            {section.categories.map(({ category, shortTitle }) => toolButton({ section: section.id, key: category }, shortTitle, CATEGORY_ICONS[category] ?? faShapes))}
+            {section.connectors.length > 0 && connectorsButton(section)}
+          </div>
+        ))}
+        {fromOtherDiagrams.length > 0 && toolButton({ section: 'own', key: BORROWED }, 'Otros diagramas', faLayerGroup)}
+        <Separator />
+        <button
+          type="button"
+          onClick={(event) => openSearch(event.currentTarget.closest('aside')!.getBoundingClientRect())}
+          title="También con clic derecho en el lienzo"
+          className="flex h-9 w-full shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-left text-[13px] text-ink-600 hover:bg-raised hover:text-ink-900"
+        >
+          <span className="flex w-4 shrink-0 justify-center text-xs">
+            <FontAwesomeIcon icon={faMagnifyingGlass} />
+          </span>
+          Buscar
+        </button>
+      </div>
 
       {flyout && openSection && flyout.key !== CONNECTORS && flyout.key !== BORROWED && (
         <CategoryFlyout title={openSection.categories.find((entry) => entry.category === flyout.key)?.shortTitle ?? ''} anchor={flyout.anchor} onClose={() => setFlyout(null)}>

@@ -512,3 +512,62 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-26 13:43 | PRO-01.9 | aprobado | 86b1fea+ | Cambió: src/diagrams/activity/templates/onlineOrderTemplate.ts |  |
 | 2026-12-26 13:43 | PRO-02.1 | aprobado | 86b1fea+ | Cambió: src/ui/scenarios |  |
 | 2026-12-26 13:43 | PRO-01.10 | aprobado | 86b1fea+ | Cambió: lo que debe pasar |  |
+| 2026-12-26 20:50 | FLE-08 | aprobado | e69b4ff+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-26 20:50 | FLE-08.1 | aprobado | e69b4ff+ | Cambió: src/canvas/FlowEdgeView.tsx, src/ui/selection/SelectionPanel.tsx |  |
+| 2026-12-26 20:50 | TIP-16.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-01.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-02.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-03.1 | aprobado | e69b4ff+ | Cambió: src/diagrams/deployment, src/canvas |  |
+| 2026-12-26 20:50 | TIP-03.2 | aprobado | e69b4ff+ | Primera prueba |  |
+| 2026-12-26 20:50 | TIP-04.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-05.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-06.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-07.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-08.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-09.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-10.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-11.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-12.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-13.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-14.1 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-15.2 | aprobado | e69b4ff+ | Cambió: src/canvas |  |
+| 2026-12-26 20:50 | TIP-17.1 | aprobado | e69b4ff+ | Cambió: src/diagrams/neural, src/canvas |  |
+| 2026-12-26 20:50 | ARC-05 | aprobado | e69b4ff+ | Cambió: src/canvas/adapters.ts, src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 20:50 | FLE-07 | aprobado | e69b4ff+ | Cambió: src/canvas/adapters.ts |  |
+| 2026-12-26 20:50 | HER-10 | aprobado | e69b4ff+ | Primera prueba |  |
+| 2026-12-26 20:50 | HER-10.1 | aprobado | e69b4ff+ | Primera prueba |  |
+| 2026-12-26 20:50 | TIP-03.3 | aprobado | e69b4ff+ | Primera prueba |  |
+| 2026-12-26 20:50 | HER-10.2 | aprobado | e69b4ff+ | Primera prueba |  |
+| 2026-12-26 20:50 | CEL-03.4 | aprobado | e69b4ff+ | Primera prueba |  |
+| 2026-12-26 20:50 | TIP-17.4 | aprobado | e69b4ff+ | Primera prueba |  |
+| 2026-12-26 20:50 | TIP-17.5 | aprobado | e69b4ff+ | Primera prueba |  |
+| 2026-12-26 20:50 | HER-08.4 | aprobado | e69b4ff+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 20:50 | HER-06 | aprobado | e69b4ff+ | Cambió: src/canvas/GroupMarks.tsx |  |
+| 2026-12-26 20:50 | HER-06.1 | aprobado | e69b4ff+ | Cambió: src/canvas/GroupMarks.tsx |  |
+| 2026-12-26 20:50 | SIN-02 | aprobado | e69b4ff+ | Cambió: src/ui/layout/AppShell.tsx |  |
+| 2026-12-26 20:50 | CEL-02 | aprobado | e69b4ff+ | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-26 20:50 | CEL-03.1 | aprobado | e69b4ff+ | Cambió: src/ui/palette |  |
+| 2026-12-26 20:50 | PRY-05.1 | aprobado | e69b4ff+ | Cambió: src/ui/projects/projectTransfer.ts |  |
+| 2026-12-26 20:50 | TIP-17.2 | aprobado | e69b4ff+ | Cambió: src/diagrams/neural, src/canvas/adapters.ts, src/ui/explanation |  |
+| 2026-12-26 20:50 | PRO-01.4 | aprobado | e69b4ff+ | Cambió: src/diagrams/neural |  |
+| 2026-12-26 20:50 | PRY-01 | aprobado | e69b4ff+ | Cambió: src/ui/layout/AppShell.tsx |  |
+| 2026-12-26 20:50 | ARC-01 | aprobado | e69b4ff+ | Cambió: src/core/persistence/diagramFormat.ts |  |
+| 2026-12-26 20:50 | EDI-06 | aprobado | e69b4ff+ | Cambió: src/ui/palette |  |
+| 2026-12-26 20:50 | FLE-01 | aprobado | e69b4ff+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-26 20:50 | TXT-04 | aprobado | e69b4ff+ | Cambió: src/ui/explanation/PropertyFields.tsx, src/core/store/diagramStore.ts |  |
+| 2026-12-26 20:50 | FLE-06 | aprobado | e69b4ff+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-26 20:50 | EDI-07 | aprobado | e69b4ff+ | Cambió: src/ui/palette |  |
+| 2026-12-26 20:50 | EDI-08 | aprobado | e69b4ff+ | Cambió: src/ui/explanation/ColorSwatches.tsx |  |
+| 2026-12-26 20:50 | PRO-01.8 | aprobado | e69b4ff+ | Cambió: src/core/persistence/diagramFormat.ts |  |
+| 2026-12-26 20:50 | CEL-03.3 | aprobado | e69b4ff+ | Cambió: src/ui/layout/AppShell.tsx |  |
+| 2026-12-26 20:52 | TIP-03 | aprobado | e69b4ff+ | Cambió: src/diagrams/deployment | Ejemplo de AWS en TO BE: sin avisos, narración, PlantUML, Mermaid, JSON, PNG y SVG; sigue igual al recargar |
+| 2026-12-26 20:52 | TIP-16.2 | aprobado | e69b4ff+ | Cambió: src/canvas/adapters.ts | Abierto sin avisos y mirado en oscuro; exportado a PNG y SVG |
+| 2026-12-26 20:52 | TIP-16.3 | aprobado | e69b4ff+ | Cambió: src/canvas/adapters.ts | Abierto sin avisos y mirado en claro; exportado a PNG y SVG |
+| 2026-12-26 20:52 | TIP-17 | aprobado | e69b4ff+ | Cambió: src/diagrams/neural | Los nueve ejemplos sin avisos; el XOR nuevo mirado paso a paso en claro, oscuro y a 390 px; narración, cinco exportaciones, recarga y guía |
+| 2026-12-26 20:52 | TIP-17.3 | aprobado | e69b4ff+ | Cambió: lo que debe pasar, src/diagrams/neural | Convolución, densa, neurona, error y tarjeta en un lienzo libre; la tarjeta dice dónde se llena |
+| 2026-12-26 20:52 | HER-01 | aprobado | e69b4ff+ | Cambió: src/ui/commands | «valid» encuentra «Validar»; «as is» y «reproducir» encuentran las acciones de cuadros y funcionan |
+| 2026-12-26 20:52 | ARC-02 | aprobado | e69b4ff+ | Cambió: src/ui/versions, src/core/persistence/versionRepository.ts, src/core/model/diagramDiff.ts | Guardar versión, comparar (dice que cambiaron los cuadros) y restaurar |
+| 2026-12-26 20:52 | PRY-05 | aprobado | e69b4ff+ | Cambió: src/ui/projects/projectTransfer.ts, src/core/persistence/projectFormat.ts | Exportado e importado en un navegador vacío: mismas carpetas y diagramas, y el que tenía AS IS / TO BE los conserva |
+| 2026-12-26 20:52 | CEL-03 | aprobado | e69b4ff+ | Cambió: src/ui/palette, src/ui/layout/AppShell.tsx | A 390 px, un rectángulo agregado tocando; la página no se desborda y el menú se detiene antes de la tira de cuadros |
+| 2026-12-26 20:52 | NAV-01 | aprobado | e69b4ff+ | Cambió: src/canvas/DiagramCanvas.tsx | Firefox 152: crear, conectar, formato, dos trazos, exportar PNG y SVG y recargar, sin errores |
+| 2026-12-26 20:52 | NAV-02.1 | aprobado | e69b4ff+ | Cambió: src/canvas/DiagramCanvas.tsx | WebKit de Playwright: crear, conectar, formato, dos trazos, exportar PNG y SVG y recargar, sin errores |

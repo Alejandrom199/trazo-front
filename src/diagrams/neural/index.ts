@@ -1,15 +1,16 @@
 import type { DiagramModule } from '@/core/registry';
 import { neuralArtifacts } from './artifacts';
-import { resolveNeuralConnection } from './connections';
+import { initialNeuralEdge, resolveNeuralConnection } from './connections';
+import { describeNeural, describeNeuralEdges } from './describe';
 import { neuralGuide } from './guide';
 import { narrateNeural } from './narrator';
-import { describeLayers } from './network';
 import { neuralEdgeKinds, neuralNodeKinds } from './nodeKinds';
 import { neuralRules } from './rules';
+import { neuralStoryboard } from './storyboard';
 import { neuralTemplates } from './templates';
 import { neuralWalkthrough } from './walkthrough';
 
-/** Módulo de la red neuronal profunda, capa por capa. No es UML: va en «Inteligencia artificial». */
+/** Módulo de la red neuronal profunda, capa por capa o, si es pequeña, neurona por neurona. No es UML: va en «Inteligencia artificial». */
 export const neuralModule: DiagramModule = {
   diagramType: 'neural',
   autoLayout: 'LR',
@@ -18,9 +19,12 @@ export const neuralModule: DiagramModule = {
   nodeKinds: neuralNodeKinds,
   edgeKinds: neuralEdgeKinds,
   resolveConnection: resolveNeuralConnection,
+  initialEdge: (_diagram, edgeType) => initialNeuralEdge(edgeType),
   rules: neuralRules,
   narrate: narrateNeural,
-  describeNodes: describeLayers,
+  describeNodes: describeNeural,
+  describeEdges: describeNeuralEdges,
+  storyboard: neuralStoryboard,
   walkthrough: neuralWalkthrough,
   templates: neuralTemplates,
   guide: neuralGuide,

@@ -15,6 +15,22 @@ export async function openGallery(page: Page) {
   return page.getByRole('dialog', { name: 'Nuevo o abrir' });
 }
 
+/** Abre un ejemplo ya hecho, buscándolo en la pestaña de su tipo. */
+export async function openExample(page: Page, type: RegExp, title: RegExp) {
+  await (await openGallery(page)).getByRole('button', { name: /^Ejemplos/ }).click();
+  const examples = page.getByRole('dialog', { name: 'Ejemplos' });
+  await examples.getByRole('tab', { name: type }).click();
+  await examples.getByRole('button', { name: title }).click();
+  await expect(examples).toBeHidden();
+}
+
+/** Con un diagrama abierto, importa otro desde un archivo JSON. */
+export async function importDiagram(page: Page, diagram: object) {
+  await page.getByRole('button', { name: 'Archivo' }).click();
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('menuitem', { name: /Importar/ }).click()]);
+  await chooser.setFiles({ name: 'diagrama.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(diagram)) });
+}
+
 /** Abre la app directamente en un lienzo que no se guarda. */
 export async function openScratch(page: Page) {
   const welcome = await openWelcome(page);

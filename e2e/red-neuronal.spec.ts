@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { boxOf, centerOf, drag, nodes, openGallery, place } from './helpers';
+import { boxOf, centerOf, drag, nodes, openExample, openGallery, place } from './helpers';
 
 /** Red neuronal: las formas se calculan mientras se arma, y el recorrido muestra la ida, la vuelta y la corrección. */
 
@@ -34,11 +34,7 @@ test('cada capa muestra la forma de lo que sale y avisa si deja de encajar', asy
 });
 
 test('el recorrido entrena la red: ida, vuelta por las mismas capas y corrección de los pesos', async ({ page }) => {
-  await (await openGallery(page)).getByRole('button', { name: /^Ejemplos/ }).click();
-  const examples = page.getByRole('dialog', { name: 'Ejemplos' });
-  await examples.getByRole('tab', { name: /^Red neuronal/ }).click();
-  await examples.getByRole('button', { name: /Clasificar imágenes \(CNN\)/ }).click();
-  await expect(examples).toBeHidden();
+  await openExample(page, /^Red neuronal/, /Clasificar imágenes \(CNN\)/);
   await expect(nodes(page)).toHaveCount(10);
 
   await page.getByRole('tab', { name: 'Probar' }).click();

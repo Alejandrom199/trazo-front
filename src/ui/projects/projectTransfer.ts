@@ -1,4 +1,4 @@
-import { exportedRecord, readLinkedDiagramId, withLinkedDiagram } from '@/core/model';
+import { exportedRecord, mapContents, readLinkedDiagramId, withLinkedDiagram } from '@/core/model';
 import { usePersistenceStore } from '@/core/persistence/persistenceStore';
 import { projectFromJson, projectToJson } from '@/core/persistence/projectFormat';
 import { diagramRegistry } from '@/core/registry';
@@ -49,13 +49,15 @@ export function importProjectText(text: string, fileName: string): ImportResult 
   const diagramIds = new Map(parsed.project.diagrams.map((diagram) => [diagram.id, createId()]));
   const newId = (id: string) => diagramIds.get(id)!;
   const diagrams = parsed.project.diagrams.map((diagram) => ({
-    ...diagram,
+    ...mapContents(diagram, (content) => ({
+      ...content,
+      nodes: content.nodes.map((node) => {
+        const linked = readLinkedDiagramId(node);
+        return linked ? { ...node, props: withLinkedDiagram(node.props, diagramIds.get(linked) ?? null) } : node;
+      }),
+    })),
     id: newId(diagram.id),
     updatedAt: now,
-    nodes: diagram.nodes.map((node) => {
-      const linked = readLinkedDiagramId(node);
-      return linked ? { ...node, props: withLinkedDiagram(node.props, diagramIds.get(linked) ?? null) } : node;
-    }),
   }));
   try {
     for (const diagram of diagrams) repository.save(diagram);

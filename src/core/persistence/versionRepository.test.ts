@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addNode, createEmptyDiagram, diffDiagrams, diffSize, type Diagram, type DiagramNode } from '@/core/model';
+import { addNode, atFrame, createEmptyDiagram, diffDiagrams, diffSize, startFrames, updateFrame, type Diagram, type DiagramNode } from '@/core/model';
 import { createDiagramRepository, type KeyValueStorage } from './diagramRepository';
 import { AUTO_INTERVAL_MS, createVersionRepository, MAX_AUTO_VERSIONS, versionsKey } from './versionRepository';
 
@@ -49,6 +49,18 @@ describe('versiones de un diagrama', () => {
     advance(AUTO_INTERVAL_MS);
     expect(versions.autoSave({ ...base, updatedAt: 'otra fecha' })).toBeNull(); // sin cambios de contenido
     expect(versions.autoSave(addNode(base, node('b', 'Cerrada')))?.auto).toBe(true);
+    expect(versions.list(base.id)).toHaveLength(2);
+  });
+
+  it('la automática nota un cambio en cualquier cuadro, pero no pasar de uno a otro', () => {
+    const { versions, advance, base } = setup();
+    const framed = startFrames(base, 'comparison');
+    const [asIs] = framed.frames;
+    versions.autoSave(framed);
+    advance(AUTO_INTERVAL_MS);
+    versions.autoSave(atFrame(framed, asIs!.id));
+    expect(versions.list(base.id)).toHaveLength(1);
+    versions.autoSave(updateFrame(framed, asIs!.id, { note: 'Hoy' }));
     expect(versions.list(base.id)).toHaveLength(2);
   });
 

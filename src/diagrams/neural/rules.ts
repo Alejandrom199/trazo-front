@@ -4,8 +4,10 @@ import { createRuleFactory } from '@/diagrams/shared/defineRule';
 import { MERGE_TYPES, NeuralArtifact as N } from './artifactTypes';
 import { finalActivation } from './layers';
 import { layerName, readNetwork, type Layer, type Network } from './network';
+import { neuronName, neuronProblem, readNeurons } from './neurons';
 import * as P from './properties';
 import { isImage } from './shape';
+import { trainingProblem } from './training';
 
 /**
  * Reglas de la red neuronal: lo que, llevado a código, daría un error al ejecutarla o una
@@ -115,4 +117,34 @@ export const heavyDropout = rule(
     .map((layer) => ({ message: `${layerName(layer)} apaga el ${readNumberProperty(layer.node, P.dropRate)} % de los valores.`, suggestion: 'Prueba con un 50 % o menos.', nodeIds: [layer.node.id] })),
 );
 
-export const neuralRules: ValidationRule[] = [missingInput, missingOutput, cycle, shapeMismatch, unreachedLayer, deadEnd, mergeWithoutBranches, denseOnImage, linearStack, lossActivation, heavyDropout];
+const neuronRule = createRuleFactory('neural', readNeurons, (net) => net.neurons.size === 0);
+
+export const neuronNumbers = neuronRule(
+  { id: 'neural.neuron-number', severity: 'warning', title: 'Falta un número en la cuenta', explanation: 'Una neurona multiplica y suma: si un peso, un sesgo o un valor de entrada no es un número, ni ella ni las que siguen se pueden calcular.' },
+  ({ neurons }) => [...neurons.values()].flatMap((neuron) => {
+    const problem = neuronProblem(neuron);
+    return problem ? [{ message: `${neuronName(neuron)}: ${problem}`, suggestion: 'Escribe un número, p. ej. 1 o −0.5.', nodeIds: [neuron.node.id], edgeIds: neuron.incoming.map((edge) => edge.id) }] : [];
+  }),
+);
+
+export const neuronTraining = neuronRule(
+  { id: 'neural.neuron-training', severity: 'warning', title: 'La red no puede aprender', explanation: 'Para corregir los pesos hay que comparar la salida con la respuesta correcta y repartir ese error hacia atrás.' },
+  (net) => {
+    const problem = net.error && (net.targets.size === 0 ? 'Al error no le llega ninguna predicción.' : trainingProblem(net));
+    return problem ? [{ message: problem, suggestion: net.targets.size === 0 ? 'Une la neurona de salida con el error.' : 'Corrígelo en Propiedades.', nodeIds: [net.error!.id] }] : [];
+  },
+);
+
+export const neuronCycle = neuronRule(
+  { id: 'neural.neuron-cycle', severity: 'error', title: 'Ciclo entre neuronas', explanation: 'Cada neurona hace su cuenta con el resultado de las anteriores. En un ciclo, todas esperan a otra.' },
+  ({ cyclic }) => (cyclic.length === 0 ? [] : [{ message: `Hay neuronas que forman un ciclo o dependen de él: ${cyclic.map(neuronName).join(', ')}.`, suggestion: 'Quita la flecha que vuelve hacia atrás.', nodeIds: cyclic.map(({ node }) => node.id) }]),
+);
+
+export const looseNeuron = neuronRule(
+  { id: 'neural.neuron-loose', severity: 'warning', title: 'Neurona sin unir', explanation: 'Una neurona sin flechas no recibe ni entrega nada: no participa en la respuesta.' },
+  ({ neurons, targets }) => (neurons.size < 2 ? [] : [...neurons.values()]
+    .filter(({ node, incoming, outgoing }) => incoming.length + outgoing.length === 0 && !targets.has(node.id))
+    .map((neuron) => ({ message: `${neuronName(neuron)} no está unida a ninguna otra.`, suggestion: 'Únela con la neurona anterior o la siguiente, o quítala.', nodeIds: [neuron.node.id] }))),
+);
+
+export const neuralRules: ValidationRule[] = [missingInput, missingOutput, cycle, shapeMismatch, unreachedLayer, deadEnd, mergeWithoutBranches, denseOnImage, linearStack, lossActivation, heavyDropout, neuronNumbers, neuronTraining, neuronCycle, looseNeuron];

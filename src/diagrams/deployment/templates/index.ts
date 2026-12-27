@@ -1,5 +1,6 @@
 import type { Template } from '@/core/model';
 import { DeploymentArtifact as D } from '../artifactTypes';
+import { awsMigrationTemplate, awsServerlessTemplate } from './awsTemplates';
 import { createDeploymentTemplateBuilder } from './templateBuilder';
 import { libraryDeploymentTemplate } from './libraryTemplate';
 
@@ -140,4 +141,4 @@ const messageQueue = (() => {
 })();
 
 /** Ordenadas de menor a mayor dificultad: así aparecen en la galería. */
-export const deploymentTemplates: Template[] = [website, appWithDatabase, libraryDeploymentTemplate, containers, mobileCloud, highAvailability, messageQueue];
+export const deploymentTemplates: Template[] = [website, appWithDatabase, libraryDeploymentTemplate, containers, mobileCloud, awsServerlessTemplate, highAvailability, messageQueue, awsMigrationTemplate];

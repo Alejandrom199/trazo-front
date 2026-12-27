@@ -8,7 +8,7 @@ import { EDGE_OFFSET_KEY, hasEdgeLock, isEdgeFixed, LOOSE_END_TYPE, readEdgeOffs
 import { attachNodes, attachPlan, detachNodes, displayName, type DiagramModule, type PropertyDefinition } from '@/core/registry';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { ArtifactFigure } from '@/ui/artifacts/ArtifactFigure';
-import { EdgeColorField } from '@/ui/explanation/ColorSwatches';
+import { EdgeColorField, EdgeMotionField } from '@/ui/explanation/ColorSwatches';
 import { EdgeTypePicker } from '@/ui/explanation/EdgeTypePicker';
 import { Field, FieldGroup, NumberInput, ROUTING_OPTIONS, Segmented, TextInput } from '@/ui/explanation/formFields';
 import { PropertyFields } from '@/ui/explanation/PropertyFields';
@@ -97,6 +97,7 @@ export function SelectionPanel() {
           <section className="space-y-4 border-t border-line pt-4">
             <PropertyFields nodes={summary.nodes} properties={sharedProperties(module, summary.nodes)} module={module} />
             {summary.edges.length > 0 && <EdgeColorField edges={summary.edges} />}
+            {summary.edges.length > 0 && <EdgeMotionField edges={summary.edges} />}
             <p className="text-xs leading-relaxed text-ink-400">
               Son artefactos distintos: puedes organizarlos, bloquearlos y cambiar lo que tienen en común. Selecciona
               elementos del mismo tipo para cambiar todas sus propiedades a la vez.
@@ -285,6 +286,7 @@ function SharedEdgeProperties({ edges, module }: { edges: DiagramEdge[]; module:
         </FieldGroup>
       )}
       <EdgeColorField edges={edges} />
+      <EdgeMotionField edges={edges} />
     </>
   );
 }

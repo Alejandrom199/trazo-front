@@ -1,5 +1,6 @@
 import type { ArtifactDefinition, ConnectionRules } from '@/core/model';
 import { NeuralArtifact as N } from './artifactTypes';
+import { neuronArtifacts } from './neuronArtifacts';
 
 /**
  * Catálogo del diagrama de red neuronal (no es UML: sin nombre oficial). Única fuente del
@@ -313,4 +314,4 @@ const others: ArtifactDefinition[] = [
   }, rules(0, null, 0, null)),
 ];
 
-export const neuralArtifacts: ArtifactDefinition[] = [...endpoints, ...layers, ...adjustments, ...merges, ...others];
+export const neuralArtifacts: ArtifactDefinition[] = [...endpoints, ...layers, ...adjustments, ...merges, ...neuronArtifacts, ...others];

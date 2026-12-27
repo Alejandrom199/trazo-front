@@ -17,6 +17,7 @@ export type ArtifactCategory =
   | 'interfaz'
   | 'infraestructura'
   | 'artefacto desplegable'
+  | 'servicio en la nube'
   | 'estado'
   | 'pseudoestado'
   | 'entidad'
@@ -26,6 +27,7 @@ export type ArtifactCategory =
   | 'capa'
   | 'ajuste de la red'
   | 'unión de ramas'
+  | 'neurona'
   | 'forma'
   | 'texto'
   | 'ecuación';
@@ -48,6 +50,7 @@ export const ARTIFACT_CATEGORIES: readonly { category: ArtifactCategory; title: 
   { category: 'interfaz', title: 'Interfaces', shortTitle: 'Interfaces' },
   { category: 'infraestructura', title: 'Infraestructura', shortTitle: 'Infraestructura' },
   { category: 'artefacto desplegable', title: 'Artefactos desplegables', shortTitle: 'Desplegables' },
+  { category: 'servicio en la nube', title: 'Servicios de AWS', shortTitle: 'AWS' },
   { category: 'estado', title: 'Estados', shortTitle: 'Estados' },
   { category: 'pseudoestado', title: 'Pseudoestados', shortTitle: 'Pseudoestados' },
   { category: 'entidad', title: 'Entidades', shortTitle: 'Entidades' },
@@ -57,6 +60,7 @@ export const ARTIFACT_CATEGORIES: readonly { category: ArtifactCategory; title: 
   { category: 'capa', title: 'Capas', shortTitle: 'Capas de la red' },
   { category: 'ajuste de la red', title: 'Activación y regularización', shortTitle: 'Activación' },
   { category: 'unión de ramas', title: 'Unión de ramas', shortTitle: 'Uniones' },
+  { category: 'neurona', title: 'Neurona por neurona', shortTitle: 'Neuronas' },
   { category: 'nodo de control', title: 'Nodos de control', shortTitle: 'Control' },
   { category: 'nodo ejecutable', title: 'Acciones', shortTitle: 'Acciones' },
   { category: 'nodo de objeto', title: 'Objetos', shortTitle: 'Objetos' },

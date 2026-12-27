@@ -10,6 +10,7 @@ import type {
   DiagramType,
   Difficulty,
   EdgeRouting,
+  FrameScene,
   Narration,
   Size,
   Template,
@@ -51,10 +52,18 @@ export interface ArtifactNodeProps {
 export interface NodeDetail {
   /** Lo que cabe en la figura. */
   short: string;
-  /** Lo mismo, completo, para el panel de propiedades. */
-  facts: { name: string; value: string }[];
+  /** Lo mismo, completo, para el panel de propiedades. Un dato en LaTeX solo se ve en la figura, dibujado como ecuación. */
+  facts: { name: string; value: string; latex?: boolean }[];
+  /** La cuenta va por esta figura: se resalta. */
+  active?: boolean;
   /** Por qué no se puede calcular, si algo no encaja. */
   problem?: string;
+}
+
+/** Lo que acompaña al texto de una flecha y se calcula: su símbolo (LaTeX), que va delante, y una nota debajo. */
+export interface EdgeDetail {
+  symbol?: string;
+  note?: { text: string; tone: 'danger' | 'accent' };
 }
 
 /**
@@ -90,6 +99,8 @@ export interface TextPropertyDefinition {
   defaultValue?: string;
   placeholder?: string;
   hint?: string;
+  /** En vez de escribirse, se elige de una lista que depende del diagrama. */
+  choices?: (diagram: Diagram) => { value: string; label: string }[];
 }
 
 export interface SelectPropertyDefinition {
@@ -361,6 +372,14 @@ export interface BorrowedToolGroup {
   tools: BorrowedTool[];
 }
 
+/** Animación que arma el propio módulo; se ofrece en el panel de cuadros. */
+export interface Storyboard {
+  title: string;
+  text: string;
+  /** Los cuadros, en orden; si al diagrama le falta algo, qué es; null si no va con lo que hay dibujado. */
+  scenes: (diagram: Diagram) => FrameScene[] | string | null;
+}
+
 /**
  * Contrato que cumple cada tipo de diagrama. Para soportar un tipo nuevo
  * se crea su carpeta en diagrams/ y se registra; el núcleo no cambia.
@@ -390,6 +409,10 @@ export interface DiagramModule {
   narrate: (diagram: Diagram) => Narration;
   /** Datos de cada figura que dependen del resto del diagrama, por id. Se recalculan con cada cambio. */
   describeNodes?: (diagram: Diagram) => ReadonlyMap<string, NodeDetail>;
+  /** Lo mismo para las flechas. */
+  describeEdges?: (diagram: Diagram) => ReadonlyMap<string, EdgeDetail>;
+  /** Cuadros que este tipo sabe armar solo para contar el diagrama paso a paso. */
+  storyboard?: Storyboard;
   /** Recorrido paso a paso (simulación de tokens), si el tipo de diagrama lo admite. */
   walkthrough?: WalkthroughEngine;
   /**

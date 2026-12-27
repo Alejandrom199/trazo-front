@@ -1,7 +1,7 @@
 import { absolutePosition, effectsAt, type Diagram, type DiagramEdge, type DiagramNode } from '@/core/model';
 import { ClassArtifact as C, CLASSIFIER_TYPES } from '@/diagrams/class/artifactTypes';
 import { withoutGeneralElements } from '@/diagrams/free/generalElements';
-import { layerTextLines } from '@/diagrams/neural/network';
+import { neuralTextLines } from '@/diagrams/neural/describe';
 import { SequenceArtifact as Q } from '@/diagrams/sequence/artifactTypes';
 import { buildSequenceModel } from '@/diagrams/sequence/sequenceModel';
 import { StateArtifact as S } from '@/diagrams/state/artifactTypes';
@@ -46,8 +46,8 @@ const oneLine = (text: string) => text.replace(/\s*\n\s*/g, ' ').trim();
 const quote = (text: string) => `"${oneLine(text).replace(/"/g, "'")}"`;
 const nameOf = (node: DiagramNode | undefined, fallback = 'Sin nombre') => firstLine(node?.label ?? '') || fallback;
 const nodeById = (diagram: Diagram) => new Map(diagram.nodes.map((node) => [node.id, node]));
-/** Lo que una figura cuenta además de su nombre: las variables que cambia, o la configuración y la forma de salida de una capa. */
-const extraLines = (diagram: Diagram, node: DiagramNode) => (diagram.diagramType === 'neural' ? layerTextLines(diagram, node.id) : effectsAt(diagram.variables, node.id));
+/** Lo que una figura cuenta además de su nombre: las variables que cambia, la configuración y la forma de salida de una capa, o la cuenta de una neurona. */
+const extraLines = (diagram: Diagram, node: DiagramNode) => (diagram.diagramType === 'neural' ? neuralTextLines(diagram, node.id) : effectsAt(diagram.variables, node.id));
 const relationText = (edge: DiagramEdge) => oneLine([edge.guard ? `[${edge.guard}]` : '', edge.label].filter(Boolean).join(' '));
 /** Con las variables que cambia al salir por ella: «[no] (intentos suma 1)». */
 const flowText = (diagram: Diagram, edge: DiagramEdge) => {

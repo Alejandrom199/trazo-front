@@ -1,5 +1,6 @@
 import type { ArtifactDefinition, ConnectionRules } from '@/core/model';
 import { DeploymentArtifact as D } from './artifactTypes';
+import { awsArtifacts } from './aws';
 
 /**
  * Catálogo del diagrama de despliegue (UML 2.5, cláusula 19: Despliegues).
@@ -128,6 +129,22 @@ const communicationPath = relation({
   relatedArtifacts: [D.node, D.device],
 });
 
+const cloudFlow = relation({
+  type: D.cloudFlow,
+  name: 'Flujo en la nube',
+  umlName: '',
+  notation: 'Flecha continua entre piezas de AWS, o entre una de ellas y una máquina, con lo que viaja escrito encima.',
+  whatIs: 'Una petición o un dato que va de una pieza a otra.',
+  whatFor: 'Muestra por dónde entra una petición y a quién le va pidiendo cada servicio.',
+  whyExists: 'En la nube importa el sentido: decide los permisos y las reglas de red.',
+  whenToUse: ['Entre dos servicios de AWS, o entre el equipo del usuario y un servicio.'],
+  whenNotToUse: ['Entre dos servidores propios: eso es un camino de comunicación.'],
+  rules: ['Va de quien pide a quien responde.', 'Con «Punto en movimiento», en Propiedades, se ve el dato viajar.'],
+  commonMistakes: ['Dibujar también la respuesta: se da por hecha.'],
+  example: '«CloudFront» pide las imágenes a «S3».',
+  relatedArtifacts: [D.communicationPath, D.awsApiGateway],
+});
+
 const deployment = relation({
   type: D.deployment,
   name: 'Despliegue',
@@ -160,4 +177,4 @@ const annotationLink = relation({
   relatedArtifacts: [D.note],
 });
 
-export const deploymentArtifacts: ArtifactDefinition[] = [node, device, executionEnvironment, artifact, note, communicationPath, deployment, annotationLink];
+export const deploymentArtifacts: ArtifactDefinition[] = [node, device, executionEnvironment, artifact, ...awsArtifacts, note, communicationPath, cloudFlow, deployment, annotationLink];

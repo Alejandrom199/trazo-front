@@ -1,6 +1,7 @@
 import {
   answersMatch,
   decidingVariable,
+  elementIdsOf,
   isElseGuard,
   isLinkAlive,
   nodeName,
@@ -66,8 +67,10 @@ export const brokenTraceLink: ProjectRule = {
   check(snapshot) {
     const exists = (end: TraceEndpoint) => {
       const diagram = snapshot.diagrams.find((candidate) => candidate.id === end.diagramId);
-      const elements = end.kind === 'node' ? diagram?.nodes : diagram?.edges;
-      return elements?.some((element) => element.id === end.elementId) ?? false;
+      if (!diagram) return false;
+      // En cualquier cuadro: un vínculo no se rompe porque a la vista esté otro.
+      const { nodeIds, edgeIds } = elementIdsOf(diagram);
+      return (end.kind === 'node' ? nodeIds : edgeIds).has(end.elementId);
     };
     return snapshot.traceLinks
       .filter((link) => !exists(link.source) || !exists(link.target))

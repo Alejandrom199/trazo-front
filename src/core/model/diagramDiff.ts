@@ -1,10 +1,12 @@
 import type { Diagram, DiagramEdge, DiagramNode, NodeGroup } from './diagram';
+import { activeFrame, atFrame } from './frames';
 
 /**
  * Qué cambió entre dos versiones de un diagrama, por id de cada elemento:
  * agregados, quitados, con cambios de contenido (nombre, propiedades, notas,
  * guarda…) y movidos (solo posición o tamaño). También los grupos, que se
- * reconocen por su código.
+ * reconocen por su código. Con cuadros se compara el que está a la vista en la segunda; de los
+ * demás solo se dice si cambiaron.
  */
 export interface DiagramDiff {
   addedNodes: DiagramNode[];
@@ -19,6 +21,8 @@ export interface DiagramDiff {
   changedGroups: Array<{ before: NodeGroup; after: NodeGroup }>;
   /** Las variables o sus valores iniciales. */
   variablesChanged: boolean;
+  /** Los otros cuadros, o el nombre, la nota o el orden de cualquiera. */
+  framesChanged: boolean;
   renamed: boolean;
 }
 
@@ -41,7 +45,8 @@ const EDGE_FIELDS: Array<[keyof DiagramEdge, string]> = [
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
-export function diffDiagrams(before: Diagram, after: Diagram): DiagramDiff {
+export function diffDiagrams(earlier: Diagram, after: Diagram): DiagramDiff {
+  const before = atFrame(earlier, activeFrame(after)?.id ?? '');
   const oldNodes = new Map(before.nodes.map((node) => [node.id, node]));
   const newNodes = new Map(after.nodes.map((node) => [node.id, node]));
   const oldEdges = new Map(before.edges.map((edge) => [edge.id, edge]));
@@ -62,6 +67,7 @@ export function diffDiagrams(before: Diagram, after: Diagram): DiagramDiff {
       return old && !same(old, group) ? [{ before: old, after: group }] : [];
     }),
     variablesChanged: !same(before.variables, after.variables),
+    framesChanged: !same(before.frames, after.frames),
     renamed: before.name !== after.name,
   };
   for (const node of after.nodes) {
@@ -94,6 +100,7 @@ export function diffSize(diff: DiagramDiff): number {
     diff.removedGroups.length +
     diff.changedGroups.length +
     (diff.variablesChanged ? 1 : 0) +
+    (diff.framesChanged ? 1 : 0) +
     (diff.renamed ? 1 : 0)
   );
 }

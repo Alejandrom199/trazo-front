@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { DiagramNode } from '@/core/model';
+import { startFrames, type DiagramNode } from '@/core/model';
 import { useDiagramStore } from './diagramStore';
 
 function node(id: string): DiagramNode {
@@ -98,6 +98,24 @@ describe('historial de deshacer/rehacer', () => {
     store().updateNodes([{ id: 'a', patch: { locked: false } }]);
 
     expect(store().past.length).toBe(before);
+  });
+
+  it('Dado un cambio de cuadro, Entonces no es un paso de deshacer ni cambia la fecha, y suelta lo que ya no está', () => {
+    store().addNode(node('a'));
+    store().applyChange((diagram) => startFrames(diagram, 'comparison'));
+    store().addNode(node('b'));
+    store().setSelection({ nodeIds: ['a', 'b'], edgeIds: [] });
+    const { updatedAt, frames } = store().diagram!;
+
+    store().showFrame(frames[0]!.id);
+    expect(nodeIds()).toEqual(['a']);
+    expect(store().selection.nodeIds).toEqual(['a']);
+    expect(store().diagram!.updatedAt).toBe(updatedAt);
+
+    // Deshacer vuelve a lo último que se cambió: agregar «b» en TO BE.
+    store().undo();
+    expect(store().diagram!.frames[1]!.content).toBeNull();
+    expect(nodeIds()).toEqual(['a']);
   });
 
   it('Dado un diagrama nuevo, Entonces el historial empieza vacío', () => {

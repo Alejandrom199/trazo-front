@@ -2,7 +2,7 @@ import { faLock } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ViewportPortal } from '@xyflow/react';
 import { absolutePosition } from '@/core/model';
-import { useDiagramStore } from '@/core/store/diagramStore';
+import { useDrawnDiagram } from './canvasFrames';
 
 /** Diámetro del distintivo, en píxeles del lienzo. */
 const BADGE = 18;
@@ -14,7 +14,7 @@ const BADGE = 18;
  * Usan coordenadas del lienzo, así que acompañan al nodo al hacer zoom o desplazar.
  */
 export function LockBadges() {
-  const diagram = useDiagramStore((state) => state.diagram);
+  const diagram = useDrawnDiagram();
   if (!diagram) return null;
 
   return (

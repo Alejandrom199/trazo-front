@@ -65,6 +65,9 @@ interface UiState {
   /** Panel de las variables del diagrama, sobre el lienzo. */
   variablesOpen: boolean;
   setVariablesOpen: (open: boolean) => void;
+  /** Panel de los cuadros del diagrama. Comparte sitio con el de las variables: abrir uno cierra el otro. */
+  framesOpen: boolean;
+  setFramesOpen: (open: boolean) => void;
   /** La variable desplegada en ese panel: el lienzo señala lo que la cambia y lo que decide con ella. */
   expandedVariable: string | null;
   setExpandedVariable: (name: string | null) => void;
@@ -228,7 +231,9 @@ export const useUiStore = create<UiState>()((set) => ({
   commandPaletteOpen: false,
   setCommandPaletteOpen: (open) => set({ commandPaletteOpen: open }),
   variablesOpen: false,
-  setVariablesOpen: (open) => set({ variablesOpen: open }),
+  setVariablesOpen: (open) => set(open ? { variablesOpen: true, framesOpen: false } : { variablesOpen: false }),
+  framesOpen: false,
+  setFramesOpen: (open) => set(open ? { framesOpen: true, variablesOpen: false } : { framesOpen: false }),
   expandedVariable: null,
   setExpandedVariable: (name) => set({ expandedVariable: name }),
   shortcutsOpen: false,

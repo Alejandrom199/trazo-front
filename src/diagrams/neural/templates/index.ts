@@ -1,10 +1,12 @@
 import type { Template } from '@/core/model';
 import { NeuralArtifact as N } from '../artifactTypes';
 import { createNeuralTemplateBuilder } from './templateBuilder';
+import { xorTemplate } from './xorTemplate';
 
 /**
  * Ejemplos de redes, de menos a más: capas densas; imágenes, textos y reconstrucción; y
- * arquitecturas con ramas. Todas llevan pérdida, para poder recorrer su entrenamiento.
+ * arquitecturas con ramas. Todas llevan pérdida, para poder recorrer su entrenamiento. Antes de
+ * ellas va una red neurona por neurona: el XOR, animado con cuadros.
  */
 
 const digits = (() => {
@@ -203,4 +205,4 @@ const transformer = (() => {
   });
 })();
 
-export const neuralTemplates: Template[] = [digits, housePrice, imageClassifier, reviewSentiment, autoencoder, residual, segmentation, transformer];
+export const neuralTemplates: Template[] = [xorTemplate, digits, housePrice, imageClassifier, reviewSentiment, autoencoder, residual, segmentation, transformer];

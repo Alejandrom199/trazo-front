@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { PALETTE, parseColor, readEdgeColor, toHex, withEdgeColor, type DiagramEdge } from '@/core/model';
+import { PALETTE, parseColor, readEdgeColor, readMovingDot, toHex, withEdgeColor, withMovingDot, type DiagramEdge, type DotDirection } from '@/core/model';
 import { useDiagramStore } from '@/core/store/diagramStore';
 import { commonValue } from '@/ui/selection/selectionSummary';
-import { FieldGroup, inputClass } from './formFields';
+import { FieldGroup, inputClass, SelectField } from './formFields';
 
 export interface Swatch {
   value: string;
@@ -145,4 +145,19 @@ export function EdgeColorField({ edges }: { edges: readonly DiagramEdge[] }) {
       }
     />
   );
+}
+
+const DOT_OPTIONS: { value: DotDirection | ''; label: string }[] = [
+  { value: '', label: 'Ninguno' },
+  { value: 'forward', label: 'Avanza hacia la punta' },
+  { value: 'backward', label: 'Vuelve hacia el origen' },
+];
+
+/** Punto que recorre la flecha, para señalar por dónde va un dato o por dónde vuelve su respuesta (ver core/model/edgeMotion). */
+export function EdgeMotionField({ edges }: { edges: readonly DiagramEdge[] }) {
+  const move = (chosen: string) => {
+    const direction = chosen === '' ? null : (chosen as DotDirection);
+    useDiagramStore.getState().updateEdges(edges.map((edge) => ({ id: edge.id, patch: { props: withMovingDot(edge.props, direction) } })));
+  };
+  return <SelectField label="Punto en movimiento" value={commonValue(edges.map((edge) => readMovingDot(edge) ?? ''))} options={DOT_OPTIONS} onChange={move} />;
 }

@@ -272,3 +272,34 @@ export function NumberInput({
     </div>
   );
 }
+
+/** Lo que dice un campo cuando los elegidos difieren. */
+export const MIXED = 'Varios';
+
+interface SelectFieldProps {
+  label: string;
+  hint?: string;
+  /** null si los elegidos difieren. */
+  value: string | null;
+  options: readonly { value: string; label: string }[];
+  onChange: (value: string) => void;
+}
+
+/** No puede ser el de ninguna opción: «» sí lo es en algunas. */
+const MIXED_VALUE = ' ';
+
+/** Una opción entre varias. */
+export function SelectField({ label, hint, value, options, onChange }: SelectFieldProps) {
+  return (
+    <Field label={label} hint={hint}>
+      <select value={value ?? MIXED_VALUE} onChange={(event) => onChange(event.target.value)} className={inputClass}>
+        {value === null && <option value={MIXED_VALUE} disabled>{MIXED}</option>}
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </Field>
+  );
+}
