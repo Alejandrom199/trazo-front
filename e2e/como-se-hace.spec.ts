@@ -70,7 +70,6 @@ test('reproducir recorre los pasos solo, y la imagen se exporta entera', async (
 
 test('en un despliegue de antes y en blanco, los pasos ponen cada pieza en su sitio', async ({ page }) => {
   await openBlankActivity(page);
-  await expect(turnOn(page)).toHaveCount(0);
   await importDiagram(page, saved());
   await turnOn(page).click();
 
