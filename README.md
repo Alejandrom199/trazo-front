@@ -56,7 +56,7 @@ flowchart LR
 
 ### <img src="docs/calcomanias/reglas.svg" alt="" width="44" align="absmiddle" /> Diagramas que conocen sus reglas
 
-En un diagrama de clases, de secuencia o de actividades, el editor solo deja unir lo que tiene sentido unir y te marca los errores mientras dibujas. También puede contarte el diagrama con palabras y, en algunos tipos, recorrerlo paso a paso.
+En un diagrama de clases, de secuencia o de actividades, el editor solo deja unir lo que tiene sentido unir y te marca los errores mientras dibujas. También puede contarte el diagrama con palabras y, en actividades, máquina de estados y red neuronal, recorrerlo paso a paso.
 
 Debajo de las piezas de cada diagrama hay una sección de herramientas generales, que son las mismas en todos: formas, texto, ecuaciones, anotaciones y flechas. Puedes usarlas para comentar encima sin que afecten la validación.
 
@@ -72,6 +72,14 @@ Estos son los tipos que hay:
 
 ![Galería de tipos de diagrama](docs/capturas/galeria.png)
 
+### <img src="docs/calcomanias/app/variables.svg" alt="" width="44" align="absmiddle" /> Variables en las actividades
+
+Una variable es un dato del diagrama, como `intentos` o `stock`: tiene nombre, tipo (número, texto o sí / no) y un valor inicial. Se crean con el botón «Variables», arriba a la derecha del lienzo, sin tocar ninguna figura. Ahí mismo dices cuándo cambia cada una y qué le pasa, y luego la asignas a una decisión para que elija el camino sola.
+
+![Inicio de sesión con 3 intentos: el panel de variables y las figuras que las cambian](docs/capturas/variables.png)
+
+Durante el recorrido se ve el valor de cada variable. Al terminar, «Otra vuelta» repite el proceso con los valores que quedaron, por ejemplo para ver qué pasa cuando el stock llega a cero.
+
 ### <img src="docs/calcomanias/red-neuronal.svg" alt="" width="44" align="absmiddle" /> Redes neuronales
 
 Se arma la red capa por capa: densas, convoluciones, LSTM, atención, atajos y demás. Trazo calcula la forma del dato que sale de cada capa y cuántos parámetros aprende, y avisa si dos capas no encajan.
@@ -86,7 +94,7 @@ Las redes pequeñas también se pueden dibujar neurona por neurona. Ahí sí hay
 
 Trae nueve ejemplos, de un XOR a un bloque de Transformer.
 
-### Cuadros: el antes y el después, o una animación
+### <img src="docs/calcomanias/cuadros.svg" alt="" width="44" align="absmiddle" /> Cuadros: el antes y el después, o una animación
 
 Con el botón «Cuadros», cualquier diagrama puede tener varios momentos, también los que ya tenías hechos. Sirven para dos cosas:
 
@@ -99,11 +107,11 @@ El diagrama de despliegue tiene piezas de AWS (VPC, subredes, Lambda, S3, RDS y 
 
 El diagrama se abre siempre en su cuadro limpio, sin nada más en pantalla; tú eliges cuál es. Un botón al pie del lienzo enciende la tira para reproducirlos o pasar al anterior y al siguiente.
 
-### Cómo se hace
+### <img src="docs/calcomanias/pasos.svg" alt="" width="44" align="absmiddle" /> Cómo se hace
 
 En todos los tipos de diagrama, el botón «Ver cómo se hace» lo arma paso a paso: qué se dibuja primero, dónde va cada pieza, qué suele ir antes y después, y por qué. Sirve igual en uno en blanco, donde cada pieza se agrega desde ahí en su sitio y, si corresponde, ya unida, y en los que ya tenías. Donde hay más de una forma de empezar se elige el camino: AWS o servidores propios en despliegue, por capas o neurona por neurona en las redes.
 
-La guía de cada tipo en Aprender lo cuenta con un ejemplo, en «Cómo dibujarlo», y desde ahí se sigue en el editor.
+![Una API en AWS en el paso 4: qué pieza elegir, dónde va y qué suele ir antes y después](docs/capturas/como-se-hace.png)
 
 ### <img src="docs/calcomanias/libre.svg" alt="" width="44" align="absmiddle" /> Diagrama libre
 
@@ -147,9 +155,13 @@ Cada tipo de diagrama tiene una guía que explica para qué sirve, cuándo usarl
 
 ![Guía del diagrama de actividades](docs/capturas/aprender.png)
 
+En «Cómo dibujarlo», cada guía arma un ejemplo paso a paso y explica por qué cada pieza va en su sitio. El botón «Dibujar el mío con estos pasos» abre un diagrama en blanco con los mismos pasos al lado.
+
+![Cómo dibujar un diagrama de casos de uso, en el paso 4](docs/capturas/como-dibujarlo.png)
+
 ### Otras cosas
 
-Guarda versiones de un diagrama y las compara. Exporta a PNG, SVG, PlantUML, Mermaid y JSON. Se puede instalar como aplicación y abre sin internet. Y tiene tema oscuro:
+Guarda versiones de un diagrama y las compara. Exporta a PNG, SVG, PlantUML, Mermaid y JSON. Se puede instalar como aplicación y abre sin internet. El ancho de los paneles laterales se ajusta arrastrando su borde. Y tiene tema oscuro:
 
 ![Diagrama de secuencia en tema oscuro](docs/capturas/secuencia-oscuro.png)
 
@@ -204,7 +216,7 @@ Guarda versiones de un diagrama y las compara. Exporta a PNG, SVG, PlantUML, Mer
     <td align="center" valign="top" width="33%">
       <img src="docs/calcomanias/app/recorrido.svg" alt="" width="84" /><br />
       <b>Recorrido</b><br />
-      Ejecuta el diagrama paso a paso y eliges qué pasa en cada decisión. En actividades y estados. En actividades, con el botón «Variables» creas las del diagrama, dices cuándo cambian y las asignas a sus decisiones. Al terminar, «Otra vuelta» repite el proceso con los valores que quedaron.
+      Ejecuta el diagrama paso a paso y eliges qué pasa en cada decisión. En actividades, máquina de estados y red neuronal.
     </td>
   </tr>
   <tr>
@@ -241,6 +253,23 @@ Guarda versiones de un diagrama y las compara. Exporta a PNG, SVG, PlantUML, Mer
       Como imagen (PNG o SVG), como texto (PlantUML o Mermaid) o en JSON para volver a abrirlo.
     </td>
   </tr>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/variables.svg" alt="" width="84" /><br />
+      <b>Variables</b><br />
+      Datos que cambian durante el recorrido y deciden qué camino se toma. En actividades.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/cuadros.svg" alt="" width="84" /><br />
+      <b>Cuadros</b><br />
+      Varios momentos del mismo diagrama, para comparar el antes y el después o para animarlo.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="docs/calcomanias/app/pasos.svg" alt="" width="84" /><br />
+      <b>Cómo se hace</b><br />
+      El orden para dibujar cada tipo de diagrama y dónde va cada pieza. También sirve en uno en blanco.
+    </td>
+  </tr>
 </table>
 
 ## Atajos
@@ -258,6 +287,10 @@ Con la tecla `?` sale la lista completa. Los que más se usan:
 | Ctrl + Z | Deshacer |
 | V | Puntero |
 | H | Mano |
+| L | Lazo |
+| P | Pluma y marcador |
+| E | Borrador de trazos |
+| A | Mostrar u ocultar los artefactos |
 
 ## <img src="docs/calcomanias/guardado.svg" alt="" width="52" align="absmiddle" /> Ojo con el guardado
 
@@ -326,7 +359,8 @@ Para agregar un tipo nuevo:
 
 1. Pon su clave en `DiagramType` (`src/core/model/diagram.ts`) y su ficha en `src/core/model/umlTaxonomy.ts`.
 2. Crea su carpeta en `src/diagrams/`. La de `activity` sirve de guía.
-3. Agrégalo a la lista `NOTATIONS` de `src/diagrams/index.ts`.
+3. Escribe sus pasos en `howTo.ts`, dentro de esa carpeta. De ahí salen «Cómo se hace» y «Cómo dibujarlo»; las pruebas revisan que ningún tipo se quede sin ellos.
+4. Agrégalo a la lista `NOTATIONS` de `src/diagrams/index.ts`.
 
 ## Pruebas
 
