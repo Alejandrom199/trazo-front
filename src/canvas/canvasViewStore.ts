@@ -8,6 +8,7 @@ import { create } from 'zustand';
 export type CanvasDetailMode = 'auto' | 'full' | 'compact';
 
 const DETAIL_KEY = 'trazo.viewDetail';
+const SHOW_LOCKS_KEY = 'trazo.showLocks';
 const DETAIL_MODES: readonly CanvasDetailMode[] = ['auto', 'full', 'compact'];
 
 /** Sin preferencia guardada, el lienzo muestra siempre todo el detalle. */
@@ -16,11 +17,14 @@ export const DEFAULT_DETAIL: CanvasDetailMode = 'full';
 interface CanvasViewState {
   /** Preferencia del usuario: se recuerda en el navegador. */
   detail: CanvasDetailMode;
+  /** Muestra u oculta los candados de figuras y flechas bloqueadas (sin quitar el bloqueo). */
+  showLocks: boolean;
   /** Enfocar selección: atenúa lo que no está conectado con lo seleccionado. Depende del diagrama: no se recuerda. */
   focus: boolean;
   setDetail: (detail: CanvasDetailMode) => void;
+  setShowLocks: (showLocks: boolean) => void;
   setFocus: (focus: boolean) => void;
-  /** Al abrir otro diagrama: se apaga el enfoque; el nivel de detalle se conserva. */
+  /** Al abrir otro diagrama: se apaga el enfoque; las preferencias de vista se conservan. */
   reset: () => void;
 }
 
@@ -34,8 +38,19 @@ function readDetail(): CanvasDetailMode {
   return DEFAULT_DETAIL;
 }
 
+function readShowLocks(): boolean {
+  try {
+    const saved = localStorage.getItem(SHOW_LOCKS_KEY);
+    if (saved === 'false') return false;
+  } catch {
+    // Sin almacenamiento: valor por defecto.
+  }
+  return true;
+}
+
 export const useCanvasViewStore = create<CanvasViewState>()((set) => ({
   detail: readDetail(),
+  showLocks: readShowLocks(),
   focus: false,
   setDetail: (detail) => {
     try {
@@ -44,6 +59,14 @@ export const useCanvasViewStore = create<CanvasViewState>()((set) => ({
       // Sin almacenamiento la preferencia dura solo esta sesión.
     }
     set({ detail });
+  },
+  setShowLocks: (showLocks) => {
+    try {
+      localStorage.setItem(SHOW_LOCKS_KEY, String(showLocks));
+    } catch {
+      // Sin almacenamiento la preferencia dura solo esta sesión.
+    }
+    set({ showLocks });
   },
   setFocus: (focus) => set({ focus }),
   reset: () => set({ focus: false }),

@@ -1,4 +1,4 @@
-import { faBullseye, faChevronDown, faEye } from '@fortawesome/free-solid-svg-icons';
+import { faBullseye, faChevronDown, faEye, faLock, faLockOpen } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useEffect, useRef, useState } from 'react';
 import { DEFAULT_DETAIL, useCanvasViewStore, type CanvasDetailMode } from '@/canvas/canvasViewStore';
@@ -13,22 +13,24 @@ const DETAIL_OPTIONS: { value: CanvasDetailMode; label: string; help: string }[]
 /**
  * Menú «Vista»: ayudas para leer diagramas grandes, sin cambiar el diagrama.
  *   Enfocar selección: atenúa lo que no está conectado con lo seleccionado.
+ *   Ocultar candados: oculta los iconos de bloqueo sin desbloquear nada.
  *   Al alejar: cuánto detalle se muestra cuando el lienzo está lejos.
  */
 export function CanvasViewControl() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const detail = useCanvasViewStore((state) => state.detail);
+  const showLocks = useCanvasViewStore((state) => state.showLocks);
   const focus = useCanvasViewStore((state) => state.focus);
   const selected = useDiagramStore((state) => state.selection.nodeIds.length + state.selection.edgeIds.length);
-  const customized = focus || detail !== DEFAULT_DETAIL;
+  const customized = focus || !showLocks || detail !== DEFAULT_DETAIL;
 
   useEffect(() => {
     const close = (event: PointerEvent) => {
       if (!ref.current?.contains(event.target as Node)) setOpen(false);
     };
-    window.addEventListener('pointerdown', close);
-    return () => window.removeEventListener('pointerdown', close);
+    window.addEventListener('pointerdown', close, true);
+    return () => window.removeEventListener('pointerdown', close, true);
   }, []);
 
   return (
@@ -37,7 +39,7 @@ export function CanvasViewControl() {
         type="button"
         aria-haspopup="dialog"
         aria-expanded={open}
-        title="Vista: enfocar la selección y el detalle al alejarse"
+        title="Vista: enfocar selección, candados y detalle al alejarse"
         onClick={() => setOpen(!open)}
         className={`flex h-11 min-w-11 items-center gap-2 rounded-md px-2 text-xs ${
           customized ? 'bg-accent-soft font-medium text-accent' : 'text-ink-600 hover:bg-raised hover:text-ink-900'
@@ -64,6 +66,24 @@ export function CanvasViewControl() {
               <span className="block text-xs font-medium text-ink-900">Enfocar selección</span>
               <span className="mt-0.5 block text-[11px] leading-relaxed text-ink-600">
                 {selected === 0 && !focus ? 'Selecciona algo primero.' : 'Atenúa lo que no está conectado con lo seleccionado.'}
+              </span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={!showLocks}
+            onClick={() => useCanvasViewStore.getState().setShowLocks(!showLocks)}
+            className={`mt-2 flex w-full items-start gap-3 rounded-md border p-3 text-left ${
+              !showLocks ? 'border-accent/40 bg-accent-soft' : 'border-line hover:bg-raised'
+            }`}
+          >
+            <FontAwesomeIcon icon={showLocks ? faLock : faLockOpen} className={`mt-0.5 ${!showLocks ? 'text-accent' : 'text-ink-400'}`} />
+            <span>
+              <span className="block text-xs font-medium text-ink-900">Ocultar candados</span>
+              <span className="mt-0.5 block text-[11px] leading-relaxed text-ink-600">
+                {showLocks ? 'Esconde los iconos de bloqueo para explicar sin ruido.' : 'Ocultos: las figuras y flechas siguen bloqueadas.'}
               </span>
             </span>
           </button>

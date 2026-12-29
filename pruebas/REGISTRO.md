@@ -7,8 +7,8 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | falla | 0 |
 | por repetir | 9 |
 | sin probar | 3 |
-| aprobado | 151 |
-| **Total** | 163 |
+| aprobado | 152 |
+| **Total** | 164 |
 
 ## Qué toca probar
 
@@ -53,28 +53,29 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
-| FLE-01 | Texto de una flecha | El doble clic en una flecha escribe su texto. | Automática | aprobado | 2026-12-26 20:50 en `e69b4ff+` |
+| FLE-01 | Texto de una flecha | El doble clic en una flecha escribe su texto. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | FLE-02 | Punta suelta | Una flecha puede quedar con la punta suelta y unirse después a otra forma. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | FLE-03 | Punto de conexión | La flecha queda en el punto elegido, se invierte y muestra la forma de su tipo. | Automática | aprobado | 2026-12-26 21:51 en `353bc3e+` |
 | FLE-04 | Punta suelta con cuadrícula | Queda donde se deja y se alinea con el centro de la forma. | Automática | aprobado | 2026-12-24 20:58 en `f028319+` |
 | FLE-05 | Ecuación en una flecha | El texto de una flecha puede ser una ecuación. | Automática | aprobado | 2026-12-26 11:24 en `7083c93+` |
-| FLE-06 | Dividir una flecha | El doble clic la divide en dos tramos, cada uno con lo suyo, y se vuelven a unir. | Automática | aprobado | 2026-12-26 20:50 en `e69b4ff+` |
+| FLE-06 | Dividir una flecha | El doble clic la divide en dos tramos, cada uno con lo suyo, y se vuelven a unir. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | FLE-07 | Flechas sobre un área resaltada | El área queda detrás: las flechas que pasan por ella se ven y se pueden tocar. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
-| FLE-08 | Bloquear una flecha | Con candado no se mueven su texto ni su recorrido y no se borra, pero se puede escribir. Al quitarlo vuelve a moverse. | Automática | aprobado | 2026-12-26 20:50 en `e69b4ff+` |
-| FLE-08.1 | Flecha de un grupo bloqueado | Al bloquear un grupo, el texto de la flecha que une sus figuras no se puede mover. | Automática | aprobado | 2026-12-26 20:50 en `e69b4ff+` |
+| FLE-08 | Bloquear una flecha | Con candado no se mueven su texto ni su recorrido y no se borra, pero se puede escribir. Al quitarlo vuelve a moverse. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
+| FLE-08.1 | Flecha de un grupo bloqueado | Al bloquear un grupo, el texto de la flecha que une sus figuras no se puede mover. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
+| FLE-08.2 | Ocultar los candados en Vista | Desde «Vista» se pueden ocultar los iconos de candado de figuras y flechas sin desbloquearlas, y la preferencia se recuerda. | Automática | aprobado | 2026-12-29 16:49 en `16aa6ae+` |
 
 ## Tipos de diagrama
 
 | Caso | Qué es | Debe pasar | Cómo se prueba | Estado | Última prueba |
 |---|---|---|---|---|---|
 | TIP-01 | Clases | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:41 en `b46fd22+` |
-| TIP-01.1 | Clases desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-01.1 | Clases desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-01.2 | Clases paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-02 | Componentes | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:41 en `b46fd22+` |
-| TIP-02.1 | Componentes desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-02.1 | Componentes desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-02.2 | Componentes paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-03 | Despliegue | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:41 en `b46fd22+` |
-| TIP-03.1 | Despliegue desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-03.1 | Despliegue desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-03.2 | Servicios de AWS desde cero | En un despliegue en blanco se agregan dos servicios de AWS, se unen arrastrando y sale el flujo en la nube, con su punta de flecha en la imagen. | Automática | aprobado | 2026-12-26 20:50 en `e69b4ff+` |
 | TIP-03.3 | Ejemplo «Migrar a AWS (AS IS / TO BE)» | Al pasar a TO BE se marca lo nuevo, lo que cambia y lo que se retira. Lo retirado se ve atenuado y no se selecciona. «Marcar diferencias» lo quita y no hay avisos. | Automática | aprobado | 2026-12-29 16:23 en `7474e80+` |
 | TIP-03.4 | Cómo se hace: paso a paso | Un ejemplo de despliegue se abre sin nada más que el diagrama. Al encender la tira se arma por pasos con «Anterior» y «Siguiente»: lo que falta no se ve, ni sus textos, y la pieza que se explica se señala y dice qué va antes y después. Al apagarla queda como estaba, sin nada que deshacer. | Automática | aprobado | 2026-12-29 16:23 en `7474e80+` |
@@ -84,44 +85,44 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | TIP-03.8 | Guardar los pasos como cuadros | Desde el panel «Cuadros», los pasos de «Cómo se hace» se guardan como cuadros propios, y el primero es el diagrama entero. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-03.9 | Despliegue paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-04 | Objetos | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:41 en `b46fd22+` |
-| TIP-04.1 | Objetos desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-04.1 | Objetos desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-04.2 | Objetos paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-05 | Paquetes | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:41 en `b46fd22+` |
-| TIP-05.1 | Paquetes desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-05.1 | Paquetes desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-05.2 | Paquetes paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-06 | Estructura compuesta | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:41 en `b46fd22+` |
-| TIP-06.1 | Estructura compuesta desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-06.1 | Estructura compuesta desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-06.2 | Estructura compuesta paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-07 | Perfiles | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:41 en `b46fd22+` |
-| TIP-07.1 | Perfiles desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-07.1 | Perfiles desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-07.2 | Perfiles paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-08 | Casos de uso | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:41 en `b46fd22+` |
-| TIP-08.1 | Casos de uso desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-08.1 | Casos de uso desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-08.2 | Casos de uso paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-09 | Actividades | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
-| TIP-09.1 | Actividades desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-09.1 | Actividades desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-09.2 | Actividades paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-10 | Máquina de estados | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
-| TIP-10.1 | Máquina de estados desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-10.1 | Máquina de estados desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-10.2 | Máquina de estados paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-11 | Secuencia | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
-| TIP-11.1 | Secuencia desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-11.1 | Secuencia desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-11.2 | Secuencia paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-12 | Comunicación | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
-| TIP-12.1 | Comunicación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-12.1 | Comunicación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-12.2 | Comunicación paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-13 | Descripción general de la interacción | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
-| TIP-13.1 | Descripción general de la interacción desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-13.1 | Descripción general de la interacción desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-13.2 | Descripción general de la interacción paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-14 | Tiempos | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
-| TIP-14.1 | Tiempos desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-14.1 | Tiempos desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-14.2 | Tiempos paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-15 | Entidad-relación | Un ejemplo se abre sin avisos, se narra, se exporta a PlantUML, Mermaid y JSON, y sigue ahí al recargar. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
 | TIP-15.1 | Entidad-relación a PNG y SVG | El ejemplo se exporta a PNG y a SVG y la imagen se ve completa. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
-| TIP-15.2 | Entidad-relación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-15.2 | Entidad-relación desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-15.3 | Entidad-relación paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio y unida a la suya, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
 | TIP-16 | Libre | Un ejemplo se abre sin avisos, se lee bien, se narra, se exporta a PlantUML, Mermaid, JSON, PNG y SVG, y sigue ahí al recargar. | A mano | por repetir | 2026-12-26 22:42 en `b46fd22+` |
-| TIP-16.1 | Libre desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-16.1 | Libre desde cero | En un diagrama en blanco se agregan dos figuras, se unen arrastrando, sale la conexión de su notación y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-16.2 | Ejemplo «Control PID de un motor» | Se abre sin avisos y se lee completo en tema claro y oscuro: lazo con sus flechas, ecuaciones, matrices y curva de respuesta. | A mano | por repetir | 2026-12-26 21:56 en `353bc3e+` |
 | TIP-16.3 | Ejemplo «Red neuronal» | Se abre sin avisos y se lee completo en tema claro y oscuro: las capas con todas sus uniones, la neurona con sus números, la curva de activación y el ciclo de aprendizaje. | A mano | por repetir | 2026-12-26 21:56 en `353bc3e+` |
 | TIP-16.4 | Libre paso a paso | En un lienzo en blanco, «Ver cómo se hace» agrega una pieza de cada paso, del primero al último, cada una en su sitio, y ninguna queda oculta. | Automática | aprobado | 2026-12-26 22:36 en `b46fd22+` |
@@ -130,7 +131,7 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | TIP-16.7 | Gráficas de funciones, parciales y gradiente | Las figuras «Gráfica de funciones» y «Campo y gradiente» evalúan expresiones sin ejecutar código, actualizan curvas con sliders, calculan tangente, integral y raíces en 1D, y en 2D muestran curvas de nivel, mapa de calor, derivadas parciales, gradiente ∇f, trayectoria de descenso y clasificación Hessiana. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
 | TIP-16.8 | Redimensionar ajustado a la cuadrícula | Con la cuadrícula visible (por ejemplo a 100 px), al escalar una figura desde sus bordes cada borde se ajusta exactamente a las líneas de la cuadrícula manteniendo quieto el lado opuesto. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
 | TIP-17 | Red neuronal | Sus ejemplos se abren sin avisos y se leen completos, se narran, se exportan a PlantUML, Mermaid, JSON, PNG y SVG, y siguen ahí al recargar. Su guía está en Aprender. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
-| TIP-17.1 | Red neuronal desde cero | En un diagrama en blanco se agregan dos capas, se unen arrastrando, sale el flujo de datos y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
+| TIP-17.1 | Red neuronal desde cero | En un diagrama en blanco se agregan dos capas, se unen arrastrando, sale el flujo de datos y la imagen trae sus puntas de flecha. | Automática | aprobado | 2026-12-29 16:41 en `16aa6ae+` |
 | TIP-17.2 | Formas calculadas en vivo | Al unir o configurar una capa cambia la forma que muestra y sus parámetros, y avisa si deja de encajar. | Automática | aprobado | 2026-12-29 13:14 en `7f93067` |
 | TIP-17.3 | Capas en el lienzo libre | Desde «Otros diagramas» se agregan capas y neuronas de la red al lienzo libre, y se ven con su símbolo y su configuración. La tabla y la tarjeta «Paso a paso» dicen que se llenan en un diagrama de red neuronal. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
 | TIP-17.4 | Neurona por neurona | Con neuronas unidas a mano, cada una suma lo que le llega y su sesgo, y entrega un valor entre 0 y 1 (sigmoide) o 0 y 1 (escalón). La tabla de ejemplos se llena sola y resalta la fila de los valores puestos. | Automática | aprobado | 2026-12-26 20:50 en `e69b4ff+` |
@@ -165,7 +166,7 @@ Este archivo se genera con `npm run pruebas`. No se edita a mano: los casos est�
 | HER-01 | Buscar con Ctrl+K | Abre el buscador y encuentra acciones. | A mano | aprobado | 2026-12-26 22:42 en `b46fd22+` |
 | HER-02 | Ordenar y deshacer | Ordenar mueve las figuras y deshacer las deja igual que antes. | A mano | aprobado | 2026-12-24 en `255c9f9` |
 | HER-03 | Capas | El panel muestra las figuras en su orden. | A mano | por repetir | 2026-12-25 14:08 en `e810f26+` |
-| HER-04 | Enfocar la selección | Con una figura seleccionada, lo que no tiene que ver se atenúa. | A mano | aprobado | 2026-12-26 21:56 en `353bc3e+` |
+| HER-04 | Enfocar la selección | Con una figura seleccionada, lo que no tiene que ver se atenúa. | A mano | aprobado | 2026-12-29 16:53 en `16aa6ae+` |
 | HER-05 | Menú de la cuadrícula | El menú se abre y muestra sus opciones. | A mano | aprobado | 2026-12-24 en `255c9f9` |
 | HER-05.1 | Ajustes de la cuadrícula | Cambiar el tamaño y el ajuste de la cuadrícula se nota en el lienzo. | A mano | aprobado | 2026-12-25 16:34 en `62f3655` |
 | HER-06 | Agrupar figuras | Un grupo lleva nombre y un código aleatorio, se mueve entero, un segundo clic toma una sola figura y se puede deshacer. | Automática | aprobado | 2026-12-26 20:50 en `e69b4ff+` |

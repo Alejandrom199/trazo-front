@@ -21,6 +21,7 @@ import { snapPoint, useGridStore, visibleGridStep } from './gridStore';
 import { useMediaQuery } from '@/ui/useMediaQuery';
 import { VariableChip } from '@/ui/variables/VariableFields';
 import { useCanvasInteractionStore } from './canvasInteractionStore';
+import { useCanvasViewStore } from './canvasViewStore';
 import { useActiveModule } from './useActiveModule';
 import { useExactPointer } from './useExactPointer';
 
@@ -56,6 +57,7 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
   const startLabelDrag = useLabelDrag();
   const reconnect = useReconnect(id);
   const pointerTool = useCanvasInteractionStore((state) => state.tool === 'pointer');
+  const showLocks = useCanvasViewStore((state) => state.showLocks);
 
   if (!sourceNode || !targetNode || !data || !module || !diagram) return null;
 
@@ -136,7 +138,7 @@ export function FlowEdgeView({ id, source, target, data, style, markerEnd, selec
         {module.variables && (
           <VariableChip elementId={id} className="top-0 left-0" style={{ transform: `translate(-50%, -50%) translate(${path.label.x + labelOffset.x}px, ${path.label.y + labelOffset.y + (edge.guard ? 20 : 0)}px)`, zIndex: 1000 }} />
         )}
-        {hasEdgeLock(edge) && <EdgeLockBadge at={{ x: path.label.x + labelOffset.x, y: path.label.y + labelOffset.y }} hasText={Boolean(kind?.text === 'guard' ? edge.guard : edge.label)} />}
+        {showLocks && hasEdgeLock(edge) && <EdgeLockBadge at={{ x: path.label.x + labelOffset.x, y: path.label.y + labelOffset.y }} hasText={Boolean(kind?.text === 'guard' ? edge.guard : edge.label)} />}
 
         {selected && isHorizontal && !isFixed && (
           <Handle
