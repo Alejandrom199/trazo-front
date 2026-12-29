@@ -281,10 +281,9 @@ export function InspectorToggle() {
       onClick={() => setOpen(true)}
       aria-label="Mostrar inspector"
       title="Mostrar inspector"
-      className="glass-panel relative flex h-11 items-center gap-2 rounded-xl px-3.5 text-[13px] text-ink-600 hover:text-accent"
+      className="glass-panel relative flex size-10 items-center justify-center rounded-xl text-[13px] text-ink-600 transition-colors hover:text-accent"
     >
       <FontAwesomeIcon icon={faSliders} />
-      <span className="hidden sm:inline">Inspector</span>
     </button>
   );
 }

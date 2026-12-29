@@ -742,3 +742,20 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-29 13:14 | TIP-16.6 | aprobado | 7f93067 | Primera prueba |  |
 | 2026-12-29 13:14 | PRO-01.2 | aprobado | 7f93067 | Cambió: src/canvas/ArtifactNodeView.tsx |  |
 | 2026-12-29 13:14 | TIP-16.5 | aprobado | 7f93067 | Primera prueba |  |
+| 2026-12-29 16:23 | TIP-03.4 | aprobado | 7474e80+ | Cambió: src/ui/frames/FramesBar.tsx |  |
+| 2026-12-29 16:23 | HER-10.3 | aprobado | 7474e80+ | Cambió: src/ui/frames |  |
+| 2026-12-29 16:23 | CEL-03.5 | aprobado | 7474e80+ | Cambió: src/ui/frames/FramesBar.tsx |  |
+| 2026-12-29 16:23 | HER-10 | aprobado | 7474e80+ | Cambió: src/ui/frames |  |
+| 2026-12-29 16:23 | HER-10.1 | aprobado | 7474e80+ | Cambió: src/ui/frames/FramesControl.tsx |  |
+| 2026-12-29 16:23 | TIP-03.3 | aprobado | 7474e80+ | Cambió: src/ui/frames |  |
+| 2026-12-29 16:23 | HER-10.2 | aprobado | 7474e80+ | Cambió: src/ui/frames/FramesBar.tsx |  |
+| 2026-12-29 16:23 | CEL-03.4 | aprobado | 7474e80+ | Cambió: src/ui/frames, src/ui/layout/AppShell.tsx |  |
+| 2026-12-29 16:23 | TIP-17.5 | aprobado | 7474e80+ | Cambió: src/ui/frames/FramesControl.tsx |  |
+| 2026-12-29 16:23 | HER-08.3 | aprobado | 7474e80+ | Cambió: src/ui/toolbar/CanvasSelectionToolbar.tsx |  |
+| 2026-12-29 16:23 | HER-06.1 | aprobado | 7474e80+ | Cambió: src/ui/layers |  |
+| 2026-12-29 16:23 | PRY-07 | aprobado | 7474e80+ | Primera prueba |  |
+| 2026-12-29 16:23 | SIN-02 | aprobado | 7474e80+ | Cambió: src/ui/layout/AppShell.tsx |  |
+| 2026-12-29 16:23 | EDI-02 | aprobado | 7474e80+ | Cambió: src/ui/inspector |  |
+| 2026-12-29 16:23 | PRY-01 | aprobado | 7474e80+ | Cambió: src/ui/layout/AppShell.tsx |  |
+| 2026-12-29 16:23 | CEL-03.3 | aprobado | 7474e80+ | Cambió: src/ui/layout/AppShell.tsx |  |
+| 2026-12-29 16:23 | PRO-01.3 | aprobado | 7474e80+ | Cambió: src/ui/inspector |  |

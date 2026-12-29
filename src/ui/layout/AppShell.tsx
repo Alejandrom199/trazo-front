@@ -7,6 +7,7 @@ import { InspectorDock, InspectorToggle } from '@/ui/inspector/InspectorDock';
 import { closeScreen, navigate, useRoute } from '@/ui/navigation/route';
 import { PalettePanel } from '@/ui/palette/PalettePanel';
 import { ProjectSidebar, ProjectSidebarToggle } from '@/ui/projects/ProjectSidebar';
+import { ProjectDiagramNav } from '@/ui/projects/ProjectDiagramNav';
 import { TemplateGallery } from '@/ui/templates/TemplateGallery';
 import { TooltipLayer } from '@/ui/tooltip/TooltipLayer';
 import { CommandPalette } from '@/ui/commands/CommandPalette';
@@ -17,7 +18,7 @@ import { AutoLayoutControl } from '@/ui/toolbar/AutoLayoutControl';
 import { PenOptions } from '@/ui/toolbar/PenOptions';
 import { GridControl } from '@/ui/toolbar/GridControl';
 import { LayersControl } from '@/ui/layers/LayersControl';
-import { FramesBar } from '@/ui/frames/FramesBar';
+import { FramesBar, FramesBarToggle } from '@/ui/frames/FramesBar';
 import { FramesControl } from '@/ui/frames/FramesControl';
 import { useBottomBarsHeight } from './useBottomBarsHeight';
 import { VariablesControl } from '@/ui/variables/VariablesControl';
@@ -100,9 +101,13 @@ export function AppShell() {
                 <FramesControl />
                 <InspectorToggle />
               </div>
-              <div ref={bottomBars} className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex flex-col items-center gap-2 px-3">
+              <div ref={bottomBars} className="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex flex-col items-center gap-1.5 px-3">
                 <PenOptions />
                 <FramesBar />
+                <div className="flex max-w-full items-center justify-center gap-1.5">
+                  <ProjectDiagramNav />
+                  <FramesBarToggle />
+                </div>
                 <div className="glass-panel pointer-events-auto relative flex max-w-full flex-wrap items-center justify-center gap-1 rounded-xl p-1">
                   {/* Sin overflow: recortaría los menús «Vista» y «Cuadrícula», que se abren hacia arriba. */}
                   <CanvasSelectionToolbar embedded />

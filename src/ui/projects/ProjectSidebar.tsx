@@ -371,10 +371,9 @@ export function ProjectSidebarToggle() {
       onClick={() => setOpen(true)}
       title={`Mostrar proyecto: ${project.name}`}
       aria-label={`Mostrar proyecto ${project.name}`}
-      className="glass-panel relative flex h-11 items-center gap-2 rounded-xl px-3.5 text-[13px] text-ink-600 hover:text-accent"
+      className="glass-panel relative flex size-10 items-center justify-center rounded-xl text-[13px] text-ink-600 transition-colors hover:text-accent"
     >
       <FontAwesomeIcon icon={faFolderOpen} />
-      <span className="hidden max-w-36 truncate sm:inline">{project.name}</span>
     </button>
   );
 }
