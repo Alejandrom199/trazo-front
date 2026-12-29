@@ -68,12 +68,11 @@ export function ArtifactsToggle() {
       aria-keyshortcuts="A"
       title={visible ? 'Ocultar artefactos (A)' : 'Mostrar artefactos (A)'}
       onClick={toggleArtifacts}
-      className={`glass-panel relative flex h-11 min-w-11 items-center gap-2 rounded-xl px-3 text-[13px] transition-colors sm:px-3.5 ${
+      className={`glass-panel relative flex size-10 items-center justify-center rounded-xl text-[13px] transition-colors ${
         visible ? 'text-accent' : 'text-ink-600 hover:text-ink-900'
       }`}
     >
       <FontAwesomeIcon icon={faShapes} />
-      <span className="hidden sm:inline">Artefactos</span>
     </button>
   );
 }

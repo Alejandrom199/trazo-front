@@ -32,11 +32,10 @@ export function FramesControl() {
           if (!open && count > 0 && (openId !== diagram.id || showsSteps)) openFrameStrip(diagram);
           setOpen(!open);
         }}
-        className={`glass-panel relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-3 text-[13px] transition-colors sm:px-3.5 ${open ? 'text-accent' : 'text-ink-600 hover:text-ink-900'}`}
+        className={`glass-panel relative flex h-10 min-w-10 items-center justify-center gap-1 rounded-xl px-2.5 text-[13px] transition-colors ${open ? 'text-accent' : 'text-ink-600 hover:text-ink-900'}`}
       >
         <FontAwesomeIcon icon={faFilm} />
-        <span className="hidden sm:inline">Cuadros</span>
-        {count > 0 && <span className="hidden rounded-full bg-accent-soft px-1.5 text-[11px] font-semibold text-accent tabular-nums sm:inline">{count}</span>}
+        {count > 0 && <span className="rounded-full bg-accent-soft px-1.5 text-[10px] font-semibold text-accent tabular-nums">{count}</span>}
       </button>
       {open && (
         <section

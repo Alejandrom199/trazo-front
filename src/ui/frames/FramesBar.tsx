@@ -13,36 +13,44 @@ import { HowToCaption } from '@/ui/howTo/HowToCaption';
 import { useUiStore } from '@/ui/uiStore';
 
 /**
- * Sobre la barra de herramientas. Apagada es solo un botón que dice que hay cuadros, y se ve el
- * limpio; encendida, qué se cuenta en el que se ve y con qué recorrerlos.
+ * Botón compacto para abrir los cuadros o «Ver cómo se hace». Cuando la tira está cerrada
+ * vive en la misma fila que la navegación del proyecto (sin añadir un tercer piso).
+ */
+export function FramesBarToggle() {
+  const diagram = useDiagramStore((state) => state.diagram);
+  const module = useActiveModule();
+  const strip = frameStripOf(diagram, module, useFrameStripStore());
+  if (!diagram || !module || strip.isOpen || (diagram.frames.length === 0 && !module.howTo)) return null;
+  const count = diagram.frames.length;
+  const label = count > 0 ? `Ver los ${count} cuadros` : 'Ver cómo se hace';
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={count > 0 ? `${label} (este es el cuadro limpio)` : 'Ver cómo se hace paso a paso (el diagrama no cambia)'}
+      onClick={() => openFrameStrip(diagram, module)}
+      className="pointer-events-auto flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg border border-line bg-surface/95 px-2 text-xs font-medium text-ink-600 shadow-sm backdrop-blur-sm transition-colors hover:text-accent"
+    >
+      <FontAwesomeIcon icon={count > 0 ? faFilm : faListOl} className="text-[11px]" />
+      {count > 0 && <span className="text-[10px] font-semibold tabular-nums">{count}</span>}
+    </button>
+  );
+}
+
+/**
+ * Sobre la barra de herramientas. Encendida, muestra qué se cuenta en el cuadro actual y con qué recorrerlos.
  */
 export function FramesBar() {
   const diagram = useDiagramStore((state) => state.diagram);
   const module = useActiveModule();
   const strip = frameStripOf(diagram, module, useFrameStripStore());
-  if (!diagram || !module || (diagram.frames.length === 0 && !module.howTo)) return null;
-  if (!strip.isOpen) return <TurnOnButton diagram={diagram} module={module} />;
+  if (!diagram || !module || !strip.isOpen || (diagram.frames.length === 0 && !module.howTo)) return null;
   const frame = activeFrame(diagram);
   return (
     <section aria-label="Cuadros" className="glass-panel pointer-events-auto relative w-full max-w-2xl rounded-xl">
       {strip.steps ? <HowToCaption diagram={diagram} module={module} {...strip.steps} /> : frame && <FrameCaption diagram={diagram} frame={frame} />}
       <FramePlayer diagram={diagram} module={module} strip={strip} />
     </section>
-  );
-}
-
-function TurnOnButton({ diagram, module }: { diagram: Diagram; module: DiagramModule }) {
-  const count = diagram.frames.length;
-  return (
-    <button
-      type="button"
-      title={count > 0 ? 'Este es el cuadro limpio. Enciende la tira para ver los demás' : 'Ver paso a paso cómo se dibuja. El diagrama no cambia'}
-      onClick={() => openFrameStrip(diagram, module)}
-      className="glass-panel pointer-events-auto relative flex h-10 items-center gap-2 rounded-full px-4 text-xs font-medium text-ink-600 transition-colors hover:text-accent"
-    >
-      <FontAwesomeIcon icon={count > 0 ? faFilm : faListOl} />
-      {count > 0 ? `Ver los ${count} cuadros` : 'Ver cómo se hace'}
-    </button>
   );
 }
 

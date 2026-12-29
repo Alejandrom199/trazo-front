@@ -43,14 +43,14 @@ export function LayersControl() {
         type="button"
         aria-expanded={open}
         aria-controls="trazo-layers"
+        aria-label="Capas"
         title="Capas: el orden en que se apilan los artefactos"
         onClick={() => setOpen((value) => !value)}
-        className={`glass-panel relative flex h-11 items-center gap-2 rounded-xl px-3 text-[13px] transition-colors sm:px-3.5 ${
+        className={`glass-panel relative flex size-10 items-center justify-center rounded-xl text-[13px] transition-colors ${
           open ? 'text-accent' : 'text-ink-600 hover:text-ink-900'
         }`}
       >
         <FontAwesomeIcon icon={faLayerGroup} />
-        <span className="hidden sm:inline">Capas</span>
       </button>
       {open && <LayersPanel module={module} empty={!hasNodes} onClose={() => setOpen(false)} />}
     </div>
