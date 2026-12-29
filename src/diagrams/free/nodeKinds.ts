@@ -1,4 +1,4 @@
-import { LOOSE_END_SIZE, LOOSE_END_TYPE, type Size, type TextMarks } from '@/core/model';
+import { DEFAULT_FUNCTION_PLOT, DEFAULT_VECTOR_FIELD, FUNCTION_PLOT_PROP_KEY, LOOSE_END_SIZE, LOOSE_END_TYPE, VECTOR_FIELD_PROP_KEY, type Size, type TextMarks } from '@/core/model';
 import { braceShape, CalloutShape, DimensionShape, HighlightAreaShape, MarkerShape, signalShape, StickyNoteShape } from './nodes/AnnotationShapes';
 import type { EdgeInsets, EdgeKind, NodeKind, PolygonPoints, PropertyDefinition } from '@/core/registry';
 import { letterSpacing } from '@/diagrams/shared/letterSpacing';
@@ -8,11 +8,13 @@ import { DrawingShape } from './nodes/DrawingShape';
 import {
   CloudShape, CubeShape, CylinderShape, DelayShape, DocumentShape, EllipseShape, LineShape, PERSON_HEIGHT, PersonShape, polygonShape, PredefinedProcessShape, RectangleShape, RoundedRectangleShape, WindowShape,
 } from './nodes/FreeShapes';
+import { FunctionPlotShape } from './nodes/FunctionPlotShape';
+import { VectorFieldShape } from './nodes/VectorFieldShape';
 import { LooseEndShape } from './nodes/LooseEndShape';
 import { equationShape, textShape } from './nodes/TextShapes';
 import {
   braceSide, calloutTail, dimensionDirection, drawingTip, drawingWidth, equationFontSize, headingFontSize, lineDirection, lineStroke, lineTips, middleAlign, shapeAlign, shapeFill, shapeFontSize, shapeStroke, solidFill, textAlign, textColor,
-  textFontSize, topAlign,
+  textFontSize, topAlign, windowBarFill, windowBarTextColor, windowTitle, windowTitleAlign, windowTitleFontSize,
 } from './properties';
 
 const base: Omit<NodeKind, 'component' | 'defaultSize'> = {
@@ -140,7 +142,29 @@ export const freeNodeKinds: Record<string, NodeKind> = {
   [F.delay]: { ...figure, component: DelayShape, defaultSize: { width: 140, height: 80 } },
   [F.offPage]: polygon({ width: 90, height: 90 }, [[0, 0], [1, 0], [1, 0.6], [0.5, 1], [0, 0.6]]),
   [F.person]: { ...figure, component: PersonShape, defaultSize: { width: 90, height: 110 }, defaultLabel: 'Persona', edgeInsets: insets({ left: 0.12, right: 0.12, bottom: 1 - PERSON_HEIGHT }) },
-  [F.window]: { ...figure, component: WindowShape, defaultSize: { width: 220, height: 150 } },
+  [F.window]: {
+    ...figure,
+    ...withProperties([windowTitle, windowBarFill, windowBarTextColor, windowTitleFontSize, windowTitleAlign, ...figure.properties]),
+    component: WindowShape,
+    labelCaption: 'Contenido de la pantalla',
+    defaultSize: { width: 220, height: 150 },
+  },
+  [F.functionPlot]: {
+    ...base,
+    component: FunctionPlotShape,
+    defaultSize: { width: 380, height: 260 },
+    defaultProps: { [FUNCTION_PLOT_PROP_KEY]: DEFAULT_FUNCTION_PLOT },
+    hasLabel: false,
+    plotEditor: 'function1d',
+  },
+  [F.vectorField]: {
+    ...base,
+    component: VectorFieldShape,
+    defaultSize: { width: 380, height: 280 },
+    defaultProps: { [VECTOR_FIELD_PROP_KEY]: DEFAULT_VECTOR_FIELD },
+    hasLabel: false,
+    plotEditor: 'field2d',
+  },
   [F.cube]: { ...figure, component: CubeShape, defaultSize: { width: 120, height: 110 } },
   [F.octagon]: polygon({ width: 110, height: 110 }, [[0.3, 0], [0.7, 0], [1, 0.3], [1, 0.7], [0.7, 1], [0.3, 1], [0, 0.7], [0, 0.3]]),
   [F.cross]: polygon({ width: 100, height: 100 }, [[0.33, 0], [0.67, 0], [0.67, 0.33], [1, 0.33], [1, 0.67], [0.67, 0.67], [0.67, 1], [0.33, 1], [0.33, 0.67], [0, 0.67], [0, 0.33], [0.33, 0.33]]),

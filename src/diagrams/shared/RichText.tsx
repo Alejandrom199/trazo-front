@@ -12,7 +12,7 @@ function marksClass({ bold, italic, underline, strike }: TextRun): string {
 /** Un texto con su formato y sus ecuaciones en la misma línea. */
 export function RichText({ node, base }: { node: DiagramNode; base: TextMarks }) {
   return (
-    <span className="whitespace-pre-wrap break-words">
+    <span className="whitespace-pre-wrap break-words" style={{ tabSize: 4 }}>
       {readRichText(node, base).map((run, index) =>
         isEquationRun(run) ? (
           <Equation key={index} latex={run.equation} owner={node} inline />
@@ -29,5 +29,5 @@ export function RichText({ node, base }: { node: DiagramNode; base: TextMarks })
 /** La etiqueta de un nodo en modo lectura, como la recibe su figura. */
 export function NodeLabel({ node, kind }: { node: DiagramNode; kind: NodeKind }) {
   if (kind.richText) return <RichText node={node} base={kind.richText.base} />;
-  return <span className="whitespace-pre-wrap break-words">{node.label}</span>;
+  return <span className="whitespace-pre-wrap break-words" style={{ tabSize: 4 }}>{node.label}</span>;
 }

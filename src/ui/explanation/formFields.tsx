@@ -121,6 +121,7 @@ export function TextInput({
   value,
   multiline = false,
   enterBreaks = false,
+  allowTab = false,
   placeholder,
   label,
   compact = false,
@@ -129,6 +130,8 @@ export function TextInput({
   value: string;
   multiline?: boolean;
   enterBreaks?: boolean;
+  /** En multilínea, Tab inserta una tabulación (y Mayús+Tab la quita) en lugar de cambiar de campo. */
+  allowTab?: boolean;
   placeholder?: string;
   /** Nombre accesible, si no va dentro de un <Field>. */
   label?: string;
@@ -136,7 +139,7 @@ export function TextInput({
   compact?: boolean;
   onCommit: (value: string) => void;
 }) {
-  const draft = useDraft(value, (text) => onCommit(text.trim()));
+  const draft = useDraft(value, (text) => onCommit(allowTab ? text.replace(/^[ \n\r]+|[ \n\r]+$/g, '') : text.trim()));
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     if (event.key === 'Escape') {
       event.stopPropagation();
@@ -146,6 +149,22 @@ export function TextInput({
       event.preventDefault();
       draft.commit();
     }
+    if (allowTab && multiline && event.key === 'Tab') {
+      event.preventDefault();
+      const target = event.currentTarget;
+      const text = draft.current;
+      const start = target.selectionStart ?? text.length;
+      const end = target.selectionEnd ?? start;
+      if (event.shiftKey) {
+        if (start > 0 && text[start - 1] === '\t') {
+          draft.change(text.slice(0, start - 1) + text.slice(start));
+          requestAnimationFrame(() => target.setSelectionRange(start - 1, Math.max(start - 1, end - 1)));
+        }
+      } else {
+        draft.change(`${text.slice(0, start)}\t${text.slice(end)}`);
+        requestAnimationFrame(() => target.setSelectionRange(start + 1, start + 1));
+      }
+    }
   };
   const shared = {
     value: draft.current,
@@ -154,6 +173,7 @@ export function TextInput({
     onChange: (event: { target: { value: string } }) => draft.change(event.target.value),
     onBlur: draft.commit,
     onKeyDown,
+    style: allowTab && multiline ? { tabSize: 4 } : undefined,
     className: compact ? compactInputClass : inputClass,
   };
   return multiline ? <textarea rows={3} {...shared} className={`${inputClass} resize-none`} /> : <input {...shared} />;

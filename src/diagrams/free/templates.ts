@@ -63,8 +63,8 @@ function annotatedScreen(tools: FreeTools): Template {
   const { node, rich, draw, build } = createBuilder(tools);
   node(F.heading, 'Revisión de la pantalla de pago', { x: 0, y: 0 }, { size: { width: 470, height: 50 } });
   node(F.highlight, 'Cambia en esta versión', { x: 0, y: 90 }, { size: { width: 300, height: 290 } });
-  node(F.window, 'Total: $ 120', { x: 30, y: 125 }, { size: { width: 240, height: 180 } });
-  draw([[106, 214], [128, 211], [152, 213], [176, 210], [192, 212]], { tip: 'marker', stroke: 'yellow', strokeWidth: 20 });
+  node(F.window, 'Total: $ 120', { x: 30, y: 125 }, { size: { width: 240, height: 180 }, props: { windowTitle: 'Pantalla de pago' } });
+  draw([[106, 229], [128, 226], [152, 228], [176, 225], [192, 227]], { tip: 'marker', stroke: 'yellow', strokeWidth: 20 });
   draw(BUTTON_CIRCLE, { tip: 'pen', stroke: 'red', strokeWidth: 3 });
   node(F.marker, '1', { x: 135, y: 335 });
   rich(F.callout, [{ text: 'El botón ' }, { text: 'no se ve', bold: true }, { text: ' en el móvil' }], { x: 340, y: 90 }, { width: 210, height: 90 });

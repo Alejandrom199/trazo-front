@@ -74,3 +74,24 @@ describe('ecuaciones', () => {
     expect(() => renderLatex(kind.defaultLabel, { strict: true })).not.toThrow();
   });
 });
+
+describe('ventana', () => {
+  it('separa título, colores y texto de la barra respecto a la pantalla interior', () => {
+    const kind = free.nodeKinds[F.window]!;
+    expect(kind.labelCaption).toBe('Contenido de la pantalla');
+    expect(kind.defaultProps.windowTitle).toBe('Ventana');
+    const keys = kind.properties.map((property) => property.key);
+    expect(keys).toEqual(expect.arrayContaining([
+      'windowTitle',
+      'barFill',
+      'barTextColor',
+      'titleFontSize',
+      'titleAlign',
+      'fill',
+      'textColor',
+      'fontSize',
+      'align',
+      'verticalAlign',
+    ]));
+  });
+});

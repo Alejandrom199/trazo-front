@@ -21,7 +21,7 @@ export function PropertyFields({ nodes, properties, module }: { nodes: readonly 
     refit();
   };
   /** Mientras se arrastra una barra: el paso de deshacer lo abrió `checkpoint` al empezar. */
-  const slide = (key: string, value: number) => {
+  const slide = (key: string, value: string | number) => {
     useDiagramStore.getState().adjustLayout((diagram) => nodes.reduce((current, node) => updateNode(current, node.id, { props: { ...node.props, [key]: value } }), diagram));
     refit();
   };
@@ -38,7 +38,7 @@ interface PropertyFieldProps {
   nodes: readonly DiagramNode[];
   property: PropertyDefinition;
   onCommit: (value: string | number) => void;
-  onSlide: (value: number) => void;
+  onSlide: (value: string | number) => void;
 }
 
 function PropertyField({ nodes, property, onCommit, onSlide }: PropertyFieldProps) {
@@ -72,7 +72,18 @@ function PropertyField({ nodes, property, onCommit, onSlide }: PropertyFieldProp
   }
   const shared = commonValue(nodes.map((node) => readSelectProperty(node, property)));
   if (property.options.some((option) => option.swatch)) {
-    return <ColorSwatches label={property.label} hint={property.hint} value={shared} options={property.options} allowsCustom={property.allowsCustomColor} onChange={onCommit} />;
+    return (
+      <ColorSwatches
+        label={property.label}
+        hint={property.hint}
+        value={shared}
+        options={property.options}
+        allowsCustom={property.allowsCustomColor}
+        onChange={onCommit}
+        onStart={useDiagramStore.getState().checkpoint}
+        onLiveChange={onSlide}
+      />
+    );
   }
   return <SelectField label={property.label} hint={property.hint} value={shared} options={property.options} onChange={onCommit} />;
 }

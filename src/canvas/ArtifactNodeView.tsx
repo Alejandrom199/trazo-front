@@ -86,7 +86,7 @@ export function ArtifactNodeView({ id, data, selected }: NodeProps<ArtifactFlowN
           minHeight={minSide}
           onResizeStart={checkpoint}
           lineClassName="!border-accent/40"
-          handleClassName="!size-2 !rounded-full !border-accent !bg-surface"
+          handleClassName="!z-10 !size-2.5 !rounded-full !border-accent !bg-surface"
         />
       )}
       <div className="trazo-node-body size-full" onDoubleClick={editText}>

@@ -36,7 +36,7 @@ function RichLabelField({ node, base, caption }: { node: DiagramNode; base: Text
     <FieldGroup label={caption}>
       <div className="space-y-1.5">
         {isUniform ? (
-          <TextInput value={node.label} label={caption} multiline enterBreaks onCommit={(text) => save([{ ...(first ?? base), text }])} />
+          <TextInput value={node.label} label={caption} multiline enterBreaks allowTab onCommit={(text) => save([{ ...(first ?? base), text }])} />
         ) : (
           <button type="button" onClick={editOnCanvas} title="Editar en el lienzo" className="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-left text-sm text-ink-900 hover:border-accent/50">
             <RichText node={node} base={base} />

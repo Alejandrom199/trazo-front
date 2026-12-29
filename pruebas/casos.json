@@ -1990,6 +1990,59 @@
       }
     },
     {
+      "id": "TIP-16.5",
+      "titulo": "Forma Ventana",
+      "debe": "La ventana separa barra de título y pantalla: conserva los tres controles circulares, trae un título editable, mantiene el contenido debajo de la barra incluso alineado arriba a la izquierda, y permite colores y textos distintos para cada zona.",
+      "prueba": "e2e/ventana.spec.ts > la ventana separa barra de título y pantalla con colores, textos y tres controles",
+      "archivos": [
+        "src/diagrams/free/nodes/FreeShapes.tsx",
+        "src/diagrams/free/properties.ts",
+        "src/diagrams/free/nodeKinds.ts",
+        "src/diagrams/free/templates.ts"
+      ]
+    },
+    {
+      "id": "TIP-16.6",
+      "titulo": "Tabulaciones y canal A (opacidad RGBA)",
+      "debe": "Los textos conservan tabulaciones con Tab y Shift+Tab (tanto en el lienzo como en el inspector), y los selectores de color incluyen el deslizador A (opacidad) que convierte incluso muestras de la paleta a rgba(…).",
+      "prueba": "e2e/texto-y-opacidad.spec.ts > los textos permiten tabulaciones y los colores ajustan el canal A (opacidad)",
+      "archivos": [
+        "src/canvas/RichTextEditor.tsx",
+        "src/canvas/EditableText.tsx",
+        "src/core/model/richText.ts",
+        "src/core/model/color.ts",
+        "src/ui/explanation/ColorSwatches.tsx",
+        "src/ui/explanation/PropertyFields.tsx",
+        "src/ui/explanation/formFields.tsx",
+        "src/ui/explanation/LabelField.tsx",
+        "src/ui/files/ExportDialog.tsx"
+      ]
+    },
+    {
+      "id": "TIP-16.7",
+      "titulo": "Gráficas de funciones, parciales y gradiente",
+      "debe": "Las figuras «Gráfica de funciones» y «Campo y gradiente» evalúan expresiones sin ejecutar código, actualizan curvas con sliders, calculan tangente, integral y raíces en 1D, y en 2D muestran curvas de nivel, mapa de calor, derivadas parciales, gradiente ∇f, trayectoria de descenso y clasificación Hessiana.",
+      "prueba": "e2e/graficas.spec.ts > gráfica de funciones y campo con gradiente son interactivos y calculan derivadas, integrales y Hessiana",
+      "archivos": [
+        "src/core/model/mathExpression.ts",
+        "src/core/model/mathPlot.ts",
+        "src/diagrams/free/nodes/plotUtils.ts",
+        "src/diagrams/free/nodes/FunctionPlotShape.tsx",
+        "src/diagrams/free/nodes/VectorFieldShape.tsx",
+        "src/ui/explanation/MathPlotPanel.tsx"
+      ]
+    },
+    {
+      "id": "TIP-16.8",
+      "titulo": "Redimensionar ajustado a la cuadrícula",
+      "debe": "Con la cuadrícula visible (por ejemplo a 100 px), al escalar una figura desde sus bordes cada borde se ajusta exactamente a las líneas de la cuadrícula manteniendo quieto el lado opuesto.",
+      "prueba": "e2e/cuadricula-escala.spec.ts > al redimensionar con la cuadrícula visible, los bordes se ajustan a las líneas de la celda",
+      "archivos": [
+        "src/canvas/gridSnap.ts",
+        "src/canvas/DiagramCanvas.tsx"
+      ]
+    },
+    {
       "id": "TIP-17",
       "titulo": "Red neuronal",
       "debe": "Sus ejemplos se abren sin avisos y se leen completos, se narran, se exportan a PlantUML, Mermaid, JSON, PNG y SVG, y siguen ahí al recargar. Su guía está en Aprender.",
