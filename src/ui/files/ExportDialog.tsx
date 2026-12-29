@@ -2,7 +2,9 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useCallback, useRef, useState } from 'react';
 import type { ImageBackground, ImageExportOptions, ImageFormat, ImageFrame } from '@/canvas/exportImage';
+import { colorChannels, parseColor, toHex, withAlpha } from '@/core/model';
 import { useDialogBehavior } from '@/ui/dialogs/useDialogBehavior';
+import { AlphaSlider } from '@/ui/explanation/ColorSwatches';
 
 type Choices = Omit<ImageExportOptions, 'title'>;
 
@@ -24,7 +26,7 @@ const BORDER_COLORS: { value: string; label: string }[] = [
   { value: '#059669', label: 'Verde' },
   { value: '#dc2626', label: 'Rojo' },
 ];
-const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+const DEFAULT_BORDER_COLOR = '#27272a';
 
 const FORMATS: { value: ImageFormat; label: string; hint: string }[] = [
   { value: 'png', label: 'PNG', hint: 'Para documentos y presentaciones' },
@@ -59,7 +61,7 @@ function readChoices(): Choices {
         format: FORMATS.some((option) => option.value === format) ? format! : DEFAULTS.format,
         background: BACKGROUNDS.some((option) => option.value === background) ? background! : DEFAULTS.background,
         frame: FRAMES.some((option) => option.value === frame) ? frame! : DEFAULTS.frame,
-        borderColor: typeof borderColor === 'string' && HEX_COLOR.test(borderColor) ? borderColor : DEFAULTS.borderColor,
+        borderColor: typeof borderColor === 'string' && parseColor(borderColor) ? parseColor(borderColor) : DEFAULTS.borderColor,
       };
     }
   } catch {
@@ -192,6 +194,8 @@ function Choice<T extends string>({
 /** Color del borde: automático (gris del tema), uno sugerido o cualquiera con el selector del sistema. */
 function BorderColorPicker({ value, onChange }: { value: string | null; onChange: (color: string | null) => void }) {
   const custom = value !== null && !BORDER_COLORS.some((color) => color.value === value);
+  const baseColor = value ?? DEFAULT_BORDER_COLOR;
+  const alpha = value ? colorChannels(value).alpha : 1;
   const swatch = (selected: boolean) =>
     `size-6 shrink-0 rounded-full border border-line transition-shadow ${selected ? 'ring-2 ring-accent ring-offset-2 ring-offset-canvas' : 'hover:ring-2 hover:ring-line'}`;
   return (
@@ -225,11 +229,14 @@ function BorderColorPicker({ value, onChange }: { value: string | null; onChange
           <input
             type="color"
             aria-label="Otro color"
-            value={value ?? '#27272a'}
-            onChange={(event) => onChange(event.target.value)}
+            value={toHex(baseColor)}
+            onChange={(event) => onChange(withAlpha(event.target.value, alpha))}
             className="absolute inset-0 cursor-pointer opacity-0"
           />
         </label>
+      <div className="col-span-2">
+        <AlphaSlider label="Color del borde" color={baseColor} alpha={alpha} onChange={(next) => onChange(withAlpha(baseColor, next))} />
+      </div>
       </div>
     </div>
   );

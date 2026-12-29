@@ -20,14 +20,14 @@ export function parseColor(text: unknown): string | null {
   return alpha > 1 ? null : `rgba(${channels.join(', ')}, ${alpha})`;
 }
 
-interface Channels {
+export interface ColorChannels {
   red: number;
   green: number;
   blue: number;
   alpha: number;
 }
 
-function channelsOf(color: string): Channels {
+export function colorChannels(color: string): ColorChannels {
   if (color.startsWith('#')) {
     const at = (index: number) => parseInt(color.slice(1 + index * 2, 3 + index * 2), 16);
     return { red: at(0), green: at(1), blue: at(2), alpha: color.length === 9 ? at(3) / 255 : 1 };
@@ -38,8 +38,16 @@ function channelsOf(color: string): Channels {
 
 /** El mismo color sin transparencia, como lo pide el selector de color del navegador (#rrggbb). */
 export function toHex(color: string): string {
-  const { red, green, blue } = channelsOf(color);
+  const { red, green, blue } = colorChannels(color);
   return `#${[red, green, blue].map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** El mismo color con otra opacidad (0..1): devuelve #rrggbb si es opaco o rgba(…) si tiene transparencia. */
+export function withAlpha(color: string, alpha: number): string {
+  const { red, green, blue } = colorChannels(color);
+  const rounded = Math.round(Math.min(1, Math.max(0, alpha)) * 100) / 100;
+  if (rounded >= 1) return toHex(color);
+  return `rgba(${Math.round(red)}, ${Math.round(green)}, ${Math.round(blue)}, ${rounded})`;
 }
 
 const DARK_INK = '#18181b';
@@ -49,7 +57,7 @@ const OPAQUE_ENOUGH = 0.5;
 
 /** Color de texto que se lee sobre ese fondo, o null si es casi transparente. */
 export function inkOn(color: string): string | null {
-  const { red, green, blue, alpha } = channelsOf(color);
+  const { red, green, blue, alpha } = colorChannels(color);
   if (alpha < OPAQUE_ENOUGH) return null;
   // Luminancia relativa de WCAG; 0,179 es donde el blanco y el negro contrastan igual.
   const linear = (channel: number) => {

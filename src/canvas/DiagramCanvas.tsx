@@ -36,6 +36,7 @@ import { useExactPointer } from './useExactPointer';
 import { useContextMenuStore, type ContextMenuTarget } from './contextMenuStore';
 import { adoptLanes, containersFor, magneticContainers, repackLaneFrames } from './laneFrames';
 import { useGridStore, visibleGridStep } from './gridStore';
+import { snapResizeToGrid } from './gridSnap';
 import { useHighlightStore, type Highlight } from './highlightStore';
 import { useGroupShortcuts } from './groupActions';
 import { GroupMarks } from './GroupMarks';
@@ -551,7 +552,9 @@ function alignToNeighbors(module: DiagramModule, diagram: Diagram, node: Diagram
 
 function applyNodeChanges(module: DiagramModule, changes: NodeChange<ArtifactFlowNode>[], zoom: number): void {
   const diagram = store().diagram;
-  const moves: NodeMove[] = [];
+  const gridStep = visibleGridStep();
+  const moves = new Map<string, NodeMove>();
+  const resizedSizes = new Map<string, { width: number; height: number }>();
   // Al redimensionar desde la izquierda o arriba también cambia la posición; el imán
   // no debe actuar ahí, o devolvería el borde a su vecino y crecería el lado opuesto.
   const resizing = new Set(changes.flatMap((change) => (change.type === 'dimensions' && change.resizing ? [change.id] : [])));
@@ -573,17 +576,44 @@ function applyNodeChanges(module: DiagramModule, changes: NodeChange<ArtifactFlo
       position = kind.dragAxis === 'x' ? { x: snap.position.x, y: position.y } : snap.position;
       guides = snap.guides;
     }
-    moves.push({ id: change.id, position });
+    moves.set(change.id, { id: change.id, position });
+  }
+  for (const change of changes) {
+    if (change.type !== 'dimensions' || !change.resizing || !change.dimensions) continue;
+    let nextSize = { width: change.dimensions.width, height: change.dimensions.height };
+    if (gridStep !== null && diagram) {
+      const node = diagram.nodes.find((candidate) => candidate.id === change.id);
+      const kind = node && module.nodeKinds[node.artifactType];
+      if (node && kind) {
+        const parent = node.parentId ? diagram.nodes.find((candidate) => candidate.id === node.parentId) : undefined;
+        const origin = parent ? absolutePosition(diagram, parent) : { x: 0, y: 0 };
+        const pendingMove = moves.get(change.id);
+        const requestedRel = pendingMove?.position ?? node.position;
+        const snapped = snapResizeToGrid({
+          currentPos: { x: origin.x + node.position.x, y: origin.y + node.position.y },
+          currentSize: node.size,
+          requestedPos: { x: origin.x + requestedRel.x, y: origin.y + requestedRel.y },
+          requestedSize: nextSize,
+          step: gridStep,
+          minSide: Math.min(kind.defaultSize.width, kind.defaultSize.height, 40),
+          keepAspectRatio: kind.keepAspectRatio,
+          movedLeft: pendingMove !== undefined && Math.abs(pendingMove.position.x - node.position.x) > 0.01,
+          movedTop: pendingMove !== undefined && Math.abs(pendingMove.position.y - node.position.y) > 0.01,
+        });
+        nextSize = snapped.size;
+        if (pendingMove) {
+          moves.set(change.id, { id: change.id, position: { x: snapped.position.x - origin.x, y: snapped.position.y - origin.y } });
+        }
+      }
+    }
+    resizedSizes.set(change.id, nextSize);
   }
   // Solo los lotes con movimientos cambian las guías (otros lotes, como la selección, no las borran).
   if (changes.some((change) => change.type === 'position')) useGuidesStore.getState().setGuides(guides);
+  const moveList = [...moves.values()];
   const apply = () => {
-    for (const change of changes) {
-      if (change.type === 'dimensions' && change.resizing && change.dimensions) {
-        store().resizeNode(change.id, { width: change.dimensions.width, height: change.dimensions.height });
-      }
-    }
-    if (moves.length > 0) store().moveNodes(moves);
+    for (const [id, size] of resizedSizes) store().resizeNode(id, size);
+    if (moveList.length > 0) store().moveNodes(moveList);
   };
   if (resizing.size > 0) keepingAlignment(module, apply);
   else apply();

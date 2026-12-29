@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inkOn, parseColor, toHex } from './color';
+import { colorChannels, inkOn, parseColor, toHex, withAlpha } from './color';
 
 describe('parseColor', () => {
   it.each([
@@ -28,4 +28,11 @@ it('el texto se lee sobre el relleno: claro sobre oscuro, oscuro sobre claro, y 
   expect(inkOn('#112233')).toBe('#ffffff');
   expect(inkOn('#ffee88')).toBe('#18181b');
   expect(inkOn('rgba(0, 0, 0, 0.2)')).toBeNull();
+});
+
+it('cambia y lee el canal A (opacidad) de RGBA', () => {
+  expect(colorChannels('rgba(124, 58, 237, 0.45)')).toEqual({ red: 124, green: 58, blue: 237, alpha: 0.45 });
+  expect(withAlpha('#7c3aed', 0.5)).toBe('rgba(124, 58, 237, 0.5)');
+  expect(withAlpha('rgba(124, 58, 237, 0.2)', 1)).toBe('#7c3aed');
+  expect(withAlpha('#7c3aed', -0.2)).toBe('rgba(124, 58, 237, 0)');
 });

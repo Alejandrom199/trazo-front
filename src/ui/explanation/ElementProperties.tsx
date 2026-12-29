@@ -18,6 +18,7 @@ import { EdgeColorField, EdgeMotionField } from './ColorSwatches';
 import { EdgeLabelField } from './EdgeLabelField';
 import { FrameLanes } from './FrameLanes';
 import { LabelField } from './LabelField';
+import { FunctionPlotPanel, VectorFieldPanel } from './MathPlotPanel';
 import { PropertyFields } from './PropertyFields';
 import { Field, FieldGroup, NumberInput, ROUTING_OPTIONS, Segmented, TextInput } from './formFields';
 
@@ -77,6 +78,9 @@ export function NodeProperties({ node, diagram, module }: { node: DiagramNode; d
       {kind?.laneFrame && <FrameLanes frame={node} diagram={diagram} module={module} />}
 
       {kind?.specSheet === 'useCase' && <UseCaseSheetField node={node} />}
+
+      {kind?.plotEditor === 'function1d' && <FunctionPlotPanel node={node} />}
+      {kind?.plotEditor === 'field2d' && <VectorFieldPanel node={node} />}
 
       <Field label="Notas">
         <TextInput value={node.notes} multiline placeholder="Comentario para ti o tu equipo" onCommit={(notes) => update({ notes })} />

@@ -72,15 +72,16 @@ function tidyRuns(runs: readonly RichRun[]): RichRun[] {
 }
 
 function trimEnds(runs: RichRun[]): RichRun[] {
+  // Conserva tabulaciones (\t) para permitir sangría al inicio o final del texto.
   const first = runs[0];
   if (first && !isEquationRun(first)) {
-    const text = first.text.trimStart();
+    const text = first.text.replace(/^[ \n\r]+/, '');
     if (!text) return trimEnds(runs.slice(1));
     runs = [{ ...first, text }, ...runs.slice(1)];
   }
   const last = runs.at(-1);
   if (last && !isEquationRun(last)) {
-    const text = last.text.trimEnd();
+    const text = last.text.replace(/[ \n\r]+$/, '');
     if (!text) return trimEnds(runs.slice(0, -1));
     runs = [...runs.slice(0, -1), { ...last, text }];
   }

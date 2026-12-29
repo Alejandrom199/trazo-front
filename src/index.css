@@ -230,6 +230,28 @@ select {
 }
 
 /* Campo del editor de ecuaciones (MathLive), con los colores del tema. */
+.trazo-rich-text {
+  tab-size: 4;
+}
+.trazo-alpha-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-surface);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-ink-900) 30%, transparent);
+  cursor: pointer;
+}
+.trazo-alpha-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-surface);
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--color-ink-900) 30%, transparent);
+  cursor: pointer;
+}
 .trazo-rich-text:empty::before {
   content: attr(data-placeholder);
   opacity: 0.5;

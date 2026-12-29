@@ -74,6 +74,10 @@ export const freeArtifacts: ArtifactDefinition[] = [
     figure(F.chevron, 'Etapa', 'Una banda que apunta a la derecha.', 'Encadenar las etapas de un proceso o de un plan.', 'Diseño'),
     figure(F.doubleArrow, 'Flecha doble', 'Una flecha ancha con dos puntas.', 'Mostrar un intercambio o una equivalencia.', 'Sincroniza'),
   ]),
+  ...grouped('Gráficas', [
+    figure(F.functionPlot, 'Gráfica de funciones', 'Un plano cartesiano interactivo con una o varias curvas y = f(x).', 'Graficar funciones, tangentes, integrales, raíces y parámetros con sliders.', 'a * sin(x)'),
+    figure(F.vectorField, 'Campo y gradiente', 'Curvas de nivel, mapa de calor, derivadas parciales y campo de gradiente ∇f(x, y).', 'Visualizar derivadas parciales, Hessiana y descenso por gradiente en 2D.', 'sin(x) * cos(y)'),
+  ]),
   annotation(F.callout, 'Globo', 'Un globo de diálogo cuyo pico señala un punto.', 'Comentar algo concreto del dibujo.', 'Aquí se pierde el pedido'),
   annotation(F.stickyNote, 'Nota adhesiva', 'Un papel de color con la esquina levantada.', 'Juntar ideas, dudas o pendientes.', 'Preguntar a ventas'),
   annotation(F.highlight, 'Área resaltada', 'Una zona de color con borde discontinuo, detrás de todo.', 'Agrupar a la vista varios elementos.', 'Primera versión'),

@@ -32,12 +32,27 @@ export function EditableText({ initialValue, multiline, placeholder, className =
     else onCancel();
   }
 
-  function handleKeyDown(event: KeyboardEvent) {
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) {
     event.stopPropagation();
     if (event.key === 'Escape') finish(false);
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
       finish(true);
+    }
+    if (multiline && event.key === 'Tab') {
+      event.preventDefault();
+      const target = event.currentTarget;
+      const start = target.selectionStart ?? value.length;
+      const end = target.selectionEnd ?? start;
+      if (event.shiftKey) {
+        if (start > 0 && value[start - 1] === '\t') {
+          setValue(value.slice(0, start - 1) + value.slice(start));
+          requestAnimationFrame(() => target.setSelectionRange(start - 1, Math.max(start - 1, end - 1)));
+        }
+      } else {
+        setValue(`${value.slice(0, start)}\t${value.slice(end)}`);
+        requestAnimationFrame(() => target.setSelectionRange(start + 1, start + 1));
+      }
     }
   }
 
@@ -48,6 +63,7 @@ export function EditableText({ initialValue, multiline, placeholder, className =
     onChange: (event: { target: { value: string } }) => setValue(event.target.value),
     onKeyDown: handleKeyDown,
     onBlur: () => finish(true),
+    style: multiline ? { tabSize: 4 } : undefined,
     // La alineación se hereda de la figura: centrada en una acción, a la izquierda en una nota.
     className: `nodrag nopan nowheel field-sizing-content resize-none bg-transparent [text-align:inherit] outline-none ${className}`,
   };

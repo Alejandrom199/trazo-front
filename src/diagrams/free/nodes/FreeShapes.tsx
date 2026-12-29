@@ -1,9 +1,12 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { DiagramNode } from '@/core/model';
-import { readNumberProperty, readSelectProperty, type ArtifactNodeProps, type PolygonPoints, type SelectPropertyDefinition } from '@/core/registry';
+import { readNumberProperty, readSelectProperty, readTextProperty, type ArtifactNodeProps, type PolygonPoints, type SelectPropertyDefinition } from '@/core/registry';
 import { spacingOf, spacingStyle } from '@/diagrams/shared/letterSpacing';
 import { centeredLabelClass, STROKE_WIDTH, strokeFor } from '@/diagrams/shared/shapeStyles';
-import { chosenInk, chosenStroke, fillColor, flexAlign, lineDirection, lineStroke, lineTips, middleAlign, shapeAlign, shapeFontSize } from '../properties';
+import {
+  chosenInk, chosenStroke, fillColor, flexAlign, lineDirection, lineStroke, lineTips, middleAlign, shapeAlign, shapeFontSize,
+  windowBarFill, windowBarTextColor, windowTitle, windowTitleAlign, windowTitleFontSize,
+} from '../properties';
 
 export interface Box {
   width: number;
@@ -176,21 +179,52 @@ export const PersonShape = shape(
   { top: PERSON_HEIGHT },
 );
 
-/** Alto de la barra de título de una ventana. */
-const TITLE_BAR = 22;
+/** Alto base de la barra de título de una ventana. */
+const TITLE_BAR = 28;
+/** Los tres controles circulares de la esquina superior izquierda. */
+const WINDOW_DOTS = ['var(--color-mark-red)', 'var(--color-mark-yellow)', 'var(--color-mark-green)'] as const;
 
-export const WindowShape = shape((box) => {
-  const bar = Math.min(TITLE_BAR, box.height * 0.3);
+/**
+ * Ventana con dos zonas independientes: barra de título (con sus tres controles,
+ * título, fondo y color propios) y pantalla interior debajo (nunca encima de la barra).
+ */
+export function WindowShape({ node, selected, label, preview }: ArtifactNodeProps) {
+  const stroke = chosenStroke(node) ?? strokeFor(selected);
+  const titleFontSize = readNumberProperty(node, windowTitleFontSize);
+  const bar = Math.min(Math.max(TITLE_BAR, titleFontSize + 14), node.size.height * 0.45);
+  const dot = Math.max(4, Math.min(8, bar * 0.28));
+  const title = readTextProperty(node, windowTitle);
+  const titleAlign = readSelectProperty(node, windowTitleAlign) as CSSProperties['textAlign'];
+  const titleInk = chosenInk(node, windowBarTextColor, windowBarFill) ?? undefined;
   return (
-    <>
-      {rectangle(8)(box)}
-      <path d={`M${INSET} ${bar} H${box.width - INSET}`} />
-      {[0, 1, 2].map((index) => (
-        <circle key={index} cx={12 + index * 10} cy={bar / 2} r={2.5} />
-      ))}
-    </>
+    <div
+      className="flex size-full flex-col overflow-hidden"
+      style={{ border: `${STROKE_WIDTH}px solid ${stroke}`, borderRadius: 8 }}
+    >
+      <div
+        className="flex shrink-0 items-center gap-2.5 px-2.5"
+        style={{ height: bar, borderBottom: `${STROKE_WIDTH}px solid ${stroke}`, background: fillColor(node, windowBarFill) }}
+      >
+        <div className="flex shrink-0 items-center" style={{ gap: Math.max(3, Math.round(dot * 0.65)) }} aria-hidden>
+          {WINDOW_DOTS.map((color) => (
+            <span key={color} className="rounded-full" style={{ width: dot, height: dot, background: color }} />
+          ))}
+        </div>
+        {!preview && (
+          <div
+            className="min-w-0 flex-1 truncate font-medium leading-none text-ink-900"
+            style={{ fontSize: titleFontSize, textAlign: titleAlign, color: titleInk }}
+          >
+            {title}
+          </div>
+        )}
+      </div>
+      <div className="relative min-h-0 flex-1" style={{ background: fillColor(node) }}>
+        {!preview && <ShapeLabel node={node} label={label} />}
+      </div>
+    </div>
   );
-});
+}
 
 /** Largo de los trazos de una punta de flecha y su apertura. */
 const TIP_LENGTH = 9;

@@ -141,7 +141,8 @@ export function RichTextEditor({ node, kind }: { node: DiagramNode; kind: NodeKi
       finish(false);
     } else if (event.key === 'Tab') {
       event.preventDefault();
-      finish(true);
+      if (event.shiftKey) unindentRichSelection();
+      else document.execCommand('insertText', false, '\t');
     }
   }
 
@@ -206,6 +207,20 @@ function shiftIntoCanvas(toolbar: HTMLElement): number {
   const left = bar.left + (bar.width - width) / 2 - moved;
   // Si no cabe entera, manda el lado izquierdo: ahí empiezan los botones.
   return Math.max(min, Math.min(left, max)) - left;
+}
+
+/** Quita una tabulación inmediatamente antes del cursor (Shift+Tab). */
+function unindentRichSelection() {
+  const selection = window.getSelection();
+  if (!selection || !selection.rangeCount || !selection.isCollapsed) return;
+  const range = selection.getRangeAt(0);
+  if (range.startContainer.nodeType !== Node.TEXT_NODE || range.startOffset === 0) return;
+  const text = range.startContainer.textContent ?? '';
+  if (text[range.startOffset - 1] !== '\t') return;
+  range.setStart(range.startContainer, range.startOffset - 1);
+  selection.removeAllRanges();
+  selection.addRange(range);
+  document.execCommand('delete');
 }
 
 /** Lo seleccionado dentro del campo, o su final si el cursor está en otra parte. */

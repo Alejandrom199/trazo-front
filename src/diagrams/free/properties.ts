@@ -1,5 +1,5 @@
 import { inkOn, PALETTE, parseColor, type DiagramNode } from '@/core/model';
-import { readSelectProperty, type NumberPropertyDefinition, type SelectPropertyDefinition } from '@/core/registry';
+import { readSelectProperty, type NumberPropertyDefinition, type SelectPropertyDefinition, type TextPropertyDefinition } from '@/core/registry';
 
 /** Propiedades que el usuario ajusta en las formas, textos, anotaciones y ecuaciones del diagrama libre. */
 
@@ -79,6 +79,34 @@ export const solidFill = (defaultValue: string) => colorProperty('fill', 'Color'
 
 export const textColor = colorProperty('textColor', 'Color del texto', solidOptions('var(--color-ink-900)'));
 
+export const windowTitle: TextPropertyDefinition = {
+  kind: 'text', key: 'windowTitle', label: 'Título de la ventana', defaultValue: 'Ventana', placeholder: 'Sin título',
+};
+
+export const windowTitleFontSize: NumberPropertyDefinition = {
+  kind: 'number', key: 'titleFontSize', label: 'Tamaño del título', min: 8, max: 48, defaultValue: 12, unit: 'px',
+};
+
+export const windowTitleAlign: SelectPropertyDefinition = {
+  kind: 'select', key: 'titleAlign', label: 'Alineación del título', defaultValue: 'left',
+  options: [
+    { value: 'left', label: 'Izquierda' },
+    { value: 'center', label: 'Centro' },
+    { value: 'right', label: 'Derecha' },
+  ],
+};
+
+/** Fondo de la barra superior de una ventana, distinto al de la pantalla interior en ambos temas. */
+const WINDOW_BAR_FILL = 'color-mix(in oklab, var(--color-ink-900) 9%, var(--shape-fill-base))';
+
+export const windowBarFill = colorProperty('barFill', 'Relleno de la barra', [
+  { value: 'plain', label: 'Normal', swatch: WINDOW_BAR_FILL },
+  { value: 'none', label: 'Sin relleno', swatch: 'transparent' },
+  ...PALETTE.map(({ id, label, css }) => ({ value: id, label, swatch: tint(css) })),
+]);
+
+export const windowBarTextColor = colorProperty('barTextColor', 'Color del título', solidOptions('var(--color-ink-900)'));
+
 export const swatchOf = (node: DiagramNode, property: SelectPropertyDefinition): string => {
   const value = readSelectProperty(node, property);
   return property.options.find((option) => option.value === value)?.swatch ?? value;
@@ -91,9 +119,13 @@ export const chosenStroke = (node: DiagramNode, property: SelectPropertyDefiniti
   readSelectProperty(node, property) === 'plain' ? null : swatchOf(node, property);
 
 /** Color del texto: el elegido o, sobre un relleno escrito a mano, el que se lea encima. null = el del tema. */
-export function chosenInk(node: DiagramNode): string | null {
-  if (readSelectProperty(node, textColor) !== textColor.defaultValue) return swatchOf(node, textColor);
-  const fill = parseColor(readSelectProperty(node, shapeFill));
+export function chosenInk(
+  node: DiagramNode,
+  color: SelectPropertyDefinition = textColor,
+  fillProperty: SelectPropertyDefinition = shapeFill,
+): string | null {
+  if (readSelectProperty(node, color) !== color.defaultValue) return swatchOf(node, color);
+  const fill = parseColor(readSelectProperty(node, fillProperty));
   return fill && inkOn(fill);
 }
 

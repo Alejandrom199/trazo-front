@@ -34,6 +34,8 @@ export * from './nodeName';
 export * from './projectValidation';
 export * from './diagramLink';
 export * from './expression';
+export * from './mathExpression';
+export * from './mathPlot';
 export * from './variables';
 export * from './variableChanges';
 export * from './decisionLinks';

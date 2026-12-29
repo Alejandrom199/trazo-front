@@ -26,6 +26,8 @@ export const FreeArtifact = {
   cube: 'free.cube',
   person: 'free.person',
   window: 'free.window',
+  functionPlot: 'free.functionPlot',
+  vectorField: 'free.vectorField',
   document: 'free.document',
   predefinedProcess: 'free.predefinedProcess',
   manualInput: 'free.manualInput',

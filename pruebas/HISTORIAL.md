@@ -709,3 +709,36 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-26 22:42 | HER-01 | aprobado | b46fd22+ | Cambió: src/ui/commands | «valid» encuentra «Validar»; «como se hace» enciende los pasos en un lienzo libre |
 | 2026-12-26 22:42 | APR-01 | aprobado | b46fd22+ | Cambió: src/ui/learn | Las 17 guías abren con sus secciones, también «Cómo dibujarlo»; entidad-relación y libre no traen taller, por diseño |
 | 2026-12-26 22:42 | NAV-02.1 | aprobado | b46fd22+ | Cambió: src/canvas/DiagramCanvas.tsx, src/canvas/exportImage.ts | WebKit 27.2: crear, escribir, conectar, exportar PNG, recargar, encender los pasos y «Cómo dibujarlo», sin errores |
+| 2026-12-29 13:14 | HER-07 | aprobado | 7f93067 | Cambió: src/canvas/RichTextEditor.tsx |  |
+| 2026-12-29 13:14 | TIP-16.1 | aprobado | 7f93067 | Cambió: src/diagrams/free, src/canvas |  |
+| 2026-12-29 13:14 | TIP-01.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-02.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-03.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-04.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-05.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-06.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-07.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-08.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-09.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-10.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-11.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-12.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-13.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-14.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-15.2 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | TIP-17.1 | aprobado | 7f93067 | Cambió: src/canvas |  |
+| 2026-12-29 13:14 | ARC-05 | aprobado | 7f93067 | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-29 13:14 | FLE-07 | aprobado | 7f93067 | Cambió: src/diagrams/free/nodeKinds.ts |  |
+| 2026-12-29 13:14 | TIP-16.8 | aprobado | 7f93067 | Primera prueba |  |
+| 2026-12-29 13:14 | HER-08.4 | aprobado | 7f93067 | Cambió: src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-29 13:14 | TIP-16.7 | aprobado | 7f93067 | Primera prueba |  |
+| 2026-12-29 13:14 | CEL-02 | aprobado | 7f93067 | Cambió: src/canvas/RichTextEditor.tsx, src/canvas/DiagramCanvas.tsx |  |
+| 2026-12-29 13:14 | TIP-17.2 | aprobado | 7f93067 | Cambió: src/ui/explanation |  |
+| 2026-12-29 13:14 | ARC-01 | aprobado | 7f93067 | Cambió: src/ui/files |  |
+| 2026-12-29 13:14 | EDI-06 | aprobado | 7f93067 | Cambió: src/diagrams/free |  |
+| 2026-12-29 13:14 | TXT-04 | aprobado | 7f93067 | Cambió: src/ui/explanation/PropertyFields.tsx |  |
+| 2026-12-29 13:14 | EDI-08 | aprobado | 7f93067 | Cambió: src/ui/explanation/ColorSwatches.tsx, src/core/model/color.ts |  |
+| 2026-12-29 13:14 | TXT-01 | aprobado | 7f93067 | Cambió: src/canvas/RichTextEditor.tsx, src/core/model/richText.ts |  |
+| 2026-12-29 13:14 | TIP-16.6 | aprobado | 7f93067 | Primera prueba |  |
+| 2026-12-29 13:14 | PRO-01.2 | aprobado | 7f93067 | Cambió: src/canvas/ArtifactNodeView.tsx |  |
+| 2026-12-29 13:14 | TIP-16.5 | aprobado | 7f93067 | Primera prueba |  |

@@ -30,6 +30,12 @@ describe('texto con formato', () => {
     expect(withRichText(node('x'), [{ text: '  ' }])).toEqual(node(''));
   });
 
+  it('conserva las tabulaciones al inicio y dentro del texto', () => {
+    const runs: RichRun[] = [{ text: '\tUno\n\t\tDos\t' }];
+    expect(withRichText(node(''), runs).label).toBe('\tUno\n\t\tDos\t');
+    expect(readRichText(withRichText(node(''), runs))).toEqual(runs);
+  });
+
   it('un formato vale para todo el texto si lo llevan todas las palabras', () => {
     expect(hasMark(mixed, 'bold')).toBe(false);
     const bold = withMark(mixed, 'bold', true);
