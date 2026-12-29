@@ -301,12 +301,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "e9c00eeac1",
           "archivos": {
-            "src/canvas/FlowEdgeView.tsx": "f9997d6596",
+            "src/canvas/FlowEdgeView.tsx": "73ab94cd97",
             "src/canvas/editEdgeAt.ts": "8eca5473fb"
           }
         }
@@ -419,13 +419,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "3bbd2041ed",
           "archivos": {
             "src/canvas/splitEdge.ts": "ac2819e638",
-            "src/canvas/FlowEdgeView.tsx": "f9997d6596"
+            "src/canvas/FlowEdgeView.tsx": "73ab94cd97"
           }
         }
       }
@@ -463,13 +463,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "8ed6fffa1a",
           "archivos": {
             "src/core/model/edgeLock.ts": "4512640722",
-            "src/canvas/FlowEdgeView.tsx": "f9997d6596"
+            "src/canvas/FlowEdgeView.tsx": "73ab94cd97"
           }
         }
       }
@@ -486,14 +486,40 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "3216e738b3",
           "archivos": {
             "src/core/model/edgeLock.ts": "4512640722",
-            "src/canvas/FlowEdgeView.tsx": "f9997d6596",
+            "src/canvas/FlowEdgeView.tsx": "73ab94cd97",
             "src/ui/selection/SelectionPanel.tsx": "37835e9afc"
+          }
+        }
+      }
+    },
+    {
+      "id": "FLE-08.2",
+      "titulo": "Ocultar los candados en Vista",
+      "debe": "Desde «Vista» se pueden ocultar los iconos de candado de figuras y flechas sin desbloquearlas, y la preferencia se recuerda.",
+      "prueba": "e2e/candado.spec.ts > ocultar candados esconde los iconos sin desbloquear figuras ni flechas",
+      "archivos": [
+        "src/canvas/canvasViewStore.ts",
+        "src/canvas/LockBadges.tsx",
+        "src/canvas/FlowEdgeView.tsx",
+        "src/ui/toolbar/CanvasViewControl.tsx"
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-29 16:49",
+        "commit": "16aa6ae+",
+        "huellas": {
+          "debe": "19505037d4",
+          "archivos": {
+            "src/canvas/canvasViewStore.ts": "120836a54a",
+            "src/canvas/LockBadges.tsx": "6f9ff506d9",
+            "src/canvas/FlowEdgeView.tsx": "73ab94cd97",
+            "src/ui/toolbar/CanvasViewControl.tsx": "bc6c75d4f8"
           }
         }
       }
@@ -536,13 +562,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/class": "25fca40881",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -611,13 +637,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/component": "3a60ca9f74",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -686,13 +712,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/deployment": "cbc0f731a1",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -942,14 +968,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/object": "dd11ee495e",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1018,13 +1044,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/package": "898d6d2504",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1096,14 +1122,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/composite": "8864c0461a",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1175,14 +1201,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/profile": "22e4f654db",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1251,13 +1277,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/usecase": "a34d44f6ef",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1326,13 +1352,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/activity": "1eb7fcb74e",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1401,13 +1427,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/state": "b25bfa5732",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1476,13 +1502,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/sequence": "eff742ee21",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1554,14 +1580,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/communication": "7dfac42949",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1633,14 +1659,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/interactionOverview": "d3bed573e6",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1712,14 +1738,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/timing": "3117efdfbc",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1814,13 +1840,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/er": "6630c19554",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -1889,13 +1915,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/free": "0c64ce3669",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -2142,13 +2168,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-29 13:14",
-        "commit": "7f93067",
+        "fecha": "2026-12-29 16:41",
+        "commit": "16aa6ae+",
         "huellas": {
           "debe": "665ec31f52",
           "archivos": {
             "src/diagrams/neural": "61bdc85379",
-            "src/canvas": "b7f1310358"
+            "src/canvas": "e3693f9cf4"
           }
         }
       }
@@ -2777,14 +2803,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 21:56",
-        "commit": "353bc3e+",
+        "fecha": "2026-12-29 16:53",
+        "commit": "16aa6ae+",
+        "nota": "En Edge: al seleccionar una figura y activar «Enfocar selección» en «Vista», la figura seleccionada queda a opacidad 1 y la no conectada baja a 0.16; captura del menú revisada.",
         "huellas": {
           "debe": "03c2a00cf1",
           "archivos": {
-            "src/ui/toolbar/CanvasViewControl.tsx": "a1a923036a",
+            "src/ui/toolbar/CanvasViewControl.tsx": "bc6c75d4f8",
             "src/canvas/canvasView.ts": "f0399e8638",
-            "src/canvas/canvasViewStore.ts": "3634008f72"
+            "src/canvas/canvasViewStore.ts": "120836a54a"
           }
         }
       }

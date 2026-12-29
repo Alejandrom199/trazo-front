@@ -759,3 +759,27 @@ Un `+` después del commit indica que había cambios sin guardar en un commit.
 | 2026-12-29 16:23 | PRY-01 | aprobado | 7474e80+ | Cambió: src/ui/layout/AppShell.tsx |  |
 | 2026-12-29 16:23 | CEL-03.3 | aprobado | 7474e80+ | Cambió: src/ui/layout/AppShell.tsx |  |
 | 2026-12-29 16:23 | PRO-01.3 | aprobado | 7474e80+ | Cambió: src/ui/inspector |  |
+| 2026-12-29 16:41 | FLE-08 | aprobado | 16aa6ae+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-29 16:41 | FLE-08.1 | aprobado | 16aa6ae+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-29 16:41 | FLE-08.2 | falla | 16aa6ae+ | Primera prueba | Test timeout of 30000ms exceeded. |
+| 2026-12-29 16:41 | TIP-16.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-01.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-02.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-03.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-04.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-05.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-06.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-07.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-08.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-09.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-10.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-11.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-12.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-13.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-14.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-15.2 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | TIP-17.1 | aprobado | 16aa6ae+ | Cambió: src/canvas |  |
+| 2026-12-29 16:41 | FLE-01 | aprobado | 16aa6ae+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-29 16:41 | FLE-06 | aprobado | 16aa6ae+ | Cambió: src/canvas/FlowEdgeView.tsx |  |
+| 2026-12-29 16:49 | FLE-08.2 | aprobado | 16aa6ae+ | Fallaba desde 16aa6ae+ |  |
+| 2026-12-29 16:53 | HER-04 | aprobado | 16aa6ae+ | Cambió: src/ui/toolbar/CanvasViewControl.tsx, src/canvas/canvasViewStore.ts | En Edge: al seleccionar una figura y activar «Enfocar selección» en «Vista», la figura seleccionada queda a opacidad 1 y la no conectada baja a 0.16; captura del menú revisada. |

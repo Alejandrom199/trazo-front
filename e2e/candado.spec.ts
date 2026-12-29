@@ -77,6 +77,41 @@ test('al bloquear un grupo, el texto de la flecha que une sus figuras queda fijo
   expect(await dragLabel(page, 50)).toBe(50);
 });
 
+test('ocultar candados esconde los iconos sin desbloquear figuras ni flechas', async ({ page }) => {
+  const { source } = await drawLabeledArrow(page);
+  await page.getByRole('switch', { name: 'Bloquear flecha' }).click();
+  await pick(page, source);
+  await page.getByRole('switch', { name: 'Bloquear elemento' }).click();
+
+  await expect(page.locator('[data-edge-lock]')).toHaveCount(1);
+  await expect(page.locator('[data-node-lock]')).toHaveCount(1);
+
+  await page.getByRole('button', { name: /Vista/ }).click();
+  await page.getByRole('switch', { name: /Ocultar candados/ }).click();
+  // Cerrar el menú «Vista» antes de arrastrar (el menú flota sobre el centro del lienzo).
+  await page.getByRole('button', { name: /Vista/ }).click();
+
+  await expect(page.locator('[data-edge-lock]')).toHaveCount(0);
+  await expect(page.locator('[data-node-lock]')).toHaveCount(0);
+  // Sigue bloqueada: el texto no se mueve.
+  expect(await dragLabel(page, 50)).toBe(0);
+  expect(await page.evaluate(() => localStorage.getItem('trazo.showLocks'))).toBe('false');
+
+  // Al volver a mostrarlos reaparecen.
+  await page.getByRole('button', { name: /Vista/ }).click();
+  await page.getByRole('switch', { name: /Ocultar candados/ }).click();
+  await expect(page.locator('[data-edge-lock]')).toHaveCount(1);
+  await expect(page.locator('[data-node-lock]')).toHaveCount(1);
+  expect(await page.evaluate(() => localStorage.getItem('trazo.showLocks'))).toBe('true');
+
+  // La preferencia se recuerda al recargar.
+  await page.getByRole('switch', { name: /Ocultar candados/ }).click();
+  await page.reload();
+  await openScratch(page);
+  await page.getByRole('button', { name: /Vista/ }).click();
+  await expect(page.getByRole('switch', { name: /Ocultar candados/ })).toHaveAttribute('aria-checked', 'true');
+});
+
 test('el fondo de un SVG cubre toda la imagen', async ({ page }) => {
   await openScratch(page);
   await place(page, 'Formas', 'Rectángulo', { x: 200, y: 120 });

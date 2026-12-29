@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { ViewportPortal } from '@xyflow/react';
 import { absolutePosition } from '@/core/model';
 import { useDrawnDiagram } from './canvasFrames';
+import { useCanvasViewStore } from './canvasViewStore';
 
 /** Diámetro del distintivo, en píxeles del lienzo. */
 const BADGE = 18;
@@ -15,7 +16,8 @@ const BADGE = 18;
  */
 export function LockBadges() {
   const diagram = useDrawnDiagram();
-  if (!diagram) return null;
+  const showLocks = useCanvasViewStore((state) => state.showLocks);
+  if (!diagram || !showLocks) return null;
 
   return (
     <ViewportPortal>
@@ -28,6 +30,7 @@ export function LockBadges() {
             return (
               <span
                 key={node.id}
+                data-node-lock
                 title="Bloqueado: no se puede mover ni borrar"
                 className="absolute flex items-center justify-center rounded-full border border-line bg-surface text-[9px] text-ink-600 shadow-panel"
                 style={{
