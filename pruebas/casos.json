@@ -134,12 +134,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "f123ed4025",
           "archivos": {
-            "src/diagrams/free": "ec70965f13",
+            "src/diagrams/free": "0c64ce3669",
             "src/core/registry/borrowedTools.ts": "c38c888b51",
             "src/ui/palette": "c61bc3a2a5"
           }
@@ -179,13 +179,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 20:50",
-        "commit": "e69b4ff+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "f6454769c5",
           "archivos": {
-            "src/ui/explanation/ColorSwatches.tsx": "35f0be3e16",
-            "src/core/model/color.ts": "7d57d241a3"
+            "src/ui/explanation/ColorSwatches.tsx": "7be02e0c8e",
+            "src/core/model/color.ts": "e393472d20"
           }
         }
       }
@@ -204,15 +204,15 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 11:24",
-        "commit": "7083c93+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "022044d65e",
           "archivos": {
-            "src/canvas/RichTextEditor.tsx": "06d027b96f",
+            "src/canvas/RichTextEditor.tsx": "3109bc47e8",
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
             "src/canvas/richTextDom.ts": "e04f8ddc0a",
-            "src/core/model/richText.ts": "b2589a46a0",
+            "src/core/model/richText.ts": "6e301ad124",
             "src/ui/equations": "c58588878b"
           }
         }
@@ -278,12 +278,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 21:51",
-        "commit": "353bc3e+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "650ee15d12",
           "archivos": {
-            "src/ui/explanation/PropertyFields.tsx": "80e8a6c415",
+            "src/ui/explanation/PropertyFields.tsx": "f6565c2b00",
             "src/diagrams/shared/letterSpacing.ts": "ad8549acca",
             "src/core/store/diagramStore.ts": "f78c8f71f1"
           }
@@ -441,13 +441,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 21:51",
-        "commit": "353bc3e+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "7fdeb299ae",
           "archivos": {
             "src/canvas/adapters.ts": "3b8ab8b49d",
-            "src/diagrams/free/nodeKinds.ts": "5bad47627a"
+            "src/diagrams/free/nodeKinds.ts": "2bcb0f9bf2"
           }
         }
       }
@@ -536,13 +536,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/class": "25fca40881",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -611,13 +611,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/component": "3a60ca9f74",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -686,13 +686,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/deployment": "cbc0f731a1",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -942,14 +942,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/object": "dd11ee495e",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1018,13 +1018,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/package": "898d6d2504",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1096,14 +1096,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/composite": "8864c0461a",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1175,14 +1175,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/profile": "22e4f654db",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1251,13 +1251,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/usecase": "a34d44f6ef",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1326,13 +1326,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/activity": "1eb7fcb74e",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1401,13 +1401,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/state": "b25bfa5732",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1476,13 +1476,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/sequence": "eff742ee21",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1554,14 +1554,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/communication": "7dfac42949",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1633,14 +1633,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/interactionOverview": "d3bed573e6",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1712,14 +1712,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/timing": "3117efdfbc",
             "src/diagrams/shared/simpleModule.tsx": "de7dbe11ea",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1814,13 +1814,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
             "src/diagrams/er": "6630c19554",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1889,13 +1889,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "577b9e2e34",
           "archivos": {
-            "src/diagrams/free": "ec70965f13",
-            "src/canvas": "8ff3d36027"
+            "src/diagrams/free": "0c64ce3669",
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -1999,7 +1999,21 @@
         "src/diagrams/free/properties.ts",
         "src/diagrams/free/nodeKinds.ts",
         "src/diagrams/free/templates.ts"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
+        "huellas": {
+          "debe": "1e6680d5b8",
+          "archivos": {
+            "src/diagrams/free/nodes/FreeShapes.tsx": "9e25c08218",
+            "src/diagrams/free/properties.ts": "e8d833db9a",
+            "src/diagrams/free/nodeKinds.ts": "2bcb0f9bf2",
+            "src/diagrams/free/templates.ts": "17149ee723"
+          }
+        }
+      }
     },
     {
       "id": "TIP-16.6",
@@ -2016,7 +2030,26 @@
         "src/ui/explanation/formFields.tsx",
         "src/ui/explanation/LabelField.tsx",
         "src/ui/files/ExportDialog.tsx"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
+        "huellas": {
+          "debe": "8c3dd8b18a",
+          "archivos": {
+            "src/canvas/RichTextEditor.tsx": "3109bc47e8",
+            "src/canvas/EditableText.tsx": "88541af7d2",
+            "src/core/model/richText.ts": "6e301ad124",
+            "src/core/model/color.ts": "e393472d20",
+            "src/ui/explanation/ColorSwatches.tsx": "7be02e0c8e",
+            "src/ui/explanation/PropertyFields.tsx": "f6565c2b00",
+            "src/ui/explanation/formFields.tsx": "84ff541135",
+            "src/ui/explanation/LabelField.tsx": "0d8d053777",
+            "src/ui/files/ExportDialog.tsx": "72886f2f6a"
+          }
+        }
+      }
     },
     {
       "id": "TIP-16.7",
@@ -2030,7 +2063,23 @@
         "src/diagrams/free/nodes/FunctionPlotShape.tsx",
         "src/diagrams/free/nodes/VectorFieldShape.tsx",
         "src/ui/explanation/MathPlotPanel.tsx"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
+        "huellas": {
+          "debe": "e35adf44ce",
+          "archivos": {
+            "src/core/model/mathExpression.ts": "8d2d0fb376",
+            "src/core/model/mathPlot.ts": "48a647b050",
+            "src/diagrams/free/nodes/plotUtils.ts": "b1897845a7",
+            "src/diagrams/free/nodes/FunctionPlotShape.tsx": "3384beda40",
+            "src/diagrams/free/nodes/VectorFieldShape.tsx": "aecdb650bb",
+            "src/ui/explanation/MathPlotPanel.tsx": "2051f40003"
+          }
+        }
+      }
     },
     {
       "id": "TIP-16.8",
@@ -2040,7 +2089,19 @@
       "archivos": [
         "src/canvas/gridSnap.ts",
         "src/canvas/DiagramCanvas.tsx"
-      ]
+      ],
+      "ultima": {
+        "resultado": "aprobado",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
+        "huellas": {
+          "debe": "4f28b7ae25",
+          "archivos": {
+            "src/canvas/gridSnap.ts": "182aa44525",
+            "src/canvas/DiagramCanvas.tsx": "cedda25cb4"
+          }
+        }
+      }
     },
     {
       "id": "TIP-17",
@@ -2081,13 +2142,13 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "665ec31f52",
           "archivos": {
             "src/diagrams/neural": "61bdc85379",
-            "src/canvas": "8ff3d36027"
+            "src/canvas": "b7f1310358"
           }
         }
       }
@@ -2104,14 +2165,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "eb966445cb",
           "archivos": {
             "src/diagrams/neural": "61bdc85379",
             "src/canvas/adapters.ts": "3b8ab8b49d",
-            "src/ui/explanation": "7db7614dbc"
+            "src/ui/explanation": "862dbcbb6d"
           }
         }
       }
@@ -2299,8 +2360,8 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 13:43",
-        "commit": "86b1fea+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "c8aa5b5045",
           "archivos": {
@@ -2308,7 +2369,7 @@
             "src/diagrams/activity/rules/variableRules.ts": "2cd846fcf2",
             "src/core/model/expression.ts": "06b5ea9eea",
             "src/core/model/variables.ts": "4a6b3c21db",
-            "src/canvas/ArtifactNodeView.tsx": "2ba886e659",
+            "src/canvas/ArtifactNodeView.tsx": "bd338f003a",
             "src/core/model/variableChanges.ts": "0056a5edbc"
           }
         }
@@ -2869,12 +2930,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-25 16:28",
-        "commit": "62f3655+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "297af9dc0f",
           "archivos": {
-            "src/canvas/RichTextEditor.tsx": "06d027b96f"
+            "src/canvas/RichTextEditor.tsx": "3109bc47e8"
           }
         }
       }
@@ -2980,12 +3041,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "0ea08d9e7c",
           "archivos": {
-            "src/canvas/DiagramCanvas.tsx": "b2612cd18b",
+            "src/canvas/DiagramCanvas.tsx": "cedda25cb4",
             "src/canvas/PenLayer.tsx": "d8f2491b46"
           }
         }
@@ -3150,12 +3211,12 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 21:51",
-        "commit": "353bc3e+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "aa32e86403",
           "archivos": {
-            "src/ui/files": "5343ba3476",
+            "src/ui/files": "34ebf38641",
             "src/core/persistence/diagramFormat.ts": "8566a16d11"
           }
         }
@@ -3251,14 +3312,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "bac0a1daf1",
           "archivos": {
             "src/canvas/exportImage.ts": "a30a9d7f4b",
             "src/canvas/adapters.ts": "3b8ab8b49d",
-            "src/canvas/DiagramCanvas.tsx": "b2612cd18b"
+            "src/canvas/DiagramCanvas.tsx": "cedda25cb4"
           }
         }
       }
@@ -3662,14 +3723,14 @@
       ],
       "ultima": {
         "resultado": "aprobado",
-        "fecha": "2026-12-26 22:36",
-        "commit": "b46fd22+",
+        "fecha": "2026-12-29 13:14",
+        "commit": "7f93067",
         "huellas": {
           "debe": "ab2a0214f2",
           "archivos": {
             "src/canvas/RichTextToolbar.tsx": "a00b8bc09d",
-            "src/canvas/RichTextEditor.tsx": "06d027b96f",
-            "src/canvas/DiagramCanvas.tsx": "b2612cd18b",
+            "src/canvas/RichTextEditor.tsx": "3109bc47e8",
+            "src/canvas/DiagramCanvas.tsx": "cedda25cb4",
             "src/ui/useMediaQuery.ts": "c90e16f540"
           }
         }
